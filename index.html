@@ -9,11 +9,27 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=route-history-01">
+  <link rel="stylesheet" href="style.css?v=title-screen-01">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 </head>
 <body>
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <section id="loading-screen" class="loading-screen" aria-label="Wczytywanie gry">
+    <div class="loading-stars"></div><div class="loading-orbit orbit-one"></div><div class="loading-orbit orbit-two"></div>
+    <div class="loading-scene">
+      <div class="loading-moon"></div><div class="loading-ridge ridge-back"></div><div class="loading-ridge ridge-front"></div>
+      <div class="loading-pines"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="loading-road"></div><div class="loading-road-line"></div>
+      <div class="loading-sign"><span>NAJLEPSZE HISTORIE</span><b>ZACZYNAJĄ SIĘ<br>OD DROGI</b><small>↗ DALEJ PRZED SIEBIE</small></div>
+      <div class="loading-backpack">🎒</div>
+    </div>
+    <div class="loading-content">
+      <div class="loading-brand"><span class="loading-emblem">✳</span><div><b>AUTOSTOPEM</b><small>PRZEZ ŚWIAT</small></div></div>
+      <p class="loading-quote">„Nie musisz wiedzieć, dokąd prowadzi każda droga.”</p>
+      <div class="loading-progress"><div class="loading-progress-label"><span id="loading-status">PRZYGOTOWUJEMY ŚWIAT</span><b id="loading-percent">0%</b></div><i><em id="loading-progress-fill"></em></i></div>
+      <div class="loading-foot"><span>MAPY · LUDZIE · HISTORIE</span><span>WERSJA 0.3</span></div>
+    </div>
+  </section>
   <section id="main-menu" class="main-menu">
     <div class="menu-top"><div class="brand"><span class="brand-symbol">✳</span><span><b>AUTOSTOPEM</b><small>PRZEZ ŚWIAT</small></span></div><div class="menu-edition">EDYCJA PODRÓŻNIKA <i></i> PROJEKT 01</div></div>
     <div class="menu-layout">
@@ -146,6 +162,6 @@
   <div class="modal-backdrop hidden" id="exit-modal" role="dialog" aria-modal="true"><div class="modal-window compact-window"><div class="modal-header"><div><span class="section-index">ZAKOŃCZ</span><h2>Kończymy na dziś?</h2></div><button class="modal-close" data-close-modal>×</button></div><p>Gra działa w przeglądarce. Możesz zamknąć kartę — czas w świecie gry nie będzie wtedy płynął.</p><div class="modal-footer"><button class="secondary-small" data-close-modal>ZOSTAŃ</button><button class="primary-small" id="leave-game">WRÓĆ DO MENU</button></div></div></div>
   <div class="toast" id="toast" role="status"></div>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script src="script.js?v=route-history-01"></script>
+  <script src="script.js?v=title-screen-01"></script>
 </body>
 </html>
