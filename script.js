@@ -10,12 +10,13 @@ Promise.all([
  const defaultCountry=worldIndex.defaultCountry||"pl";
  const defaultRegion=worldIndex.countries.find(c=>c.id===defaultCountry)?.regions.find(r=>r.id===worldIndex.defaultRegion);
  if(!defaultRegion?.dataPath)throw new Error("Brak domyślnej bazy regionu");
- const [cityData,facilityData]=await Promise.all([
+ const [cityData,villageData,facilityData]=await Promise.all([
   fetch(defaultRegion.dataPath,{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("Baza miast: HTTP "+r.status+" ("+defaultRegion.dataPath+")");return r.json()}),
+  defaultRegion.villagesPath?fetch(defaultRegion.villagesPath,{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("Baza wsi: HTTP "+r.status+" ("+defaultRegion.villagesPath+");return r.json()}):Promise.resolve([]),
   fetch(defaultRegion.facilitiesPath,{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("Baza infrastruktury: HTTP "+r.status+" ("+defaultRegion.facilitiesPath+")");return r.json()})
  ]);
  const featureMap=Object.fromEntries(facilityData.map(item=>[item.cityId,item.features||[]]));
- const cities=Object.fromEntries(cityData.map(city=>[city.id,{...city,regionId:defaultRegion.id,features:featureMap[city.id]||city.features||[]} ]));
+ const cities=Object.fromEntries([...cityData,...villageData].map(city=>[city.id,{...city,regionId:defaultRegion.id,features:featureMap[city.id]||city.features||[]} ]));
  let loadedRegions=new Set([defaultRegion.id]);
 const SAVE_KEY="autostopemPrzezSwiat_save_v1";
 const ITEM_CATALOG=[{id:"apple",name:"Jabłko",icon:"🍎",group:"food",price:3,effect:"Głód +5%",effects:{hunger:5}},{id:"sandwich",name:"Kanapka",icon:"🥪",group:"food",price:8,effect:"Głód +15%",effects:{hunger:15}},{id:"meal",name:"Ciepły posiłek",icon:"🍲",group:"food",price:16,effect:"Głód +30%",effects:{hunger:30}},{id:"bar",name:"Baton energetyczny",icon:"🍫",group:"food",price:7,effect:"Głód +8%, energia +2%",effects:{hunger:8,energy:2}},{id:"water",name:"Woda 0,5 l",icon:"💧",group:"drinks",price:3,effect:"Nawodnienie +25%",effects:{thirst:25}},{id:"juice",name:"Sok",icon:"🧃",group:"drinks",price:6,effect:"Nawodnienie +20%, głód +3%",effects:{thirst:20,hunger:3}},{id:"soda",name:"Napój gazowany",icon:"🥤",group:"drinks",price:5,effect:"Nawodnienie +15%, morale +2%",effects:{thirst:15,morale:2}},{id:"coffee",name:"Kawa na wynos",icon:"☕",group:"drinks",price:5,effect:"Nawodnienie +8%, energia +5%",effects:{thirst:8,energy:5}},{id:"bag",name:"Śpiwór",icon:"🛌",group:"sleep",price:80,effect:"Wyposażenie do spania",equipment:"sleep"},{id:"tentC",name:"Namiot klasy C",icon:"⛺",group:"sleep",price:100,effect:"Sen: energia +7% / godz.",equipment:"sleep"},{id:"tentB",name:"Namiot klasy B",icon:"🏕️",group:"sleep",price:175,effect:"Sen: energia +10% / godz.",equipment:"sleep"},{id:"tentA",name:"Namiot klasy A",icon:"🏕️",group:"sleep",price:250,effect:"Sen: energia +14% / godz.",equipment:"sleep"},{id:"headphones",name:"Słuchawki",icon:"🎧",group:"electronics",price:25,effect:"Muzyka i poprawa morale",equipment:"headphones"},{id:"charger",name:"Ładowarka",icon:"🔌",group:"electronics",price:35,effect:"Ładowanie telefonu z gniazdka"},{id:"powerbank",name:"Powerbank",icon:"🔋",group:"electronics",price:45,effect:"Zapas energii telefonu"},{id:"cable",name:"Kabel USB",icon:"🪢",group:"electronics",price:12,effect:"Przewód do ładowania"},{id:"wipes",name:"Chusteczki nawilżane",icon:"🧻",group:"hygiene",price:6,effect:"Higiena +8%",effects:{hygiene:8}},{id:"soap",name:"Mydło",icon:"🧼",group:"hygiene",price:5,effect:"Higiena +5%",effects:{hygiene:5}},{id:"shirt",name:"Czysta koszulka",icon:"👕",group:"hygiene",price:25,effect:"Higiena +15%, morale +2%",effects:{hygiene:15,morale:2}},{id:"deo",name:"Dezodorant",icon:"🧴",group:"hygiene",price:12,effect:"Higiena +10%",effects:{hygiene:10}}];let shopCategory="all";
@@ -51,9 +52,9 @@ function updateSaveMenu(){const saved=!!localStorage.getItem(SAVE_KEY);$("contin
 loadGame();
 function populateDestinationSelector(){
  const destination=$("travel-destination"),selected=destination.value;
- destination.innerHTML='<option value="">Wybierz miasto…</option>';
+ destination.innerHTML='<option value="">Wybierz miejscowość…</option>';
  Object.values(cities).filter(city=>state.discovered.has(city.id)).sort((a,b)=>a.name.localeCompare(b.name,"pl")).forEach(city=>{
-  const option=document.createElement("option");option.value=city.id;option.textContent=city.name+featureLabels(city);destination.appendChild(option);
+  const option=document.createElement("option");option.value=city.id;option.textContent=city.name+((city.type==="village_center"||city.type==="small_village")?" · wieś":" · miasto")+featureLabels(city);destination.appendChild(option);
  });
  if(cities[selected])destination.value=selected;
 }
@@ -62,8 +63,8 @@ function fillStartCities(regionId){
  const options=Object.values(cities).filter(city=>city.regionId===regionId).sort((a,b)=>a.name.localeCompare(b.name,"pl"));
  start.innerHTML="";
  if(!options.length){start.disabled=true;start.innerHTML='<option value="">Baza miast tego regionu jest w przygotowaniu</option>';return}
- start.disabled=false;start.innerHTML='<option value="" selected disabled>— wybierz miasto —</option>';
- options.forEach(city=>{const option=document.createElement("option");option.value=city.id;option.textContent=city.name;start.appendChild(option)});
+ start.disabled=false;start.innerHTML='<option value="" selected disabled>— wybierz miejscowość —</option>';
+ options.forEach(city=>{const option=document.createElement("option");option.value=city.id;option.textContent=city.name+((city.type==="village_center"||city.type==="small_village")?" · wieś":" · miasto");start.appendChild(option)});
 }
 async function loadStartRegion(){
  const country=worldIndex.countries.find(item=>item.id===$("start-country-select").value);
@@ -74,12 +75,13 @@ async function loadStartRegion(){
  if(!loadedRegions.has(region.id)){
   start.disabled=true;start.innerHTML='<option value="">Wczytywanie miast…</option>';
   try{
-   const [list,facilities]=await Promise.all([
+   const [list,villages,facilities]=await Promise.all([
     fetch(region.dataPath).then(r=>{if(!r.ok)throw new Error("cities");return r.json()}),
+    region.villagesPath?fetch(region.villagesPath).then(r=>{if(!r.ok)throw new Error("villages");return r.json()}):Promise.resolve([]),
     region.facilitiesPath?fetch(region.facilitiesPath).then(r=>r.ok?r.json():[]):Promise.resolve([])
    ]);
    const featureLookup=Object.fromEntries(facilities.map(item=>[item.cityId,item.features||[]]));
-   list.forEach(city=>{cities[city.id]={...city,regionId:region.id,features:featureLookup[city.id]||city.features||[]}});
+   [...list,...villages].forEach(city=>{cities[city.id]={...city,regionId:region.id,features:featureLookup[city.id]||city.features||[]}});
    loadedRegions.add(region.id);registerCityMarkers();populateDestinationSelector();
   }catch(error){console.error(error);start.innerHTML='<option value="">Nie udało się wczytać miast</option>';return}
  }
@@ -186,7 +188,7 @@ function startNewGame(cityId){
  safe("pogoda",()=>fetchWeather());
  toast("Nowa wyprawa rozpoczyna się w "+cities[cityId].name+".");
 }
-$("new-game").addEventListener("click",async()=>{const button=$("new-game");button.disabled=true;try{await loadStartRegion();if(!$("start-city-select").options.length||$("start-city-select").disabled)throw new Error("Lista miast nie jest gotowa. Sprawdź wybrany region.");showModal("start-city-modal")}catch(error){console.error("Problem z listą miast:",error);toast(error.message||"Nie udało się przygotować listy miast.")}finally{button.disabled=false}});$("confirm-new-game").addEventListener("click",()=>{const cityId=$("start-city-select").value;if(!cityId){toast("Wybierz miasto startowe.");return;}$("start-city-modal").classList.add("hidden");startNewGame(cityId)});$("back-to-menu").addEventListener("click",()=>showModal("exit-modal"));$("leave-game").addEventListener("click",()=>{document.querySelectorAll(".modal-backdrop").forEach(x=>x.classList.add("hidden"));openMenu()});
+$("new-game").addEventListener("click",async()=>{const button=$("new-game");button.disabled=true;try{await loadStartRegion();if(!$("start-city-select").options.length||$("start-city-select").disabled)throw new Error("Lista miast nie jest gotowa. Sprawdź wybrany region.");showModal("start-city-modal")}catch(error){console.error("Problem z listą miast:",error);toast(error.message||"Nie udało się przygotować listy miast.")}finally{button.disabled=false}});$("confirm-new-game").addEventListener("click",()=>{const cityId=$("start-city-select").value;if(!cityId){toast("Wybierz miejscowość startową.");return;}$("start-city-modal").classList.add("hidden");startNewGame(cityId)});$("back-to-menu").addEventListener("click",()=>showModal("exit-modal"));$("leave-game").addEventListener("click",()=>{document.querySelectorAll(".modal-backdrop").forEach(x=>x.classList.add("hidden"));openMenu()});
 $("continue-game").addEventListener("click",()=>{if(!loadGame()){toast("Nie znaleziono poprawnego zapisu.");updateSaveMenu();return}hud();openGame();toast("Wczytano ostatni zapis.");});
 $("save-game").addEventListener("click",()=>saveGame(false));
 function addLog(title,desc){const stamp=state.date.toISOString();state.journal.unshift({date:stamp,title:String(title),description:String(desc)});const e=document.createElement("div");e.className="timeline-entry";e.innerHTML='<time></time><i></i><div><b></b><p></p></div>';const d=new Date(stamp);e.querySelector("time").textContent=d.toLocaleDateString("pl-PL",{day:"2-digit",month:"2-digit"})+" · "+d.toLocaleTimeString("pl-PL",{hour:"2-digit",minute:"2-digit"});e.querySelector("b").textContent=title;e.querySelector("p").textContent=desc;$("journey-log").prepend(e);renderJournal();saveGame(true)}
@@ -226,7 +228,7 @@ function refreshMapMarkers(){
   Object.entries(cities).forEach(([key,c])=>{
    const marker=cityLayers[map._mapId]?.[key];if(!marker)return;
    const status=markerStatus(key),icons=status==="unknown"?"":featureIcons(c);
-   marker.setIcon(L.divIcon({className:"city-pin-wrap",html:'<span class="city-pin '+status+'"></span>'+icons,iconSize:[Math.max(16,18+(c.features||[]).length*12),22],iconAnchor:[8,8]}));
+   marker.setIcon(L.divIcon({className:"city-pin-wrap",html:'<span class="city-pin '+status+((c.type==="village_center"||c.type==="small_village")?" village":"")+'"></span>'+icons,iconSize:[Math.max(16,18+(c.features||[]).length*12),22],iconAnchor:[8,8]}));
    marker.setTooltipContent(status==="unknown"?"Nieodkryte miejsce":c.name+(status==="visited"?" · odwiedzone":" · odkryte")+featureTooltip(c));
   });
  });
@@ -279,7 +281,7 @@ function registerCityMarkers(){
  Object.entries(cities).forEach(([key,c])=>{
   Object.entries(maps).forEach(([mapId,map])=>{
    if(cityLayers[mapId]?.[key])return;
-   const marker=L.marker([c.lat,c.lon],{icon:L.divIcon({className:"city-pin-wrap",html:'<span class="city-pin unknown"></span>',iconSize:[16,16],iconAnchor:[8,8]})}).addTo(map);
+   const marker=L.marker([c.lat,c.lon],{icon:L.divIcon({className:"city-pin-wrap",html:'<span class="city-pin unknown'+((c.type==="village_center"||c.type==="small_village")?" village":"")+'"></span>',iconSize:[16,16],iconAnchor:[8,8]})}).addTo(map);
    marker.bindTooltip("Nieodkryte miejsce",{direction:"top",offset:[0,-7]});marker.on("click",()=>chooseCity(key));cityLayers[mapId][key]=marker;
   });
  });
