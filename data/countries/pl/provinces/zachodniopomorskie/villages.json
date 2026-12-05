@@ -610,5 +610,41 @@
     "features": [],
     "simc": "0307833",
     "coordinateSource": "PRNG"
+  },
+  {
+    "id": "lubin",
+    "name": "Lubin",
+    "region": "zachodniopomorskie",
+    "powiat": "kamieński",
+    "gmina": "Międzyzdroje",
+    "lat": 53.855,
+    "lon": 14.438,
+    "type": "village_center",
+    "features": [],
+    "coordinateSource": "approximate-map-centre"
+  },
+  {
+    "id": "trzebiez",
+    "name": "Trzebież",
+    "region": "zachodniopomorskie",
+    "powiat": "policki",
+    "gmina": "Police",
+    "lat": 53.657,
+    "lon": 14.512,
+    "type": "village_center",
+    "features": [],
+    "coordinateSource": "approximate-map-centre"
+  },
+  {
+    "id": "wapnica",
+    "name": "Wapnica",
+    "region": "zachodniopomorskie",
+    "powiat": "kamieński",
+    "gmina": "Międzyzdroje",
+    "lat": 53.876,
+    "lon": 14.437,
+    "type": "small_village",
+    "features": [],
+    "coordinateSource": "approximate-map-centre"
   }
 ]
