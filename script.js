@@ -3,7 +3,7 @@
   const SAVE_KEY = "autostopem-save-v01";
   const $ = (id) => document.getElementById(id);
   const state = {
-    started:false, date:"2026-07-01T08:00:00", startDate:"2026-07-01T08:00:00",
+    started:false, currency:"PLN", date:"2026-07-01T08:00:00", startDate:"2026-07-01T08:00:00",
     city:"szczecin", visited:["szczecin"], cash:500, needs:{health:100,hunger:88,thirst:85,energy:92,hygiene:90,morale:90},
     km:0, spent:0, citiesVisited:1, trips:0, transport:{walk:0,hitchhike:0,bus:0,train:0},
     journal:[], selectedCity:null, selectedServiceId:null, mode:"walk", travelHours:0, trip:null, inventory:[{id:"water",name:"Woda",icon:"💧",qty:2},{id:"food",name:"Kanapki",icon:"🥪",qty:2},{id:"bandage",name:"Apteczka",icon:"🩹",qty:1}]
@@ -19,6 +19,7 @@
   const currentDate=()=>new Date(state.date);
   const dateLabel=(d)=>new Intl.DateTimeFormat("pl-PL",{day:"numeric",month:"long",year:"numeric"}).format(d);
   const timeLabel=(d)=>new Intl.DateTimeFormat("pl-PL",{hour:"2-digit",minute:"2-digit",hour12:false}).format(d);
+  const money=(pln)=>{const code=state.currency||"PLN",amount=pln*(code==="PLN"?1:.25);return new Intl.NumberFormat("pl-PL",{style:"currency",currency:code,maximumFractionDigits:code==="PLN"?0:2}).format(amount)};
   const localDateTime=(d)=>{const p=n=>String(n).padStart(2,"0");return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+"T"+p(d.getHours())+":"+p(d.getMinutes())+":"+p(d.getSeconds())};
   const kmBetween=(a,b)=>Math.max(1,Math.round(Math.hypot((a.lat-b.lat)*111,(a.lon-b.lon)*70)*1.22));
   const cityById=(id)=>cities.find(c=>c.id===id);
@@ -97,7 +98,7 @@
       }
       const wait=Math.max(0,Math.ceil((preview.next-currentDate())/60000));
       $("estimate-time").textContent=durationLabel(wait)+" oczekiwania + "+durationLabel(preview.durationMinutes)+" jazdy";
-      $("estimate-cost").textContent=preview.pricePLN+" zł";
+      $("estimate-cost").textContent=money(preview.pricePLN);
       $("travel-button").disabled=!chosen||state.cash<preview.pricePLN;
       $("travel-button").innerHTML=chosen?'Kup bilet i czekaj na odjazd <span>↗</span>':'Wybierz kurs z rozkładu';
       return;
@@ -105,7 +106,7 @@
     renderScheduleBoard();
     const m=modes[state.mode],hours=km/m.speed,cost=Math.round(km*m.cost);
     $("estimate-time").textContent=hours<1?Math.max(1,Math.round(hours*60))+" min":Math.floor(hours)+" h "+Math.round(hours%1*60)+" min";
-    $("estimate-cost").textContent=cost?cost+" zł":"bez opłat";
+    $("estimate-cost").textContent=cost?money(cost):"bez opłat";
     $("travel-button").disabled=state.cash<cost;
     $("travel-button").innerHTML='Wyrusz w drogę <span>↗</span>';
   }
@@ -118,15 +119,15 @@
   function render(){
     $("game-date").textContent=dateLabel(currentDate());$("game-clock").textContent=timeLabel(currentDate());$("day-count").textContent=Math.max(1,Math.floor((currentDate()-new Date(state.startDate))/86400000)+1);
     $("location-line").textContent="Obecnie: "+cityById(state.city).name+" · "+cityById(state.city).region;
-    $("cash-value").textContent=Math.round(state.cash)+" zł";$("stat-km").textContent=Math.round(state.km).toLocaleString("pl-PL");
-    $("stat-cities").textContent=state.visited.length;$("stat-spent").textContent=Math.round(state.spent)+" zł";
+    $("cash-value").textContent=money(state.cash);$("stat-km").textContent=Math.round(state.km).toLocaleString("pl-PL");
+    $("stat-cities").textContent=state.visited.length;$("stat-spent").textContent=money(state.spent);
     const pct=Math.round(state.visited.length/cities.length*100);$("discovery-percent").textContent=pct+"%";$("discovery-bar").style.width=pct+"%";
     needsMarkup();renderCities();renderJournal();renderInventory();renderTrip();$("rest-button").disabled=!!state.trip;$("home-button").disabled=!!state.trip;document.querySelectorAll(".transport-option").forEach(b=>b.disabled=!!state.trip);
     if(state.selectedCity)renderEstimate();
   }
   function startGame(load=false){
-    if(load){const saved=localStorage.getItem(SAVE_KEY);if(!saved){notify("Nie znaleziono zapisu gry.");return}try{const parsed=JSON.parse(saved);Object.assign(state,parsed);if(!state.needs)state.needs={};if(state.needs.thirst===undefined)state.needs.thirst=85;if(!Array.isArray(state.inventory))state.inventory=[{id:"water",name:"Woda",icon:"💧",qty:2},{id:"food",name:"Kanapki",icon:"🥪",qty:2},{id:"bandage",name:"Apteczka",icon:"🩹",qty:1}];if(state.trip)state.trip.lastTick=Date.now()}catch(e){notify("Zapis jest uszkodzony.");return}}
-    else {Object.assign(state,{started:true,date:"2026-07-01T08:00:00",startDate:"2026-07-01T08:00:00",city:"szczecin",visited:["szczecin"],cash:500,needs:{health:100,hunger:88,thirst:85,energy:92,hygiene:90,morale:90},km:0,spent:0,citiesVisited:1,trips:0,transport:{walk:0,hitchhike:0,bus:0,train:0},journal:[],selectedCity:null,mode:"walk",trip:null,inventory:[{id:"water",name:"Woda",icon:"💧",qty:2},{id:"food",name:"Kanapki",icon:"🥪",qty:2},{id:"bandage",name:"Apteczka",icon:"🩹",qty:1}]});addJournal("Początek wielkiej drogi","Pierwszy dzień wakacji. Wyruszasz z domu rodzinnego w Szczecinie. Przed Tobą cała Polska.","START")}
+    if(load){const saved=localStorage.getItem(SAVE_KEY);if(!saved){notify("Nie znaleziono zapisu gry.");return}try{const parsed=JSON.parse(saved);Object.assign(state,parsed);if(!state.currency)state.currency="PLN";if(!state.needs)state.needs={};if(state.needs.thirst===undefined)state.needs.thirst=85;if(!Array.isArray(state.inventory))state.inventory=[{id:"water",name:"Woda",icon:"💧",qty:2},{id:"food",name:"Kanapki",icon:"🥪",qty:2},{id:"bandage",name:"Apteczka",icon:"🩹",qty:1}];if(state.trip)state.trip.lastTick=Date.now()}catch(e){notify("Zapis jest uszkodzony.");return}}
+    else {Object.assign(state,{started:true,currency:state.currency||"PLN",date:"2026-07-01T08:00:00",startDate:"2026-07-01T08:00:00",city:"szczecin",visited:["szczecin"],cash:500,needs:{health:100,hunger:88,thirst:85,energy:92,hygiene:90,morale:90},km:0,spent:0,citiesVisited:1,trips:0,transport:{walk:0,hitchhike:0,bus:0,train:0},journal:[],selectedCity:null,mode:"walk",trip:null,inventory:[{id:"water",name:"Woda",icon:"💧",qty:2},{id:"food",name:"Kanapki",icon:"🥪",qty:2},{id:"bandage",name:"Apteczka",icon:"🩹",qty:1}]});addJournal("Początek wielkiej drogi","Pierwszy dzień wakacji. Wyruszasz z domu rodzinnego w Szczecinie. Przed Tobą cała Polska.","START")}
     state.started=true;$("welcome-screen").classList.add("hidden");$("subpage-screen").classList.add("hidden");$("game-screen").classList.remove("hidden");$("session-label").textContent="PODRÓŻ W TOKU";render();save(false);
   }
   function save(show=true){if(!state.started){if(show)notify("Najpierw rozpocznij podróż.");return}localStorage.setItem(SAVE_KEY,JSON.stringify(state));if(show)notify("Zapisano postęp podróży.");}
@@ -187,7 +188,7 @@
     $("game-screen").classList.add("hidden");$("subpage-screen").classList.remove("hidden");
     const isJournal=tab==="journal";$("subpage-title").textContent=isJournal?"Dziennik podróży":"Statystyki wyprawy";$("subpage-desc").textContent=isJournal?"Każde spotkanie, każdy kilometr i każda mała historia.":"Liczby, które składają się na Twoją drogę.";
     if(isJournal){$("subpage-content").innerHTML=state.journal.length?state.journal.map(e=>`<div class="full-entry"><time>${dateLabel(new Date(e.date))}<br>${cityById(state.city)?.name||""}</time><div><h3>${e.title}</h3><p>${e.description}</p><span class="entry-tag">${e.type}</span></div></div>`).join(""):'<p class="muted">Dziennik czeka na pierwsze wspomnienia.</p>'}
-    else {$("subpage-content").innerHTML=`<div class="stats-detail"><article><strong>${Math.round(state.km)} km</strong><span>ŁĄCZNY DYSTANS</span></article><article><strong>${state.visited.length}/${cities.length}</strong><span>ODWIEDZONE MIASTA</span></article><article><strong>${state.trips}</strong><span>LICZBA ODCINKÓW</span></article><article><strong>${Math.round(state.transport.walk)} km</strong><span>PIESZO</span></article><article><strong>${Math.round(state.transport.hitchhike)} km</strong><span>AUTOSTOPEM</span></article><article><strong>${Math.round(state.transport.bus)} km</strong><span>AUTOBUSEM</span></article><article><strong>${Math.round(state.transport.train)} km</strong><span>POCIĄGIEM</span></article><article><strong>${Math.round(state.spent)} zł</strong><span>WYDATKI</span></article><article><strong>${Math.round(state.cash)} zł</strong><span>POZOSTAŁA GOTÓWKA</span></article></div>`}
+    else {$("subpage-content").innerHTML=`<div class="stats-detail"><article><strong>${Math.round(state.km)} km</strong><span>ŁĄCZNY DYSTANS</span></article><article><strong>${state.visited.length}/${cities.length}</strong><span>ODWIEDZONE MIASTA</span></article><article><strong>${state.trips}</strong><span>LICZBA ODCINKÓW</span></article><article><strong>${Math.round(state.transport.walk)} km</strong><span>PIESZO</span></article><article><strong>${Math.round(state.transport.hitchhike)} km</strong><span>AUTOSTOPEM</span></article><article><strong>${Math.round(state.transport.bus)} km</strong><span>AUTOBUSEM</span></article><article><strong>${Math.round(state.transport.train)} km</strong><span>POCIĄGIEM</span></article><article><strong>${money(state.spent)}</strong><span>WYDATKI</span></article><article><strong>${money(state.cash)}</strong><span>POZOSTAŁA GOTÓWKA</span></article></div>`}
   }
   async function init(){
     try{
@@ -200,7 +201,7 @@
     catch(err){console.error(err);$("welcome-screen").innerHTML='<div class="welcome-copy"><h1>Nie udało się<br>załadować danych.</h1><p>Odśwież stronę, aby spróbować ponownie.</p></div>';return}
 
     $("new-game").addEventListener("click",()=>startGame(false));$("continue-game").addEventListener("click",()=>startGame(true));
-    $("save-button").addEventListener("click",()=>save(true));$("schedule-board").addEventListener("click",e=>{const btn=e.target.closest("[data-service-id]");if(btn){state.selectedServiceId=btn.dataset.serviceId;renderEstimate();}});$("inventory-list").addEventListener("click",e=>{const btn=e.target.closest("[data-use-item]");if(btn)useItem(btn.dataset.useItem)});$("rest-button").addEventListener("click",rest);$("home-button").addEventListener("click",goHome);$("travel-button").addEventListener("click",travel);
+    $("save-button").addEventListener("click",()=>save(true));$("currency-select").value=state.currency||"PLN";$("currency-select").addEventListener("change",e=>{state.currency=e.target.value;if(state.started){render();save(false)}});$("schedule-board").addEventListener("click",e=>{const btn=e.target.closest("[data-service-id]");if(btn){state.selectedServiceId=btn.dataset.serviceId;renderEstimate();}});$("inventory-list").addEventListener("click",e=>{const btn=e.target.closest("[data-use-item]");if(btn)useItem(btn.dataset.useItem)});$("rest-button").addEventListener("click",rest);$("home-button").addEventListener("click",goHome);$("travel-button").addEventListener("click",travel);
     $("back-to-game").addEventListener("click",()=>{$("subpage-screen").classList.add("hidden");$("game-screen").classList.remove("hidden")});
     document.querySelectorAll(".transport-option").forEach(btn=>btn.addEventListener("click",()=>{state.mode=btn.dataset.mode;state.selectedServiceId=null;document.querySelectorAll(".transport-option").forEach(b=>b.classList.toggle("selected",b===btn));renderEstimate()}));
     document.querySelectorAll("[data-tab]").forEach(btn=>btn.addEventListener("click",()=>openTab(btn.dataset.tab)));
