@@ -15,7 +15,7 @@ Promise.all([
  const cities=Object.fromEntries(cityData.map(city=>[city.id,{...city,regionId:defaultRegion.id,features:featureMap[city.id]||city.features||[]} ]));
  let loadedRegions=new Set([defaultRegion.id]);
 const SAVE_KEY="autostopemPrzezSwiat_save_v1";
-const state={city:null,date:new Date("2026-07-01T08:00:00"),cash:500,needs:{health:100,hunger:88,thirst:85,energy:92,morale:90},xp:0,level:1,xpNext:100,trip:null,discovered:new Set(),visited:new Set()};
+const state={city:null,date:new Date("2026-07-01T08:00:00"),cash:500,needs:{health:100,energy:92,hunger:88,thirst:85,hygiene:100,morale:90},xp:0,level:1,xpNext:100,trip:null,discovered:new Set(),visited:new Set()};
 const PROFILE_KEY="autostopem_profile_v1";
 const avatarPalettes={
  skin:[["Jasna","#f3d2b1"],["Brzoskwiniowa","#e8b18a"],["Złocista","#d99a62"],["Oliwkowa","#b98255"],["Karmelowa","#a96f48"],["Brązowa","#865638"],["Ciemnobrązowa","#613d2d"],["Porcelanowa","#f5dfcf"],["Różowa","#e9b5a8"],["Piaskowa","#c9946b"],["Miodowa","#c98745"],["Głęboka","#75452f"]],
@@ -48,7 +48,7 @@ function populateDestinationSelector(){
  const destination=$("travel-destination"),selected=destination.value;
  destination.innerHTML='<option value="">Wybierz miasto…</option>';
  Object.values(cities).filter(city=>state.discovered.has(city.id)).sort((a,b)=>a.name.localeCompare(b.name,"pl")).forEach(city=>{
-  const option=document.createElement("option");option.value=city.id;option.textContent=city.name;destination.appendChild(option);
+  const option=document.createElement("option");option.value=city.id;option.textContent=city.name+featureLabels(city);destination.appendChild(option);
  });
  if(cities[selected])destination.value=selected;
 }
@@ -173,13 +173,18 @@ function populateTransportOptions(){
  select.disabled=false;select.value=modes.includes(previous)?previous:modes[0];
 }
 function discoveryRadius(){return 25}
+const facilitySymbols={airport:["✈","Lotnisko"],seaport:["⚓","Port morski"],ferry_terminal:["⛴","Terminal promowy"],rail_station:["🚆","Dworzec kolejowy"],bus_station:["🚌","Dworzec autobusowy"],hospital:["✚","Szpital"],clinic:["⚕","Przychodnia"],university:["🎓","Uniwersytet"],national_park:["🌲","Park narodowy"]};
+function featureIcons(city){return (city.features||[]).filter(key=>facilitySymbols[key]).map(key=>'<span class="city-feature-icon" title="'+facilitySymbols[key][1]+'">'+facilitySymbols[key][0]+'</span>').join("")}
+function featureLabels(city){const labels=(city.features||[]).filter(key=>facilitySymbols[key]).map(key=>facilitySymbols[key][0]);return labels.length?" · "+labels.join(" "):""}
+function featureTooltip(city){const labels=(city.features||[]).filter(key=>facilitySymbols[key]).map(key=>facilitySymbols[key][1]);return labels.length?" · "+labels.join(", "):""}
 function markerStatus(key){if(state.visited.has(key))return "visited";if(state.discovered.has(key))return "discovered";return "unknown";}
 function refreshMapMarkers(){
  Object.values(maps).forEach(map=>{
   Object.entries(cities).forEach(([key,c])=>{
    const marker=cityLayers[map._mapId]?.[key];if(!marker)return;
-   const status=markerStatus(key);marker.setIcon(L.divIcon({className:"city-pin-wrap",html:'<span class="city-pin '+status+'"></span>',iconSize:[16,16],iconAnchor:[8,8]}));
-   marker.setTooltipContent(status==="unknown"?"Nieodkryte miejsce":c.name+(status==="visited"?" · odwiedzone":" · odkryte"));
+   const status=markerStatus(key),icons=status==="unknown"?"":featureIcons(c);
+   marker.setIcon(L.divIcon({className:"city-pin-wrap",html:'<span class="city-pin '+status+'"></span>'+icons,iconSize:[Math.max(16,18+(c.features||[]).length*12),22],iconAnchor:[8,8]}));
+   marker.setTooltipContent(status==="unknown"?"Nieodkryte miejsce":c.name+(status==="visited"?" · odwiedzone":" · odkryte")+featureTooltip(c));
   });
  });
 }
