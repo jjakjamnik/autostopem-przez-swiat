@@ -434,12 +434,29 @@ function updateNeedsForGameTime(gameHours){
  // zostanie naliczana przez osobny system oczekiwania na kierowcę.
  recalculateHealth();
 }
-let autosaveTicks=0;setInterval(()=>{
- if($("game-shell").classList.contains("hidden"))return;
- state.date=new Date(state.date.getTime()+20000);
- updateNeedsForGameTime(20000/3600000);
- hud();updateTrip();autosaveTicks++;if(autosaveTicks>=10){saveGame(true);autosaveTicks=0}
-},1000);
+// Czas gry liczony jest na podstawie rzeczywistego czasu działania aktywnej sesji.
+let autosaveTicks=0;
+let lastTickAt=Date.now();
+function advanceGameClock(now=Date.now()){
+ if($("game-shell").classList.contains("hidden")){lastTickAt=now;return;}
+ const elapsed=Math.max(0,now-lastTickAt);
+ if(!elapsed)return;
+ lastTickAt=now;
+ // 1 sekunda rzeczywista = 20 sekund w świecie gry.
+ state.date=new Date(state.date.getTime()+elapsed*20);
+ updateNeedsForGameTime(elapsed*20/3600000);
+ hud();
+ updateTrip();
+ autosaveTicks+=elapsed;
+ if(autosaveTicks>=10000){saveGame(true);autosaveTicks=0;}
+}
+setInterval(()=>advanceGameClock(),1000);
+// Po powrocie z tła rozlicz cały czas, w którym Android wstrzymał timery.
+document.addEventListener("visibilitychange",()=>{
+ if(!document.hidden){advanceGameClock();if(state.trip)updateTrip();}
+ else saveGame(true);
+});
+window.addEventListener("pagehide",()=>saveGame(true));
 window.addEventListener("beforeunload",()=>saveGame(true));
 populateTransportOptions();hud();preview();updateSaveMenu();if(state.trip){$("trip-progress").classList.remove("hidden");$("trip-title").textContent="Podróż do: "+cities[state.trip.id].name;updateTrip();}
 }).catch(error=>{
