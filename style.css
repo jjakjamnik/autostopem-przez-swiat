@@ -9,3 +9,18 @@
 
 /* Wybór celu podróży */
 .destination-label{display:block;margin:20px 0 7px;font-size:8px;font-weight:700;letter-spacing:1.3px;color:#8b9289}.destination-select{display:block;width:100%;min-height:44px;padding:10px 12px;border:1px solid #dcded4;border-radius:2px;background:#fffefa;color:var(--ink);font:500 12px var(--sans);cursor:pointer}.destination-select:focus{outline:2px solid #718d73;outline-offset:2px}
+
+/* Zakładkowy wybór celu podróży */
+.destination-select-hidden{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important}
+.destination-picker{margin-top:10px}
+.destination-regions{display:flex;gap:6px;overflow-x:auto;padding:2px 1px 9px;scrollbar-width:thin}
+.destination-region-tab{flex:0 0 auto;border:1px solid var(--line);background:#f7f5ef;color:#788178;padding:8px 10px;font:600 9px var(--sans);text-transform:capitalize;cursor:pointer;white-space:nowrap}
+.destination-region-tab.active{background:var(--green);border-color:var(--green);color:#fff}
+.destination-cities{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;max-height:220px;overflow-y:auto;padding:2px 2px 5px}
+.destination-city-tab{min-width:0;min-height:43px;border:1px solid var(--line);background:#fffefa;color:var(--ink);padding:8px;text-align:left;cursor:pointer}
+.destination-city-tab strong{display:block;font:600 10px var(--sans)}
+.destination-city-tab small{display:block;margin-top:3px;color:#8a987f;font-size:7px;letter-spacing:.6px}
+.destination-city-tab.selected{border-color:#718d73;background:#edf3e9;box-shadow:inset 0 0 0 1px #718d73}
+.destination-city-tab.current{border-color:#d6a16e;background:#fbf2e7}
+.destination-city-tab:disabled{opacity:.55;cursor:not-allowed}
+@media(max-width:700px){.destination-cities{max-height:190px}.destination-region-tab{padding:9px 11px}}
