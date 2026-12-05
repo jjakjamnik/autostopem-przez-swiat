@@ -1,0 +1,20 @@
+[
+  {"id":"szczecin","name":"Szczecin","region":"zachodniopomorskie","lat":53.4285,"lon":14.5528},
+  {"id":"gdansk","name":"Gdańsk","region":"pomorskie","lat":54.3520,"lon":18.6466},
+  {"id":"olsztyn","name":"Olsztyn","region":"warmińsko-mazurskie","lat":53.7784,"lon":20.4801},
+  {"id":"bialystok","name":"Białystok","region":"podlaskie","lat":53.1325,"lon":23.1688},
+  {"id":"warszawa","name":"Warszawa","region":"mazowieckie","lat":52.2297,"lon":21.0122},
+  {"id":"bydgoszcz","name":"Bydgoszcz","region":"kujawsko-pomorskie","lat":53.1235,"lon":18.0084},
+  {"id":"torun","name":"Toruń","region":"kujawsko-pomorskie","lat":53.0138,"lon":18.5984},
+  {"id":"poznan","name":"Poznań","region":"wielkopolskie","lat":52.4064,"lon":16.9252},
+  {"id":"zielona-gora","name":"Zielona Góra","region":"lubuskie","lat":51.9356,"lon":15.5062},
+  {"id":"gorzow","name":"Gorzów Wlkp.","region":"lubuskie","lat":52.7368,"lon":15.2288},
+  {"id":"lodz","name":"Łódź","region":"łódzkie","lat":51.7592,"lon":19.4550},
+  {"id":"wroclaw","name":"Wrocław","region":"dolnośląskie","lat":51.1079,"lon":17.0385},
+  {"id":"opole","name":"Opole","region":"opolskie","lat":50.6751,"lon":17.9213},
+  {"id":"katowice","name":"Katowice","region":"śląskie","lat":50.2649,"lon":19.0238},
+  {"id":"krakow","name":"Kraków","region":"małopolskie","lat":50.0647,"lon":19.9450},
+  {"id":"kielce","name":"Kielce","region":"świętokrzyskie","lat":50.8661,"lon":20.6286},
+  {"id":"rzeszow","name":"Rzeszów","region":"podkarpackie","lat":50.0412,"lon":21.9991},
+  {"id":"lublin","name":"Lublin","region":"lubelskie","lat":51.2465,"lon":22.5684}
+]
