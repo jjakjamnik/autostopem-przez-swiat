@@ -1,6 +1,9 @@
 (() => {
 "use strict";
 const $=id=>document.getElementById(id);
+function finishLoadingScreen(error){const screen=$("loading-screen");if(!screen)return;const fill=$("loading-progress-fill"),percent=$("loading-percent"),status=$("loading-status");if(error){status.textContent="NIE UDAŁO SIĘ WCZYTAĆ ŚWIATA";percent.textContent="!";}else{if(fill)fill.style.width="100%";if(percent)percent.textContent="100%";if(status)status.textContent="ŚWIAT GOTOWY · MIŁEJ DROGI";}screen.classList.add("loading-done");setTimeout(()=>screen.remove(),650)}
+let loadingProgress=0;const loadingPulse=setInterval(()=>{loadingProgress=Math.min(92,loadingProgress+Math.random()*7+2);const fill=$("loading-progress-fill"),percent=$("loading-percent");if(fill)fill.style.width=loadingProgress+"%";if(percent)percent.textContent=Math.floor(loadingProgress)+"%";},180);
+
 Promise.all([
  fetch("data/world-index.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("Indeks świata: HTTP "+r.status);return r.json()})
 ]).then(async([worldIndex])=>{
@@ -467,8 +470,9 @@ document.addEventListener("visibilitychange",()=>{
 });
 window.addEventListener("pagehide",()=>saveGame(true));
 window.addEventListener("beforeunload",()=>saveGame(true));
-populateTransportOptions();hud();preview();renderInventory();renderJournal();updateSaveMenu();if(state.trip){$("trip-progress").classList.remove("hidden");$("trip-title").textContent="Podróż do: "+cities[state.trip.id].name;updateTrip();}
+populateTransportOptions();hud();preview();renderInventory();renderJournal();updateSaveMenu();clearInterval(loadingPulse);finishLoadingScreen();if(state.trip){$("trip-progress").classList.remove("hidden");$("trip-title").textContent="Podróż do: "+cities[state.trip.id].name;updateTrip();}
 }).catch(error=>{
+ clearInterval(loadingPulse);finishLoadingScreen(error);
  console.error("Nie udało się uruchomić danych świata:",error);
  const toast=document.getElementById("toast");
  if(toast){toast.textContent="Błąd uruchamiania gry: "+(error?.message||"nieznany błąd")+". Odśwież stronę.";toast.classList.add("show");}
