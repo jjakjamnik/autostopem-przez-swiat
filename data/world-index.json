@@ -72,7 +72,8 @@
           "id": "zachodniopomorskie",
           "name": "Woj. Zachodniopomorskie",
           "dataPath": "data/countries/pl/provinces/zachodniopomorskie/cities.json",
-          "facilitiesPath": "data/countries/pl/provinces/zachodniopomorskie/facilities.json"
+          "facilitiesPath": "data/countries/pl/provinces/zachodniopomorskie/facilities.json",
+          "villagesPath": "data/countries/pl/provinces/zachodniopomorskie/villages.json"
         }
       ]
     },
