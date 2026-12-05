@@ -4,7 +4,7 @@
   const $ = (id) => document.getElementById(id);
   const state = {
     started:false, currency:"PLN", date:"2026-07-01T08:00:00", startDate:"2026-07-01T08:00:00",
-    city:"szczecin", visited:["szczecin"], cash:500, needs:{health:100,hunger:88,thirst:85,energy:92,hygiene:90,morale:90},
+    city:"goleniow", visited:["goleniow"], cash:500, needs:{health:100,hunger:88,thirst:85,energy:92,hygiene:90,morale:90},
     km:0, spent:0, citiesVisited:1, trips:0, transport:{walk:0,hitchhike:0,bus:0,train:0},
     journal:[], selectedCity:null, selectedServiceId:null, mode:"walk", travelHours:0, trip:null, inventory:[{id:"water",name:"Woda",icon:"💧",qty:2},{id:"food",name:"Kanapki",icon:"🥪",qty:2},{id:"bandage",name:"Apteczka",icon:"🩹",qty:1}]
   };
@@ -48,10 +48,11 @@
     document.querySelectorAll("[data-city]").forEach(btn=>btn.addEventListener("click",()=>selectCity(btn.dataset.city)));
   }
   function selectCity(id){
+    if(!id){state.selectedCity=null;state.selectedServiceId=null;$("route-name").textContent="Wybierz miasto";$("route-distance").textContent="— km";$("estimate-time").textContent="—";$("estimate-cost").textContent="—";$("travel-button").disabled=true;$("travel-button").innerHTML='Wyrusz w drogę <span>↗</span>';$("schedule-board").innerHTML="";$("schedule-board").classList.add("hidden");document.querySelectorAll(".city-button").forEach(b=>b.classList.remove("target"));return}
     if(state.trip){notify("Jesteś w trakcie podróży. Najpierw dotrzyj do celu.");return}
     const requested=cityById(id);if(requested&&requested.available===false){notify("Ten kraj będzie dostępny w przyszłym dodatku.");return}
     if(id===state.city){state.selectedCity=null;state.selectedServiceId=null;$("schedule-board").innerHTML="";$("schedule-board").classList.add("hidden");$("route-name").textContent="Jesteś już na miejscu";$("route-distance").textContent="0 km";$("travel-button").disabled=true;$("travel-button").innerHTML="Wybierz miasto";$("estimate-time").textContent="—";$("estimate-cost").textContent="—";return}
-    state.selectedCity=id;state.selectedServiceId=null;const dest=cityById(id),from=cityById(state.city),km=kmBetween(from,dest);
+    state.selectedCity=id;state.selectedServiceId=null;if($("destination-select"))$("destination-select").value=id;const dest=cityById(id),from=cityById(state.city),km=kmBetween(from,dest);
     $("route-name").textContent=from.name+" → "+dest.name;$("route-distance").textContent=km+" km";
     $("travel-button").disabled=false;renderEstimate();
     document.querySelectorAll(".city-button").forEach(b=>b.classList.toggle("target",b.dataset.city===id));
@@ -118,18 +119,25 @@
   }
   function renderInventory(){const box=$("inventory-list");if(!box)return;box.innerHTML=state.inventory.map(item=>{const actions={water:"Wypij",food:"Zjedz",bandage:"Użyj"};return `<div class="inventory-item"><span class="item-name">${item.icon} ${item.name}<small>×${item.qty}</small></span><button class="item-use" data-use-item="${item.id}" ${item.qty<1?"disabled":""}>${actions[item.id]||"Użyj"}</button></div>`}).join("")||`<p class="muted">Plecak jest pusty.</p>`;}
   function renderTrip(){const panel=$("active-trip");if(!panel)return;panel.classList.toggle("hidden",!state.trip);if(!state.trip)return;const t=state.trip,remaining=Math.max(0,t.remainingSeconds),mm=String(Math.floor(remaining/60)).padStart(2,"0"),ss=String(remaining%60).padStart(2,"0");$("trip-route").textContent=t.fromName+" → "+t.toName;$("trip-countdown").textContent=mm+":"+ss;$("trip-progress").style.width=(100*(1-remaining/t.totalSeconds))+"%";$("trip-event").textContent=t.phase==="waiting"?"Czekasz na odjazd o "+t.departureLabel+". Czas do odjazdu płynie.":(t.lastEvent||"Jesteś w podróży. Droga mija spokojnie.");$("trip-mode").textContent=modes[t.mode].label;}
+  function renderDestinationSelect(){
+    const select=$("destination-select");if(!select)return;
+    const available=cities.filter(c=>c.available!==false);
+    const groups=new Map();available.forEach(city=>{if(!groups.has(city.region))groups.set(city.region,[]);groups.get(city.region).push(city)});
+    select.innerHTML='<option value="">Wybierz miasto docelowe…</option>'+[...groups.entries()].map(([region,list])=>'<optgroup label="'+region+'">'+list.map(city=>'<option value="'+city.id+'">'+city.name+'</option>').join("")+'</optgroup>').join("");
+    select.value=state.selectedCity||"";
+  }
   function render(){
     $("game-date").textContent=dateLabel(currentDate());$("game-clock").textContent=timeLabel(currentDate());$("day-count").textContent=Math.max(1,Math.floor((currentDate()-new Date(state.startDate))/86400000)+1);
     $("location-line").textContent="Obecnie: "+cityById(state.city).name+" · "+cityById(state.city).region;
     $("cash-value").textContent=money(state.cash);$("stat-km").textContent=Math.round(state.km).toLocaleString("pl-PL");
     $("stat-cities").textContent=state.visited.length;$("stat-spent").textContent=money(state.spent);
     const pct=Math.round(state.visited.length/cities.length*100);$("discovery-percent").textContent=pct+"%";$("discovery-bar").style.width=pct+"%";
-    needsMarkup();renderCities();renderJournal();renderInventory();renderTrip();$("rest-button").disabled=!!state.trip;$("home-button").disabled=!!state.trip;document.querySelectorAll(".transport-option").forEach(b=>b.disabled=!!state.trip);
+    needsMarkup();renderDestinationSelect();renderCities();renderJournal();renderInventory();renderTrip();$("rest-button").disabled=!!state.trip;$("home-button").disabled=!!state.trip;document.querySelectorAll(".transport-option").forEach(b=>b.disabled=!!state.trip);
     if(state.selectedCity)renderEstimate();else renderScheduleBoard();$("travel-button").disabled=!!state.trip;
   }
   function startGame(load=false){
     if(load){const saved=localStorage.getItem(SAVE_KEY);if(!saved){notify("Nie znaleziono zapisu gry.");return}try{const parsed=JSON.parse(saved);Object.assign(state,parsed);if(!state.currency)state.currency="PLN";if(!state.needs)state.needs={};if(state.needs.thirst===undefined)state.needs.thirst=85;if(!Array.isArray(state.inventory))state.inventory=[{id:"water",name:"Woda",icon:"💧",qty:2},{id:"food",name:"Kanapki",icon:"🥪",qty:2},{id:"bandage",name:"Apteczka",icon:"🩹",qty:1}];if(state.trip)state.trip.lastTick=Date.now()}catch(e){notify("Zapis jest uszkodzony.");return}}
-    else {Object.assign(state,{started:true,currency:state.currency||"PLN",date:"2026-07-01T08:00:00",startDate:"2026-07-01T08:00:00",city:"szczecin",visited:["szczecin"],cash:500,needs:{health:100,hunger:88,thirst:85,energy:92,hygiene:90,morale:90},km:0,spent:0,citiesVisited:1,trips:0,transport:{walk:0,hitchhike:0,bus:0,train:0},journal:[],selectedCity:null,selectedServiceId:null,mode:"walk",trip:null,inventory:[{id:"water",name:"Woda",icon:"💧",qty:2},{id:"food",name:"Kanapki",icon:"🥪",qty:2},{id:"bandage",name:"Apteczka",icon:"🩹",qty:1}]});addJournal("Początek wielkiej drogi","Pierwszy dzień wakacji. Wyruszasz z domu rodzinnego w Szczecinie. Przed Tobą cała Polska.","START")}
+    else {Object.assign(state,{started:true,currency:state.currency||"PLN",date:"2026-07-01T08:00:00",startDate:"2026-07-01T08:00:00",city:"goleniow",visited:["goleniow"],cash:500,needs:{health:100,hunger:88,thirst:85,energy:92,hygiene:90,morale:90},km:0,spent:0,citiesVisited:1,trips:0,transport:{walk:0,hitchhike:0,bus:0,train:0},journal:[],selectedCity:null,selectedServiceId:null,mode:"walk",trip:null,inventory:[{id:"water",name:"Woda",icon:"💧",qty:2},{id:"food",name:"Kanapki",icon:"🥪",qty:2},{id:"bandage",name:"Apteczka",icon:"🩹",qty:1}]});addJournal("Początek wielkiej drogi","Pierwszy dzień wakacji. Rozpoczynasz podróż w Goleniowie. Przed Tobą cała Polska.","START")}
     state.started=true;$("currency-select").value=state.currency||"PLN";$("welcome-screen").classList.add("hidden");$("subpage-screen").classList.add("hidden");$("game-screen").classList.remove("hidden");$("session-label").textContent="PODRÓŻ W TOKU";render();save(false);
   }
   function save(show=true){if(!state.started){if(show)notify("Najpierw rozpocznij podróż.");return}localStorage.setItem(SAVE_KEY,JSON.stringify(state));if(show)notify("Zapisano postęp podróży.");}
@@ -203,7 +211,7 @@
     catch(err){console.error(err);$("welcome-screen").innerHTML='<div class="welcome-copy"><h1>Nie udało się<br>załadować danych.</h1><p>Odśwież stronę, aby spróbować ponownie.</p></div>';return}
 
     $("new-game").addEventListener("click",()=>startGame(false));$("continue-game").addEventListener("click",()=>startGame(true));
-    $("save-button").addEventListener("click",()=>save(true));$("currency-select").value=state.currency||"PLN";$("currency-select").addEventListener("change",e=>{state.currency=e.target.value;if(state.started){render();save(false)}});$("schedule-board").addEventListener("click",e=>{const btn=e.target.closest("[data-service-id]");if(btn){state.selectedServiceId=btn.dataset.serviceId;renderEstimate();}});$("inventory-list").addEventListener("click",e=>{const btn=e.target.closest("[data-use-item]");if(btn)useItem(btn.dataset.useItem)});$("rest-button").addEventListener("click",rest);$("home-button").addEventListener("click",goHome);$("travel-button").addEventListener("click",travel);
+    $("save-button").addEventListener("click",()=>save(true));$("currency-select").value=state.currency||"PLN";$("currency-select").addEventListener("change",e=>{state.currency=e.target.value;if(state.started){render();save(false)}});$("schedule-board").addEventListener("click",e=>{const btn=e.target.closest("[data-service-id]");if(btn){state.selectedServiceId=btn.dataset.serviceId;renderEstimate();}});$("inventory-list").addEventListener("click",e=>{const btn=e.target.closest("[data-use-item]");if(btn)useItem(btn.dataset.useItem)});$("rest-button").addEventListener("click",rest);$("home-button").addEventListener("click",goHome);$("travel-button").addEventListener("click",travel);$("destination-select").addEventListener("change",e=>selectCity(e.target.value));
     $("back-to-game").addEventListener("click",()=>{$("subpage-screen").classList.add("hidden");$("game-screen").classList.remove("hidden")});
     document.querySelectorAll(".transport-option").forEach(btn=>btn.addEventListener("click",()=>{state.mode=btn.dataset.mode;state.selectedServiceId=null;document.querySelectorAll(".transport-option").forEach(b=>b.classList.toggle("selected",b===btn));renderEstimate()}));
     document.querySelectorAll("[data-tab]").forEach(btn=>btn.addEventListener("click",()=>openTab(btn.dataset.tab)));
