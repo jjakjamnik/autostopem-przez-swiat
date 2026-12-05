@@ -211,7 +211,7 @@ function placePlayerMarker(mapId,latlng){
   const marker=L.marker(latlng,{icon:makePlayerIcon(),zIndexOffset:1000,interactive:true}).addTo(map);
   marker.bindTooltip(avatarTooltipHtml(),{direction:"top",offset:[0,-18],className:"player-tooltip"});
   playerLayers[mapId]=marker;
- }else{playerLayers[mapId].setLatLng(latlng);playerLayers[mapId].setTooltipContent(avatarTooltipHtml())}
+ }else{playerLayers[mapId].setLatLng(latlng)}
 }
 function registerCityMarkers(){
  Object.entries(cities).forEach(([key,c])=>{
