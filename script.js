@@ -12,7 +12,7 @@ Promise.all([
  if(!defaultRegion?.dataPath)throw new Error("Brak domyślnej bazy regionu");
  const [cityData,villageData,facilityData]=await Promise.all([
   fetch(defaultRegion.dataPath,{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("Baza miast: HTTP "+r.status+" ("+defaultRegion.dataPath+")");return r.json()}),
-  defaultRegion.villagesPath?fetch(defaultRegion.villagesPath,{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("Baza wsi: HTTP "+r.status+" ("+defaultRegion.villagesPath+");return r.json()}):Promise.resolve([]),
+  defaultRegion.villagesPath?fetch(defaultRegion.villagesPath,{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("Baza wsi: HTTP "+r.status+" ("+defaultRegion.villagesPath+")");return r.json()}):Promise.resolve([]),
   fetch(defaultRegion.facilitiesPath,{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("Baza infrastruktury: HTTP "+r.status+" ("+defaultRegion.facilitiesPath+")");return r.json()})
  ]);
  const featureMap=Object.fromEntries(facilityData.map(item=>[item.cityId,item.features||[]]));
