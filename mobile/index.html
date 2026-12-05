@@ -14,8 +14,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=mobile-layout-pass-02">
-  <link rel="stylesheet" href="mobile/mobile.css?v=mobile-layout-pass-02">
+  <link rel="stylesheet" href="style.css?v=region-settlements-01">
+  <link rel="stylesheet" href="mobile/mobile.css?v=region-settlements-01">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 </head>
 <body class="mobile-app">
@@ -136,10 +136,10 @@
     </div>
   </section>
 
-  <div class="modal-backdrop hidden" id="start-city-modal" role="dialog" aria-modal="true" aria-labelledby="start-city-title"><div class="modal-window compact-window start-city-window"><div class="modal-header"><div><span class="section-index">NOWA WYPRAWA</span><h2 id="start-city-title">Wybierz miasto startowe</h2></div><button class="modal-close" data-close-modal>×</button></div><p>To tutaj rozpoczniesz swoją historię. Wybór miasta określi Twoją pierwszą lokalizację, dostępne połączenia i najbliższą okolicę.</p><div class="start-location-grid">
+  <div class="modal-backdrop hidden" id="start-city-modal" role="dialog" aria-modal="true" aria-labelledby="start-city-title"><div class="modal-window compact-window start-city-window"><div class="modal-header"><div><span class="section-index">NOWA WYPRAWA</span><h2 id="start-city-title">Wybierz miejscowość startową</h2></div><button class="modal-close" data-close-modal>×</button></div><p>To tutaj rozpoczniesz swoją historię. Wybór miasta określi Twoją pierwszą lokalizację, dostępne połączenia i najbliższą okolicę.</p><div class="start-location-grid">
 <label class="start-city-field">PAŃSTWO<select id="start-country-select" required><option value="pl">Polska</option></select></label>
 <label class="start-city-field">WOJEWÓDZTWO / REGION<select id="start-region-select" required><option value="zachodniopomorskie">Woj. zachodniopomorskie</option></select></label>
-<label class="start-city-field city-select-field">MIASTO STARTOWE<select id="start-city-select" required><option value="" selected disabled>Wczytywanie miast…</option></select></label>
+<label class="start-city-field city-select-field">MIEJSCOWOŚĆ STARTOWA<select id="start-city-select" required><option value="" selected disabled>Wczytywanie miast…</option></select></label>
 </div><div class="modal-footer"><span>DATA STARTU: 01.07.2026 · 08:00</span><button class="primary-small" id="confirm-new-game">ROZPOCZNIJ WYPRAWĘ ↗</button></div></div></div>
   <div class="modal-backdrop hidden" id="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settings-title">
     <div class="modal-window settings-window"><div class="modal-header"><div><span class="section-index">KONFIGURACJA GRY</span><h2 id="settings-title">Ustawienia</h2></div><button class="modal-close" data-close-modal>×</button></div><div class="settings-layout"><nav class="settings-tabs"><button class="setting-tab active" data-setting-tab="audio">♫ Dźwięk</button><button class="setting-tab" data-setting-tab="display">▧ Obraz</button><button class="setting-tab" data-setting-tab="gameplay">⚙ Rozgrywka</button><button class="setting-tab" data-setting-tab="controls">⌨ Sterowanie</button><button class="setting-tab" data-setting-tab="profile">♙ Profil i awatar</button></nav><div class="settings-content">
@@ -166,7 +166,7 @@
   <div class="modal-backdrop hidden" id="exit-modal" role="dialog" aria-modal="true"><div class="modal-window compact-window"><div class="modal-header"><div><span class="section-index">ZAKOŃCZ</span><h2>Kończymy na dziś?</h2></div><button class="modal-close" data-close-modal>×</button></div><p>Gra działa w przeglądarce. Możesz zamknąć kartę — czas w świecie gry nie będzie wtedy płynął.</p><div class="modal-footer"><button class="secondary-small" data-close-modal>ZOSTAŃ</button><button class="primary-small" id="leave-game">WRÓĆ DO MENU</button></div></div></div>
   <div class="toast" id="toast" role="status"></div>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script src="script.js?v=mobile-layout-pass-02"></script>
+  <script src="script.js?v=region-settlements-01"></script>
 <script>
 if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("mobile/sw.js").catch(() => {})); }
 </script>
