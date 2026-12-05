@@ -3,22 +3,30 @@
     {
       "code": "PL",
       "name": "Polska",
-      "file": "poland.json"
+      "file": "pl/cities.json",
+      "package": "base",
+      "available": true
     },
     {
       "code": "DE",
       "name": "Niemcy",
-      "file": "germany.json"
+      "file": "de/cities.json",
+      "package": "dlc",
+      "available": false
     },
     {
       "code": "SE",
       "name": "Szwecja",
-      "file": "sweden.json"
+      "file": "se/cities.json",
+      "package": "dlc",
+      "available": false
     },
     {
       "code": "DK",
       "name": "Dania",
-      "file": "denmark.json"
+      "file": "dk/cities.json",
+      "package": "dlc",
+      "available": false
     }
   ]
 }
