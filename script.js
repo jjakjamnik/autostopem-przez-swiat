@@ -18,6 +18,8 @@
   const clamp=(n,min=0,max=100)=>Math.max(min,Math.min(max,n));
   const currentDate=()=>new Date(state.date);
   const dateLabel=(d)=>new Intl.DateTimeFormat("pl-PL",{day:"numeric",month:"long",year:"numeric"}).format(d);
+  const timeLabel=(d)=>new Intl.DateTimeFormat("pl-PL",{hour:"2-digit",minute:"2-digit",hour12:false}).format(d);
+  const localDateTime=(d)=>{const p=n=>String(n).padStart(2,"0");return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+"T"+p(d.getHours())+":"+p(d.getMinutes())+":"+p(d.getSeconds())};
   const kmBetween=(a,b)=>Math.max(1,Math.round(Math.hypot((a.lat-b.lat)*111,(a.lon-b.lon)*70)*1.22));
   const cityById=(id)=>cities.find(c=>c.id===id);
   function notify(message){const t=$("toast");t.textContent=message;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),2600)}
@@ -26,7 +28,7 @@
     renderJournal();
   }
   function advance(hours){
-    const d=currentDate();d.setHours(d.getHours()+hours);state.date=d.toISOString();
+    const d=currentDate();d.setTime(d.getTime()+hours*3600000);state.date=localDateTime(d);
     state.needs.hunger=clamp(state.needs.hunger-hours*.75);
     state.needs.energy=clamp(state.needs.energy-hours*.55);
     state.needs.hygiene=clamp(state.needs.hygiene-hours*.22);
@@ -61,7 +63,7 @@
     $("journal-preview").innerHTML=entries.length?entries.map(e=>`<div class="journal-entry"><div class="entry-date">${dateLabel(new Date(e.date))}</div><div class="entry-body"><strong>${e.title}</strong><p>${e.description}</p><span class="entry-tag">${e.type}</span></div></div>`).join(""):'<p class="muted">Twoja kronika jest jeszcze pusta. Pierwsze wspomnienie czeka za rogiem.</p>';
   }
   function render(){
-    $("game-date").textContent=dateLabel(currentDate());$("day-count").textContent=Math.max(1,Math.floor((currentDate()-new Date(state.startDate))/86400000)+1);
+    $("game-date").textContent=dateLabel(currentDate());$("game-clock").textContent=timeLabel(currentDate());$("day-count").textContent=Math.max(1,Math.floor((currentDate()-new Date(state.startDate))/86400000)+1);
     $("location-line").textContent="Obecnie: "+cityById(state.city).name+" · "+cityById(state.city).region;
     $("cash-value").textContent=Math.round(state.cash)+" zł";$("stat-km").textContent=Math.round(state.km).toLocaleString("pl-PL");
     $("stat-cities").textContent=state.visited.length;$("stat-spent").textContent=Math.round(state.spent)+" zł";
@@ -112,7 +114,7 @@
     $("back-to-game").addEventListener("click",()=>{$("subpage-screen").classList.add("hidden");$("game-screen").classList.remove("hidden")});
     document.querySelectorAll(".transport-option").forEach(btn=>btn.addEventListener("click",()=>{state.mode=btn.dataset.mode;document.querySelectorAll(".transport-option").forEach(b=>b.classList.toggle("selected",b===btn));renderEstimate()}));
     document.querySelectorAll("[data-tab]").forEach(btn=>btn.addEventListener("click",()=>openTab(btn.dataset.tab)));
-    let idleTicks=0;setInterval(()=>{if(state.started&&$("welcome-screen").classList.contains("hidden")){advance(1/6);idleTicks++;render();if(idleTicks%6===0)save(false)}},10000);
+    let idleTicks=0;setInterval(()=>{if(state.started&&$("welcome-screen").classList.contains("hidden")){advance(1/60);idleTicks++;render();if(idleTicks%60===0)save(false)}},1000);
     if(localStorage.getItem(SAVE_KEY))$("continue-game").classList.remove("hidden");else $("continue-game").classList.add("hidden");
   }
   init();
