@@ -78,7 +78,7 @@
       .map(x=>({...x,next:nextDeparture(x)})).filter(x=>x.next).sort((a,b)=>a.next-b.next).slice(0,5);
     if(!list.length){board.innerHTML='<div class="schedule-empty">Brak bezpośredniego kursu. Spróbuj innego środka transportu lub zaplanuj przesiadkę.</div>';return}
     board.innerHTML='<div class="schedule-title">NAJBLIŻSZE KURSY · '+(state.mode==="bus"?"AUTOBUS":"POCIĄG")+'</div>'+
-      list.map(x=>'<button class="schedule-choice '+(state.selectedServiceId===x.id?"selected":"")+'" data-service-id="'+x.id+'"><span class="schedule-time">'+x.departure+'</span><span class="schedule-details"><b>'+durationLabel(x.durationMinutes)+'</b><small>'+x.pricePLN+' zł · '+x.distanceKm+' km</small></span><span class="schedule-select">'+(state.selectedServiceId===x.id?"WYBRANO":"WYBIERZ")+'</span></button>').join("");
+      list.map(x=>'<button class="schedule-choice '+(state.selectedServiceId===x.id?"selected":"")+'" data-service-id="'+x.id+'"><span class="schedule-time">'+x.departure+'</span><span class="schedule-details"><b>'+durationLabel(x.durationMinutes)+'</b><small>'+money(x.pricePLN)+' · '+x.distanceKm+' km</small></span><span class="schedule-select">'+(state.selectedServiceId===x.id?"WYBRANO":"WYBIERZ")+'</span></button>').join("");
   }
   function renderEstimate(){
     if(!state.selectedCity)return;
@@ -97,6 +97,7 @@
         return;
       }
       const wait=Math.max(0,Math.ceil((preview.next-currentDate())/60000));
+      $("route-distance").textContent=preview.distanceKm+" km";
       $("estimate-time").textContent=durationLabel(wait)+" oczekiwania + "+durationLabel(preview.durationMinutes)+" jazdy";
       $("estimate-cost").textContent=money(preview.pricePLN);
       $("travel-button").disabled=!chosen||state.cash<preview.pricePLN;
@@ -123,31 +124,31 @@
     $("stat-cities").textContent=state.visited.length;$("stat-spent").textContent=money(state.spent);
     const pct=Math.round(state.visited.length/cities.length*100);$("discovery-percent").textContent=pct+"%";$("discovery-bar").style.width=pct+"%";
     needsMarkup();renderCities();renderJournal();renderInventory();renderTrip();$("rest-button").disabled=!!state.trip;$("home-button").disabled=!!state.trip;document.querySelectorAll(".transport-option").forEach(b=>b.disabled=!!state.trip);
-    if(state.selectedCity)renderEstimate();
+    if(state.selectedCity)renderEstimate();$("travel-button").disabled=!!state.trip;
   }
   function startGame(load=false){
     if(load){const saved=localStorage.getItem(SAVE_KEY);if(!saved){notify("Nie znaleziono zapisu gry.");return}try{const parsed=JSON.parse(saved);Object.assign(state,parsed);if(!state.currency)state.currency="PLN";if(!state.needs)state.needs={};if(state.needs.thirst===undefined)state.needs.thirst=85;if(!Array.isArray(state.inventory))state.inventory=[{id:"water",name:"Woda",icon:"💧",qty:2},{id:"food",name:"Kanapki",icon:"🥪",qty:2},{id:"bandage",name:"Apteczka",icon:"🩹",qty:1}];if(state.trip)state.trip.lastTick=Date.now()}catch(e){notify("Zapis jest uszkodzony.");return}}
-    else {Object.assign(state,{started:true,currency:state.currency||"PLN",date:"2026-07-01T08:00:00",startDate:"2026-07-01T08:00:00",city:"szczecin",visited:["szczecin"],cash:500,needs:{health:100,hunger:88,thirst:85,energy:92,hygiene:90,morale:90},km:0,spent:0,citiesVisited:1,trips:0,transport:{walk:0,hitchhike:0,bus:0,train:0},journal:[],selectedCity:null,mode:"walk",trip:null,inventory:[{id:"water",name:"Woda",icon:"💧",qty:2},{id:"food",name:"Kanapki",icon:"🥪",qty:2},{id:"bandage",name:"Apteczka",icon:"🩹",qty:1}]});addJournal("Początek wielkiej drogi","Pierwszy dzień wakacji. Wyruszasz z domu rodzinnego w Szczecinie. Przed Tobą cała Polska.","START")}
+    else {Object.assign(state,{started:true,currency:state.currency||"PLN",date:"2026-07-01T08:00:00",startDate:"2026-07-01T08:00:00",city:"szczecin",visited:["szczecin"],cash:500,needs:{health:100,hunger:88,thirst:85,energy:92,hygiene:90,morale:90},km:0,spent:0,citiesVisited:1,trips:0,transport:{walk:0,hitchhike:0,bus:0,train:0},journal:[],selectedCity:null,selectedServiceId:null,mode:"walk",trip:null,inventory:[{id:"water",name:"Woda",icon:"💧",qty:2},{id:"food",name:"Kanapki",icon:"🥪",qty:2},{id:"bandage",name:"Apteczka",icon:"🩹",qty:1}]});addJournal("Początek wielkiej drogi","Pierwszy dzień wakacji. Wyruszasz z domu rodzinnego w Szczecinie. Przed Tobą cała Polska.","START")}
     state.started=true;$("welcome-screen").classList.add("hidden");$("subpage-screen").classList.add("hidden");$("game-screen").classList.remove("hidden");$("session-label").textContent="PODRÓŻ W TOKU";render();save(false);
   }
   function save(show=true){if(!state.started){if(show)notify("Najpierw rozpocznij podróż.");return}localStorage.setItem(SAVE_KEY,JSON.stringify(state));if(show)notify("Zapisano postęp podróży.");}
   function finishTravel(){
     const t=state.trip;if(!t)return;
-    const to=cityById(t.to);state.city=to.id;state.selectedCity=null;state.km+=t.km;state.transport[t.mode]+=t.km;state.trips++;
+    const to=cityById(t.to);state.city=to.id;state.selectedCity=null;state.selectedServiceId=null;state.km+=t.km;state.transport[t.mode]+=t.km;state.trips++;
     const first=!state.visited.includes(to.id);if(first)state.visited.push(to.id);
     addJournal(first?"Pierwsza wizyta: "+to.name:"Kolejny etap podróży: "+to.name,"Docierasz do celu "+modes[t.mode].label+". "+(t.events.join(" ")||"Podróż minęła spokojnie.")+" Dystans: około "+t.km+" km. Koszt: "+t.cost+" zł.",first?"ODKRYCIE":"PODRÓŻ");
     state.trip=null;render();save(false);notify("Dotarłeś do "+to.name+"!");
   }
   function travel(){
     if(!state.selectedCity||state.trip)return;
-    const from=cityById(state.city),to=cityById(state.selectedCity),km=kmBetween(from,to),m=modes[state.mode];
+    const from=cityById(state.city),to=cityById(state.selectedCity),m=modes[state.mode];let km=kmBetween(from,to);
     let cost=Math.round(km*m.cost),waitMinutes=0,rideMinutes=Math.max(1,Math.ceil(km/m.speed*60)),departureLabel="";
     if(["bus","train"].includes(state.mode)){
       const service=timetableServices.find(x=>x.id===state.selectedServiceId&&x.from===state.city&&x.to===to.id&&x.mode===state.mode);
       const departure=service&&nextDeparture(service);
       if(!service||!departure){notify("Wybierz dostępny kurs z rozkładu.");return}
       waitMinutes=Math.max(0,Math.ceil((departure-currentDate())/60000));
-      rideMinutes=service.durationMinutes;cost=service.pricePLN;departureLabel=service.departure;
+      rideMinutes=service.durationMinutes;cost=service.pricePLN;km=service.distanceKm;departureLabel=service.departure;
     }
     if(state.cash<cost){notify("Masz za mało gotówki na ten przejazd.");return}
     let totalSeconds=waitMinutes+rideMinutes;
