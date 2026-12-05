@@ -4,7 +4,7 @@
   "country": "PL",
   "cityCount": 66,
   "cityDataVersion": 1,
-  "source": "TERYT/GUS city list; coordinates are approximate settlement-centre points for prototype mapping.",
+  "source": "TERYT/GUS city list; coordinates are approximate settlement-centre points for prototype mapping. Village names and administrative assignment use SIMC/PRNG where available; selected map-centre coordinates are approximate and explicitly flagged.",
   "settlementTypes": [
     "metropolis",
     "regional_city",
@@ -12,5 +12,8 @@
     "small_town",
     "village_center",
     "small_village"
-  ]
+  ],
+  "villageCount": 49,
+  "settlementCount": 115,
+  "villageDataVersion": 1
 }
