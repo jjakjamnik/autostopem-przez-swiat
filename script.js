@@ -5,10 +5,10 @@
   const state = {
     started:false, currency:"PLN", date:"2026-07-01T08:00:00", startDate:"2026-07-01T08:00:00",
     city:"goleniow", visited:["goleniow"], cash:500, needs:{health:100,hunger:88,thirst:85,energy:92,hygiene:90,morale:90},
-    km:0, spent:0, citiesVisited:1, trips:0, transport:{walk:0,hitchhike:0,bus:0,train:0},
+    km:0, spent:0, xp:0, level:1, citiesVisited:1, trips:0, transport:{walk:0,hitchhike:0,bus:0,train:0},
     journal:[], selectedCity:null, selectedServiceId:null, mode:"walk", travelHours:0, trip:null, inventory:[{id:"water",name:"Woda",icon:"💧",qty:2},{id:"food",name:"Kanapki",icon:"🥪",qty:2},{id:"bandage",name:"Apteczka",icon:"🩹",qty:1}]
   };
-  let cities=[], events=[], timetableServices=[], toastTimer, activeDestinationRegion="zachodniopomorskie";
+  let cities=[], events=[], timetableServices=[], toastTimer;
   const modes = {
     walk:{label:"pieszo",speed:4.5,cost:0,energy:1.35,hunger:.75},
     hitchhike:{label:"autostopem",speed:48,cost:0,energy:.24,hunger:.34},
@@ -44,13 +44,23 @@
   function renderCities(){
     const groups=new Map();
     cities.forEach(c=>{if(!groups.has(c.region))groups.set(c.region,[]);groups.get(c.region).push(c)});
-    $("city-grid").innerHTML=[...groups.entries()].map(([region,list])=>`<div class="city-region-heading">${region}</div>${list.map(c=>`<button class="city-button ${c.id===state.city?"current":""} ${state.visited.includes(c.id)?"visited":""} ${state.selectedCity===c.id?"target":""} ${c.available===false?"locked":""}" data-city="${c.id}" ${c.available===false?"disabled":""}><strong>${c.name}</strong><small>${c.available===false?"DLC · "+c.countryName:(c.country&&c.country!=="PL"?c.region:region)}</small></button>`).join("")}`).join("");
+    $("city-grid").innerHTML=[...groups.entries()].map(([region,list])=>`<div class="city-region-heading">${region}</div>${list.map(c=>`<button class="city-button ${c.id===state.city?"current":""} ${state.visited.includes(c.id)?"visited":""} ${state.selectedCity===c.id?"target":""} ${c.available===false||!isWithinRange(c)?"locked":""}" data-city="${c.id}" ${(c.available===false||!isWithinRange(c))?"disabled":""}><strong>${c.name}</strong><small>${c.available===false?"DLC · "+c.countryName:(c.country&&c.country!=="PL"?c.region:region)}</small></button>`).join("")}`).join("");
     document.querySelectorAll("[data-city]").forEach(btn=>btn.addEventListener("click",()=>selectCity(btn.dataset.city)));
+  }
+  function currentLevel(){return Math.floor((state.xp||0)/100)+1;}
+  function travelRange(){return currentLevel()*100;}
+  function isWithinRange(city){
+    if(!city||city.available===false)return false;
+    const here=cityById(state.city);return !!here&&(city.id===here.id||kmBetween(here,city)<=travelRange());
+  }
+  function addTravelXP(km,firstVisit){
+    const gained=(firstVisit?25:5)+Math.max(1,Math.floor(km/10));
+    state.xp=(state.xp||0)+gained;state.level=currentLevel();return gained;
   }
   function selectCity(id){
     if(!id){if($("destination-select"))$("destination-select").value="";state.selectedCity=null;state.selectedServiceId=null;$("route-name").textContent="Wybierz miasto";$("route-distance").textContent="— km";$("estimate-time").textContent="—";$("estimate-cost").textContent="—";$("travel-button").disabled=true;$("travel-button").innerHTML='Wyrusz w drogę <span>↗</span>';$("schedule-board").innerHTML="";$("schedule-board").classList.add("hidden");document.querySelectorAll(".city-button").forEach(b=>b.classList.remove("target"));return}
     if(state.trip){notify("Jesteś w trakcie podróży. Najpierw dotrzyj do celu.");return}
-    const requested=cityById(id);if(requested&&requested.available===false){notify("Ten kraj będzie dostępny w przyszłym dodatku.");return}
+    const requested=cityById(id);if(requested&&requested.available===false){notify("Ten kraj będzie dostępny w przyszłym dodatku.");return}if(requested&&!isWithinRange(requested)){notify("To miasto jest poza Twoim obecnym zasięgiem. Rozwijaj doświadczenie — każdy poziom dodaje 100 km.");return}
     if(id===state.city){if($("destination-select"))$("destination-select").value="";state.selectedCity=null;state.selectedServiceId=null;$("schedule-board").innerHTML="";$("schedule-board").classList.add("hidden");$("route-name").textContent="Jesteś już na miejscu";$("route-distance").textContent="0 km";$("travel-button").disabled=true;$("travel-button").innerHTML="Wybierz miasto";$("estimate-time").textContent="—";$("estimate-cost").textContent="—";return}
     state.selectedCity=id;state.selectedServiceId=null;if($("destination-select"))$("destination-select").value=id;const dest=cityById(id),from=cityById(state.city),km=kmBetween(from,dest);
     $("route-name").textContent=from.name+" → "+dest.name;$("route-distance").textContent=km+" km";
@@ -121,18 +131,15 @@
   function renderTrip(){const panel=$("active-trip");if(!panel)return;panel.classList.toggle("hidden",!state.trip);if(!state.trip)return;const t=state.trip,remaining=Math.max(0,t.remainingSeconds),mm=String(Math.floor(remaining/60)).padStart(2,"0"),ss=String(remaining%60).padStart(2,"0");$("trip-route").textContent=t.fromName+" → "+t.toName;$("trip-countdown").textContent=mm+":"+ss;$("trip-progress").style.width=(100*(1-remaining/t.totalSeconds))+"%";$("trip-event").textContent=t.phase==="waiting"?"Czekasz na odjazd o "+t.departureLabel+". Czas do odjazdu płynie.":(t.lastEvent||"Jesteś w podróży. Droga mija spokojnie.");$("trip-mode").textContent=modes[t.mode].label;}
   function renderDestinationSelect(){
     const select=$("destination-select");if(!select)return;
-    const available=cities.filter(c=>c.available!==false);
-    const groups=new Map();
-    available.forEach(city=>{if(!groups.has(city.region))groups.set(city.region,[]);groups.get(city.region).push(city)});
-    const regions=[...groups.keys()];
-    if(!groups.has(activeDestinationRegion))activeDestinationRegion=regions[0]||"";
-    select.innerHTML='<option value="">Wybierz miasto docelowe…</option>'+available.map(city=>'<option value="'+city.id+'">'+city.name+' · '+city.region+'</option>').join("");
+    const here=cityById(state.city),range=travelRange();
+    const available=cities.filter(city=>city.available!==false&&city.id!==state.city&&isWithinRange(city))
+      .sort((a,b)=>kmBetween(here,a)-kmBetween(here,b));
+    select.innerHTML='<option value="">Wybierz miasto docelowe… ('+available.length+' w zasięgu)</option>'+
+      available.map(city=>'<option value="'+city.id+'">'+city.name+' · '+city.region+' · '+kmBetween(here,city)+' km</option>').join("");
+    if(state.selectedCity&&!available.some(city=>city.id===state.selectedCity))state.selectedCity=null;
     select.value=state.selectedCity||"";
-    const tabs=$("destination-regions"),list=$("destination-cities");
-    if(!tabs||!list)return;
-    tabs.innerHTML=regions.map(region=>'<button type="button" class="destination-region-tab '+(region===activeDestinationRegion?"active":"")+'" role="tab" aria-selected="'+(region===activeDestinationRegion)+'" data-destination-region="'+region+'">'+region+'</button>').join("");
-    const citiesInRegion=groups.get(activeDestinationRegion)||[];
-    list.innerHTML=citiesInRegion.map(city=>'<button type="button" class="destination-city-tab '+(city.id===state.city?"current":"")+' '+(city.id===state.selectedCity?"selected":"")+'" data-destination-city="'+city.id+'" '+(state.trip?"disabled":"")+'><strong>'+city.name+'</strong>'+(city.id===state.city?'<small>TWOJA LOKALIZACJA</small>':state.visited.includes(city.id)?'<small>ODWIEDZONE</small>':'')+'</button>').join("")||'<p class="muted">Brak miast w tym regionie.</p>';
+    const line=$("progression-line");
+    if(line)line.textContent='POZIOM '+currentLevel()+' · '+(state.xp||0)+' XP · ZASIĘG '+range+' KM · NASTĘPNY POZIOM: '+(100-((state.xp||0)%100))+' XP';
   }
   function render(){
     $("game-date").textContent=dateLabel(currentDate());$("game-clock").textContent=timeLabel(currentDate());$("day-count").textContent=Math.max(1,Math.floor((currentDate()-new Date(state.startDate))/86400000)+1);
@@ -144,20 +151,21 @@
     if(state.selectedCity)renderEstimate();else renderScheduleBoard();$("travel-button").disabled=!!state.trip;
   }
   function startGame(load=false){
-    if(load){const saved=localStorage.getItem(SAVE_KEY);if(!saved){notify("Nie znaleziono zapisu gry.");return}try{const parsed=JSON.parse(saved);Object.assign(state,parsed);if(!state.currency)state.currency="PLN";if(!state.needs)state.needs={};if(state.needs.thirst===undefined)state.needs.thirst=85;if(!Array.isArray(state.inventory))state.inventory=[{id:"water",name:"Woda",icon:"💧",qty:2},{id:"food",name:"Kanapki",icon:"🥪",qty:2},{id:"bandage",name:"Apteczka",icon:"🩹",qty:1}];if(state.trip)state.trip.lastTick=Date.now()}catch(e){notify("Zapis jest uszkodzony.");return}}
-    else {Object.assign(state,{started:true,currency:state.currency||"PLN",date:"2026-07-01T08:00:00",startDate:"2026-07-01T08:00:00",city:"goleniow",visited:["goleniow"],cash:500,needs:{health:100,hunger:88,thirst:85,energy:92,hygiene:90,morale:90},km:0,spent:0,citiesVisited:1,trips:0,transport:{walk:0,hitchhike:0,bus:0,train:0},journal:[],selectedCity:null,selectedServiceId:null,mode:"walk",trip:null,inventory:[{id:"water",name:"Woda",icon:"💧",qty:2},{id:"food",name:"Kanapki",icon:"🥪",qty:2},{id:"bandage",name:"Apteczka",icon:"🩹",qty:1}]});addJournal("Początek wielkiej drogi","Pierwszy dzień wakacji. Rozpoczynasz podróż w Goleniowie. Przed Tobą cała Polska.","START")}
+    if(load){const saved=localStorage.getItem(SAVE_KEY);if(!saved){notify("Nie znaleziono zapisu gry.");return}try{const parsed=JSON.parse(saved);Object.assign(state,parsed);if(!state.currency)state.currency="PLN";if(!state.needs)state.needs={};if(state.xp===undefined)state.xp=0;state.level=currentLevel();if(state.needs.thirst===undefined)state.needs.thirst=85;if(!Array.isArray(state.inventory))state.inventory=[{id:"water",name:"Woda",icon:"💧",qty:2},{id:"food",name:"Kanapki",icon:"🥪",qty:2},{id:"bandage",name:"Apteczka",icon:"🩹",qty:1}];if(state.trip)state.trip.lastTick=Date.now()}catch(e){notify("Zapis jest uszkodzony.");return}}
+    else {Object.assign(state,{started:true,currency:state.currency||"PLN",date:"2026-07-01T08:00:00",startDate:"2026-07-01T08:00:00",city:"goleniow",visited:["goleniow"],cash:500,needs:{health:100,hunger:88,thirst:85,energy:92,hygiene:90,morale:90},km:0,spent:0,xp:0,level:1,citiesVisited:1,trips:0,transport:{walk:0,hitchhike:0,bus:0,train:0},journal:[],selectedCity:null,selectedServiceId:null,mode:"walk",trip:null,inventory:[{id:"water",name:"Woda",icon:"💧",qty:2},{id:"food",name:"Kanapki",icon:"🥪",qty:2},{id:"bandage",name:"Apteczka",icon:"🩹",qty:1}]});addJournal("Początek wielkiej drogi","Pierwszy dzień wakacji. Rozpoczynasz podróż w Goleniowie. Przed Tobą cała Polska.","START")}
     state.started=true;$("currency-select").value=state.currency||"PLN";$("welcome-screen").classList.add("hidden");$("subpage-screen").classList.add("hidden");$("game-screen").classList.remove("hidden");$("session-label").textContent="PODRÓŻ W TOKU";render();save(false);
   }
   function save(show=true){if(!state.started){if(show)notify("Najpierw rozpocznij podróż.");return}localStorage.setItem(SAVE_KEY,JSON.stringify(state));if(show)notify("Zapisano postęp podróży.");}
   function finishTravel(){
     const t=state.trip;if(!t)return;
     const to=cityById(t.to);state.city=to.id;state.selectedCity=null;state.selectedServiceId=null;state.km+=t.km;state.transport[t.mode]+=t.km;state.trips++;
-    const first=!state.visited.includes(to.id);if(first)state.visited.push(to.id);
-    addJournal(first?"Pierwsza wizyta: "+to.name:"Kolejny etap podróży: "+to.name,"Docierasz do celu "+modes[t.mode].label+". "+(t.events.join(" ")||"Podróż minęła spokojnie.")+" Dystans: około "+t.km+" km. Koszt: "+t.cost+" zł.",first?"ODKRYCIE":"PODRÓŻ");
+    const first=!state.visited.includes(to.id);if(first)state.visited.push(to.id);const earned=addTravelXP(t.km,first);
+    addJournal(first?"Pierwsza wizyta: "+to.name:"Kolejny etap podróży: "+to.name,"Docierasz do celu "+modes[t.mode].label+". "+(t.events.join(" ")||"Podróż minęła spokojnie.")+" Dystans: około "+t.km+" km. Koszt: "+t.cost+" zł. Zdobywasz "+earned+" XP.",first?"ODKRYCIE":"PODRÓŻ");
     state.trip=null;render();save(false);notify("Dotarłeś do "+to.name+"!");
   }
   function travel(){
     if(!state.selectedCity||state.trip)return;
+    if(!isWithinRange(cityById(state.selectedCity))){notify("Cel jest poza Twoim aktualnym zasięgiem.");return}
     const from=cityById(state.city),to=cityById(state.selectedCity),m=modes[state.mode];let km=kmBetween(from,to);
     let cost=Math.round(km*m.cost),waitMinutes=0,rideMinutes=Math.max(1,Math.ceil(km/m.speed*60)),departureLabel="";
     if(["bus","train"].includes(state.mode)){
