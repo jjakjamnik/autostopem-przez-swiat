@@ -3,3 +3,5 @@
 .schedule-board{display:grid;gap:6px;margin-top:14px}.schedule-title{font-size:8px;letter-spacing:1.2px;color:#899287;font-weight:700;margin-bottom:3px}.schedule-choice{display:flex;align-items:center;gap:10px;width:100%;padding:9px;border:1px solid var(--line);background:#fffefa;text-align:left;cursor:pointer;color:var(--ink)}.schedule-choice.selected{border-color:#718d73;background:#f1f5ee}.schedule-time{font:700 17px var(--serif);min-width:48px;color:var(--green)}.schedule-details{display:grid;gap:3px;flex:1}.schedule-details b{font-size:10px}.schedule-details small{font-size:8px;color:var(--muted)}.schedule-select{font-size:7px;letter-spacing:.7px;color:var(--green2)}.schedule-empty{padding:12px;background:#f7f5ef;color:#777f75;font-size:10px;line-height:1.5}
 
 .currency-select{border:1px solid var(--line);background:var(--panel);color:var(--green);padding:6px 7px;font:600 9px var(--sans);border-radius:2px;cursor:pointer}.currency-select:focus{outline:2px solid #bd8a58;outline-offset:2px}
+
+.city-button.locked{opacity:.52;background:#f1efe8;border-style:dashed;cursor:not-allowed}.city-button.locked:hover{border-color:#e8e5dc;background:#f1efe8}
