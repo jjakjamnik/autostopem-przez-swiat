@@ -1,0 +1,5 @@
+{
+  "start": "2026-07-01T08:00:00+02:00",
+  "realSecondsPerGameHour": 60,
+  "rule": "1 minuta rzeczywista = 1 godzina w grze; czas płynie tylko podczas aktywnej sesji."
+}
