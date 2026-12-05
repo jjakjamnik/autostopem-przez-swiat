@@ -38,7 +38,7 @@
     $("needs-list").innerHTML=Object.entries(labels).map(([key,label])=>{const value=Math.round(state.needs[key]);return `<div class="need-row ${value<25?"low":""}"><label>${label}</label><div class="need-track"><span style="width:${value}%"></span></div><b>${value}%</b></div>`}).join("");
   }
   function renderCities(){
-    $("city-grid").innerHTML=cities.map(c=>`<button class="city-button ${c.id===state.city?"current":""} ${state.visited.includes(c.id)?"visited":""}" data-city="${c.id}"><strong>${c.name}</strong><small>${c.region}</small></button>`).join("");
+    $("city-grid").innerHTML=cities.map(c=>`<button class="city-button ${c.id===state.city?"current":""} ${state.visited.includes(c.id)?"visited":""} ${state.selectedCity===c.id?"target":""}" data-city="${c.id}"><strong>${c.name}</strong><small>${c.region}</small></button>`).join("");
     document.querySelectorAll("[data-city]").forEach(btn=>btn.addEventListener("click",()=>selectCity(btn.dataset.city)));
   }
   function selectCity(id){
