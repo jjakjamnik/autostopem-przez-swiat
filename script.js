@@ -44,11 +44,12 @@
   function renderCities(){
     const groups=new Map();
     cities.forEach(c=>{if(!groups.has(c.region))groups.set(c.region,[]);groups.get(c.region).push(c)});
-    $("city-grid").innerHTML=[...groups.entries()].map(([region,list])=>`<div class="city-region-heading">${region}</div>${list.map(c=>`<button class="city-button ${c.id===state.city?"current":""} ${state.visited.includes(c.id)?"visited":""} ${state.selectedCity===c.id?"target":""}" data-city="${c.id}"><strong>${c.name}</strong><small>${c.country&&c.country!=="PL"?c.region:region}</small></button>`).join("")}`).join("");
+    $("city-grid").innerHTML=[...groups.entries()].map(([region,list])=>`<div class="city-region-heading">${region}</div>${list.map(c=>`<button class="city-button ${c.id===state.city?"current":""} ${state.visited.includes(c.id)?"visited":""} ${state.selectedCity===c.id?"target":""} ${c.available===false?"locked":""}" data-city="${c.id}" ${c.available===false?"disabled":""}><strong>${c.name}</strong><small>${c.available===false?"DLC · "+c.countryName:(c.country&&c.country!=="PL"?c.region:region)}</small></button>`).join("")}`).join("");
     document.querySelectorAll("[data-city]").forEach(btn=>btn.addEventListener("click",()=>selectCity(btn.dataset.city)));
   }
   function selectCity(id){
     if(state.trip){notify("Jesteś w trakcie podróży. Najpierw dotrzyj do celu.");return}
+    const requested=cityById(id);if(requested&&requested.available===false){notify("Ten kraj będzie dostępny w przyszłym dodatku.");return}
     if(id===state.city){state.selectedCity=null;state.selectedServiceId=null;$("schedule-board").innerHTML="";$("schedule-board").classList.add("hidden");$("route-name").textContent="Jesteś już na miejscu";$("route-distance").textContent="0 km";$("travel-button").disabled=true;$("travel-button").innerHTML="Wybierz miasto";$("estimate-time").textContent="—";$("estimate-cost").textContent="—";return}
     state.selectedCity=id;state.selectedServiceId=null;const dest=cityById(id),from=cityById(state.city),km=kmBetween(from,dest);
     $("route-name").textContent=from.name+" → "+dest.name;$("route-distance").textContent=km+" km";
@@ -196,7 +197,7 @@
       const [manifestResponse,eventsResponse,timetableResponse]=await Promise.all([fetch("data/countries/index.json"),fetch("data/events.json"),fetch("data/countries/pl/timetables.json")]);
       if(!manifestResponse.ok||!eventsResponse.ok||!timetableResponse.ok)throw Error("Nie udało się pobrać indeksu krajów, zdarzeń lub rozkładu jazdy");
       const manifest=await manifestResponse.json();events=await eventsResponse.json();timetableServices=(await timetableResponse.json()).services;
-      const countryResponses=await Promise.all(manifest.countries.map(country=>fetch("data/countries/"+country.file).then(response=>{if(!response.ok)throw Error("Nie udało się pobrać bazy: "+country.name);return response.json().then(rows=>rows.map(city=>({...city,country:country.code,countryName:country.name})));})));
+      const countryResponses=await Promise.all(manifest.countries.map(country=>fetch("data/countries/"+country.file).then(response=>{if(!response.ok)throw Error("Nie udało się pobrać bazy: "+country.name);return response.json().then(rows=>rows.map(city=>({...city,country:country.code,countryName:country.name,available:country.available!==false,package:country.package})));})));
       cities=countryResponses.flat();
     }
     catch(err){console.error(err);$("welcome-screen").innerHTML='<div class="welcome-copy"><h1>Nie udało się<br>załadować danych.</h1><p>Odśwież stronę, aby spróbować ponownie.</p></div>';return}
