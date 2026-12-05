@@ -29,7 +29,8 @@
   }
   function advance(hours){
     const d=currentDate();d.setTime(d.getTime()+hours*3600000);state.date=localDateTime(d);
-    state.needs.hunger=clamp(state.needs.hunger-hours*.75);\n    state.needs.thirst=clamp((state.needs.thirst??85)-hours*.9);
+    state.needs.hunger=clamp(state.needs.hunger-hours*.75);
+    state.needs.thirst=clamp((state.needs.thirst??85)-hours*.9);
     state.needs.energy=clamp(state.needs.energy-hours*.55);
     state.needs.hygiene=clamp(state.needs.hygiene-hours*.22);
     state.needs.morale=clamp(state.needs.morale-hours*.12);
@@ -115,7 +116,6 @@
     render();if(t.elapsedSeconds%5===0)save(false);
   }
   function useItem(id){
-    if(state.trip){notify("Podczas podróży nie możesz teraz sięgać do plecaka.");return}
     const item=state.inventory.find(x=>x.id===id);if(!item||item.qty<1){notify("Nie masz tego przedmiotu.");return}
     const effects={water:{thirst:35,message:"Wypijasz wodę. Od razu czujesz się lepiej."},food:{hunger:32,energy:5,message:"Jesz kanapkę. Głód trochę odpuszcza."},bandage:{health:30,message:"Opatrujesz rany i odzyskujesz część zdrowia."}};
     const effect=effects[id];if(!effect){notify("Tego przedmiotu nie można jeszcze użyć.");return}
