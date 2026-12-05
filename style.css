@@ -58,3 +58,9 @@
 .start-city-field select{width:100%;padding:14px 15px;background:#1a2a20;border:1px solid #687354;color:#eee2c5;font:500 14px "DM Sans",sans-serif;outline:none}
 .start-city-field select:focus{border-color:#c49b60;box-shadow:0 0 0 2px #c49b6030}
 .start-city-window .modal-footer{gap:16px;flex-wrap:wrap}
+
+.start-location-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;margin-top:18px}
+.start-location-grid .start-city-field{margin:8px 0 12px}
+.start-location-grid .city-select-field{grid-column:1/-1}
+.start-city-field select:disabled{opacity:.55;cursor:not-allowed}
+@media(max-width:620px){.start-location-grid{grid-template-columns:1fr}.start-location-grid .city-select-field{grid-column:auto}}
