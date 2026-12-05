@@ -286,9 +286,38 @@ function pointAlongRoute(coords,pct){
  for(let i=0;i<lengths.length;i++){if(walked+lengths[i]>=target){const f=lengths[i]?(target-walked)/lengths[i]:0;return [coords[i][0]+(coords[i+1][0]-coords[i][0])*f,coords[i][1]+(coords[i+1][1]-coords[i][1])*f]}walked+=lengths[i]}
  return coords[coords.length-1];
 }
+function routePrefix(coords,pct){
+ if(!coords?.length)return [];
+ if(coords.length===1)return [coords[0]];
+ const ratio=Math.max(0,Math.min(1,pct)),lengths=[];let total=0;
+ for(let i=1;i<coords.length;i++){const d=km({lat:coords[i-1][0],lon:coords[i-1][1]},{lat:coords[i][0],lon:coords[i][1]});lengths.push(d);total+=d}
+ const target=total*ratio,result=[coords[0]];let walked=0;
+ for(let i=0;i<lengths.length;i++){
+  if(walked+lengths[i]>=target){
+   const f=lengths[i]?(target-walked)/lengths[i]:0;
+   result.push([coords[i][0]+(coords[i+1][0]-coords[i][0])*f,coords[i][1]+(coords[i+1][1]-coords[i][1])*f]);
+   break;
+  }
+  result.push(coords[i+1]);walked+=lengths[i];
+ }
+ return result;
+}
+const activeTrailLayers={};
+function clearActiveTrail(){
+ Object.entries(activeTrailLayers).forEach(([id,line])=>{if(maps[id]?.hasLayer(line))maps[id].removeLayer(line);delete activeTrailLayers[id]});
+}
 function updatePlayerMarker(trip,pct){
  const coords=trip.geometry||[[cities[trip.from].lat,cities[trip.from].lon],[cities[trip.id].lat,cities[trip.id].lon]];
- const point=pointAlongRoute(coords,pct);if(point)Object.keys(maps).forEach(id=>placePlayerMarker(id,point));
+ const point=pointAlongRoute(coords,pct),trail=routePrefix(coords,pct);
+ Object.keys(maps).forEach(id=>{
+  if(point)placePlayerMarker(id,point);
+  if(!activeTrailLayers[id])activeTrailLayers[id]=L.polyline(trail,{color:"#20bd59",weight:4,opacity:.96,lineCap:"round",lineJoin:"round",interactive:false}).addTo(maps[id]);
+  else activeTrailLayers[id].setLatLngs(trail);
+ });
+}
+function tripProgress(trip,now=Date.now()){
+ const duration=Math.max(1,Number(trip.duration)||1),elapsed=Math.max(0,now-trip.start);
+ return {elapsed,left:Math.max(0,duration-elapsed),ratio:Math.max(0,Math.min(1,elapsed/duration))};
 }
 function preview(){
  const t=selectedTrip();$("start-travel").disabled=!t||!!state.trip||routePending;
@@ -306,16 +335,16 @@ $("start-travel").addEventListener("click",()=>{
 });
 function finishTrip(){
  const t=state.trip;if(!t)return;state.city=t.id;state.visited.add(t.id);revealAround(t.id);
- drawCompletedRoute(t.from,t.id,t.geometry);addLog("Przyjazd do "+cities[t.id].name,"Dotarłeś na miejsce. Pokonany dystans: "+t.distance.toFixed(1)+" km. Odkryto okolicę w promieniu 10 km.");
- state.trip=null;stopTripAnimation();refreshAvatarMarkers();$("trip-progress").classList.add("hidden");$("travel-destination").value="";populateTransportOptions();$("trip-progress-fill").style.width="100%";Object.keys(maps).forEach(id=>placePlayerMarker(id,[cities[state.city].lat,cities[state.city].lon]));
+ clearActiveTrail();drawCompletedRoute(t.from,t.id,t.geometry);addLog("Przyjazd do "+cities[t.id].name,"Dotarłeś na miejsce. Pokonany dystans: "+t.distance.toFixed(1)+" km. Odkryto okolicę w promieniu 10 km.");
+ state.trip=null;stopTripAnimation();clearActiveTrail();refreshAvatarMarkers();$("trip-progress").classList.add("hidden");$("travel-destination").value="";populateTransportOptions();$("trip-progress-fill").style.width="100%";Object.keys(maps).forEach(id=>placePlayerMarker(id,[cities[state.city].lat,cities[state.city].lon]));
  Object.values(maps).forEach(m=>m.setView([cities[state.city].lat,cities[state.city].lon],9));
  refreshMapMarkers();hud();preview();toast("Dotarłeś do "+cities[state.city].name+"! Okolica została odkryta.");
 }
 let tripAnimationFrame=null;
 function animateTripMarker(){
  if(!state.trip){tripAnimationFrame=null;return}
- const t=state.trip,elapsed=Date.now()-t.start,pct=Math.min(100,elapsed/t.duration*100);
- updatePlayerMarker(t,pct);
+ const t=state.trip,progress=tripProgress(t),pct=progress.ratio*100;
+ updatePlayerMarker(t,progress.ratio);
  tripAnimationFrame=requestAnimationFrame(animateTripMarker);
 }
 function startTripAnimation(){
@@ -326,15 +355,15 @@ function stopTripAnimation(){
  tripAnimationFrame=null;
 }
 function updateTrip(){
- if(!state.trip)return;const t=state.trip,elapsed=Date.now()-t.start,left=Math.max(0,t.duration-elapsed),pct=Math.min(100,elapsed/t.duration*100);
+ if(!state.trip)return;const t=state.trip,progress=tripProgress(t),left=progress.left,pct=progress.ratio*100;
  $("trip-progress-fill").style.width=pct+"%";$("trip-remaining").textContent="Pozostało: "+formatGameDuration(left/120000)+" w grze · ok. "+Math.ceil(left/60000)+" min rzeczywistych";
- updatePlayerMarker(t,pct);startTripAnimation();
+ updatePlayerMarker(t,progress.ratio);startTripAnimation();
  if(left<=0){stopTripAnimation();finishTrip()}
 }
 $("cancel-travel").addEventListener("click",()=>{
  if(!state.trip)return;const t=state.trip,elapsed=Date.now()-t.start;
  if(elapsed>0)addLog("Przerwanie podróży","Przerwano trasę do "+cities[t.id].name+". Czas podróży upłynął, ale nie dotarłeś do celu.");
- state.trip=null;stopTripAnimation();refreshAvatarMarkers();$("trip-progress").classList.add("hidden");$("start-travel").disabled=false;preview();hud();saveGame(true);toast("Podróż została przerwana.");
+ state.trip=null;stopTripAnimation();clearActiveTrail();refreshAvatarMarkers();$("trip-progress").classList.add("hidden");$("start-travel").disabled=false;preview();hud();saveGame(true);toast("Podróż została przerwana.");
 });
 // Pogoda z Open-Meteo: aktualne warunki dla bieżącej lokalizacji (bez klucza API).
 const weatherCodes={0:"Bezchmurnie",1:"Pogodnie",2:"Częściowe zachmurzenie",3:"Pochmurno",45:"Mgła",48:"Mgła osadzająca szadź",51:"Lekka mżawka",53:"Mżawka",55:"Silna mżawka",61:"Lekki deszcz",63:"Deszcz",65:"Silny deszcz",71:"Lekki śnieg",73:"Śnieg",75:"Silny śnieg",80:"Przelotny deszcz",81:"Przelotne opady",82:"Ulewa",95:"Burza",96:"Burza z gradem",99:"Silna burza"};
