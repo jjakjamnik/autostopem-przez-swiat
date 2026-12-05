@@ -1,0 +1,19 @@
+{
+  "name": "Autostopem przez świat",
+  "short_name": "Autostopem",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#17271e",
+  "theme_color": "#17251d",
+  "description": "Mobilna wersja gry Autostopem przez świat.",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
