@@ -117,10 +117,10 @@
   }
   function useItem(id){
     const item=state.inventory.find(x=>x.id===id);if(!item||item.qty<1){notify("Nie masz tego przedmiotu.");return}
-    const effects={water:{thirst:35,message:"Wypijasz wodę. Od razu czujesz się lepiej."},food:{hunger:32,energy:5,message:"Jesz kanapkę. Głód trochę odpuszcza."},bandage:{health:30,message:"Opatrujesz rany i odzyskujesz część zdrowia."}};
+    const effects={water:{stats:{thirst:35},message:"Wypijasz wodę. Od razu czujesz się lepiej."},food:{stats:{hunger:32,energy:5},message:"Jesz kanapkę. Głód odpuszcza i wracają siły."},bandage:{stats:{health:30},message:"Opatrujesz rany i odzyskujesz część zdrowia."}};
     const effect=effects[id];if(!effect){notify("Tego przedmiotu nie można jeszcze użyć.");return}
-    const stat=Object.keys(effect).find(k=>k!=="message");if(state.needs[stat]>=100){notify("Nie potrzebujesz teraz tego przedmiotu.");return}
-    state.needs[stat]=clamp(state.needs[stat]+effect[stat]);item.qty--;
+    const useful=Object.entries(effect.stats).some(([stat,amount])=>state.needs[stat]<100&&amount>0);if(!useful){notify("Nie potrzebujesz teraz tego przedmiotu.");return}
+    Object.entries(effect.stats).forEach(([stat,amount])=>state.needs[stat]=clamp(state.needs[stat]+amount));item.qty--;
     addJournal("Użyto przedmiotu: "+item.name,effect.message,"EKWIPUNEK");render();save(false);notify(effect.message);
   }
   function rest(){if(state.trip){notify("Nie możesz odpoczywać podczas przejazdu.");return}advance(8);state.needs.energy=clamp(state.needs.energy+55);state.needs.hunger=clamp(state.needs.hunger-8);state.needs.morale=clamp(state.needs.morale+8);addJournal("Chwila odpoczynku","Osiem godzin odpoczynku pozwoliło odzyskać część sił.","PRZETRWANIE");render();save(false);notify("Odpocząłeś. Pamiętaj o jedzeniu!")}
