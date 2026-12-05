@@ -23,6 +23,11 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Check JavaScript syntax
+        run: node --check script.js
+      - name: Validate JSON data
+        run: |
+          node -e "const fs=require('fs');const cp=require('child_process');const files=cp.execSync('find data -name \\\"*.json\\\" -type f').toString().trim().split('\\n');for(const file of files)JSON.parse(fs.readFileSync(file,'utf8'));console.log('JSON OK:',files.length)"
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
