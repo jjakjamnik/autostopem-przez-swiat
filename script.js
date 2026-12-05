@@ -15,7 +15,7 @@ Promise.all([
  const cities=Object.fromEntries(cityData.map(city=>[city.id,{...city,regionId:defaultRegion.id,features:featureMap[city.id]||city.features||[]} ]));
  let loadedRegions=new Set([defaultRegion.id]);
 const SAVE_KEY="autostopemPrzezSwiat_save_v1";
-const state={city:null,date:new Date("2026-07-01T08:00:00"),cash:500,needs:{health:100,energy:92,hunger:88,thirst:85,hygiene:100,morale:90},xp:0,level:1,xpNext:100,trip:null,discovered:new Set(),visited:new Set()};
+const state={city:null,date:new Date("2026-07-01T08:00:00"),cash:500,needs:{health:100,energy:100,hunger:100,thirst:100,hygiene:100,morale:100},xp:0,level:1,xpNext:100,trip:null,discovered:new Set(),visited:new Set(),hitchhikeWaitingHours:0,gameOver:false};
 const facilitySymbols={airport:["✈","Lotnisko"],seaport:["⚓","Port morski"],ferry_terminal:["⛴","Terminal promowy"],rail_station:["🚆","Dworzec kolejowy"],bus_station:["🚌","Dworzec autobusowy"],hospital:["✚","Szpital"],clinic:["⚕","Przychodnia"],university:["🎓","Uniwersytet"],national_park:["🌲","Park narodowy"]};
 const PROFILE_KEY="autostopem_profile_v1";
 const avatarPalettes={
@@ -41,8 +41,8 @@ function initProfileEditor(){
  applyAvatarPreview();
 }
 
-function saveGame(silent=false){try{const payload={city:state.city,date:state.date.toISOString(),cash:state.cash,needs:state.needs,xp:state.xp,level:state.level,xpNext:state.xpNext,discovered:[...state.discovered],visited:[...state.visited],trip:state.trip?{...state.trip,elapsed:Date.now()-state.trip.start,start:undefined}:null,savedAt:new Date().toISOString()};localStorage.setItem(SAVE_KEY,JSON.stringify(payload));$("continue-game").disabled=false;$("continue-caption").textContent="Zapisano: "+new Date(payload.savedAt).toLocaleString("pl-PL",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});if(!silent)toast("Gra została zapisana na tym urządzeniu.");return true}catch(e){console.warn("Nie udało się zapisać gry",e);if(!silent)toast("Nie udało się zapisać gry w tej przeglądarce.");return false}}
-function loadGame(){try{const raw=localStorage.getItem(SAVE_KEY);if(!raw)return false;const p=JSON.parse(raw);if(!p||!cities[p.city])return false;state.city=p.city;state.date=new Date(p.date);state.cash=Number(p.cash)||0;state.needs={...state.needs,...p.needs};state.xp=Number(p.xp)||0;state.level=Number(p.level)||1;state.xpNext=Number(p.xpNext)||100;state.discovered=new Set(p.discovered||[p.city]);state.visited=new Set(p.visited||[p.city]);state.trip=p.trip?{...p.trip,start:Date.now()-(Number(p.trip.elapsed)||0)}:null;return true}catch(e){console.warn("Zapis jest uszkodzony",e);return false}}
+function saveGame(silent=false){try{const payload={city:state.city,date:state.date.toISOString(),cash:state.cash,needs:state.needs,xp:state.xp,level:state.level,xpNext:state.xpNext,discovered:[...state.discovered],visited:[...state.visited],trip:state.trip?{...state.trip,elapsed:Date.now()-state.trip.start,start:undefined}:null,hitchhikeWaitingHours:state.hitchhikeWaitingHours,gameOver:state.gameOver,savedAt:new Date().toISOString()};localStorage.setItem(SAVE_KEY,JSON.stringify(payload));$("continue-game").disabled=false;$("continue-caption").textContent="Zapisano: "+new Date(payload.savedAt).toLocaleString("pl-PL",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});if(!silent)toast("Gra została zapisana na tym urządzeniu.");return true}catch(e){console.warn("Nie udało się zapisać gry",e);if(!silent)toast("Nie udało się zapisać gry w tej przeglądarce.");return false}}
+function loadGame(){try{const raw=localStorage.getItem(SAVE_KEY);if(!raw)return false;const p=JSON.parse(raw);if(!p||!cities[p.city])return false;state.city=p.city;state.date=new Date(p.date);state.cash=Number(p.cash)||0;state.needs={...state.needs,...p.needs};Object.keys(state.needs).forEach(key=>{state.needs[key]=Math.max(0,Math.min(100,Number(state.needs[key])||0))});recalculateHealth();state.hitchhikeWaitingHours=Number(p.hitchhikeWaitingHours)||0;state.gameOver=!!p.gameOver;state.xp=Number(p.xp)||0;state.level=Number(p.level)||1;state.xpNext=Number(p.xpNext)||100;state.discovered=new Set(p.discovered||[p.city]);state.visited=new Set(p.visited||[p.city]);state.trip=p.trip?{...p.trip,start:Date.now()-(Number(p.trip.elapsed)||0)}:null;return true}catch(e){console.warn("Zapis jest uszkodzony",e);return false}}
 function updateSaveMenu(){const saved=!!localStorage.getItem(SAVE_KEY);$("continue-game").disabled=!saved;if(saved){try{const p=JSON.parse(localStorage.getItem(SAVE_KEY));$("continue-caption").textContent="Ostatni zapis: "+new Date(p.savedAt).toLocaleString("pl-PL",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}catch{ $("continue-caption").textContent="Dostępny zapis gry" }}}
 loadGame();
 function populateDestinationSelector(){
@@ -123,7 +123,9 @@ initProfileEditor();
 const km=(a,b)=>{const R=6371,p=Math.PI/180,d1=(b.lat-a.lat)*p,d2=(b.lon-a.lon)*p,x=Math.sin(d1/2)**2+Math.cos(a.lat*p)*Math.cos(b.lat*p)*Math.sin(d2/2)**2;return R*2*Math.atan2(Math.sqrt(x),Math.sqrt(1-x))*1.22};
 const fmtDate=d=>d.toLocaleDateString("pl-PL",{day:"2-digit",month:"2-digit",year:"numeric"})+" · "+d.toLocaleTimeString("pl-PL",{hour:"2-digit",minute:"2-digit"});
 function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2400)}
+function recalculateHealth(){const parts=["energy","hunger","thirst","hygiene","morale"];state.needs.health=parts.reduce((sum,key)=>sum+Math.max(0,Math.min(100,Number(state.needs[key])||0)),0)/parts.length;return state.needs.health}
 function hud(){
+ recalculateHealth();
  const c=cities[state.city];$("hud-date").textContent=fmtDate(state.date);$("hud-location").textContent=c?.name||"Nie wybrano";
  $("hud-level").textContent=state.level;$("hud-xp").textContent=state.xp;$("hud-xp-next").textContent=state.xpNext;$("hud-xp-bar").style.width=Math.min(100,state.xp/state.xpNext*100)+"%";
  $("hud-money").textContent=state.cash.toFixed(2).replace(".",",")+" zł";
@@ -150,7 +152,7 @@ function setScreen(n){
 document.querySelectorAll("[data-screen]").forEach(b=>b.addEventListener("click",()=>setScreen(b.dataset.screen)));
 function openGame(){$("main-menu").classList.add("hidden");$("game-shell").classList.remove("hidden");setScreen("journey");setTimeout(()=>Object.values(maps).forEach(m=>m.invalidateSize()),100);hud();if(state.trip)updateTrip();fetchWeather()}
 function openMenu(){$("game-shell").classList.add("hidden");$("main-menu").classList.remove("hidden")}
-function startNewGame(cityId){if(!cities[cityId]){toast("Najpierw wybierz miasto startowe.");return;}localStorage.removeItem(SAVE_KEY);state.city=cityId;state.date=new Date("2026-07-01T08:00:00");state.cash=500;state.needs={health:100,energy:92,hunger:88,thirst:85,hygiene:100,morale:90};state.xp=0;state.level=1;state.xpNext=100;state.trip=null;state.discovered=new Set([cityId]);state.visited=new Set([cityId]);Object.keys(maps).forEach(id=>{if(routeLayers[id]){maps[id].removeLayer(routeLayers[id]);routeLayers[id]=null}for(const layer of (completedRouteLayers[id]||[]))maps[id].removeLayer(layer);completedRouteLayers[id]=[];Object.values(discoveryLayers[id]||{}).forEach(layer=>maps[id].removeLayer(layer));discoveryLayers[id]={};maps[id].setView([cities[cityId].lat,cities[cityId].lon],9);placePlayerMarker(id,[cities[cityId].lat,cities[cityId].lon])});$("journey-log").innerHTML="";addLog("Początek wyprawy","Rozpoczynasz podróż w "+cities[cityId].name+". Przed Tobą nieznana droga.");$("trip-progress").classList.add("hidden");$("travel-destination").value="";populateTransportOptions();revealAround(cityId);refreshMapMarkers();hud();preview();saveGame(true);openGame();fetchWeather();toast("Nowa wyprawa rozpoczyna się w "+cities[cityId].name+".")}
+function startNewGame(cityId){if(!cities[cityId]){toast("Najpierw wybierz miasto startowe.");return;}localStorage.removeItem(SAVE_KEY);state.city=cityId;state.date=new Date("2026-07-01T08:00:00");state.cash=500;state.needs={health:100,energy:100,hunger:100,thirst:100,hygiene:100,morale:100};state.hitchhikeWaitingHours=0;state.gameOver=false;state.xp=0;state.level=1;state.xpNext=100;state.trip=null;state.discovered=new Set([cityId]);state.visited=new Set([cityId]);Object.keys(maps).forEach(id=>{if(routeLayers[id]){maps[id].removeLayer(routeLayers[id]);routeLayers[id]=null}for(const layer of (completedRouteLayers[id]||[]))maps[id].removeLayer(layer);completedRouteLayers[id]=[];Object.values(discoveryLayers[id]||{}).forEach(layer=>maps[id].removeLayer(layer));discoveryLayers[id]={};maps[id].setView([cities[cityId].lat,cities[cityId].lon],9);placePlayerMarker(id,[cities[cityId].lat,cities[cityId].lon])});$("journey-log").innerHTML="";addLog("Początek wyprawy","Rozpoczynasz podróż w "+cities[cityId].name+". Przed Tobą nieznana droga.");$("trip-progress").classList.add("hidden");$("travel-destination").value="";populateTransportOptions();revealAround(cityId);refreshMapMarkers();hud();preview();saveGame(true);openGame();fetchWeather();toast("Nowa wyprawa rozpoczyna się w "+cities[cityId].name+".")}
 $("new-game").addEventListener("click",async()=>{const button=$("new-game");button.disabled=true;try{await loadStartRegion();if(!$("start-city-select").options.length||$("start-city-select").disabled)throw new Error("Lista miast nie jest gotowa. Sprawdź wybrany region.");showModal("start-city-modal")}catch(error){console.error("Problem z listą miast:",error);toast(error.message||"Nie udało się przygotować listy miast.")}finally{button.disabled=false}});$("confirm-new-game").addEventListener("click",()=>{const cityId=$("start-city-select").value;if(!cityId){toast("Wybierz miasto startowe.");return;}$("start-city-modal").classList.add("hidden");startNewGame(cityId)});$("back-to-menu").addEventListener("click",()=>showModal("exit-modal"));$("leave-game").addEventListener("click",()=>{document.querySelectorAll(".modal-backdrop").forEach(x=>x.classList.add("hidden"));openMenu()});
 $("continue-game").addEventListener("click",()=>{if(!loadGame()){toast("Nie znaleziono poprawnego zapisu.");updateSaveMenu();return}hud();openGame();toast("Wczytano ostatni zapis.");});
 $("save-game").addEventListener("click",()=>saveGame(false));
@@ -388,9 +390,26 @@ $("cancel-travel").addEventListener("click",()=>{
 const weatherCodes={0:"Bezchmurnie",1:"Pogodnie",2:"Częściowe zachmurzenie",3:"Pochmurno",45:"Mgła",48:"Mgła osadzająca szadź",51:"Lekka mżawka",53:"Mżawka",55:"Silna mżawka",61:"Lekki deszcz",63:"Deszcz",65:"Silny deszcz",71:"Lekki śnieg",73:"Śnieg",75:"Silny śnieg",80:"Przelotny deszcz",81:"Przelotne opady",82:"Ulewa",95:"Burza",96:"Burza z gradem",99:"Silna burza"};
 async function fetchWeather(){const c=cities[state.city];if(!c)return;try{const url="https://api.open-meteo.com/v1/forecast?latitude="+c.lat+"&longitude="+c.lon+"&current=temperature_2m,weather_code&timezone=auto";const res=await fetch(url);if(!res.ok)throw new Error("weather");const data=await res.json();$("hud-weather").textContent=weatherCodes[data.current.weather_code]||"Warunki zmienne";$("hud-temperature").textContent=Math.round(data.current.temperature_2m)+" °C"}catch{$("hud-weather").textContent="Brak danych";$("hud-temperature").textContent="— °C"}}
 // 1 sekunda rzeczywista = 20 sekund w świecie gry; 1 godzina gry trwa 3 minuty rzeczywiste.
+function updateNeedsForGameTime(gameHours){
+ if(gameHours<=0||state.gameOver)return;
+ const mode=state.trip?.mode||"free";
+ const energyRate={free:-1,walk:-3,hitchhike:-0.5,bus:1,train:2,plane:3,ferry:3,ship:3}[mode]??-1;
+ const hungerRate={free:-4,walk:-5,hitchhike:-4,bus:-4,train:-4,plane:-4,ferry:-4,ship:-4}[mode]??-4;
+ const thirstRate={free:-5,walk:-6,hitchhike:-5,bus:-5,train:-5,plane:-6,ferry:-5,ship:-5}[mode]??-5;
+ const hygieneRate={free:-2,walk:-2,hitchhike:-2,bus:-2,train:-2,plane:-2,ferry:-2,ship:-2}[mode]??-2;
+ state.needs.energy=Math.max(0,Math.min(100,state.needs.energy+energyRate*gameHours));
+ state.needs.hunger=Math.max(0,Math.min(100,state.needs.hunger+hungerRate*gameHours));
+ state.needs.thirst=Math.max(0,Math.min(100,state.needs.thirst+thirstRate*gameHours));
+ state.needs.hygiene=Math.max(0,Math.min(100,state.needs.hygiene+hygieneRate*gameHours));
+ // Morale nie spada samoistnie: kara za długie, bezskuteczne łapanie stopa
+ // zostanie naliczana przez osobny system oczekiwania na kierowcę.
+ recalculateHealth();
+}
 let autosaveTicks=0;setInterval(()=>{
  if($("game-shell").classList.contains("hidden"))return;
- state.date=new Date(state.date.getTime()+20000);hud();updateTrip();autosaveTicks++;if(autosaveTicks>=10){saveGame(true);autosaveTicks=0}
+ state.date=new Date(state.date.getTime()+20000);
+ updateNeedsForGameTime(20/3600000);
+ hud();updateTrip();autosaveTicks++;if(autosaveTicks>=10){saveGame(true);autosaveTicks=0}
 },1000);
 window.addEventListener("beforeunload",()=>saveGame(true));
 populateTransportOptions();hud();preview();updateSaveMenu();if(state.trip){$("trip-progress").classList.remove("hidden");$("trip-title").textContent="Podróż do: "+cities[state.trip.id].name;updateTrip();}
