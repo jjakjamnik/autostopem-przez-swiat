@@ -5,3 +5,14 @@
 .map-toolbar{display:flex;justify-content:space-between;align-items:center;margin-top:15px;color:#d6c49c;font-size:8px;letter-spacing:1.4px}.map-toolbar button{width:31px;height:29px;margin-left:5px;border:1px solid #786b4f;background:#24382a;color:#e6d9bb;font-size:17px}.real-map{height:430px;margin-top:10px;border:1px solid #8a7958;background:#d6d0b8;z-index:1}.real-map .leaflet-tile{filter:sepia(.13) saturate(.72) hue-rotate(15deg)}.real-map .leaflet-control-attribution{font-size:8px}.map-legend{display:flex;gap:22px;margin-top:13px;color:#aaa58f;font-size:8px}
 .journey-planner{display:grid;grid-template-columns:minmax(330px,.8fr) minmax(500px,1.2fr);gap:16px}.planner-card h2{font:600 24px var(--serif);margin:8px 0 20px}.planner-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.planner-fields label{font-size:8px;letter-spacing:1.3px;color:#bba77c}.planner-fields select{display:block;width:100%;margin-top:8px;padding:12px;background:#17281d;border:1px solid #71694e;color:#e8dfcc;font:12px var(--sans)}.route-preview{margin:18px 0;padding:16px;background:#17281d;border:1px solid var(--line);color:#c6bda5;line-height:1.8;font-size:11px;min-height:88px}.primary-small:disabled{opacity:.4;cursor:not-allowed}.trip-progress{margin-top:20px;padding:15px;background:#17281d;border:1px solid var(--line)}.trip-progress b,.trip-progress span{display:block;margin-bottom:8px}.trip-progress span{font-size:11px;color:#c4b58e}.trip-progress .secondary-small{margin-top:13px}.journey-map{height:300px}.journey-log{max-height:300px;overflow:auto;margin-top:12px}.journey-log .timeline-entry{border-bottom:1px solid var(--line)}
 @media(max-width:1250px){.player-statusbar{grid-template-columns:repeat(4,1fr);row-gap:8px}.status-cell:nth-child(4){border-right:0}.game-body{grid-template-columns:180px minmax(720px,1fr)}.game-main{padding:25px 22px}.journey-planner{grid-template-columns:1fr}}
+
+/* Mapa: delikatne tło i własne pinezki miast gry */
+.real-map{background:#d8d1b8}
+.real-map .leaflet-tile{filter:sepia(.22) saturate(.58) hue-rotate(15deg) brightness(.92)}
+.city-pin-wrap{background:transparent;border:0}
+.city-pin{display:block;width:10px;height:10px;border:2px solid #e8dfc9;border-radius:50%;box-shadow:0 1px 5px #142016aa;box-sizing:border-box}
+.city-pin.visited{background:#789b68}
+.city-pin.discovered{background:#a98755}
+.city-pin.unknown{background:#747c70;opacity:.72}
+.leaflet-tooltip{background:#203326;border:1px solid #8b7956;color:#eee3c9;box-shadow:0 2px 8px #0005;font:10px var(--sans);padding:5px 8px}
+.leaflet-tooltip-top:before{border-top-color:#8b7956}
