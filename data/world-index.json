@@ -1,0 +1,151 @@
+{
+  "version": 1,
+  "defaultCountry": "pl",
+  "defaultRegion": "zachodniopomorskie",
+  "countries": [
+    {
+      "id": "pl",
+      "name": "Polska",
+      "administrativeLabel": "Województwo",
+      "regions": [
+        {
+          "id": "dolnoslaskie",
+          "name": "Woj. Dolnośląskie"
+        },
+        {
+          "id": "kujawsko-pomorskie",
+          "name": "Woj. Kujawsko-pomorskie"
+        },
+        {
+          "id": "lubelskie",
+          "name": "Woj. Lubelskie"
+        },
+        {
+          "id": "lubuskie",
+          "name": "Woj. Lubuskie"
+        },
+        {
+          "id": "lodzkie",
+          "name": "Woj. Łódzkie"
+        },
+        {
+          "id": "malopolskie",
+          "name": "Woj. Małopolskie"
+        },
+        {
+          "id": "mazowieckie",
+          "name": "Woj. Mazowieckie"
+        },
+        {
+          "id": "opolskie",
+          "name": "Woj. Opolskie"
+        },
+        {
+          "id": "podkarpackie",
+          "name": "Woj. Podkarpackie"
+        },
+        {
+          "id": "podlaskie",
+          "name": "Woj. Podlaskie"
+        },
+        {
+          "id": "pomorskie",
+          "name": "Woj. Pomorskie"
+        },
+        {
+          "id": "slaskie",
+          "name": "Woj. Śląskie"
+        },
+        {
+          "id": "swietokrzyskie",
+          "name": "Woj. Świętokrzyskie"
+        },
+        {
+          "id": "warminsko-mazurskie",
+          "name": "Woj. Warmińsko-mazurskie"
+        },
+        {
+          "id": "wielkopolskie",
+          "name": "Woj. Wielkopolskie"
+        },
+        {
+          "id": "zachodniopomorskie",
+          "name": "Woj. Zachodniopomorskie",
+          "dataPath": "data/countries/pl/provinces/zachodniopomorskie/cities.json",
+          "facilitiesPath": "data/countries/pl/provinces/zachodniopomorskie/facilities.json"
+        }
+      ]
+    },
+    {
+      "id": "de",
+      "name": "Niemcy",
+      "administrativeLabel": "Kraj związkowy (land)",
+      "regions": [
+        {
+          "id": "baden-wuerttemberg",
+          "name": "Badenia-Wirtembergia"
+        },
+        {
+          "id": "bayern",
+          "name": "Bawaria"
+        },
+        {
+          "id": "berlin",
+          "name": "Berlin"
+        },
+        {
+          "id": "brandenburg",
+          "name": "Brandenburgia"
+        },
+        {
+          "id": "bremen",
+          "name": "Brema"
+        },
+        {
+          "id": "hamburg",
+          "name": "Hamburg"
+        },
+        {
+          "id": "hessen",
+          "name": "Hesja"
+        },
+        {
+          "id": "mecklenburg-vorpommern",
+          "name": "Meklemburgia-Pomorze Przednie"
+        },
+        {
+          "id": "niedersachsen",
+          "name": "Dolna Saksonia"
+        },
+        {
+          "id": "nordrhein-westfalen",
+          "name": "Nadrenia Północna-Westfalia"
+        },
+        {
+          "id": "rheinland-pfalz",
+          "name": "Nadrenia-Palatynat"
+        },
+        {
+          "id": "saarland",
+          "name": "Saara"
+        },
+        {
+          "id": "sachsen",
+          "name": "Saksonia"
+        },
+        {
+          "id": "sachsen-anhalt",
+          "name": "Saksonia-Anhalt"
+        },
+        {
+          "id": "schleswig-holstein",
+          "name": "Szlezwik-Holsztyn"
+        },
+        {
+          "id": "thueringen",
+          "name": "Turyngia"
+        }
+      ]
+    }
+  ]
+}
