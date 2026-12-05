@@ -5,3 +5,7 @@
 .currency-select{border:1px solid var(--line);background:var(--panel);color:var(--green);padding:6px 7px;font:600 9px var(--sans);border-radius:2px;cursor:pointer}.currency-select:focus{outline:2px solid #bd8a58;outline-offset:2px}
 
 .city-button.locked{opacity:.52;background:#f1efe8;border-style:dashed;cursor:not-allowed}.city-button.locked:hover{border-color:#e8e5dc;background:#f1efe8}
+
+
+/* Wybór celu podróży */
+.destination-label{display:block;margin:20px 0 7px;font-size:8px;font-weight:700;letter-spacing:1.3px;color:#8b9289}.destination-select{display:block;width:100%;min-height:44px;padding:10px 12px;border:1px solid #dcded4;border-radius:2px;background:#fffefa;color:var(--ink);font:500 12px var(--sans);cursor:pointer}.destination-select:focus{outline:2px solid #718d73;outline-offset:2px}
