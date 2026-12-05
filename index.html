@@ -68,7 +68,7 @@
 
           <section class="travel-panel panel">
             <div class="panel-heading"><span>03 / ZAPLANUJ ODCINEK</span><span id="route-distance" class="route-distance">— km</span></div>
-            <label class="destination-label" for="destination-select">DOKĄD CHCESZ JECHAĆ?</label><select id="destination-select" class="destination-select"><option value="">Wybierz miasto docelowe…</option></select><div class="route-summary"><span class="route-pin">●</span><div><small>TRASA</small><strong id="route-name">Wybierz miasto</strong></div></div>
+            <div class="destination-label">DOKĄD CHCESZ JECHAĆ?</div><div id="destination-picker" class="destination-picker"><div id="destination-regions" class="destination-regions" role="tablist" aria-label="Województwa"></div><div id="destination-cities" class="destination-cities"></div></div><select id="destination-select" class="destination-select destination-select-hidden" aria-hidden="true" tabindex="-1"><option value="">Wybierz miasto docelowe…</option></select><div class="route-summary"><span class="route-pin">●</span><div><small>TRASA</small><strong id="route-name">Wybierz miasto</strong></div></div>
             <div class="transport-options" id="transport-options">
               <button class="transport-option selected" data-mode="walk"><span>🚶</span><b>Pieszo</b><small>Wolno, ale za darmo</small></button>
               <button class="transport-option" data-mode="hitchhike"><span>🚗</span><b>Autostop</b><small>Nieprzewidywalna przygoda</small></button>
