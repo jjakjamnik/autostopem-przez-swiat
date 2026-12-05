@@ -6,13 +6,14 @@ const cities={
  szczecin:{name:"Szczecin",lat:53.4285,lon:14.5528},
  nowogard:{name:"Nowogard",lat:53.6694,lon:15.1167},
  stargard:{name:"Stargard",lat:53.3367,lon:15.0499},
- koszalin:{name:"Koszalin",lat:54.1944,lon:16.1722}
+ koszalin:{name:"Koszalin",lat:54.1944,lon:16.1722},
+ swinoujscie:{name:"Świnoujście",lat:53.9100,lon:14.2471}
 };
 const state={city:"goleniow",date:new Date("2026-07-01T08:00:00"),cash:500,needs:{health:100,hunger:88,thirst:85,energy:92,morale:90},trip:null,discovered:new Set(["goleniow"]),visited:new Set(["goleniow"])};
 const speeds={walk:4.5,hitchhike:48,bus:58,train:82};
 const fares={walk:0,hitchhike:0,bus:.42,train:.58};
 const modeNames={walk:"pieszo",hitchhike:"autostopem",bus:"autobusem",train:"pociągiem"};
-let maps={},tileLayers={},cityLayers={},discoveryLayers={},routeLayers={};
+let maps={},tileLayers={},cityLayers={},discoveryLayers={},routeLayers={},routeCache={},activeRoute=null;
 const km=(a,b)=>{const R=6371,p=Math.PI/180,d1=(b.lat-a.lat)*p,d2=(b.lon-a.lon)*p,x=Math.sin(d1/2)**2+Math.cos(a.lat*p)*Math.cos(b.lat*p)*Math.sin(d2/2)**2;return R*2*Math.atan2(Math.sqrt(x),Math.sqrt(1-x))*1.22};
 const fmtDate=d=>d.toLocaleDateString("pl-PL",{day:"2-digit",month:"2-digit",year:"numeric"})+" · "+d.toLocaleTimeString("pl-PL",{hour:"2-digit",minute:"2-digit"});
 function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2400)}
@@ -96,19 +97,44 @@ if(window.L){
 }
 function selectedTrip(){
  const id=$("travel-destination").value,mode=$("travel-mode").value;if(!id||!cities[id]||id===state.city)return null;
- const a=cities[state.city],b=cities[id],distance=Math.round(km(a,b)),hours=distance/speeds[mode],cost=(mode==="bus"||mode==="train")?Math.max(8,distance*fares[mode]):0;
- return{id,mode,distance,hours,cost};
+ const a=cities[state.city],b=cities[id],route=routeCache[state.city+"-"+id]||routeCache[id+"-"+state.city];
+ const distance=route?route.distance:km(a,b),hours=distance/speeds[mode],cost=(mode==="bus"||mode==="train")?Math.max(8,distance*fares[mode]):0;
+ return{id,mode,distance,hours,cost,geometry:route?.geometry||null,routeSource:route?"OSM":"estimate"};
 }
-function drawRoute(id){
- Object.entries(maps).forEach(([mapId,map])=>{
-  if(routeLayers[mapId])map.removeLayer(routeLayers[mapId]);
-  routeLayers[mapId]=L.polyline([[cities[state.city].lat,cities[state.city].lon],[cities[id].lat,cities[id].lon]],{color:"#b47b4d",weight:3,dashArray:"7 8",opacity:.9}).addTo(map);
+async function fetchRoadRoute(from,to){
+ const key=from+"-"+to;if(routeCache[key])return routeCache[key];
+ const a=cities[from],b=cities[to],url="https://router.project-osrm.org/route/v1/driving/"+a.lon+","+a.lat+";"+b.lon+","+b.lat+"?overview=full&geometries=geojson&steps=false";
+ try{
+  const response=await fetch(url);if(!response.ok)throw new Error("Routing HTTP "+response.status);
+  const data=await response.json();if(data.code!=="Ok"||!data.routes?.length)throw new Error("No route");
+  const route={distance:data.routes[0].distance/1000,duration:data.routes[0].duration/3600,geometry:data.routes[0].geometry.coordinates.map(p=>[p[1],p[0]])};
+  routeCache[key]=route;routeCache[to+"-"+from]={...route,geometry:[...route.geometry].reverse()};return route;
+ }catch(error){console.warn("Nie udało się pobrać trasy drogowej:",error);return null}
+}
+function paintRoute(mapId,coords,style){
+ const map=maps[mapId];if(!map)return;
+ if(routeLayers[mapId])map.removeLayer(routeLayers[mapId]);
+ routeLayers[mapId]=L.polyline(coords,style).addTo(map);
+}
+async function drawRoute(id){
+ const from=state.city;activeRoute=id;const route=await fetchRoadRoute(from,id);
+ if(activeRoute!==id)return;
+ const coords=route?.geometry||[[cities[from].lat,cities[from].lon],[cities[id].lat,cities[id].lon]];
+ Object.keys(maps).forEach(mapId=>paintRoute(mapId,coords,{color:"#bd8a55",weight:3,dashArray:"7 7",opacity:.9}));
+ preview();
+}
+function drawCompletedRoute(from,to,geometry){
+ const coords=geometry||[[cities[from].lat,cities[from].lon],[cities[to].lat,cities[to].lon]];
+ Object.keys(maps).forEach(mapId=>{
+  const line=L.polyline(coords,{color:"#789b68",weight:4,opacity:.9}).addTo(maps[mapId]);
+  if(!routeLayers[mapId])routeLayers[mapId]=line;
  });
 }
 function preview(){
  const t=selectedTrip();$("start-travel").disabled=!t||!!state.trip;
  if(!t){$("route-preview").textContent=state.trip?"Podróż trwa. Możesz śledzić jej postęp poniżej.":"Wybierz miasto na mapie lub z listy, aby zobaczyć orientacyjny dystans, czas i koszt.";return}
- $("route-preview").innerHTML="<b>"+cities[state.city].name+" → "+cities[t.id].name+"</b><br>Dystans orientacyjny: "+t.distance+" km<br>Czas podróży: "+t.hours.toFixed(1)+" godz. gry · około "+Math.ceil(t.hours*2)+" min przy komputerze<br>Środek transportu: "+modeNames[t.mode]+"<br>Szacowany koszt: "+t.cost.toFixed(2)+" zł";
+ const source=t.routeSource==="OSM"?"Trasa drogowa OpenStreetMap":"Wstępny szacunek (linia między miastami)";
+ $("route-preview").innerHTML="<b>"+cities[state.city].name+" → "+cities[t.id].name+"</b><br>Dystans: "+t.distance.toFixed(1)+" km<br>Czas podróży: "+t.hours.toFixed(1)+" godz. gry · około "+Math.ceil(t.hours*2)+" min przy komputerze<br>Środek transportu: "+modeNames[t.mode]+"<br>Szacowany koszt: "+t.cost.toFixed(2)+" zł<br><small>"+source+"</small>";
 }
 $("travel-destination").addEventListener("change",()=>{preview();const t=selectedTrip();if(t)drawRoute(t.id)});
 $("travel-mode").addEventListener("change",preview);
@@ -120,7 +146,7 @@ $("start-travel").addEventListener("click",()=>{
 });
 function finishTrip(){
  const t=state.trip;if(!t)return;state.city=t.id;state.visited.add(t.id);revealAround(t.id);
- addLog("Przyjazd do "+cities[t.id].name,"Dotarłeś na miejsce. Pokonany dystans: "+t.distance+" km. Odkryto okolicę w promieniu 10 km.");
+ drawCompletedRoute(t.from,t.id,t.geometry);addLog("Przyjazd do "+cities[t.id].name,"Dotarłeś na miejsce. Pokonany dystans: "+t.distance.toFixed(1)+" km. Odkryto okolicę w promieniu 10 km.");
  state.trip=null;$("trip-progress").classList.add("hidden");$("travel-destination").value="";$("trip-progress-fill").style.width="100%";
  Object.values(maps).forEach(m=>m.setView([cities[state.city].lat,cities[state.city].lon],9));
  refreshMapMarkers();hud();preview();toast("Dotarłeś do "+cities[state.city].name+"! Okolica została odkryta.");
@@ -140,5 +166,6 @@ setInterval(()=>{
  if($("game-shell").classList.contains("hidden"))return;
  state.date=new Date(state.date.getTime()+30000);hud();updateTrip();
 },1000);
+Object.entries(cities).forEach(([key,c])=>{if(key==="swinoujscie"&&!Array.from($("travel-destination").options).some(o=>o.value===key)){const o=document.createElement("option");o.value=key;o.textContent=c.name;$("travel-destination").appendChild(o)}});
 hud();preview();
 })();
