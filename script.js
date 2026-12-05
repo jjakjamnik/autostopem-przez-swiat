@@ -43,7 +43,7 @@
   function renderCities(){
     const groups=new Map();
     cities.forEach(c=>{if(!groups.has(c.region))groups.set(c.region,[]);groups.get(c.region).push(c)});
-    $("city-grid").innerHTML=[...groups.entries()].map(([region,list])=>`<div class="city-region-heading">${region}</div>${list.map(c=>`<button class="city-button ${c.id===state.city?"current":""} ${state.visited.includes(c.id)?"visited":""} ${state.selectedCity===c.id?"target":""}" data-city="${c.id}"><strong>${c.name}</strong><small>${c.country&&c.country!=="PL"?c.country:region}</small></button>`).join("")}`).join("");
+    $("city-grid").innerHTML=[...groups.entries()].map(([region,list])=>`<div class="city-region-heading">${region}</div>${list.map(c=>`<button class="city-button ${c.id===state.city?"current":""} ${state.visited.includes(c.id)?"visited":""} ${state.selectedCity===c.id?"target":""}" data-city="${c.id}"><strong>${c.name}</strong><small>${c.country&&c.country!=="PL"?c.region:region}</small></button>`).join("")}`).join("");
     document.querySelectorAll("[data-city]").forEach(btn=>btn.addEventListener("click",()=>selectCity(btn.dataset.city)));
   }
   function selectCity(id){
@@ -134,8 +134,15 @@
     else {$("subpage-content").innerHTML=`<div class="stats-detail"><article><strong>${Math.round(state.km)} km</strong><span>ŁĄCZNY DYSTANS</span></article><article><strong>${state.visited.length}/${cities.length}</strong><span>ODWIEDZONE MIASTA</span></article><article><strong>${state.trips}</strong><span>LICZBA ODCINKÓW</span></article><article><strong>${Math.round(state.transport.walk)} km</strong><span>PIESZO</span></article><article><strong>${Math.round(state.transport.hitchhike)} km</strong><span>AUTOSTOPEM</span></article><article><strong>${Math.round(state.transport.bus)} km</strong><span>AUTOBUSEM</span></article><article><strong>${Math.round(state.transport.train)} km</strong><span>POCIĄGIEM</span></article><article><strong>${Math.round(state.spent)} zł</strong><span>WYDATKI</span></article><article><strong>${Math.round(state.cash)} zł</strong><span>POZOSTAŁA GOTÓWKA</span></article></div>`}
   }
   async function init(){
-    try{const [c,e]=await Promise.all([fetch("data/poland.json"),fetch("data/events.json")]);if(!c.ok||!e.ok)throw Error("Nie udało się pobrać danych");cities=await c.json();events=await e.json();}
-    catch(err){$("welcome-screen").innerHTML='<div class="welcome-copy"><h1>Nie udało się<br>załadować danych.</h1><p>Odśwież stronę, aby spróbować ponownie.</p></div>';return}
+    try{
+      const [manifestResponse,eventsResponse]=await Promise.all([fetch("data/countries/index.json"),fetch("data/events.json")]);
+      if(!manifestResponse.ok||!eventsResponse.ok)throw Error("Nie udało się pobrać indeksu krajów lub zdarzeń");
+      const manifest=await manifestResponse.json();events=await eventsResponse.json();
+      const countryResponses=await Promise.all(manifest.countries.map(country=>fetch("data/countries/"+country.file).then(response=>{if(!response.ok)throw Error("Nie udało się pobrać bazy: "+country.name);return response.json().then(rows=>rows.map(city=>({...city,country:country.code,countryName:country.name})));})));
+      cities=countryResponses.flat();
+    }
+    catch(err){console.error(err);$("welcome-screen").innerHTML='<div class="welcome-copy"><h1>Nie udało się<br>załadować danych.</h1><p>Odśwież stronę, aby spróbować ponownie.</p></div>';return}
+
     $("new-game").addEventListener("click",()=>startGame(false));$("continue-game").addEventListener("click",()=>startGame(true));
     $("save-button").addEventListener("click",()=>save(true));$("inventory-list").addEventListener("click",e=>{const btn=e.target.closest("[data-use-item]");if(btn)useItem(btn.dataset.useItem)});$("rest-button").addEventListener("click",rest);$("home-button").addEventListener("click",goHome);$("travel-button").addEventListener("click",travel);
     $("back-to-game").addEventListener("click",()=>{$("subpage-screen").classList.add("hidden");$("game-screen").classList.remove("hidden")});
