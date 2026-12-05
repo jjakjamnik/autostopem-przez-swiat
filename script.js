@@ -45,12 +45,12 @@ const km=(a,b)=>{const R=6371,p=Math.PI/180,d1=(b.lat-a.lat)*p,d2=(b.lon-a.lon)*
 const fmtDate=d=>d.toLocaleDateString("pl-PL",{day:"2-digit",month:"2-digit",year:"numeric"})+" · "+d.toLocaleTimeString("pl-PL",{hour:"2-digit",minute:"2-digit"});
 function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2400)}
 function hud(){
- const c=cities[state.city];$("hud-date").textContent=fmtDate(state.date);$("hud-location").textContent=c.name;
+ const c=cities[state.city];$("hud-date").textContent=fmtDate(state.date);$("hud-location").textContent=c?.name||"Nie wybrano";
  $("hud-level").textContent=state.level;$("hud-xp").textContent=state.xp;$("hud-xp-next").textContent=state.xpNext;$("hud-xp-bar").style.width=Math.min(100,state.xp/state.xpNext*100)+"%";
  $("hud-money").textContent=state.cash.toFixed(2).replace(".",",")+" zł";
  for(const k of Object.keys(state.needs)){const value=$("hud-"+k);if(value){value.textContent=Math.round(state.needs[k])+"%";value.nextElementSibling.querySelector("em").style.width=state.needs[k]+"%"}}
- const heading=document.querySelector(".location-card h2");if(heading)heading.textContent=c.name;
- const loc=document.querySelector(".location-card p");if(loc)loc.textContent=state.visited.has(state.city)?"To miejsce jest już częścią Twojej historii. Możesz ruszyć dalej i odkrywać kolejne okolice.":"Dotarłeś do nowego miasta. Rozejrzyj się — okolica została właśnie odkryta.";
+ const heading=document.querySelector(".location-card h2");if(heading)heading.textContent=c?.name||"Brak lokalizacji";
+ const loc=document.querySelector(".location-card p");if(loc)loc.textContent=!c?"Rozpocznij nową wyprawę i wybierz miasto startowe.":state.visited.has(state.city)?"To miejsce jest już częścią Twojej historii. Możesz ruszyć dalej i odkrywać kolejne okolice.":"Dotarłeś do nowego miasta. Rozejrzyj się — okolica została właśnie odkryta.";
 }
 function showModal(id){const e=$(id);if(e)e.classList.remove("hidden")}
 function closeModal(el){el.closest(".modal-backdrop")?.classList.add("hidden")}
@@ -146,7 +146,7 @@ if(window.L){
  initMap("world-map");initMap("journey-map");
  if(state.city)revealAround(state.city);refreshMapMarkers();
  $("map-zoom-in").onclick=()=>maps["world-map"].zoomIn();$("map-zoom-out").onclick=()=>maps["world-map"].zoomOut();
- $("map-home").onclick=()=>maps["world-map"].setView([cities[state.city].lat,cities[state.city].lon],9);
+ $("map-home").onclick=()=>{if(state.city&&cities[state.city])maps["world-map"].setView([cities[state.city].lat,cities[state.city].lon],9);else maps["world-map"].setView([53.7,15.7],7)};
 }
 function selectedTrip(){
  const id=$("travel-destination").value,mode=$("travel-mode").value;if(!id||!cities[id]||id===state.city||!availableModes(state.city,id).includes(mode))return null;
