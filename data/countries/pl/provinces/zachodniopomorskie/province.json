@@ -1,0 +1,16 @@
+{
+  "id": "zachodniopomorskie",
+  "name": "Województwo zachodniopomorskie",
+  "country": "PL",
+  "cityCount": 66,
+  "cityDataVersion": 1,
+  "source": "TERYT/GUS city list; coordinates are approximate settlement-centre points for prototype mapping.",
+  "settlementTypes": [
+    "metropolis",
+    "regional_city",
+    "medium_town",
+    "small_town",
+    "village_center",
+    "small_village"
+  ]
+}
