@@ -16,6 +16,30 @@ Promise.all([
  let loadedRegions=new Set([defaultRegion.id]);
 const SAVE_KEY="autostopemPrzezSwiat_save_v1";
 const state={city:null,date:new Date("2026-07-01T08:00:00"),cash:500,needs:{health:100,hunger:88,thirst:85,energy:92,morale:90},xp:0,level:1,xpNext:100,trip:null,discovered:new Set(),visited:new Set()};
+const PROFILE_KEY="autostopem_profile_v1";
+const avatarPalettes={
+ skin:[["Jasna","#f3d2b1"],["Brzoskwiniowa","#e8b18a"],["Złocista","#d99a62"],["Oliwkowa","#b98255"],["Karmelowa","#a96f48"],["Brązowa","#865638"],["Ciemnobrązowa","#613d2d"],["Porcelanowa","#f5dfcf"],["Różowa","#e9b5a8"],["Piaskowa","#c9946b"],["Miodowa","#c98745"],["Głęboka","#75452f"]],
+ hair:[["Czarny","#211b18"],["Grafitowy","#454343"],["Ciemny brąz","#46352b"],["Kasztanowy","#70452e"],["Rudy","#b65e32"],["Miedziany","#d17b43"],["Blond","#d9b45f"],["Jasny blond","#ead18b"],["Popielaty","#aaa69a"],["Biały","#e8e4d7"],["Granatowy","#344b70"],["Różowy","#bd718e"]],
+ shirt:[["Niebieski","#3f9fdb"],["Granatowy","#294c86"],["Czerwony","#c94d45"],["Bordowy","#873c4c"],["Zielony","#548b58"],["Oliwkowy","#85864b"],["Żółty","#d6b34e"],["Pomarańczowy","#d47c3d"],["Fioletowy","#8464a6"],["Turkusowy","#4caaa0"],["Biały","#e7e2d5"],["Czarny","#343a38"]],
+ pants:[["Granatowy","#283d70"],["Niebieski","#416a9b"],["Czarny","#292d2b"],["Grafitowy","#555b59"],["Szary","#888b83"],["Brązowy","#76533d"],["Beżowy","#b7a17b"],["Zielony","#4e6847"],["Oliwkowy","#777b43"],["Bordowy","#743f4b"],["Fioletowy","#62517e"],["Jasny jeans","#7297b5"]]
+};
+let profile={name:"Podróżnik",skin:"#e8b18a",hair:"#46352b",shirt:"#3f9fdb",pants:"#283d70"};
+try{const stored=JSON.parse(localStorage.getItem(PROFILE_KEY)||"null");if(stored)profile={...profile,...stored}}catch{}
+function saveProfile(){try{localStorage.setItem(PROFILE_KEY,JSON.stringify(profile))}catch(error){console.warn("Nie udało się zapisać profilu",error)}}
+function avatarStyle(){return "--skin:"+profile.skin+";--hair:"+profile.hair+";--shirt:"+profile.shirt+";--pants:"+profile.pants}
+function avatarTooltipHtml(){const name=escapeHtml(profile.name||"Podróżnik");const trip=state.trip?escapeHtml(cities[state.trip.from]?.name||"")+' → '+escapeHtml(cities[state.trip.id]?.name||""):"W "+escapeHtml(cities[state.city]?.name||"nieznanej lokalizacji");return '<div class="player-avatar-tooltip"><b>'+name+'</b><span>'+trip+'</span></div>'}
+function escapeHtml(value){return String(value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]))}
+function refreshAvatarMarkers(){Object.values(playerLayers).forEach(marker=>{marker.setIcon(makePlayerIcon());marker.setTooltipContent(avatarTooltipHtml())})}
+function applyAvatarPreview(){const preview=$("avatar-preview"),name=$("profile-name");if(preview){preview.querySelector(".player-avatar").setAttribute("style",avatarStyle())}const label=$("avatar-preview-name");if(label)label.textContent=profile.name||"Podróżnik";if(name&&name.value!==profile.name)name.value=profile.name;refreshAvatarMarkers()}
+function initProfileEditor(){
+ const name=$("profile-name");
+ name.value=profile.name;
+ const ids={skin:"avatar-skin",hair:"avatar-hair",shirt:"avatar-shirt",pants:"avatar-pants"};
+ Object.entries(ids).forEach(([key,id])=>{const select=$(id);select.innerHTML="";avatarPalettes[key].forEach(([label,color])=>{const option=document.createElement("option");option.value=color;option.textContent=label;select.appendChild(option)});select.value=profile[key];select.addEventListener("change",()=>{profile[key]=select.value;saveProfile();applyAvatarPreview()})});
+ name.addEventListener("input",()=>{profile.name=name.value.trim().slice(0,24)||"Podróżnik";saveProfile();applyAvatarPreview()});
+ applyAvatarPreview();
+}
+
 function saveGame(silent=false){try{const payload={city:state.city,date:state.date.toISOString(),cash:state.cash,needs:state.needs,xp:state.xp,level:state.level,xpNext:state.xpNext,discovered:[...state.discovered],visited:[...state.visited],trip:state.trip?{...state.trip,elapsed:Date.now()-state.trip.start,start:undefined}:null,savedAt:new Date().toISOString()};localStorage.setItem(SAVE_KEY,JSON.stringify(payload));$("continue-game").disabled=false;$("continue-caption").textContent="Zapisano: "+new Date(payload.savedAt).toLocaleString("pl-PL",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});if(!silent)toast("Gra została zapisana na tym urządzeniu.");return true}catch(e){console.warn("Nie udało się zapisać gry",e);if(!silent)toast("Nie udało się zapisać gry w tej przeglądarce.");return false}}
 function loadGame(){try{const raw=localStorage.getItem(SAVE_KEY);if(!raw)return false;const p=JSON.parse(raw);if(!p||!cities[p.city])return false;state.city=p.city;state.date=new Date(p.date);state.cash=Number(p.cash)||0;state.needs={...state.needs,...p.needs};state.xp=Number(p.xp)||0;state.level=Number(p.level)||1;state.xpNext=Number(p.xpNext)||100;state.discovered=new Set(p.discovered||[p.city]);state.visited=new Set(p.visited||[p.city]);state.trip=p.trip?{...p.trip,start:Date.now()-(Number(p.trip.elapsed)||0)}:null;return true}catch(e){console.warn("Zapis jest uszkodzony",e);return false}}
 function updateSaveMenu(){const saved=!!localStorage.getItem(SAVE_KEY);$("continue-game").disabled=!saved;if(saved){try{const p=JSON.parse(localStorage.getItem(SAVE_KEY));$("continue-caption").textContent="Ostatni zapis: "+new Date(p.savedAt).toLocaleString("pl-PL",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}catch{ $("continue-caption").textContent="Dostępny zapis gry" }}}
@@ -76,6 +100,7 @@ function populateCountryAndRegionSelectors(){
  updateRegions();
 }
 populateCountryAndRegionSelectors();
+initProfileEditor();
 populateDestinationSelector();
 const speeds={walk:4.5,hitchhike:48,bus:58,train:82,plane:650,ferry:32,ship:24};
 const fares={walk:0,hitchhike:0,bus:.42,train:.58,plane:1.15,ferry:.7,ship:.5};
@@ -178,12 +203,15 @@ function chooseCity(key){
  toast("Wybrano cel: "+cities[key].name+". Wybierz środek transportu.");
 }
 function makePlayerIcon(){
- return L.divIcon({className:"player-avatar-wrap",html:'<span class="player-avatar"><i class="avatar-head"></i><i class="avatar-body"></i><i class="avatar-legs"></i></span>',iconSize:[26,34],iconAnchor:[13,17]});
+ return L.divIcon({className:"player-avatar-wrap",html:'<span class="player-avatar" style="'+avatarStyle()+'"><i class="avatar-head"></i><i class="avatar-hair"></i><i class="avatar-body"></i><i class="avatar-legs"></i></span>',iconSize:[26,34],iconAnchor:[13,17]});
 }
 function placePlayerMarker(mapId,latlng){
  const map=maps[mapId];if(!map)return;
- if(!playerLayers[mapId])playerLayers[mapId]=L.marker(latlng,{icon:makePlayerIcon(),zIndexOffset:1000,interactive:false}).addTo(map);
- else playerLayers[mapId].setLatLng(latlng);
+ if(!playerLayers[mapId]){
+  const marker=L.marker(latlng,{icon:makePlayerIcon(),zIndexOffset:1000,interactive:true}).addTo(map);
+  marker.bindTooltip(avatarTooltipHtml(),{direction:"top",offset:[0,-18],className:"player-tooltip"});
+  playerLayers[mapId]=marker;
+ }else{playerLayers[mapId].setLatLng(latlng);playerLayers[mapId].setTooltipContent(avatarTooltipHtml())}
 }
 function registerCityMarkers(){
  Object.entries(cities).forEach(([key,c])=>{
@@ -272,14 +300,14 @@ $("travel-destination").addEventListener("change",()=>{populateTransportOptions(
 $("travel-mode").addEventListener("change",()=>{preview();const t=selectedTrip();if(t)drawRoute(t.id)});
 $("start-travel").addEventListener("click",()=>{
  const t=selectedTrip();if(!t||state.trip||routePending)return;if(t.cost>state.cash){toast("Nie masz wystarczającej ilości pieniędzy.");return}
- state.cash-=t.cost;state.trip={...t,start:Date.now(),duration:t.hours*120000,from:state.city};
+ state.cash-=t.cost;state.trip={...t,start:Date.now(),duration:t.hours*120000,from:state.city};refreshAvatarMarkers();
  $("trip-progress").classList.remove("hidden");$("trip-title").textContent="Podróż do: "+cities[t.id].name;$("start-travel").disabled=true;
  addLog("Rozpoczęcie podróży","Wyruszasz z "+cities[state.city].name+" do "+cities[t.id].name+" "+modeNames[t.mode]+".");hud();preview();saveGame(true);updateTrip();
 });
 function finishTrip(){
  const t=state.trip;if(!t)return;state.city=t.id;state.visited.add(t.id);revealAround(t.id);
  drawCompletedRoute(t.from,t.id,t.geometry);addLog("Przyjazd do "+cities[t.id].name,"Dotarłeś na miejsce. Pokonany dystans: "+t.distance.toFixed(1)+" km. Odkryto okolicę w promieniu 10 km.");
- state.trip=null;$("trip-progress").classList.add("hidden");$("travel-destination").value="";populateTransportOptions();$("trip-progress-fill").style.width="100%";Object.keys(maps).forEach(id=>placePlayerMarker(id,[cities[state.city].lat,cities[state.city].lon]));
+ state.trip=null;refreshAvatarMarkers();$("trip-progress").classList.add("hidden");$("travel-destination").value="";populateTransportOptions();$("trip-progress-fill").style.width="100%";Object.keys(maps).forEach(id=>placePlayerMarker(id,[cities[state.city].lat,cities[state.city].lon]));
  Object.values(maps).forEach(m=>m.setView([cities[state.city].lat,cities[state.city].lon],9));
  refreshMapMarkers();hud();preview();toast("Dotarłeś do "+cities[state.city].name+"! Okolica została odkryta.");
 }
@@ -292,7 +320,7 @@ function updateTrip(){
 $("cancel-travel").addEventListener("click",()=>{
  if(!state.trip)return;const t=state.trip,elapsed=Date.now()-t.start;
  if(elapsed>0)addLog("Przerwanie podróży","Przerwano trasę do "+cities[t.id].name+". Czas podróży upłynął, ale nie dotarłeś do celu.");
- state.trip=null;$("trip-progress").classList.add("hidden");$("start-travel").disabled=false;preview();hud();saveGame(true);toast("Podróż została przerwana.");
+ state.trip=null;refreshAvatarMarkers();$("trip-progress").classList.add("hidden");$("start-travel").disabled=false;preview();hud();saveGame(true);toast("Podróż została przerwana.");
 });
 // Pogoda z Open-Meteo: aktualne warunki dla bieżącej lokalizacji (bez klucza API).
 const weatherCodes={0:"Bezchmurnie",1:"Pogodnie",2:"Częściowe zachmurzenie",3:"Pochmurno",45:"Mgła",48:"Mgła osadzająca szadź",51:"Lekka mżawka",53:"Mżawka",55:"Silna mżawka",61:"Lekki deszcz",63:"Deszcz",65:"Silny deszcz",71:"Lekki śnieg",73:"Śnieg",75:"Silny śnieg",80:"Przelotny deszcz",81:"Przelotne opady",82:"Ulewa",95:"Burza",96:"Burza z gradem",99:"Silna burza"};
