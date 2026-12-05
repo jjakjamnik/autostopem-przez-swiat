@@ -1,7 +1,7 @@
 (() => {
 "use strict";
 const $=id=>document.getElementById(id);
-function finishLoadingScreen(error){const screen=$("loading-screen");if(!screen)return;const fill=$("loading-progress-fill"),percent=$("loading-percent"),status=$("loading-status");if(error){status.textContent="NIE UDAŁO SIĘ WCZYTAĆ ŚWIATA";percent.textContent="!";}else{if(fill)fill.style.width="100%";if(percent)percent.textContent="100%";if(status)status.textContent="ŚWIAT GOTOWY · MIŁEJ DROGI";}screen.classList.add("loading-done");setTimeout(()=>screen.remove(),650)}
+function finishLoadingScreen(error){const screen=$("loading-screen");if(!screen)return;const fill=$("loading-progress-fill"),percent=$("loading-percent"),status=$("loading-status");if(error){if(status)status.textContent="NIE UDAŁO SIĘ WCZYTAĆ ŚWIATA";if(percent)percent.textContent="!";return;}if(fill)fill.style.width="100%";if(percent)percent.textContent="100%";if(status)status.textContent="ŚWIAT GOTOWY · MIŁEJ DROGI";screen.classList.add("loading-done");setTimeout(()=>screen.remove(),650)}
 let loadingProgress=0;const loadingPulse=setInterval(()=>{loadingProgress=Math.min(92,loadingProgress+Math.random()*7+2);const fill=$("loading-progress-fill"),percent=$("loading-percent");if(fill)fill.style.width=loadingProgress+"%";if(percent)percent.textContent=Math.floor(loadingProgress)+"%";},180);
 
 Promise.all([
@@ -501,7 +501,15 @@ populateTransportOptions();hud();preview();renderInventory();renderJournal();upd
 }).catch(error=>{
  clearInterval(loadingPulse);finishLoadingScreen(error);
  console.error("Nie udało się uruchomić danych świata:",error);
- const toast=document.getElementById("toast");
- if(toast){toast.textContent="Błąd uruchamiania gry: "+(error?.message||"nieznany błąd")+". Odśwież stronę.";toast.classList.add("show");}
+ const content=document.querySelector(".loading-content");
+ if(content){
+  const progress=content.querySelector(".loading-progress");if(progress)progress.remove();
+  const card=document.createElement("section");card.className="startup-error";card.setAttribute("role","alert");
+  const heading=document.createElement("h2");heading.textContent="Nie udało się uruchomić gry";
+  const message=document.createElement("p");message.textContent=error?.message||String(error)||"Nieznany błąd";
+  const hint=document.createElement("small");hint.textContent="Zrób zrzut ekranu tego komunikatu, jeśli błąd będzie się powtarzał.";
+  const retry=document.createElement("button");retry.type="button";retry.textContent="ODŚWIEŻ GRĘ";retry.addEventListener("click",()=>location.reload());
+  card.append(heading,message,hint,retry);content.appendChild(card);
+ }
 });
 })();
