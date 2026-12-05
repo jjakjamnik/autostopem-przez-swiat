@@ -247,3 +247,4 @@ populateTransportOptions();hud();preview();updateSaveMenu();if(state.trip){$("tr
  const toast=document.getElementById("toast");
  if(toast){toast.textContent="Nie udało się wczytać bazy miast. Odśwież stronę.";toast.classList.add("show");}
 });
+})();
