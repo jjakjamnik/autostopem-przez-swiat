@@ -63,6 +63,8 @@ function populateCountryAndRegionSelectors(){
  countrySelect.value=worldIndex.defaultCountry||"pl";
  function updateRegions(){
   const country=worldIndex.countries.find(item=>item.id===countrySelect.value);
+  const regionLabel=regionSelect.closest("label");
+  if(regionLabel&&regionLabel.firstChild)regionLabel.firstChild.textContent=(country?.administrativeLabel||"Region").toUpperCase();
   regionSelect.innerHTML="";
   (country?.regions||[]).forEach(region=>{const option=document.createElement("option");option.value=region.id;option.textContent=region.name;regionSelect.appendChild(option)});
   const preferred=country?.regions.find(region=>region.id===worldIndex.defaultRegion&&region.dataPath);
