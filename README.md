@@ -5,10 +5,13 @@ Komputerowy symulator podróży i przetrwania. Projekt przebudowywany od podstaw
 ## Uruchomienie
 Gra działa przez GitHub Pages lub inny hosting statyczny. Nie uruchamiaj przez bezpośrednie otwarcie pliku `index.html` jako `file://`.
 
-## Aktualny etap: interfejs 0.2
+## Aktualny etap: interfejs 0.3 – HUD i mapa interaktywna
 - leśna stylistyka: ciemna zieleń, brąz, drewno, papier i miedziane akcenty;
 - menu główne z oknami ustawień, informacjami o projekcie i wyjściem do menu;
 - desktopowy szkielet gry z nawigacją: Świat, Podróż, Postać, Plecak, Telefon, Dziennik, Statystyki i Ustawienia;
+- stały pasek HUD na górze: data, godzina, lokalizacja, gotówka, zdrowie, głód, pragnienie, energia i morale;
+- interaktywna mapa OpenStreetMap z przybliżaniem, oddalaniem i znacznikami miast;
+- pierwsza działająca forma planowania i rozpoczęcia podróży między kilkoma miastami regionu; podróż trwa w czasie rzeczywistym zgodnie ze skalą 1 minuta = 30 minut gry;
 - ekran świata łączy mapę okolicy, dziennik oraz podstawowe informacje o podróżniku;
 - makieta telefonu z baterią i opisem przyszłych funkcji;
 - ustawienia mają zakładki: Dźwięk, Obraz, Rozgrywka, Sterowanie.
