@@ -13,7 +13,7 @@ const state={city:"goleniow",date:new Date("2026-07-01T08:00:00"),cash:500,needs
 const speeds={walk:4.5,hitchhike:48,bus:58,train:82};
 const fares={walk:0,hitchhike:0,bus:.42,train:.58};
 const modeNames={walk:"pieszo",hitchhike:"autostopem",bus:"autobusem",train:"pociągiem"};
-let maps={},tileLayers={},cityLayers={},discoveryLayers={},routeLayers={},routeCache={},activeRoute=null;
+let maps={},tileLayers={},cityLayers={},discoveryLayers={},routeLayers={},routeCache={},activeRoute=null,routePending=false;
 const km=(a,b)=>{const R=6371,p=Math.PI/180,d1=(b.lat-a.lat)*p,d2=(b.lon-a.lon)*p,x=Math.sin(d1/2)**2+Math.cos(a.lat*p)*Math.cos(b.lat*p)*Math.sin(d2/2)**2;return R*2*Math.atan2(Math.sqrt(x),Math.sqrt(1-x))*1.22};
 const fmtDate=d=>d.toLocaleDateString("pl-PL",{day:"2-digit",month:"2-digit",year:"numeric"})+" · "+d.toLocaleTimeString("pl-PL",{hour:"2-digit",minute:"2-digit"});
 function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2400)}
@@ -117,8 +117,8 @@ function paintRoute(mapId,coords,style){
  routeLayers[mapId]=L.polyline(coords,style).addTo(map);
 }
 async function drawRoute(id){
- const from=state.city;activeRoute=id;const route=await fetchRoadRoute(from,id);
- if(activeRoute!==id)return;
+ const from=state.city;activeRoute=id;routePending=true;$("start-travel").disabled=true;const route=await fetchRoadRoute(from,id);
+ if(activeRoute!==id)return;routePending=false;
  const coords=route?.geometry||[[cities[from].lat,cities[from].lon],[cities[id].lat,cities[id].lon]];
  Object.keys(maps).forEach(mapId=>paintRoute(mapId,coords,{color:"#bd8a55",weight:3,dashArray:"7 7",opacity:.9}));
  preview();
@@ -131,7 +131,7 @@ function drawCompletedRoute(from,to,geometry){
  });
 }
 function preview(){
- const t=selectedTrip();$("start-travel").disabled=!t||!!state.trip;
+ const t=selectedTrip();$("start-travel").disabled=!t||!!state.trip||routePending;
  if(!t){$("route-preview").textContent=state.trip?"Podróż trwa. Możesz śledzić jej postęp poniżej.":"Wybierz miasto na mapie lub z listy, aby zobaczyć orientacyjny dystans, czas i koszt.";return}
  const source=t.routeSource==="OSM"?"Trasa drogowa OpenStreetMap":"Wstępny szacunek (linia między miastami)";
  $("route-preview").innerHTML="<b>"+cities[state.city].name+" → "+cities[t.id].name+"</b><br>Dystans: "+t.distance.toFixed(1)+" km<br>Czas podróży: "+t.hours.toFixed(1)+" godz. gry · około "+Math.ceil(t.hours*2)+" min przy komputerze<br>Środek transportu: "+modeNames[t.mode]+"<br>Szacowany koszt: "+t.cost.toFixed(2)+" zł<br><small>"+source+"</small>";
@@ -139,7 +139,7 @@ function preview(){
 $("travel-destination").addEventListener("change",()=>{preview();const t=selectedTrip();if(t)drawRoute(t.id)});
 $("travel-mode").addEventListener("change",preview);
 $("start-travel").addEventListener("click",()=>{
- const t=selectedTrip();if(!t||state.trip)return;if(t.cost>state.cash){toast("Nie masz wystarczającej ilości pieniędzy.");return}
+ const t=selectedTrip();if(!t||state.trip||routePending)return;if(t.cost>state.cash){toast("Nie masz wystarczającej ilości pieniędzy.");return}
  state.cash-=t.cost;state.trip={...t,start:Date.now(),duration:t.hours*120000,from:state.city};
  $("trip-progress").classList.remove("hidden");$("trip-title").textContent="Podróż do: "+cities[t.id].name;$("start-travel").disabled=true;
  addLog("Rozpoczęcie podróży","Wyruszasz z "+cities[state.city].name+" do "+cities[t.id].name+" "+modeNames[t.mode]+".");hud();preview();updateTrip();
