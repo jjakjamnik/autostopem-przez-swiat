@@ -1,18 +1,34 @@
 # Autostopem przez świat
 
-Pierwszy prototyp przeglądarkowej gry podróżniczej. Projekt działa w czystym HTML, CSS i JavaScript — bez frameworków i bez płatnych usług.
+Przeglądarkowy symulator podróży i przetrwania, rozwijany w czystym HTML, CSS i JavaScript. Projekt pozostaje bezpłatny w utrzymaniu: GitHub Pages + statyczne pliki JSON.
 
 ## Uruchomienie
-Otwórz `index.html` przez hosting statyczny (np. GitHub Pages). Dane miast i zdarzeń są ładowane z katalogu `data/`, więc uruchamianie bezpośrednio jako `file://` może blokować pobieranie JSON.
+Gra działa przez GitHub Pages lub inny hosting statyczny. Dane są pobierane przez `fetch()`, więc nie należy uruchamiać jej przez bezpośrednie otwarcie pliku `index.html` jako `file://`.
 
-## Co zawiera wersja 0.1
-- start wyprawy w Szczecinie: 1 lipca 2026;
-- 18 miast wojewódzkich;
-- podróż pieszo, autostopem, autobusem i pociągiem;
-- podstawowe potrzeby podróżnika;
-- dziennik, statystyki i zapis w pamięci przeglądarki.
+## Aktualny prototyp
+- start wyprawy w Szczecinie: 1 lipca 2026, godz. 08:00;
+- Polska: 160 miast, po 10 na województwo;
+- trzy zagraniczne punkty demonstracyjne: Berlin, Ystad i Kopenhaga;
+- potrzeby podróżnika, ekwipunek, dziennik, statystyki i lokalny zapis gry;
+- podstawowe środki podróży: pieszo, autostop, autobus i pociąg.
 
-## Ważne
-Odległości są obecnie szacunkami obliczanymi na podstawie współrzędnych miast, a czasy i ceny są symulacyjne. Nie są to dane z rozkładów jazdy ani dokładna mapa dróg. W kolejnych wersjach należy zastąpić je zweryfikowanymi trasami i rozbudować system wydarzeń.
+## Architektura danych
+- `data/world/` — indeks świata i waluty;
+- `data/countries/<kod kraju>/` — dane poszczególnych krajów;
+- `cities.json` — lokalizacje i współrzędne;
+- `infrastructure.json` — dworce, lotniska i porty;
+- `routes.json` — odcinki i połączenia;
+- `timetables.json` — kursy, dni, godziny, czasy i ceny;
+- `data/systems/` — wspólne zasady czasu, transportu i ekonomii.
 
-Zapis gry jest lokalny dla przeglądarki i urządzenia. Nie synchronizuje się między urządzeniami.
+Polska jest pakietem podstawowym. Niemcy, Szwecja i Dania są obecnie punktami demonstracyjnymi przygotowanymi pod przyszłe rozszerzenia. Samo dodanie kraju do indeksu nie oznacza jeszcze, że jego transport jest grywalny.
+
+## Czas i waluta — założenia prototypu
+- 1 minuta rzeczywista = 1 godzina w grze;
+- bazowa waluta: PLN;
+- stały kurs testowy: 1 EUR = 1 USD = 4 PLN.
+
+## Ograniczenia
+Rozkład w `data/countries/pl/timetables.json` jest przykładową symulacją do testowania mechaniki, a nie rzeczywistym rozkładem przewoźników. Dystanse na obecnej mapie są orientacyjne. Docelowo połączenia i czasy przejazdów będą wynikały z osobnej sieci dróg, kolei, lotnisk i portów.
+
+Zapis gry jest lokalny dla przeglądarki i urządzenia; nie synchronizuje się między urządzeniami.
