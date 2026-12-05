@@ -1,0 +1,17 @@
+[
+  {
+    "cityId": "goleniow",
+    "features": [
+      "airport"
+    ],
+    "notes": "Port lotniczy Szczecin-Goleniów; w grze przypisany do Goleniowa."
+  },
+  {
+    "cityId": "swinoujscie",
+    "features": [
+      "seaport",
+      "ferry_terminal"
+    ],
+    "notes": "Port morski i terminale promowe."
+  }
+]
