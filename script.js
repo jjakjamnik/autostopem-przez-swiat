@@ -112,6 +112,7 @@
     $("back-to-game").addEventListener("click",()=>{$("subpage-screen").classList.add("hidden");$("game-screen").classList.remove("hidden")});
     document.querySelectorAll(".transport-option").forEach(btn=>btn.addEventListener("click",()=>{state.mode=btn.dataset.mode;document.querySelectorAll(".transport-option").forEach(b=>b.classList.toggle("selected",b===btn));renderEstimate()}));
     document.querySelectorAll("[data-tab]").forEach(btn=>btn.addEventListener("click",()=>openTab(btn.dataset.tab)));
+    let idleTicks=0;setInterval(()=>{if(state.started&&$("welcome-screen").classList.contains("hidden")){advance(1/6);idleTicks++;render();if(idleTicks%6===0)save(false)}},10000);
     if(localStorage.getItem(SAVE_KEY))$("continue-game").classList.remove("hidden");else $("continue-game").classList.add("hidden");
   }
   init();
