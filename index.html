@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17251f">
+  <meta name="description" content="Autostopem przez świat — podróżniczy symulator przetrwania.">
+  <title>Autostopem przez świat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Autostopem przez świat — strona główna">
+        <span class="brand-mark">↗</span>
+        <span><strong>Autostopem</strong><small>przez świat</small></span>
+      </a>
+      <div class="top-meta"><span class="live-dot"></span><span id="session-label">PODRÓŻ W TOKU</span><span class="top-divider"></span><span id="game-date">1 lipca 2026</span></div>
+      <button class="icon-button" id="save-button" title="Zapisz grę" aria-label="Zapisz grę">↧</button>
+    </header>
+
+    <main>
+      <section id="welcome-screen" class="welcome-screen">
+        <div class="welcome-copy">
+          <div class="eyebrow">TWOJA DROGA ZACZYNA SIĘ TUTAJ</div>
+          <h1>Nie wiesz,<br><em>dokąd</em> Cię poniesie.</h1>
+          <p>Spakuj plecak, złap okazję i ruszaj przed siebie. Każda podróż to ludzie, miejsca i historie, których nie da się zaplanować.</p>
+          <div class="welcome-actions">
+            <button class="primary-button" id="new-game">Rozpocznij podróż <span>↗</span></button>
+            <button class="secondary-button" id="continue-game">Wczytaj zapis</button>
+          </div>
+          <div class="welcome-foot"><span>01 / POLSKA</span><span>START: SZCZECIN · 1 LIPCA 2026</span></div>
+        </div>
+        <div class="welcome-art">
+          <div class="sun"></div><div class="hill hill-back"></div><div class="hill hill-front"></div>
+          <div class="road"></div><div class="road-line"></div>
+          <div class="art-label"><span>NAJPIERW POLSKA</span><strong>18 miast<br>wojewódzkich</strong></div>
+          <div class="stamp">W DROGĘ<br>!</div>
+        </div>
+      </section>
+
+      <section id="game-screen" class="game-screen hidden">
+        <div class="page-heading">
+          <div><div class="eyebrow">ROZDZIAŁ 01 · POLSKA</div><h1>Twoja podróż</h1><p id="location-line">Jesteś w Szczecinie.</p></div>
+          <div class="journey-day"><span>DZIEŃ WYPRAWY</span><strong id="day-count">1</strong></div>
+        </div>
+
+        <div class="dashboard-grid">
+          <aside class="traveler-panel panel">
+            <div class="panel-heading"><span>01 / PODRÓŻNIK</span><span class="status-pill">W DRODZE</span></div>
+            <div class="traveler-avatar">🎒</div>
+            <h2>Wędrowiec</h2><p class="muted" id="traveler-status">Odpoczywasz w domu rodzinnym.</p>
+            <div class="money-row"><span>Gotówka</span><strong id="cash-value">500 zł</strong></div>
+            <div class="needs-list" id="needs-list"></div>
+            <button class="wide-button" id="rest-button">Odpocznij 8 godzin <span>↗</span></button>
+            <button class="text-button" id="home-button">Wróć do domu rodzinnego</button>
+          </aside>
+
+          <section class="map-panel panel">
+            <div class="panel-heading"><span>02 / MAPA PODRÓŻY</span><span class="map-note">POLSKA · SCHEMAT</span></div>
+            <div class="map-intro"><div><h2>Dokąd ruszamy?</h2><p>Wybierz miasto docelowe na liście.</p></div><div class="map-legend"><i></i> Twoja lokalizacja</div></div>
+            <div class="city-grid" id="city-grid"></div>
+            <div class="map-foot"><span>18 MIAST WOJEWÓDZKICH</span><span>ODLEGŁOŚCI ORIENTACYJNE</span></div>
+          </section>
+
+          <section class="travel-panel panel">
+            <div class="panel-heading"><span>03 / ZAPLANUJ ODCINEK</span><span id="route-distance" class="route-distance">— km</span></div>
+            <div class="route-summary"><span class="route-pin">●</span><div><small>TRASA</small><strong id="route-name">Wybierz miasto</strong></div></div>
+            <div class="transport-options" id="transport-options">
+              <button class="transport-option selected" data-mode="walk"><span>🚶</span><b>Pieszo</b><small>Wolno, ale za darmo</small></button>
+              <button class="transport-option" data-mode="hitchhike"><span>🚗</span><b>Autostop</b><small>Nieprzewidywalna przygoda</small></button>
+              <button class="transport-option" data-mode="bus"><span>🚌</span><b>Autobus</b><small>Płatny przejazd</small></button>
+              <button class="transport-option" data-mode="train"><span>🚆</span><b>Pociąg</b><small>Szybciej i wygodniej</small></button>
+            </div>
+            <div class="trip-estimate"><div><small>SZACOWANY CZAS</small><strong id="estimate-time">—</strong></div><div><small>KOSZT</small><strong id="estimate-cost">—</strong></div></div>
+            <button class="primary-button travel-button" id="travel-button" disabled>Wyrusz w drogę <span>↗</span></button>
+            <p class="fine-print">Czasy i koszty są na razie wartościami symulacyjnymi, nie rozkładem jazdy.</p>
+          </section>
+
+          <section class="journal-panel panel">
+            <div class="panel-heading"><span>04 / KRONIKA PODRÓŻY</span><button class="small-link" data-tab="journal">CAŁY DZIENNIK ↗</button></div>
+            <div id="journal-preview" class="journal-preview"></div>
+          </section>
+          <section class="stats-panel panel">
+            <div class="panel-heading"><span>05 / LICZNIK WYPRAWY</span><button class="small-link" data-tab="stats">STATYSTYKI ↗</button></div>
+            <div class="stat-counters"><div><strong id="stat-km">0</strong><small>PRZEBYTE KM</small></div><div><strong id="stat-cities">1</strong><small>ODWIEDZONE MIASTA</small></div><div><strong id="stat-spent">0 zł</strong><small>WYDATKI</small></div></div>
+            <div class="progress-label"><span>ODKRYWASZ POLSKĘ</span><b id="discovery-percent">6%</b></div><div class="progress-track"><span id="discovery-bar"></span></div>
+          </section>
+        </div>
+      </section>
+
+      <section id="subpage-screen" class="subpage-screen hidden">
+        <div class="page-heading"><div><div class="eyebrow">TWOJA HISTORIA</div><h1 id="subpage-title">Dziennik podróży</h1><p id="subpage-desc">Wszystko, co wydarzyło się po drodze.</p></div><button class="secondary-button" id="back-to-game">← Wróć do podróży</button></div>
+        <div id="subpage-content" class="panel subpage-content"></div>
+      </section>
+    </main>
+    <footer><span>AUTOSTOPEM PRZEZ ŚWIAT</span><span>WERSJA 0.1 · PROTOTYP POLSKA</span><span>KAŻDA DROGA MA SWOJĄ HISTORIĘ.</span></footer>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
