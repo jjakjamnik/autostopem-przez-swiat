@@ -172,7 +172,7 @@ function populateTransportOptions(){
  for(const mode of modes){const o=document.createElement("option");o.value=mode;o.textContent=({walk:"Pieszo",hitchhike:"Autostopem",bus:"Autobusem",train:"Pociągiem",plane:"Samolotem",ferry:"Promem",ship:"Statkiem"})[mode];select.appendChild(o)}
  select.disabled=false;select.value=modes.includes(previous)?previous:modes[0];
 }
-function discoveryRadius(){return Math.min(120,23+Math.max(0,state.level-1)*8)}
+function discoveryRadius(){return 25}
 function markerStatus(key){if(state.visited.has(key))return "visited";if(state.discovered.has(key))return "discovered";return "unknown";}
 function refreshMapMarkers(){
  Object.values(maps).forEach(map=>{
@@ -184,13 +184,23 @@ function refreshMapMarkers(){
  });
 }
 function addExperience(amount,reason){
- state.xp+=Math.max(0,Math.round(amount));let leveled=false;
+ state.xp+=Math.max(0,Math.round(amount*10)/10);let leveled=false;
  while(state.xp>=state.xpNext){state.xp-=state.xpNext;state.level++;state.xpNext+=50;leveled=true}
  hud();if(leveled){addLog("Nowy poziom doświadczenia","Awans na poziom "+state.level+". Promień odkrywania wzrósł do "+discoveryRadius()+" km.");revealAround(state.city);toast("Awans! Poziom "+state.level+" — odkrywasz dalszą okolicę.")}else if(reason)toast("+"+Math.round(amount)+" XP · "+reason);
 }
+function revealAtPoint(point){
+ const radius=discoveryRadius();let changed=false;
+ Object.entries(cities).forEach(([id,city])=>{
+  if(!state.discovered.has(id)&&km({lat:point[0],lon:point[1]},city)<=radius){state.discovered.add(id);changed=true}
+ });
+ Object.values(maps).forEach(map=>{
+  const id=map._mapId,old=discoveryLayers[id].__avatar;
+  if(old)old.setLatLng(point);else discoveryLayers[id].__avatar=L.circle(point,{radius:radius*1000,color:"#78916a",weight:1,dashArray:"4 6",fillColor:"#91a477",fillOpacity:.12,opacity:.65,interactive:false}).addTo(map);
+ });
+ if(changed){populateDestinationSelector();refreshMapMarkers()}
+}
 function revealAround(key){
- state.discovered.add(key);const radius=discoveryRadius();Object.entries(cities).forEach(([id,city])=>{if(km(cities[key],city)<=radius)state.discovered.add(id)});
- Object.values(maps).forEach(map=>{const old=discoveryLayers[map._mapId]?.[key];if(old)map.removeLayer(old);discoveryLayers[map._mapId][key]=L.circle([cities[key].lat,cities[key].lon],{radius:radius*1000,color:"#78916a",weight:1,dashArray:"4 6",fillColor:"#91a477",fillOpacity:.12,opacity:.65,interactive:false}).addTo(map)});
+ state.discovered.add(key);revealAtPoint([cities[key].lat,cities[key].lon]);
  populateDestinationSelector();refreshMapMarkers();
 }
 function chooseCity(key){
@@ -240,7 +250,7 @@ if(window.L){
 function selectedTrip(){
  const id=$("travel-destination").value,mode=$("travel-mode").value;if(!id||!cities[id]||!state.discovered.has(id)||id===state.city||!availableModes(state.city,id).includes(mode))return null;
  const a=cities[state.city],b=cities[id],route=routeCache[state.city+"-"+id]||routeCache[id+"-"+state.city];
- const distance=route?route.distance:km(a,b);if(distance>discoveryRadius())return null;const hours=distance/speeds[mode],cost=(mode==="bus"||mode==="train")?Math.max(8,distance*fares[mode]):0;
+ const distance=route?route.distance:km(a,b);const hours=distance/speeds[mode],cost=(mode==="bus"||mode==="train")?Math.max(8,distance*fares[mode]):0;
  return{id,mode,distance,hours,cost,geometry:route?.geometry||null,routeSource:route?"OSM":"estimate"};
 }
 async function fetchRoadRoute(from,to){
@@ -307,7 +317,7 @@ function clearActiveTrail(){
 }
 function updatePlayerMarker(trip,pct){
  const coords=trip.geometry||[[cities[trip.from].lat,cities[trip.from].lon],[cities[trip.id].lat,cities[trip.id].lon]];
- const point=pointAlongRoute(coords,pct),trail=routePrefix(coords,pct);
+ const point=pointAlongRoute(coords,pct),trail=routePrefix(coords,pct);if(point)revealAtPoint(point);
  Object.keys(maps).forEach(id=>{
   if(point)placePlayerMarker(id,point);
   if(!activeTrailLayers[id])activeTrailLayers[id]=L.polyline(trail,{color:"#20bd59",weight:4,opacity:.96,lineCap:"round",lineJoin:"round",interactive:false}).addTo(maps[id]);
@@ -333,8 +343,8 @@ $("start-travel").addEventListener("click",()=>{
  addLog("Rozpoczęcie podróży","Wyruszasz z "+cities[state.city].name+" do "+cities[t.id].name+" "+modeNames[t.mode]+".");hud();preview();saveGame(true);updateTrip();
 });
 function finishTrip(){
- const t=state.trip;if(!t)return;state.city=t.id;state.visited.add(t.id);addExperience(25+Math.min(35,Math.round(t.distance*.5)),"dotarcie do "+cities[t.id].name);revealAround(t.id);
- clearActiveTrail();drawCompletedRoute(t.from,t.id,t.geometry);addLog("Przyjazd do "+cities[t.id].name,"Dotarłeś na miejsce. Pokonany dystans: "+t.distance.toFixed(1)+" km. Odkryto okolicę w promieniu 10 km.");
+ const t=state.trip;if(!t)return;state.city=t.id;state.visited.add(t.id);addExperience(t.distance,"pokonany dystans: "+t.distance.toFixed(1)+" km");revealAround(t.id);
+ clearActiveTrail();drawCompletedRoute(t.from,t.id,t.geometry);addLog("Przyjazd do "+cities[t.id].name,"Dotarłeś na miejsce. Pokonany dystans: "+t.distance.toFixed(1)+" km. Odkryto okolicę w promieniu 25 km.");
  state.trip=null;stopTripAnimation();clearActiveTrail();refreshAvatarMarkers();$("trip-progress").classList.add("hidden");$("travel-destination").value="";populateTransportOptions();$("trip-progress-fill").style.width="100%";Object.keys(maps).forEach(id=>placePlayerMarker(id,[cities[state.city].lat,cities[state.city].lon]));
  Object.values(maps).forEach(m=>m.setView([cities[state.city].lat,cities[state.city].lon],9));
  refreshMapMarkers();hud();preview();toast("Dotarłeś do "+cities[state.city].name+"! Okolica została odkryta.");
