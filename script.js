@@ -8,7 +8,7 @@
     km:0, spent:0, citiesVisited:1, trips:0, transport:{walk:0,hitchhike:0,bus:0,train:0},
     journal:[], selectedCity:null, selectedServiceId:null, mode:"walk", travelHours:0, trip:null, inventory:[{id:"water",name:"Woda",icon:"💧",qty:2},{id:"food",name:"Kanapki",icon:"🥪",qty:2},{id:"bandage",name:"Apteczka",icon:"🩹",qty:1}]
   };
-  let cities=[], events=[], timetableServices=[], toastTimer;
+  let cities=[], events=[], timetableServices=[], toastTimer, activeDestinationRegion="zachodniopomorskie";
   const modes = {
     walk:{label:"pieszo",speed:4.5,cost:0,energy:1.35,hunger:.75},
     hitchhike:{label:"autostopem",speed:48,cost:0,energy:.24,hunger:.34},
@@ -122,9 +122,17 @@
   function renderDestinationSelect(){
     const select=$("destination-select");if(!select)return;
     const available=cities.filter(c=>c.available!==false);
-    const groups=new Map();available.forEach(city=>{if(!groups.has(city.region))groups.set(city.region,[]);groups.get(city.region).push(city)});
-    select.innerHTML='<option value="">Wybierz miasto docelowe…</option>'+[...groups.entries()].map(([region,list])=>'<optgroup label="'+region+'">'+list.map(city=>'<option value="'+city.id+'">'+city.name+'</option>').join("")+'</optgroup>').join("");
+    const groups=new Map();
+    available.forEach(city=>{if(!groups.has(city.region))groups.set(city.region,[]);groups.get(city.region).push(city)});
+    const regions=[...groups.keys()];
+    if(!groups.has(activeDestinationRegion))activeDestinationRegion=regions[0]||"";
+    select.innerHTML='<option value="">Wybierz miasto docelowe…</option>'+available.map(city=>'<option value="'+city.id+'">'+city.name+' · '+city.region+'</option>').join("");
     select.value=state.selectedCity||"";
+    const tabs=$("destination-regions"),list=$("destination-cities");
+    if(!tabs||!list)return;
+    tabs.innerHTML=regions.map(region=>'<button type="button" class="destination-region-tab '+(region===activeDestinationRegion?"active":"")+'" role="tab" aria-selected="'+(region===activeDestinationRegion)+'" data-destination-region="'+region+'">'+region+'</button>').join("");
+    const citiesInRegion=groups.get(activeDestinationRegion)||[];
+    list.innerHTML=citiesInRegion.map(city=>'<button type="button" class="destination-city-tab '+(city.id===state.city?"current":"")+' '+(city.id===state.selectedCity?"selected":"")+'" data-destination-city="'+city.id+'" '+(state.trip?"disabled":"")+'><strong>'+city.name+'</strong>'+(city.id===state.city?'<small>TWOJA LOKALIZACJA</small>':state.visited.includes(city.id)?'<small>ODWIEDZONE</small>':'')+'</button>').join("")||'<p class="muted">Brak miast w tym regionie.</p>';
   }
   function render(){
     $("game-date").textContent=dateLabel(currentDate());$("game-clock").textContent=timeLabel(currentDate());$("day-count").textContent=Math.max(1,Math.floor((currentDate()-new Date(state.startDate))/86400000)+1);
@@ -212,6 +220,8 @@
 
     $("new-game").addEventListener("click",()=>startGame(false));$("continue-game").addEventListener("click",()=>startGame(true));
     $("save-button").addEventListener("click",()=>save(true));$("currency-select").value=state.currency||"PLN";$("currency-select").addEventListener("change",e=>{state.currency=e.target.value;if(state.started){render();save(false)}});$("schedule-board").addEventListener("click",e=>{const btn=e.target.closest("[data-service-id]");if(btn){state.selectedServiceId=btn.dataset.serviceId;renderEstimate();}});$("inventory-list").addEventListener("click",e=>{const btn=e.target.closest("[data-use-item]");if(btn)useItem(btn.dataset.useItem)});$("rest-button").addEventListener("click",rest);$("home-button").addEventListener("click",goHome);$("travel-button").addEventListener("click",travel);$("destination-select").addEventListener("change",e=>selectCity(e.target.value));
+     $("destination-regions").addEventListener("click",e=>{const tab=e.target.closest("[data-destination-region]");if(tab){activeDestinationRegion=tab.dataset.destinationRegion;renderDestinationSelect();}});
+     $("destination-cities").addEventListener("click",e=>{const btn=e.target.closest("[data-destination-city]");if(btn)selectCity(btn.dataset.destinationCity);});
     $("back-to-game").addEventListener("click",()=>{$("subpage-screen").classList.add("hidden");$("game-screen").classList.remove("hidden")});
     document.querySelectorAll(".transport-option").forEach(btn=>btn.addEventListener("click",()=>{state.mode=btn.dataset.mode;state.selectedServiceId=null;document.querySelectorAll(".transport-option").forEach(b=>b.classList.toggle("selected",b===btn));renderEstimate()}));
     document.querySelectorAll("[data-tab]").forEach(btn=>btn.addEventListener("click",()=>openTab(btn.dataset.tab)));
