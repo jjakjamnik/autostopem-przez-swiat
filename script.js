@@ -10,7 +10,7 @@ const cities={
  swinoujscie:{name:"Świnoujście",lat:53.9100,lon:14.2471}
 };
 const SAVE_KEY="autostopemPrzezSwiat_save_v1";
-const state={city:"goleniow",date:new Date("2026-07-01T08:00:00"),cash:500,needs:{health:100,hunger:88,thirst:85,energy:92,morale:90},xp:0,level:1,xpNext:100,trip:null,discovered:new Set(["goleniow"]),visited:new Set(["goleniow"])};
+const state={city:null,date:new Date("2026-07-01T08:00:00"),cash:500,needs:{health:100,hunger:88,thirst:85,energy:92,morale:90},xp:0,level:1,xpNext:100,trip:null,discovered:new Set(),visited:new Set()};
 function saveGame(silent=false){try{const payload={city:state.city,date:state.date.toISOString(),cash:state.cash,needs:state.needs,xp:state.xp,level:state.level,xpNext:state.xpNext,discovered:[...state.discovered],visited:[...state.visited],trip:state.trip?{...state.trip,elapsed:Date.now()-state.trip.start,start:undefined}:null,savedAt:new Date().toISOString()};localStorage.setItem(SAVE_KEY,JSON.stringify(payload));$("continue-game").disabled=false;$("continue-caption").textContent="Zapisano: "+new Date(payload.savedAt).toLocaleString("pl-PL",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});if(!silent)toast("Gra została zapisana na tym urządzeniu.");return true}catch(e){console.warn("Nie udało się zapisać gry",e);if(!silent)toast("Nie udało się zapisać gry w tej przeglądarce.");return false}}
 function loadGame(){try{const raw=localStorage.getItem(SAVE_KEY);if(!raw)return false;const p=JSON.parse(raw);if(!p||!cities[p.city])return false;state.city=p.city;state.date=new Date(p.date);state.cash=Number(p.cash)||0;state.needs={...state.needs,...p.needs};state.xp=Number(p.xp)||0;state.level=Number(p.level)||1;state.xpNext=Number(p.xpNext)||100;state.discovered=new Set(p.discovered||[p.city]);state.visited=new Set(p.visited||[p.city]);state.trip=p.trip?{...p.trip,start:Date.now()-(Number(p.trip.elapsed)||0)}:null;return true}catch(e){console.warn("Zapis jest uszkodzony",e);return false}}
 function updateSaveMenu(){const saved=!!localStorage.getItem(SAVE_KEY);$("continue-game").disabled=!saved;if(saved){try{const p=JSON.parse(localStorage.getItem(SAVE_KEY));$("continue-caption").textContent="Ostatni zapis: "+new Date(p.savedAt).toLocaleString("pl-PL",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}catch{ $("continue-caption").textContent="Dostępny zapis gry" }}}
@@ -62,8 +62,8 @@ function setScreen(n){
 document.querySelectorAll("[data-screen]").forEach(b=>b.addEventListener("click",()=>setScreen(b.dataset.screen)));
 function openGame(){$("main-menu").classList.add("hidden");$("game-shell").classList.remove("hidden");setScreen("journey");setTimeout(()=>Object.values(maps).forEach(m=>m.invalidateSize()),100);hud();if(state.trip)updateTrip();fetchWeather()}
 function openMenu(){$("game-shell").classList.add("hidden");$("main-menu").classList.remove("hidden")}
-function startNewGame(cityId){if(!cities[cityId])cityId="goleniow";localStorage.removeItem(SAVE_KEY);state.city=cityId;state.date=new Date("2026-07-01T08:00:00");state.cash=500;state.needs={health:100,hunger:88,thirst:85,energy:92,morale:90};state.xp=0;state.level=1;state.xpNext=100;state.trip=null;state.discovered=new Set([cityId]);state.visited=new Set([cityId]);Object.keys(maps).forEach(id=>{if(routeLayers[id]){maps[id].removeLayer(routeLayers[id]);routeLayers[id]=null}for(const layer of (completedRouteLayers[id]||[]))maps[id].removeLayer(layer);completedRouteLayers[id]=[];Object.values(discoveryLayers[id]||{}).forEach(layer=>maps[id].removeLayer(layer));discoveryLayers[id]={};maps[id].setView([cities[cityId].lat,cities[cityId].lon],9);placePlayerMarker(id,[cities[cityId].lat,cities[cityId].lon])});$("journey-log").innerHTML="";addLog("Początek wyprawy","Rozpoczynasz podróż w "+cities[cityId].name+". Przed Tobą nieznana droga.");$("trip-progress").classList.add("hidden");$("travel-destination").value="";populateTransportOptions();revealAround(cityId);refreshMapMarkers();hud();preview();saveGame(true);openGame();fetchWeather();toast("Nowa wyprawa rozpoczyna się w "+cities[cityId].name+".")}
-$("new-game").addEventListener("click",()=>showModal("start-city-modal"));$("confirm-new-game").addEventListener("click",()=>{const cityId=$("start-city-select").value;$("start-city-modal").classList.add("hidden");startNewGame(cityId)});$("back-to-menu").addEventListener("click",()=>showModal("exit-modal"));$("leave-game").addEventListener("click",()=>{document.querySelectorAll(".modal-backdrop").forEach(x=>x.classList.add("hidden"));openMenu()});
+function startNewGame(cityId){if(!cities[cityId]){toast("Najpierw wybierz miasto startowe.");return;}localStorage.removeItem(SAVE_KEY);state.city=cityId;state.date=new Date("2026-07-01T08:00:00");state.cash=500;state.needs={health:100,hunger:88,thirst:85,energy:92,morale:90};state.xp=0;state.level=1;state.xpNext=100;state.trip=null;state.discovered=new Set([cityId]);state.visited=new Set([cityId]);Object.keys(maps).forEach(id=>{if(routeLayers[id]){maps[id].removeLayer(routeLayers[id]);routeLayers[id]=null}for(const layer of (completedRouteLayers[id]||[]))maps[id].removeLayer(layer);completedRouteLayers[id]=[];Object.values(discoveryLayers[id]||{}).forEach(layer=>maps[id].removeLayer(layer));discoveryLayers[id]={};maps[id].setView([cities[cityId].lat,cities[cityId].lon],9);placePlayerMarker(id,[cities[cityId].lat,cities[cityId].lon])});$("journey-log").innerHTML="";addLog("Początek wyprawy","Rozpoczynasz podróż w "+cities[cityId].name+". Przed Tobą nieznana droga.");$("trip-progress").classList.add("hidden");$("travel-destination").value="";populateTransportOptions();revealAround(cityId);refreshMapMarkers();hud();preview();saveGame(true);openGame();fetchWeather();toast("Nowa wyprawa rozpoczyna się w "+cities[cityId].name+".")}
+$("new-game").addEventListener("click",()=>showModal("start-city-modal"));$("confirm-new-game").addEventListener("click",()=>{const cityId=$("start-city-select").value;if(!cityId){toast("Wybierz miasto startowe.");return;}$("start-city-modal").classList.add("hidden");startNewGame(cityId)});$("back-to-menu").addEventListener("click",()=>showModal("exit-modal"));$("leave-game").addEventListener("click",()=>{document.querySelectorAll(".modal-backdrop").forEach(x=>x.classList.add("hidden"));openMenu()});
 $("continue-game").addEventListener("click",()=>{if(!loadGame()){toast("Nie znaleziono poprawnego zapisu.");updateSaveMenu();return}hud();openGame();toast("Wczytano ostatni zapis.");});
 $("save-game").addEventListener("click",()=>saveGame(false));
 function addLog(title,desc){
@@ -124,18 +124,18 @@ function placePlayerMarker(mapId,latlng){
  else playerLayers[mapId].setLatLng(latlng);
 }
 function initMap(id){
- const map=L.map(id,{zoomControl:true,scrollWheelZoom:true}).setView([cities.goleniow.lat,cities.goleniow.lon],8);
+ const map=L.map(id,{zoomControl:true,scrollWheelZoom:true}).setView([52.1,19.4],6);
  const tiles=L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,opacity:.43,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
  tileLayers[id]=tiles;cityLayers[id]={};discoveryLayers[id]={};routeLayers[id]=null;map._mapId=id;
  Object.entries(cities).forEach(([key,c])=>{
   const marker=L.marker([c.lat,c.lon],{icon:L.divIcon({className:"city-pin-wrap",html:'<span class="city-pin unknown"></span>',iconSize:[16,16],iconAnchor:[8,8]})}).addTo(map);
   marker.bindTooltip(c.name,{direction:"top",offset:[0,-7]});marker.on("click",()=>chooseCity(key));cityLayers[id][key]=marker;
  });
- maps[id]=map;placePlayerMarker(id,[cities[state.city].lat,cities[state.city].lon]);return map;
+ maps[id]=map;if(state.city)placePlayerMarker(id,[cities[state.city].lat,cities[state.city].lon]);return map;
 }
 if(window.L){
  initMap("world-map");initMap("journey-map");
- revealAround("goleniow");refreshMapMarkers();
+ if(state.city)revealAround(state.city);refreshMapMarkers();
  $("map-zoom-in").onclick=()=>maps["world-map"].zoomIn();$("map-zoom-out").onclick=()=>maps["world-map"].zoomOut();
  $("map-home").onclick=()=>maps["world-map"].setView([cities[state.city].lat,cities[state.city].lon],9);
 }
