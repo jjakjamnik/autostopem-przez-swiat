@@ -88,3 +88,20 @@
 .player-avatar-tooltip b{display:block;color:#f0dfb8;font-size:11px}
 .player-avatar-tooltip span{display:block;color:#c5b991;font-size:9px}
 @media(max-width:620px){.avatar-editor-layout{grid-template-columns:1fr}.avatar-preview-card{min-height:180px}.avatar-color-controls{grid-template-columns:1fr 1fr}}
+
+/* Statystyki podróżnika — sześć równorzędnych potrzeb */
+.player-statusbar{grid-template-columns:1.05fr 1fr .82fr repeat(6,minmax(88px,1fr)) .95fr .95fr;padding:10px 18px;align-items:stretch}
+.status-cell{padding:5px 9px}
+.status-cell small{font-size:8px;letter-spacing:.7px;white-space:nowrap}
+.status-cell.need-hud b{font-size:13px;font-variant-numeric:tabular-nums}
+.need-hud i{height:5px;background:#101d15}
+.need-hud i em{border-radius:4px;transition:width .25s ease}
+.need-health i em{background:#d66b65}
+.need-energy i em{background:#d9aa50}
+.need-hunger i em{background:#83a968}
+.need-thirst i em{background:#65a8d1}
+.need-hygiene i em{background:#62b7a9}
+.need-morale i em{background:#a78bc9}
+.city-pin-wrap{white-space:nowrap}
+.city-feature-icon{display:inline-block;vertical-align:middle;margin-left:3px;padding:0 2px;border-radius:4px;background:#203326eF;border:1px solid #d5c49a;color:#fff0ce;font-size:12px;line-height:16px;text-shadow:0 1px 2px #000}
+@media(max-width:1450px){.player-statusbar{grid-template-columns:repeat(6,minmax(88px,1fr));position:relative}.player-statusbar .status-cell{border-bottom:1px solid var(--line)}}
