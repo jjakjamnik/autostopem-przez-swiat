@@ -105,3 +105,19 @@
 .city-pin-wrap{white-space:nowrap}
 .city-feature-icon{display:inline-block;vertical-align:middle;margin-left:3px;padding:0 2px;border-radius:4px;background:#203326eF;border:1px solid #d5c49a;color:#fff0ce;font-size:12px;line-height:16px;text-shadow:0 1px 2px #000}
 @media(max-width:1450px){.player-statusbar{grid-template-columns:repeat(6,minmax(88px,1fr));position:relative}.player-statusbar .status-cell{border-bottom:1px solid var(--line)}}
+
+
+/* Historia odcinków podróży w statystykach */
+.route-history-panel{margin-top:24px;padding:20px;background:#17271d;border:1px solid var(--line)}
+.route-history-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.route-history-heading h3{margin:0;color:#e8dfc9;font:600 19px var(--serif)}
+.route-history-heading>span{color:#a99b78;font-size:8px;letter-spacing:1.4px}
+.route-history-list{display:flex;flex-direction:column;gap:0}
+.route-history-step{display:flex;align-items:center;gap:13px;padding:12px 4px;border-bottom:1px solid #ffffff12}
+.route-history-step:last-child{border-bottom:0}
+.route-history-number{display:grid;place-items:center;flex:0 0 27px;width:27px;height:27px;border:1px solid #8e9b70;border-radius:50%;color:#e5d7b6;font-size:11px;font-weight:700}
+.route-history-step>div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.route-history-step b{color:#e6ddc9;font-size:12px;font-weight:600}
+.route-history-step small{color:#a69d86;font-size:9px}
+.route-history-empty{padding:18px 4px;color:#a69d86;font-size:11px;line-height:1.7}
+@media(max-width:620px){.route-history-panel{padding:14px}.route-history-heading h3{font-size:16px}.route-history-step b{font-size:11px}}
