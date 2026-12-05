@@ -20,7 +20,11 @@ const transportLinks={
  "goleniow|nowogard":["bus","train"],
  "goleniow|stargard":["train"],
  "goleniow|koszalin":["train","bus"],
- "goleniow|swinoujscie":["bus","train"]
+ "goleniow|swinoujscie":["bus","train"],
+ // Docelowe przykłady połączeń międzynarodowych (aktywne po dodaniu tych miast do bazy):
+ "berlin|warszawa":["plane","train","bus"],
+ "poznan|warszawa":["train","bus"],
+ "swinoujscie|ystad":["ferry"]
 };
 let maps={},tileLayers={},cityLayers={},discoveryLayers={},routeLayers={},completedRouteLayers={},routeCache={},playerLayers={},activeRoute=null,routePending=false;
 const km=(a,b)=>{const R=6371,p=Math.PI/180,d1=(b.lat-a.lat)*p,d2=(b.lon-a.lon)*p,x=Math.sin(d1/2)**2+Math.cos(a.lat*p)*Math.cos(b.lat*p)*Math.sin(d2/2)**2;return R*2*Math.atan2(Math.sqrt(x),Math.sqrt(1-x))*1.22};
@@ -99,7 +103,7 @@ function revealAround(key){
 function chooseCity(key){
  if(key===state.city){toast("Jesteś już w "+cities[key].name+".");return}
  if(state.trip){toast("Najpierw zakończ obecną podróż.");return}
- $("travel-destination").value=key;preview();setScreen("journey");
+ $("travel-destination").value=key;populateTransportOptions();preview();setScreen("journey");
  if(maps["journey-map"]){maps["journey-map"].setView([cities[key].lat,cities[key].lon],9);drawRoute(key)}
  toast("Wybrano cel: "+cities[key].name+". Wybierz środek transportu.");
 }
@@ -159,7 +163,7 @@ function drawCompletedRoute(from,to,geometry){
  const coords=geometry||[[cities[from].lat,cities[from].lon],[cities[to].lat,cities[to].lon]];
  Object.keys(maps).forEach(mapId=>{
   if(routeLayers[mapId]){maps[mapId].removeLayer(routeLayers[mapId]);routeLayers[mapId]=null;}
-  const line=L.polyline(coords,{color:"#789b68",weight:4,opacity:.9}).addTo(maps[mapId]);
+  const line=L.polyline(coords,{color:"#20bd59",weight:4,opacity:.96}).addTo(maps[mapId]);
   (completedRouteLayers[mapId]||(completedRouteLayers[mapId]=[])).push(line);
  });
 }
