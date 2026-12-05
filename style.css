@@ -138,3 +138,53 @@
 
 /* Czytelny, trwały komunikat błędu startowego */
 .startup-error{width:min(100%,520px);margin:22px 0 0;padding:20px;background:#321f1b;border:1px solid #b87558;color:#f2e7d8;box-shadow:0 12px 35px #080f0a66;overflow-wrap:anywhere;word-break:break-word}.startup-error h2{margin:0 0 10px;font:600 20px var(--serif);color:#f3d9c8}.startup-error p{margin:0;font:13px/1.6 var(--sans);color:#f0cbb8;white-space:pre-wrap;overflow-wrap:anywhere}.startup-error small{display:block;margin-top:12px;color:#c7aa98;font-size:10px;line-height:1.5}.startup-error button{margin-top:16px;min-height:44px;padding:0 18px;border:1px solid #d5b78d;background:#c9ae76;color:#1b2a1e;font-size:11px;font-weight:700;letter-spacing:1px}
+
+
+/* === Ujednolicenie interfejsu i czytelność komunikatów — 06.12.2026 === */
+:root{--panel-soft:#203327;--panel-deep:#17271d;--gold-soft:#c9ae7b;--text-soft:#c4bba5}
+button,.nav-item,.quick-link,.save-button,.square-button,.text-link,.small-action,.primary-small,.secondary-small{transition:background .18s ease,border-color .18s ease,color .18s ease,transform .18s ease}
+button:focus-visible,[tabindex]:focus-visible{outline:2px solid #d6b77c;outline-offset:3px}
+.game-main{min-width:0}
+.screen-heading{gap:20px;align-items:center;padding:0 0 17px;border-bottom:1px solid var(--line)}
+.screen-heading h1{font-size:clamp(29px,3vw,40px);line-height:1.12}
+.screen-heading p{max-width:680px;line-height:1.6}
+.content-screen{min-width:0;animation:screen-enter .22s ease both}
+@keyframes screen-enter{from{opacity:.55;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.panel-card,.wide-placeholder,.phone-device,.modal-window{border-radius:13px}
+.panel-card{box-shadow:0 12px 32px #07110a30}
+.wide-placeholder{background:linear-gradient(145deg,#263a2b,#1d3024);border:1px solid var(--line);box-shadow:0 12px 32px #07110a30}
+.wide-placeholder>p,.phone-info p{font-size:13px;line-height:1.75}
+.placeholder-columns>div{border-radius:9px;min-width:0;overflow-wrap:anywhere;transition:border-color .18s,background .18s}
+.placeholder-columns>div:hover{background:#203528;border-color:#8b805d}
+.local-places-panel{border:1px solid var(--line);border-radius:13px;background:linear-gradient(145deg,#263a2b,#203327)}
+.local-places-panel h2{font:600 24px var(--serif);margin:8px 0 0;color:#e5dac2}
+.local-place-grid article{min-height:82px;border-radius:8px;border-color:#ffffff20;line-height:1.5}
+.local-place-grid article b{display:inline-block;margin-left:4px}
+.local-place-grid article small{font-size:10px;line-height:1.5}
+.activity-row{border-radius:7px;padding:13px 10px;margin-top:5px;background:#172a1e80}
+.soon,.future-note{display:inline-flex;align-items:center;justify-content:center;max-width:100%;white-space:normal;line-height:1.5;text-align:center}
+.soon{padding:5px 8px;border:1px solid #796a4d;border-radius:20px;background:#17271d;color:#d0b782}
+.future-note{padding:12px 14px;border-radius:8px;background:#17271d80;letter-spacing:1px;overflow-wrap:anywhere}
+.phone-layout{align-items:start}
+.phone-device{border-radius:35px}
+.phone-screen{border-radius:23px}
+.phone-info{border-radius:13px;min-width:0}
+.phone-app-grid button{border-radius:9px;min-width:0;min-height:76px;line-height:1.2}
+.phone-app-grid button small{font-size:9px;line-height:1.3;text-align:center}
+.timetable-board,.timetable-empty,.route-preview,.route-history-panel{min-width:0;overflow-wrap:anywhere}
+.timetable-empty{border:1px dashed #8a7958;border-radius:9px;padding:18px;background:#17271d80}
+.timetable-empty p{line-height:1.65}
+.modal-backdrop{overflow-y:auto}
+.modal-window{border-radius:14px;max-width:calc(100vw - 30px)}
+.modal-header{gap:12px}
+.modal-header h2{line-height:1.2;overflow-wrap:anywhere}
+.modal-footer{gap:12px;flex-wrap:wrap}
+.modal-footer span{line-height:1.5;overflow-wrap:anywhere}
+.toast{width:max-content;min-width:min(260px,calc(100vw - 32px));max-width:min(680px,calc(100vw - 32px));white-space:normal;overflow-wrap:anywhere;word-break:normal;line-height:1.55;text-align:center;max-height:36vh;overflow-y:auto;border:1px solid #8e7954;border-radius:10px;box-shadow:0 12px 35px #0008;padding:13px 17px;font-size:12px}
+.startup-error{width:min(100%,680px);max-height:min(58vh,520px);overflow-y:auto;border-radius:12px;padding:clamp(16px,3vw,24px)}
+.startup-error h2{font-size:clamp(19px,2.4vw,25px);line-height:1.25}
+.startup-error p{font-size:clamp(12px,1.2vw,14px);line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
+.startup-error small{font-size:11px;line-height:1.6}
+.startup-error button{border-radius:8px}
+@media(max-width:1250px){.screen-heading{align-items:flex-start}.world-layout,.journey-planner{min-width:0}.panel-card{min-width:0}}
+@media(prefers-reduced-motion:reduce){.content-screen{animation:none}button,.nav-item{transition:none}}
