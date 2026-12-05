@@ -27,7 +27,7 @@ jobs:
         run: node --check script.js
       - name: Validate JSON data
         run: |
-          node -e "const fs=require('fs');const cp=require('child_process');const files=cp.execSync('find data -name \\\"*.json\\\" -type f').toString().trim().split('\\n');for(const file of files)JSON.parse(fs.readFileSync(file,'utf8'));console.log('JSON OK:',files.length)"
+          node -e "const fs=require('fs');function walk(d){return fs.readdirSync(d,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(d+'/'+e.name):e.name.endsWith('.json')?[d+'/'+e.name]:[])}const files=walk('data');for(const file of files)JSON.parse(fs.readFileSync(file,'utf8'));console.log('JSON OK:',files.length)"
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
