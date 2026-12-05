@@ -188,10 +188,15 @@ function addExperience(amount,reason){
  while(state.xp>=state.xpNext){state.xp-=state.xpNext;state.level++;state.xpNext+=50;leveled=true}
  hud();if(leveled){addLog("Nowy poziom doświadczenia","Awans na poziom "+state.level+". Promień odkrywania wzrósł do "+discoveryRadius()+" km.");revealAround(state.city);toast("Awans! Poziom "+state.level+" — odkrywasz dalszą okolicę.")}else if(reason)toast("+"+Math.round(amount)+" XP · "+reason);
 }
+function discoveryDistance(a,b){
+ const R=6371,p=Math.PI/180,dLat=(b.lat-a.lat)*p,dLon=(b.lon-a.lon)*p;
+ const h=Math.sin(dLat/2)**2+Math.cos(a.lat*p)*Math.cos(b.lat*p)*Math.sin(dLon/2)**2;
+ return 2*R*Math.atan2(Math.sqrt(h),Math.sqrt(1-h));
+}
 function revealAtPoint(point){
  const radius=discoveryRadius();let changed=false;
  Object.entries(cities).forEach(([id,city])=>{
-  if(!state.discovered.has(id)&&km({lat:point[0],lon:point[1]},city)<=radius){state.discovered.add(id);changed=true}
+  if(!state.discovered.has(id)&&discoveryDistance({lat:point[0],lon:point[1]},city)<=radius){state.discovered.add(id);changed=true}
  });
  Object.values(maps).forEach(map=>{
   const id=map._mapId,old=discoveryLayers[id].__avatar;
