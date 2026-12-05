@@ -130,6 +130,7 @@ function hud(){
  $("hud-level").textContent=state.level;$("hud-xp").textContent=state.xp;$("hud-xp-next").textContent=state.xpNext;$("hud-xp-bar").style.width=Math.min(100,state.xp/state.xpNext*100)+"%";
  $("hud-money").textContent=state.cash.toFixed(2).replace(".",",")+" zł";
  for(const k of Object.keys(state.needs)){const value=$("hud-"+k);if(value){value.textContent=Math.round(state.needs[k])+"%";value.nextElementSibling.querySelector("em").style.width=state.needs[k]+"%"}}
+ for(const k of ["health","energy","hunger","thirst"]){const value=$("summary-"+k),bar=$("summary-"+k+"-bar");if(value)value.textContent=Math.round(state.needs[k])+"%";if(bar)bar.style.width=state.needs[k]+"%"}
  const heading=document.querySelector(".location-card h2");if(heading)heading.textContent=c?.name||"Brak lokalizacji";
  const loc=document.querySelector(".location-card p");if(loc)loc.textContent=!c?"Rozpocznij nową wyprawę i wybierz miasto startowe.":state.visited.has(state.city)?"To miejsce jest już częścią Twojej historii. Możesz ruszyć dalej i odkrywać kolejne okolice.":"Dotarłeś do nowego miasta. Rozejrzyj się — okolica została właśnie odkryta.";
 }
