@@ -26,3 +26,30 @@
 
 .legend-visited{background:#20bd59}
 .city-pin-wrap .city-pin{transition:background .2s,box-shadow .2s}
+
+/* Uporządkowany HUD wyprawy, skróty i układ podróży */
+.game-topbar{gap:20px}
+.top-actions{gap:8px}
+.quick-link,.save-button{height:35px;padding:0 12px;border:1px solid #6c7552;background:#263d2b;color:#dfd3b6;font-size:8px;letter-spacing:1px;white-space:nowrap}
+.quick-link:hover,.save-button:hover{background:#38553d;border-color:#b19a69}
+.save-button{background:#43563a;color:#f0e5c9;border-color:#9c8b5e;font-weight:700}
+.player-statusbar{grid-template-columns:1.15fr .85fr .85fr repeat(5,minmax(72px,.7fr)) 1.15fr .9fr;align-items:stretch}
+.weather-hud span{display:block;color:#c5b991;font-size:9px;margin-top:5px}
+.xp-hud{border-right:0}
+.xp-hud small b{display:inline!important;color:#e3c88e;font-size:11px;margin-left:4px}
+.xp-hud>i{display:block;height:5px;background:#101d15;margin-top:7px;border-radius:4px;overflow:hidden}
+.xp-hud>i em{display:block;height:100%;background:#c59a58}
+.game-body{min-height:calc(100vh - 152px)}
+.journey-planner{grid-template-columns:minmax(0,1fr);gap:14px}
+.journey-planner .planner-card:first-child{order:1}
+.journey-planner .planner-card:last-child{order:2}
+.journey-planner .journey-map{height:360px}
+.journey-log{max-height:230px}
+@media(max-width:1450px){
+ .game-topbar{padding:0 20px;gap:12px}
+ .game-brand .brand-symbol{width:30px;height:30px}
+ .game-brand b{font-size:12px}
+ .quick-link,.save-button{padding:0 8px;font-size:7px}
+ .player-statusbar{grid-template-columns:repeat(5,minmax(95px,1fr));row-gap:7px}
+ .status-cell:nth-child(5){border-right:0}
+}
