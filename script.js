@@ -2,28 +2,79 @@
 "use strict";
 const $=id=>document.getElementById(id);
 Promise.all([
- fetch("data/countries/pl/provinces/zachodniopomorskie/cities.json").then(r=>{if(!r.ok)throw new Error("Nie udało się wczytać miast regionu");return r.json()}),
- fetch("data/countries/pl/provinces/zachodniopomorskie/facilities.json").then(r=>{if(!r.ok)throw new Error("Nie udało się wczytać infrastruktury regionu");return r.json()})
-]).then(([cityData,facilityData])=>{
-const featureMap=Object.fromEntries(facilityData.map(item=>[item.cityId,item.features||[]]));
-const cities=Object.fromEntries(cityData.map(city=>[city.id,{...city,features:featureMap[city.id]||city.features||[]} ]));
+ fetch("data/world-index.json").then(r=>{if(!r.ok)throw new Error("Nie udało się wczytać indeksu świata");return r.json()})
+]).then(async([worldIndex])=>{
+ const defaultCountry=worldIndex.defaultCountry||"pl";
+ const defaultRegion=worldIndex.countries.find(c=>c.id===defaultCountry)?.regions.find(r=>r.id===worldIndex.defaultRegion);
+ if(!defaultRegion?.dataPath)throw new Error("Brak domyślnej bazy regionu");
+ const [cityData,facilityData]=await Promise.all([
+  fetch(defaultRegion.dataPath).then(r=>{if(!r.ok)throw new Error("Nie udało się wczytać miast regionu");return r.json()}),
+  fetch(defaultRegion.facilitiesPath).then(r=>{if(!r.ok)throw new Error("Nie udało się wczytać infrastruktury regionu");return r.json()})
+ ]);
+ const featureMap=Object.fromEntries(facilityData.map(item=>[item.cityId,item.features||[]]));
+ const cities=Object.fromEntries(cityData.map(city=>[city.id,{...city,regionId:defaultRegion.id,features:featureMap[city.id]||city.features||[]} ]));
+ let loadedRegions=new Set([defaultRegion.id]);
 const SAVE_KEY="autostopemPrzezSwiat_save_v1";
 const state={city:null,date:new Date("2026-07-01T08:00:00"),cash:500,needs:{health:100,hunger:88,thirst:85,energy:92,morale:90},xp:0,level:1,xpNext:100,trip:null,discovered:new Set(),visited:new Set()};
 function saveGame(silent=false){try{const payload={city:state.city,date:state.date.toISOString(),cash:state.cash,needs:state.needs,xp:state.xp,level:state.level,xpNext:state.xpNext,discovered:[...state.discovered],visited:[...state.visited],trip:state.trip?{...state.trip,elapsed:Date.now()-state.trip.start,start:undefined}:null,savedAt:new Date().toISOString()};localStorage.setItem(SAVE_KEY,JSON.stringify(payload));$("continue-game").disabled=false;$("continue-caption").textContent="Zapisano: "+new Date(payload.savedAt).toLocaleString("pl-PL",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});if(!silent)toast("Gra została zapisana na tym urządzeniu.");return true}catch(e){console.warn("Nie udało się zapisać gry",e);if(!silent)toast("Nie udało się zapisać gry w tej przeglądarce.");return false}}
 function loadGame(){try{const raw=localStorage.getItem(SAVE_KEY);if(!raw)return false;const p=JSON.parse(raw);if(!p||!cities[p.city])return false;state.city=p.city;state.date=new Date(p.date);state.cash=Number(p.cash)||0;state.needs={...state.needs,...p.needs};state.xp=Number(p.xp)||0;state.level=Number(p.level)||1;state.xpNext=Number(p.xpNext)||100;state.discovered=new Set(p.discovered||[p.city]);state.visited=new Set(p.visited||[p.city]);state.trip=p.trip?{...p.trip,start:Date.now()-(Number(p.trip.elapsed)||0)}:null;return true}catch(e){console.warn("Zapis jest uszkodzony",e);return false}}
 function updateSaveMenu(){const saved=!!localStorage.getItem(SAVE_KEY);$("continue-game").disabled=!saved;if(saved){try{const p=JSON.parse(localStorage.getItem(SAVE_KEY));$("continue-caption").textContent="Ostatni zapis: "+new Date(p.savedAt).toLocaleString("pl-PL",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}catch{ $("continue-caption").textContent="Dostępny zapis gry" }}}
 loadGame();
-function populateCitySelectors(){
- const options=Object.values(cities).sort((a,b)=>a.name.localeCompare(b.name,"pl"));
- const destination=$("travel-destination"),start=$("start-city-select");
+function populateDestinationSelector(){
+ const destination=$("travel-destination"),selected=destination.value;
  destination.innerHTML='<option value="">Wybierz miasto…</option>';
- start.innerHTML='<option value="" selected disabled>— wybierz miasto —</option>';
- for(const city of options){
-  const d=document.createElement("option");d.value=city.id;d.textContent=city.name;destination.appendChild(d);
-  const a=document.createElement("option");a.value=city.id;a.textContent=city.name;start.appendChild(a);
- }
+ Object.values(cities).sort((a,b)=>a.name.localeCompare(b.name,"pl")).forEach(city=>{
+  const option=document.createElement("option");option.value=city.id;option.textContent=city.name;destination.appendChild(option);
+ });
+ if(cities[selected])destination.value=selected;
 }
-populateCitySelectors();
+function fillStartCities(regionId){
+ const start=$("start-city-select");
+ const options=Object.values(cities).filter(city=>city.regionId===regionId).sort((a,b)=>a.name.localeCompare(b.name,"pl"));
+ start.innerHTML="";
+ if(!options.length){start.disabled=true;start.innerHTML='<option value="">Baza miast tego regionu jest w przygotowaniu</option>';return}
+ start.disabled=false;start.innerHTML='<option value="" selected disabled>— wybierz miasto —</option>';
+ options.forEach(city=>{const option=document.createElement("option");option.value=city.id;option.textContent=city.name;start.appendChild(option)});
+}
+async function loadStartRegion(){
+ const country=worldIndex.countries.find(item=>item.id===$("start-country-select").value);
+ const region=country?.regions.find(item=>item.id===$("start-region-select").value);
+ const start=$("start-city-select");
+ if(!region){start.disabled=true;start.innerHTML='<option value="">Wybierz region</option>';return}
+ if(!region.dataPath){start.disabled=true;start.innerHTML='<option value="">Baza miast tego regionu jest w przygotowaniu</option>';return}
+ if(!loadedRegions.has(region.id)){
+  start.disabled=true;start.innerHTML='<option value="">Wczytywanie miast…</option>';
+  try{
+   const [list,facilities]=await Promise.all([
+    fetch(region.dataPath).then(r=>{if(!r.ok)throw new Error("cities");return r.json()}),
+    region.facilitiesPath?fetch(region.facilitiesPath).then(r=>r.ok?r.json():[]):Promise.resolve([])
+   ]);
+   const featureLookup=Object.fromEntries(facilities.map(item=>[item.cityId,item.features||[]]));
+   list.forEach(city=>{cities[city.id]={...city,regionId:region.id,features:featureLookup[city.id]||city.features||[]}});
+   loadedRegions.add(region.id);registerCityMarkers();populateDestinationSelector();
+  }catch(error){console.error(error);start.innerHTML='<option value="">Nie udało się wczytać miast</option>';return}
+ }
+ fillStartCities(region.id);
+}
+function populateCountryAndRegionSelectors(){
+ const countrySelect=$("start-country-select"),regionSelect=$("start-region-select");
+ countrySelect.innerHTML="";
+ worldIndex.countries.forEach(country=>{const option=document.createElement("option");option.value=country.id;option.textContent=country.name;countrySelect.appendChild(option)});
+ countrySelect.value=worldIndex.defaultCountry||"pl";
+ function updateRegions(){
+  const country=worldIndex.countries.find(item=>item.id===countrySelect.value);
+  regionSelect.innerHTML="";
+  (country?.regions||[]).forEach(region=>{const option=document.createElement("option");option.value=region.id;option.textContent=region.name;regionSelect.appendChild(option)});
+  const preferred=country?.regions.find(region=>region.id===worldIndex.defaultRegion&&region.dataPath);
+  if(preferred)regionSelect.value=preferred.id;
+  loadStartRegion();
+ }
+ countrySelect.addEventListener("change",updateRegions);
+ regionSelect.addEventListener("change",loadStartRegion);
+ updateRegions();
+}
+populateCountryAndRegionSelectors();
+populateDestinationSelector();
 const speeds={walk:4.5,hitchhike:48,bus:58,train:82,plane:650,ferry:32,ship:24};
 const fares={walk:0,hitchhike:0,bus:.42,train:.58,plane:1.15,ferry:.7,ship:.5};
 const modeNames={walk:"pieszo",hitchhike:"autostopem",bus:"autobusem",train:"pociągiem",plane:"samolotem",ferry:"promem",ship:"statkiem"};
@@ -131,6 +182,15 @@ function placePlayerMarker(mapId,latlng){
  const map=maps[mapId];if(!map)return;
  if(!playerLayers[mapId])playerLayers[mapId]=L.marker(latlng,{icon:makePlayerIcon(),zIndexOffset:1000,interactive:false}).addTo(map);
  else playerLayers[mapId].setLatLng(latlng);
+}
+function registerCityMarkers(){
+ Object.entries(cities).forEach(([key,c])=>{
+  Object.entries(maps).forEach(([mapId,map])=>{
+   if(cityLayers[mapId]?.[key])return;
+   const marker=L.marker([c.lat,c.lon],{icon:L.divIcon({className:"city-pin-wrap",html:'<span class="city-pin unknown"></span>',iconSize:[16,16],iconAnchor:[8,8]})}).addTo(map);
+   marker.bindTooltip(c.name,{direction:"top",offset:[0,-7]});marker.on("click",()=>chooseCity(key));cityLayers[mapId][key]=marker;
+  });
+ });
 }
 function initMap(id){
  const map=L.map(id,{zoomControl:true,scrollWheelZoom:true}).setView([53.7,15.7],7);
