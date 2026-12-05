@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Autostopem przez świat — regional city data",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "id",
+      "name",
+      "region",
+      "powiat",
+      "lat",
+      "lon",
+      "type",
+      "features"
+    ],
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "name": {
+        "type": "string"
+      },
+      "region": {
+        "const": "zachodniopomorskie"
+      },
+      "powiat": {
+        "type": "string"
+      },
+      "lat": {
+        "type": "number",
+        "minimum": 52,
+        "maximum": 55
+      },
+      "lon": {
+        "type": "number",
+        "minimum": 13,
+        "maximum": 18
+      },
+      "type": {
+        "enum": [
+          "metropolis",
+          "regional_city",
+          "medium_town",
+          "small_town",
+          "village_center",
+          "small_village"
+        ]
+      },
+      "features": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}
