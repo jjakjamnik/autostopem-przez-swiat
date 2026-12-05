@@ -44,6 +44,7 @@
     document.querySelectorAll("[data-city]").forEach(btn=>btn.addEventListener("click",()=>selectCity(btn.dataset.city)));
   }
   function selectCity(id){
+    if(state.trip){notify("Jesteś w trakcie podróży. Najpierw dotrzyj do celu.");return}
     if(id===state.city){state.selectedCity=null;$("route-name").textContent="Jesteś już na miejscu";$("route-distance").textContent="0 km";$("travel-button").disabled=true;$("estimate-time").textContent="—";$("estimate-cost").textContent="—";return}
     state.selectedCity=id;const dest=cityById(id),from=cityById(state.city),km=kmBetween(from,dest);
     $("route-name").textContent=from.name+" → "+dest.name;$("route-distance").textContent=km+" km";
@@ -70,7 +71,7 @@
     $("cash-value").textContent=Math.round(state.cash)+" zł";$("stat-km").textContent=Math.round(state.km).toLocaleString("pl-PL");
     $("stat-cities").textContent=state.visited.length;$("stat-spent").textContent=Math.round(state.spent)+" zł";
     const pct=Math.round(state.visited.length/cities.length*100);$("discovery-percent").textContent=pct+"%";$("discovery-bar").style.width=pct+"%";
-    needsMarkup();renderCities();renderJournal();renderInventory();renderTrip();
+    needsMarkup();renderCities();renderJournal();renderInventory();renderTrip();$("rest-button").disabled=!!state.trip;$("home-button").disabled=!!state.trip;document.querySelectorAll(".transport-option").forEach(b=>b.disabled=!!state.trip);
     if(state.selectedCity)renderEstimate();
   }
   function startGame(load=false){
@@ -113,8 +114,8 @@
     if(t.remainingSeconds<=0){t.remainingSeconds=0;renderTrip();finishTravel();return}
     render();if(t.elapsedSeconds%5===0)save(false);
   }
-  function rest(){advance(8);state.needs.energy=clamp(state.needs.energy+55);state.needs.hunger=clamp(state.needs.hunger-8);state.needs.morale=clamp(state.needs.morale+8);addJournal("Chwila odpoczynku","Osiem godzin odpoczynku pozwoliło odzyskać część sił.","PRZETRWANIE");render();save(false);notify("Odpocząłeś. Pamiętaj o jedzeniu!")}
-  function goHome(){if(state.city==="szczecin"){notify("Jesteś już w domu rodzinnym.");return}const from=cityById(state.city),home=cityById("szczecin"),km=kmBetween(from,home);state.km+=km;state.transport.walk+=km;advance(km/4.5);state.city="szczecin";if(!state.visited.includes("szczecin"))state.visited.push("szczecin");state.needs={health:100,hunger:100,energy:100,hygiene:100,morale:100};addJournal("Powrót do domu","Po "+km+" km wracasz pieszo do Szczecina. W domu rodzinnym odzyskujesz pełnię sił.","POWRÓT");render();save(false);notify("Dom rodzinny. Wszystkie potrzeby zostały odnowione.")}
+  function rest(){if(state.trip){notify("Nie możesz odpoczywać podczas przejazdu.");return}advance(8);state.needs.energy=clamp(state.needs.energy+55);state.needs.hunger=clamp(state.needs.hunger-8);state.needs.morale=clamp(state.needs.morale+8);addJournal("Chwila odpoczynku","Osiem godzin odpoczynku pozwoliło odzyskać część sił.","PRZETRWANIE");render();save(false);notify("Odpocząłeś. Pamiętaj o jedzeniu!")}
+  function goHome(){if(state.trip){notify("Najpierw dokończ aktualną podróż.");return}if(state.city==="szczecin"){notify("Jesteś już w domu rodzinnym.");return}const from=cityById(state.city),home=cityById("szczecin"),km=kmBetween(from,home);state.km+=km;state.transport.walk+=km;advance(km/4.5);state.city="szczecin";if(!state.visited.includes("szczecin"))state.visited.push("szczecin");state.needs={health:100,hunger:100,energy:100,hygiene:100,morale:100};addJournal("Powrót do domu","Po "+km+" km wracasz pieszo do Szczecina. W domu rodzinnym odzyskujesz pełnię sił.","POWRÓT");render();save(false);notify("Dom rodzinny. Wszystkie potrzeby zostały odnowione.")}
   function openTab(tab){
     $("game-screen").classList.add("hidden");$("subpage-screen").classList.remove("hidden");
     const isJournal=tab==="journal";$("subpage-title").textContent=isJournal?"Dziennik podróży":"Statystyki wyprawy";$("subpage-desc").textContent=isJournal?"Każde spotkanie, każdy kilometr i każda mała historia.":"Liczby, które składają się na Twoją drogę.";
