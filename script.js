@@ -49,7 +49,7 @@
   }
   function selectCity(id){
     if(state.trip){notify("Jesteś w trakcie podróży. Najpierw dotrzyj do celu.");return}
-    if(id===state.city){state.selectedCity=null;$("route-name").textContent="Jesteś już na miejscu";$("route-distance").textContent="0 km";$("travel-button").disabled=true;$("estimate-time").textContent="—";$("estimate-cost").textContent="—";return}
+    if(id===state.city){state.selectedCity=null;state.selectedServiceId=null;$("schedule-board").innerHTML="";$("schedule-board").classList.add("hidden");$("route-name").textContent="Jesteś już na miejscu";$("route-distance").textContent="0 km";$("travel-button").disabled=true;$("travel-button").innerHTML="Wybierz miasto";$("estimate-time").textContent="—";$("estimate-cost").textContent="—";return}
     state.selectedCity=id;state.selectedServiceId=null;const dest=cityById(id),from=cityById(state.city),km=kmBetween(from,dest);
     $("route-name").textContent=from.name+" → "+dest.name;$("route-distance").textContent=km+" km";
     $("travel-button").disabled=false;renderEstimate();
