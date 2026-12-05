@@ -41,7 +41,9 @@
     $("needs-list").innerHTML=Object.entries(labels).map(([key,label])=>{const value=Math.round(state.needs[key]);return `<div class="need-row ${value<25?"low":""}"><label>${label}</label><div class="need-track"><span style="width:${value}%"></span></div><b>${value}%</b></div>`}).join("");
   }
   function renderCities(){
-    $("city-grid").innerHTML=cities.map(c=>`<button class="city-button ${c.id===state.city?"current":""} ${state.visited.includes(c.id)?"visited":""} ${state.selectedCity===c.id?"target":""}" data-city="${c.id}"><strong>${c.name}</strong><small>${c.region}</small></button>`).join("");
+    const groups=new Map();
+    cities.forEach(c=>{if(!groups.has(c.region))groups.set(c.region,[]);groups.get(c.region).push(c)});
+    $("city-grid").innerHTML=[...groups.entries()].map(([region,list])=>`<div class="city-region-heading">${region}</div>${list.map(c=>`<button class="city-button ${c.id===state.city?"current":""} ${state.visited.includes(c.id)?"visited":""} ${state.selectedCity===c.id?"target":""}" data-city="${c.id}"><strong>${c.name}</strong><small>${c.country&&c.country!=="PL"?c.country:region}</small></button>`).join("")}`).join("");
     document.querySelectorAll("[data-city]").forEach(btn=>btn.addEventListener("click",()=>selectCity(btn.dataset.city)));
   }
   function selectCity(id){
