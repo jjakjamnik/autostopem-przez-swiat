@@ -1,17 +1,195 @@
 [
   {
-    "cityId": "goleniow",
+    "settlementId": "goleniow",
     "features": [
       "airport"
     ],
-    "notes": "Port lotniczy Szczecin-Goleniów; w grze przypisany do Goleniowa."
+    "notes": "Port lotniczy Szczecin-Goleniów; jedyne lotnisko pasażerskie regionu ujęte w tej bazie.",
+    "source": "Port lotniczy Szczecin-Goleniów — oficjalna infrastruktura lotniskowa."
   },
   {
-    "cityId": "swinoujscie",
+    "settlementId": "swinoujscie",
     "features": [
       "seaport",
       "ferry_terminal"
     ],
-    "notes": "Port morski i terminale promowe."
+    "notes": "Port morski o podstawowym znaczeniu dla gospodarki narodowej oraz terminale promowe.",
+    "source": "Urząd Morski w Szczecinie; NIK."
+  },
+  {
+    "settlementId": "szczecin",
+    "features": [
+      "seaport"
+    ],
+    "notes": "Port morski Szczecin — port o podstawowym znaczeniu dla gospodarki narodowej.",
+    "source": "Urząd Morski w Szczecinie; NIK."
+  },
+  {
+    "settlementId": "police",
+    "features": [
+      "seaport"
+    ],
+    "notes": "Port morski Police.",
+    "source": "Regionalny wykaz portów morskich."
+  },
+  {
+    "settlementId": "kolobrzeg",
+    "features": [
+      "seaport"
+    ],
+    "notes": "Port morski Kołobrzeg.",
+    "source": "Regionalny wykaz portów morskich."
+  },
+  {
+    "settlementId": "darlowo",
+    "features": [
+      "seaport"
+    ],
+    "notes": "Port morski Darłowo.",
+    "source": "Regionalny wykaz portów morskich."
+  },
+  {
+    "settlementId": "wol in",
+    "features": [
+      "seaport"
+    ],
+    "notes": "Mały port morski w Wolinie.",
+    "source": "Regionalny wykaz portów morskich."
+  },
+  {
+    "settlementId": "kamien-pomorski",
+    "features": [
+      "seaport"
+    ],
+    "notes": "Mały port morski w Kamieniu Pomorskim.",
+    "source": "Regionalny wykaz portów morskich."
+  },
+  {
+    "settlementId": "trzebiez",
+    "features": [
+      "seaport"
+    ],
+    "notes": "Mały port morski w Trzebieży.",
+    "source": "Regionalny wykaz portów morskich."
+  },
+  {
+    "settlementId": "nowe-warpno",
+    "features": [
+      "seaport"
+    ],
+    "notes": "Mały port morski w Nowym Warpnie.",
+    "source": "Regionalny wykaz portów morskich."
+  },
+  {
+    "settlementId": "stepnica",
+    "features": [
+      "seaport"
+    ],
+    "notes": "Mały port morski w Stepnicy.",
+    "source": "Regionalny wykaz portów morskich."
+  },
+  {
+    "settlementId": "dziwnow",
+    "features": [
+      "seaport"
+    ],
+    "notes": "Mały port morski w Dziwnowie.",
+    "source": "Regionalny wykaz portów morskich."
+  },
+  {
+    "settlementId": "lubin",
+    "features": [
+      "seaport"
+    ],
+    "notes": "Mały port morski w Lubinie na wyspie Wolin.",
+    "source": "Regionalny wykaz portów morskich."
+  },
+  {
+    "settlementId": "mrzezyno",
+    "features": [
+      "seaport"
+    ],
+    "notes": "Mały port morski w Mrzeżynie.",
+    "source": "Regionalny wykaz portów morskich."
+  },
+  {
+    "settlementId": "dzwirzyno",
+    "features": [
+      "seaport"
+    ],
+    "notes": "Mały port morski w Dźwirzynie.",
+    "source": "Regionalny wykaz portów morskich."
+  },
+  {
+    "settlementId": "wapnica",
+    "features": [
+      "seaport"
+    ],
+    "notes": "Mały port morski w Wapnicy.",
+    "source": "Regionalny wykaz portów morskich."
+  },
+  {
+    "settlementId": "chlopy",
+    "features": [
+      "marina"
+    ],
+    "notes": "Przystań morska w Chłopach.",
+    "source": "Regionalny wykaz przystani morskich."
+  },
+  {
+    "settlementId": "dabki",
+    "features": [
+      "marina"
+    ],
+    "notes": "Przystań morska w Dąbkach.",
+    "source": "Regionalny wykaz przystani morskich."
+  },
+  {
+    "settlementId": "jaroslawiec",
+    "features": [
+      "marina"
+    ],
+    "notes": "Przystań morska w Jarosławcu.",
+    "source": "Regionalny wykaz przystani morskich."
+  },
+  {
+    "settlementId": "mielno",
+    "features": [
+      "marina"
+    ],
+    "notes": "Przystań morska w Unieściu, w obrębie Mielna.",
+    "source": "Regionalny wykaz przystani morskich."
+  },
+  {
+    "settlementId": "ustronie-morskie",
+    "features": [
+      "marina"
+    ],
+    "notes": "Przystań morska w Ustroniu Morskim.",
+    "source": "Regionalny wykaz przystani morskich."
+  },
+  {
+    "settlementId": "rewal",
+    "features": [
+      "marina"
+    ],
+    "notes": "Przystań morska w Rewalu.",
+    "source": "Regionalny wykaz przystani morskich."
+  },
+  {
+    "settlementId": "miedzyzdroje",
+    "features": [
+      "marina"
+    ],
+    "notes": "Przystań morska w Międzyzdrojach.",
+    "source": "Regionalny wykaz przystani morskich."
+  },
+  {
+    "settlementId": "niechorze",
+    "features": [
+      "marina"
+    ],
+    "notes": "Przystań morska w Niechorzu.",
+    "source": "Regionalny wykaz przystani morskich."
   }
 ]
