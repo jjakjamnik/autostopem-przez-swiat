@@ -158,7 +158,34 @@ function setScreen(n){
 document.querySelectorAll("[data-screen]").forEach(b=>b.addEventListener("click",()=>setScreen(b.dataset.screen)));
 function openGame(){$("main-menu").classList.add("hidden");$("game-shell").classList.remove("hidden");setScreen("journey");setTimeout(()=>Object.values(maps).forEach(m=>m.invalidateSize()),100);hud();if(state.trip)updateTrip();fetchWeather()}
 function openMenu(){$("game-shell").classList.add("hidden");$("main-menu").classList.remove("hidden")}
-function startNewGame(cityId){if(!cities[cityId]){toast("Najpierw wybierz miasto startowe.");return;}localStorage.removeItem(SAVE_KEY);state.city=cityId;state.date=new Date("2026-07-01T08:00:00");state.cash=500;state.needs={health:100,energy:100,hunger:100,thirst:100,hygiene:100,morale:100};state.hitchhikeWaitingHours=0;state.gameOver=false;state.xp=0;state.level=1;state.xpNext=100;state.trip=null;state.travelSteps=[];state.inventory=[];state.equipment={sleep:null,headphones:false};state.journal=[];state.discovered=new Set([cityId]);state.visited=new Set([cityId]);Object.keys(maps).forEach(id=>{if(routeLayers[id]){maps[id].removeLayer(routeLayers[id]);routeLayers[id]=null}for(const layer of (completedRouteLayers[id]||[]))maps[id].removeLayer(layer);completedRouteLayers[id]=[];Object.values(discoveryLayers[id]||{}).forEach(layer=>maps[id].removeLayer(layer));discoveryLayers[id]={};maps[id].setView([cities[cityId].lat,cities[cityId].lon],9);placePlayerMarker(id,[cities[cityId].lat,cities[cityId].lon])});$("journey-log").innerHTML="";$("journal-entries").innerHTML="";addLog("Początek wyprawy","Rozpoczynasz podróż w "+cities[cityId].name+". Przed Tobą nieznana droga.");$("trip-progress").classList.add("hidden");$("travel-destination").value="";populateTransportOptions();revealAround(cityId);refreshMapMarkers();hud();preview();saveGame(true);openGame();showModal("start-shop-modal");renderShop();fetchWeather();toast("Nowa wyprawa rozpoczyna się w "+cities[cityId].name+".")}
+function startNewGame(cityId){
+ if(!cities[cityId]){toast("Najpierw wybierz miasto startowe.");return;}
+ localStorage.removeItem(SAVE_KEY);
+ state.city=cityId;state.date=new Date("2026-07-01T08:00:00");state.cash=500;
+ state.needs={health:100,energy:100,hunger:100,thirst:100,hygiene:100,morale:100};
+ state.hitchhikeWaitingHours=0;state.gameOver=false;state.xp=0;state.level=1;state.xpNext=100;
+ state.trip=null;state.travelSteps=[];state.inventory=[];state.equipment={sleep:null,headphones:false};
+ state.journal=[];state.discovered=new Set([cityId]);state.visited=new Set([cityId]);
+ // Pokaż ekran gry przed aktualizacją mapy. Błąd mapy nie może zostawić gracza w menu.
+ openGame();
+ const safe=(label,fn)=>{try{fn()}catch(error){console.error("[Start gry] "+label,error)}};
+ safe("czyszczenie map",()=>Object.keys(maps).forEach(id=>{
+  const map=maps[id];if(!map)return;
+  if(routeLayers[id]){map.removeLayer(routeLayers[id]);routeLayers[id]=null}
+  for(const layer of (completedRouteLayers[id]||[]))map.removeLayer(layer);
+  completedRouteLayers[id]=[];
+  Object.values(discoveryLayers[id]||{}).forEach(layer=>map.removeLayer(layer));
+  discoveryLayers[id]={};
+  map.setView([cities[cityId].lat,cities[cityId].lon],9);
+  placePlayerMarker(id,[cities[cityId].lat,cities[cityId].lon]);
+ }));
+ safe("dziennik",()=>{$("journey-log").innerHTML="";$("journal-entries").innerHTML="";addLog("Początek wyprawy","Rozpoczynasz podróż w "+cities[cityId].name+". Przed Tobą nieznana droga.")});
+ safe("planowanie podróży",()=>{$("trip-progress").classList.add("hidden");$("travel-destination").value="";populateTransportOptions();revealAround(cityId);refreshMapMarkers();hud();preview()});
+ saveGame(true);
+ showModal("start-shop-modal");renderShop();
+ safe("pogoda",()=>fetchWeather());
+ toast("Nowa wyprawa rozpoczyna się w "+cities[cityId].name+".");
+}
 $("new-game").addEventListener("click",async()=>{const button=$("new-game");button.disabled=true;try{await loadStartRegion();if(!$("start-city-select").options.length||$("start-city-select").disabled)throw new Error("Lista miast nie jest gotowa. Sprawdź wybrany region.");showModal("start-city-modal")}catch(error){console.error("Problem z listą miast:",error);toast(error.message||"Nie udało się przygotować listy miast.")}finally{button.disabled=false}});$("confirm-new-game").addEventListener("click",()=>{const cityId=$("start-city-select").value;if(!cityId){toast("Wybierz miasto startowe.");return;}$("start-city-modal").classList.add("hidden");startNewGame(cityId)});$("back-to-menu").addEventListener("click",()=>showModal("exit-modal"));$("leave-game").addEventListener("click",()=>{document.querySelectorAll(".modal-backdrop").forEach(x=>x.classList.add("hidden"));openMenu()});
 $("continue-game").addEventListener("click",()=>{if(!loadGame()){toast("Nie znaleziono poprawnego zapisu.");updateSaveMenu();return}hud();openGame();toast("Wczytano ostatni zapis.");});
 $("save-game").addEventListener("click",()=>saveGame(false));
