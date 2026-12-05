@@ -409,7 +409,7 @@ function updateNeedsForGameTime(gameHours){
 let autosaveTicks=0;setInterval(()=>{
  if($("game-shell").classList.contains("hidden"))return;
  state.date=new Date(state.date.getTime()+20000);
- updateNeedsForGameTime(20/3600000);
+ updateNeedsForGameTime(20000/3600000);
  hud();updateTrip();autosaveTicks++;if(autosaveTicks>=10){saveGame(true);autosaveTicks=0}
 },1000);
 window.addEventListener("beforeunload",()=>saveGame(true));
