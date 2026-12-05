@@ -1,0 +1,24 @@
+{
+  "countries": [
+    {
+      "code": "PL",
+      "name": "Polska",
+      "file": "poland.json"
+    },
+    {
+      "code": "DE",
+      "name": "Niemcy",
+      "file": "germany.json"
+    },
+    {
+      "code": "SE",
+      "name": "Szwecja",
+      "file": "sweden.json"
+    },
+    {
+      "code": "DK",
+      "name": "Dania",
+      "file": "denmark.json"
+    }
+  ]
+}
