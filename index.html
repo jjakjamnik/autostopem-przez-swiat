@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=map-discovery-03">
+  <link rel="stylesheet" href="style.css?v=expedition-hud-save-01">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 </head>
 <body>
@@ -47,7 +47,7 @@
     <header class="game-topbar">
       <div class="game-brand"><span class="brand-symbol">✳</span><span><b>AUTOSTOPEM</b><small>PRZEZ ŚWIAT</small></span></div>
       <div class="world-status"><span class="status-dot"></span><span>WYPRAWA W TOKU</span><i></i><b>1 LIPCA 2026</b><strong>08:00</strong><i></i><span>GOLENIÓW, POLSKA</span></div>
-      <div class="top-actions"><span class="money-display">500,00 zł</span><button class="square-button" title="Ustawienia" data-open-modal="settings-modal">⚙</button><button class="square-button" title="Menu główne" id="back-to-menu">⌂</button></div>
+      <div class="top-actions"><button class="quick-link" data-screen="inventory">▣ PLECAK</button><button class="quick-link" data-screen="phone">▯ TELEFON</button><button class="save-button" id="save-game">ZAPISZ GRĘ</button><button class="square-button" title="Ustawienia" data-open-modal="settings-modal">⚙</button><button class="square-button" title="Menu główne" id="back-to-menu">⌂</button></div>
     </header>
 <section class="player-statusbar" aria-label="Stałe statystyki podróżnika">
       <div class="status-cell"><small>DATA I CZAS</small><b id="hud-date">01.07.2026 · 08:00</b></div>
@@ -58,6 +58,8 @@
       <div class="status-cell need-hud"><small>PRAGNIENIE</small><b id="hud-thirst">85%</b><i><em style="width:85%"></em></i></div>
       <div class="status-cell need-hud"><small>ENERGIA</small><b id="hud-energy">92%</b><i><em style="width:92%"></em></i></div>
       <div class="status-cell need-hud"><small>MORALE</small><b id="hud-morale">90%</b><i><em style="width:90%"></em></i></div>
+      <div class="status-cell weather-hud"><small>POGODA · TERAZ</small><b id="hud-weather">Sprawdzam…</b><span id="hud-temperature">— °C</span></div>
+      <div class="status-cell xp-hud"><small>POZIOM <b id="hud-level">1</b></small><b><span id="hud-xp">0</span> / <span id="hud-xp-next">100</span> XP</b><i><em id="hud-xp-bar" style="width:0%"></em></i></div>
     </section>
         <div class="game-body">
       <aside class="side-nav">
@@ -65,19 +67,17 @@
         <button class="nav-item active" data-screen="world"><span>⌖</span> Świat</button>
         <button class="nav-item" data-screen="journey"><span>⇢</span> Podróż</button>
         <button class="nav-item" data-screen="character"><span>♙</span> Postać</button>
-        <button class="nav-item" data-screen="inventory"><span>▣</span> Plecak</button>
-        <button class="nav-item" data-screen="phone"><span>▯</span> Telefon <small>76%</small></button>
-        <button class="nav-item" data-screen="journal"><span>▤</span> Dziennik</button>
+                <button class="nav-item" data-screen="journal"><span>▤</span> Dziennik</button>
         <button class="nav-item" data-screen="statistics"><span>◷</span> Statystyki</button>
         <div class="nav-separator"></div><div class="nav-caption">SYSTEM</div>
         <button class="nav-item" data-open-modal="settings-modal"><span>⚙</span> Ustawienia</button>
-        <div class="side-bottom"><div class="weather-icon">☀</div><div><b>18°C</b><small>LEKKIE ZACHMURZENIE</small></div></div>
+        <div class="side-bottom"><div class="weather-icon">✳</div><div><b>W DROGĘ</b><small>KAŻDY DZIEŃ TO NOWA TRASA</small></div></div>
       </aside>
 
       <main class="game-main">
         <div class="screen-heading"><div><div class="eyebrow" id="screen-kicker">ROZDZIAŁ 01 · POLSKA</div><h1 id="screen-title">Twoja okolica</h1><p id="screen-subtitle">Pierwszy dzień wyprawy. Wszystko dopiero się zaczyna.</p></div><div class="day-counter"><small>DZIEŃ WYPRAWY</small><b>01</b></div></div>
 
-        <section class="content-screen active" id="screen-world">
+        <section class="content-screen" id="screen-world">
           <div class="world-layout">
             <div class="map-card panel-card">
               <div class="card-heading"><div><span class="section-index">01 / TEREN</span><h2>Mapa okolicy</h2></div><span class="tag">MAPA TERENOWA · OPENSTREETMAP</span></div>
@@ -94,7 +94,7 @@
           </div>
         </section>
 
-        <section class="content-screen" id="screen-journey">
+        <section class="content-screen active" id="screen-journey">
           <div class="journey-planner">
             <div class="panel-card planner-card"><span class="section-index">PLANOWANIE TRASY</span><h2>Dokąd ruszamy?</h2>
               <div class="planner-fields"><label>CEL PODRÓŻY<select id="travel-destination"><option value="">Wybierz miasto…</option><option value="szczecin">Szczecin</option><option value="nowogard">Nowogard</option><option value="stargard">Stargard</option><option value="koszalin">Koszalin</option></select></label><label>ŚRODEK TRANSPORTU<select id="travel-mode" disabled><option value="">Najpierw wybierz cel podróży</option></select></label></div>
