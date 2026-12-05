@@ -194,10 +194,10 @@
   }
   async function init(){
     try{
-      const [manifestResponse,eventsResponse,timetableResponse]=await Promise.all([fetch("data/countries/index.json"),fetch("data/events.json"),fetch("data/countries/pl/timetables.json")]);
+      const [manifestResponse,eventsResponse,timetableResponse]=await Promise.all([fetch("data/world/countries.json"),fetch("data/events.json"),fetch("data/countries/pl/timetables.json")]);
       if(!manifestResponse.ok||!eventsResponse.ok||!timetableResponse.ok)throw Error("Nie udało się pobrać indeksu krajów, zdarzeń lub rozkładu jazdy");
       const manifest=await manifestResponse.json();events=await eventsResponse.json();timetableServices=(await timetableResponse.json()).services;
-      const countryResponses=await Promise.all(manifest.countries.map(country=>fetch("data/countries/"+country.file).then(response=>{if(!response.ok)throw Error("Nie udało się pobrać bazy: "+country.name);return response.json().then(rows=>rows.map(city=>({...city,country:country.code,countryName:country.name,available:country.available!==false,package:country.package})));})));
+      const countryResponses=await Promise.all(manifest.countries.map(country=>fetch("data/"+country.dataPath+"/cities.json").then(response=>{if(!response.ok)throw Error("Nie udało się pobrać bazy: "+country.name);return response.json().then(rows=>rows.map(city=>({...city,country:country.code,countryName:country.name,available:country.available!==false,package:country.package})));})));
       cities=countryResponses.flat();
     }
     catch(err){console.error(err);$("welcome-screen").innerHTML='<div class="welcome-copy"><h1>Nie udało się<br>załadować danych.</h1><p>Odśwież stronę, aby spróbować ponownie.</p></div>';return}
