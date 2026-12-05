@@ -130,34 +130,44 @@
   function renderInventory(){const box=$("inventory-list");if(!box)return;box.innerHTML=state.inventory.map(item=>{const actions={water:"Wypij",food:"Zjedz",bandage:"Użyj"};return `<div class="inventory-item"><span class="item-name">${item.icon} ${item.name}<small>×${item.qty}</small></span><button class="item-use" data-use-item="${item.id}" ${item.qty<1?"disabled":""}>${actions[item.id]||"Użyj"}</button></div>`}).join("")||`<p class="muted">Plecak jest pusty.</p>`;}
   function renderTrip(){const panel=$("active-trip");if(!panel)return;panel.classList.toggle("hidden",!state.trip);if(!state.trip)return;const t=state.trip,remaining=Math.max(0,t.remainingSeconds),mm=String(Math.floor(remaining/60)).padStart(2,"0"),ss=String(remaining%60).padStart(2,"0");$("trip-route").textContent=t.fromName+" → "+t.toName;$("trip-countdown").textContent=mm+":"+ss;$("trip-progress").style.width=(100*(1-remaining/t.totalSeconds))+"%";$("trip-event").textContent=t.phase==="waiting"?"Czekasz na odjazd o "+t.departureLabel+". Czas do odjazdu płynie.":(t.lastEvent||"Jesteś w podróży. Droga mija spokojnie.");$("trip-mode").textContent=modes[t.mode].label;}
   function renderDestinationSelect(){
-    const select=$("destination-select");if(!select)return;
-    const here=cityById(state.city),range=travelRange();
+    const select=$("destination-select");
+    if(!select)return;
+    const here=cityById(state.city)||cityById("goleniow");
     if(!here){
-      select.innerHTML='<option value="">Nie udało się ustalić obecnego miasta</option>';
+      select.innerHTML='<option value="">Brak dostępnych miast</option>';
       return;
     }
-    const destinations=cities.filter(city=>city.available!==false&&city.id!==state.city)
+    // Zawsze pokazuj miasta w menu. Zasięg jest informacją o postępie,
+    // a nie filtrem ukrywającym całą listę na urządzeniach mobilnych.
+    const destinations=cities
+      .filter(city=>city.country==="PL"&&city.id!==here.id)
       .sort((a,b)=>kmBetween(here,a)-kmBetween(here,b));
     const options=destinations.map(city=>{
-      const km=kmBetween(here,city),locked=km>range;
+      const km=kmBetween(here,city);
       const mode=modes[state.mode]||modes.walk;
-      let estimate='';
+      let estimate="";
       if(["bus","train"].includes(state.mode)){
-        const service=timetableServices.filter(x=>x.from===state.city&&x.to===city.id&&x.mode===state.mode)
-          .map(x=>({...x,next:nextDeparture(x)})).filter(x=>x.next).sort((a,b)=>a.next-b.next)[0];
-        estimate=service?' · '+durationLabel(service.durationMinutes)+' · '+money(service.pricePLN):' · brak kursu';
+        const service=timetableServices
+          .filter(x=>x.from===here.id&&x.to===city.id&&x.mode===state.mode)
+          .map(x=>({...x,next:nextDeparture(x)}))
+          .filter(x=>x.next)
+          .sort((x,y)=>x.next-y.next)[0];
+        estimate=service
+          ?' · '+durationLabel(service.durationMinutes)+' · '+money(service.pricePLN)
+          :' · brak bezpośredniego kursu';
       }else{
         const minutes=Math.max(1,Math.ceil(km/mode.speed*60));
         const cost=Math.round(km*mode.cost);
         estimate=' · '+durationLabel(minutes)+' · '+(cost?money(cost):'bez opłat');
       }
-      return '<option value="'+city.id+'" '+(locked?'disabled':'')+'>'+city.name+' · '+city.region+' · '+km+' km'+estimate+(locked?' · 🔒 poza zasięgiem':'')+'</option>';
-    }).join('');
-    select.innerHTML='<option value="">Wybierz miasto docelowe… ('+destinations.filter(city=>isWithinRange(city)).length+' dostępnych)</option>'+options;
-    if(state.selectedCity&&!destinations.some(city=>city.id===state.selectedCity&&isWithinRange(city)))state.selectedCity=null;
+      const reachable=km<=travelRange();
+      return '<option value="'+city.id+'">'+city.name+' · '+km+' km'+estimate+(reachable?'':' · dalsza trasa')+'</option>';
+    }).join("");
+    select.innerHTML='<option value="">Wybierz miasto docelowe… ('+destinations.length+' miast)</option>'+options;
+    if(state.selectedCity&&!destinations.some(city=>city.id===state.selectedCity))state.selectedCity=null;
     select.value=state.selectedCity||"";
     const line=$("progression-line");
-    if(line)line.textContent='POZIOM '+currentLevel()+' · '+(state.xp||0)+' XP · ZASIĘG '+range+' KM · NASTĘPNY POZIOM: '+(100-((state.xp||0)%100))+' XP';
+    if(line)line.textContent='POZIOM '+currentLevel()+' · '+(state.xp||0)+' XP · ZASIĘG AUTOSTOPU '+travelRange()+' KM · NASTĘPNY POZIOM: '+(100-((state.xp||0)%100))+' XP';
   }
   function render(){
     $("game-date").textContent=dateLabel(currentDate());$("game-clock").textContent=timeLabel(currentDate());$("day-count").textContent=Math.max(1,Math.floor((currentDate()-new Date(state.startDate))/86400000)+1);
