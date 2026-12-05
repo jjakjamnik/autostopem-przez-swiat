@@ -13,7 +13,7 @@ const state={city:"goleniow",date:new Date("2026-07-01T08:00:00"),cash:500,needs
 const speeds={walk:4.5,hitchhike:48,bus:58,train:82};
 const fares={walk:0,hitchhike:0,bus:.42,train:.58};
 const modeNames={walk:"pieszo",hitchhike:"autostopem",bus:"autobusem",train:"pociągiem"};
-let maps={},tileLayers={},cityLayers={},discoveryLayers={},routeLayers={},routeCache={},activeRoute=null,routePending=false;
+let maps={},tileLayers={},cityLayers={},discoveryLayers={},routeLayers={},completedRouteLayers={},routeCache={},activeRoute=null,routePending=false;
 const km=(a,b)=>{const R=6371,p=Math.PI/180,d1=(b.lat-a.lat)*p,d2=(b.lon-a.lon)*p,x=Math.sin(d1/2)**2+Math.cos(a.lat*p)*Math.cos(b.lat*p)*Math.sin(d2/2)**2;return R*2*Math.atan2(Math.sqrt(x),Math.sqrt(1-x))*1.22};
 const fmtDate=d=>d.toLocaleDateString("pl-PL",{day:"2-digit",month:"2-digit",year:"numeric"})+" · "+d.toLocaleTimeString("pl-PL",{hour:"2-digit",minute:"2-digit"});
 function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2400)}
@@ -126,8 +126,9 @@ async function drawRoute(id){
 function drawCompletedRoute(from,to,geometry){
  const coords=geometry||[[cities[from].lat,cities[from].lon],[cities[to].lat,cities[to].lon]];
  Object.keys(maps).forEach(mapId=>{
+  if(routeLayers[mapId]){maps[mapId].removeLayer(routeLayers[mapId]);routeLayers[mapId]=null;}
   const line=L.polyline(coords,{color:"#789b68",weight:4,opacity:.9}).addTo(maps[mapId]);
-  if(!routeLayers[mapId])routeLayers[mapId]=line;
+  (completedRouteLayers[mapId]||(completedRouteLayers[mapId]=[])).push(line);
  });
 }
 function preview(){
