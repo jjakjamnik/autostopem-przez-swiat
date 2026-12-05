@@ -16,6 +16,7 @@ Promise.all([
  let loadedRegions=new Set([defaultRegion.id]);
 const SAVE_KEY="autostopemPrzezSwiat_save_v1";
 const state={city:null,date:new Date("2026-07-01T08:00:00"),cash:500,needs:{health:100,energy:92,hunger:88,thirst:85,hygiene:100,morale:90},xp:0,level:1,xpNext:100,trip:null,discovered:new Set(),visited:new Set()};
+const facilitySymbols={airport:["✈","Lotnisko"],seaport:["⚓","Port morski"],ferry_terminal:["⛴","Terminal promowy"],rail_station:["🚆","Dworzec kolejowy"],bus_station:["🚌","Dworzec autobusowy"],hospital:["✚","Szpital"],clinic:["⚕","Przychodnia"],university:["🎓","Uniwersytet"],national_park:["🌲","Park narodowy"]};
 const PROFILE_KEY="autostopem_profile_v1";
 const avatarPalettes={
  skin:[["Jasna","#f3d2b1"],["Brzoskwiniowa","#e8b18a"],["Złocista","#d99a62"],["Oliwkowa","#b98255"],["Karmelowa","#a96f48"],["Brązowa","#865638"],["Ciemnobrązowa","#613d2d"],["Porcelanowa","#f5dfcf"],["Różowa","#e9b5a8"],["Piaskowa","#c9946b"],["Miodowa","#c98745"],["Głęboka","#75452f"]],
@@ -173,7 +174,6 @@ function populateTransportOptions(){
  select.disabled=false;select.value=modes.includes(previous)?previous:modes[0];
 }
 function discoveryRadius(){return 25}
-const facilitySymbols={airport:["✈","Lotnisko"],seaport:["⚓","Port morski"],ferry_terminal:["⛴","Terminal promowy"],rail_station:["🚆","Dworzec kolejowy"],bus_station:["🚌","Dworzec autobusowy"],hospital:["✚","Szpital"],clinic:["⚕","Przychodnia"],university:["🎓","Uniwersytet"],national_park:["🌲","Park narodowy"]};
 function featureIcons(city){return (city.features||[]).filter(key=>facilitySymbols[key]).map(key=>'<span class="city-feature-icon" title="'+facilitySymbols[key][1]+'">'+facilitySymbols[key][0]+'</span>').join("")}
 function featureLabels(city){const labels=(city.features||[]).filter(key=>facilitySymbols[key]).map(key=>facilitySymbols[key][0]);return labels.length?" · "+labels.join(" "):""}
 function featureTooltip(city){const labels=(city.features||[]).filter(key=>facilitySymbols[key]).map(key=>facilitySymbols[key][1]);return labels.length?" · "+labels.join(", "):""}
