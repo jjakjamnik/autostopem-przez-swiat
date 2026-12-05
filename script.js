@@ -6,9 +6,9 @@
     started:false, date:"2026-07-01T08:00:00", startDate:"2026-07-01T08:00:00",
     city:"szczecin", visited:["szczecin"], cash:500, needs:{health:100,hunger:88,thirst:85,energy:92,hygiene:90,morale:90},
     km:0, spent:0, citiesVisited:1, trips:0, transport:{walk:0,hitchhike:0,bus:0,train:0},
-    journal:[], selectedCity:null, mode:"walk", travelHours:0, trip:null, inventory:[{id:"water",name:"Woda",icon:"💧",qty:2},{id:"food",name:"Kanapki",icon:"🥪",qty:2},{id:"bandage",name:"Apteczka",icon:"🩹",qty:1}]
+    journal:[], selectedCity:null, selectedServiceId:null, mode:"walk", travelHours:0, trip:null, inventory:[{id:"water",name:"Woda",icon:"💧",qty:2},{id:"food",name:"Kanapki",icon:"🥪",qty:2},{id:"bandage",name:"Apteczka",icon:"🩹",qty:1}]
   };
-  let cities=[], events=[], toastTimer;
+  let cities=[], events=[], timetableServices=[], toastTimer;
   const modes = {
     walk:{label:"pieszo",speed:4.5,cost:0,energy:1.35,hunger:.75},
     hitchhike:{label:"autostopem",speed:48,cost:0,energy:.24,hunger:.34},
@@ -49,25 +49,72 @@
   function selectCity(id){
     if(state.trip){notify("Jesteś w trakcie podróży. Najpierw dotrzyj do celu.");return}
     if(id===state.city){state.selectedCity=null;$("route-name").textContent="Jesteś już na miejscu";$("route-distance").textContent="0 km";$("travel-button").disabled=true;$("estimate-time").textContent="—";$("estimate-cost").textContent="—";return}
-    state.selectedCity=id;const dest=cityById(id),from=cityById(state.city),km=kmBetween(from,dest);
+    state.selectedCity=id;state.selectedServiceId=null;const dest=cityById(id),from=cityById(state.city),km=kmBetween(from,dest);
     $("route-name").textContent=from.name+" → "+dest.name;$("route-distance").textContent=km+" km";
     $("travel-button").disabled=false;renderEstimate();
     document.querySelectorAll(".city-button").forEach(b=>b.classList.toggle("target",b.dataset.city===id));
   }
+  function nextDeparture(service,now=currentDate()){
+    const dayCodes=["sun","mon","tue","wed","thu","fri","sat"];
+    for(let offset=0;offset<=7;offset++){
+      const candidate=new Date(now);candidate.setDate(candidate.getDate()+offset);
+      if(!service.days.includes(dayCodes[candidate.getDay()]))continue;
+      const [hh,mm]=service.departure.split(":").map(Number);
+      candidate.setHours(hh,mm,0,0);
+      if(candidate>now)return candidate;
+    }
+    return null;
+  }
+  const durationLabel=(minutes)=>{
+    const h=Math.floor(minutes/60),m=minutes%60;
+    return h?(m?h+" h "+m+" min":h+" h"):m+" min";
+  };
+  function renderScheduleBoard(){
+    const board=$("schedule-board");if(!board)return;
+    if(!state.selectedCity||!["bus","train"].includes(state.mode)){board.innerHTML="";board.classList.add("hidden");return}
+    board.classList.remove("hidden");
+    const list=timetableServices.filter(x=>x.from===state.city&&x.to===state.selectedCity&&x.mode===state.mode)
+      .map(x=>({...x,next:nextDeparture(x)})).filter(x=>x.next).sort((a,b)=>a.next-b.next).slice(0,5);
+    if(!list.length){board.innerHTML='<div class="schedule-empty">Brak bezpośredniego kursu. Spróbuj innego środka transportu lub zaplanuj przesiadkę.</div>';return}
+    board.innerHTML='<div class="schedule-title">NAJBLIŻSZE KURSY · '+(state.mode==="bus"?"AUTOBUS":"POCIĄG")+'</div>'+
+      list.map(x=>'<button class="schedule-choice '+(state.selectedServiceId===x.id?"selected":"")+'" data-service-id="'+x.id+'"><span class="schedule-time">'+x.departure+'</span><span class="schedule-details"><b>'+durationLabel(x.durationMinutes)+'</b><small>'+x.pricePLN+' zł · '+x.distanceKm+' km</small></span><span class="schedule-select">'+(state.selectedServiceId===x.id?"WYBRANO":"WYBIERZ")+'</span></button>').join("");
+  }
   function renderEstimate(){
     if(!state.selectedCity)return;
-    const km=kmBetween(cityById(state.city),cityById(state.selectedCity)),m=modes[state.mode],hours=km/m.speed;
-    const cost=Math.round(km*m.cost);
+    const km=kmBetween(cityById(state.city),cityById(state.selectedCity));
+    if(["bus","train"].includes(state.mode)){
+      const services=timetableServices.filter(x=>x.from===state.city&&x.to===state.selectedCity&&x.mode===state.mode)
+        .map(x=>({...x,next:nextDeparture(x)})).filter(x=>x.next).sort((a,b)=>a.next-b.next);
+      renderScheduleBoard();
+      const chosen=services.find(x=>x.id===state.selectedServiceId);
+      const preview=chosen||services[0];
+      if(!preview){
+        $("estimate-time").textContent="Brak kursu";
+        $("estimate-cost").textContent="—";
+        $("travel-button").disabled=true;
+        $("travel-button").innerHTML='Brak bezpośredniego kursu';
+        return;
+      }
+      const wait=Math.max(0,Math.ceil((preview.next-currentDate())/60000));
+      $("estimate-time").textContent=durationLabel(wait)+" oczekiwania + "+durationLabel(preview.durationMinutes)+" jazdy";
+      $("estimate-cost").textContent=preview.pricePLN+" zł";
+      $("travel-button").disabled=!chosen||state.cash<preview.pricePLN;
+      $("travel-button").innerHTML=chosen?'Kup bilet i czekaj na odjazd <span>↗</span>':'Wybierz kurs z rozkładu';
+      return;
+    }
+    renderScheduleBoard();
+    const m=modes[state.mode],hours=km/m.speed,cost=Math.round(km*m.cost);
     $("estimate-time").textContent=hours<1?Math.max(1,Math.round(hours*60))+" min":Math.floor(hours)+" h "+Math.round(hours%1*60)+" min";
     $("estimate-cost").textContent=cost?cost+" zł":"bez opłat";
     $("travel-button").disabled=state.cash<cost;
+    $("travel-button").innerHTML='Wyrusz w drogę <span>↗</span>';
   }
   function renderJournal(){
     const entries=state.journal.slice(0,3);
     $("journal-preview").innerHTML=entries.length?entries.map(e=>`<div class="journal-entry"><div class="entry-date">${dateLabel(new Date(e.date))}</div><div class="entry-body"><strong>${e.title}</strong><p>${e.description}</p><span class="entry-tag">${e.type}</span></div></div>`).join(""):'<p class="muted">Twoja kronika jest jeszcze pusta. Pierwsze wspomnienie czeka za rogiem.</p>';
   }
   function renderInventory(){const box=$("inventory-list");if(!box)return;box.innerHTML=state.inventory.map(item=>{const actions={water:"Wypij",food:"Zjedz",bandage:"Użyj"};return `<div class="inventory-item"><span class="item-name">${item.icon} ${item.name}<small>×${item.qty}</small></span><button class="item-use" data-use-item="${item.id}" ${item.qty<1?"disabled":""}>${actions[item.id]||"Użyj"}</button></div>`}).join("")||`<p class="muted">Plecak jest pusty.</p>`;}
-  function renderTrip(){const panel=$("active-trip");if(!panel)return;panel.classList.toggle("hidden",!state.trip);if(!state.trip)return;const t=state.trip,remaining=Math.max(0,t.remainingSeconds),mm=String(Math.floor(remaining/60)).padStart(2,"0"),ss=String(remaining%60).padStart(2,"0");$("trip-route").textContent=t.fromName+" → "+t.toName;$("trip-countdown").textContent=mm+":"+ss;$("trip-progress").style.width=(100*(1-remaining/t.totalSeconds))+"%";$("trip-event").textContent=t.lastEvent||"Droga mija spokojnie. Rozglądasz się za oknem.";$("trip-mode").textContent=modes[t.mode].label;}
+  function renderTrip(){const panel=$("active-trip");if(!panel)return;panel.classList.toggle("hidden",!state.trip);if(!state.trip)return;const t=state.trip,remaining=Math.max(0,t.remainingSeconds),mm=String(Math.floor(remaining/60)).padStart(2,"0"),ss=String(remaining%60).padStart(2,"0");$("trip-route").textContent=t.fromName+" → "+t.toName;$("trip-countdown").textContent=mm+":"+ss;$("trip-progress").style.width=(100*(1-remaining/t.totalSeconds))+"%";$("trip-event").textContent=t.phase==="waiting"?"Czekasz na odjazd o "+t.departureLabel+". Czas do odjazdu płynie.":(t.lastEvent||"Jesteś w podróży. Droga mija spokojnie.");$("trip-mode").textContent=modes[t.mode].label;}
   function render(){
     $("game-date").textContent=dateLabel(currentDate());$("game-clock").textContent=timeLabel(currentDate());$("day-count").textContent=Math.max(1,Math.floor((currentDate()-new Date(state.startDate))/86400000)+1);
     $("location-line").textContent="Obecnie: "+cityById(state.city).name+" · "+cityById(state.city).region;
@@ -92,18 +139,27 @@
   }
   function travel(){
     if(!state.selectedCity||state.trip)return;
-    const from=cityById(state.city),to=cityById(state.selectedCity),km=kmBetween(from,to),m=modes[state.mode],hours=Math.max(.25,km/m.speed),cost=Math.round(km*m.cost);
+    const from=cityById(state.city),to=cityById(state.selectedCity),km=kmBetween(from,to),m=modes[state.mode];
+    let cost=Math.round(km*m.cost),waitMinutes=0,rideMinutes=Math.max(1,Math.ceil(km/m.speed*60)),departureLabel="";
+    if(["bus","train"].includes(state.mode)){
+      const service=timetableServices.find(x=>x.id===state.selectedServiceId&&x.from===state.city&&x.to===to.id&&x.mode===state.mode);
+      const departure=service&&nextDeparture(service);
+      if(!service||!departure){notify("Wybierz dostępny kurs z rozkładu.");return}
+      waitMinutes=Math.max(0,Math.ceil((departure-currentDate())/60000));
+      rideMinutes=service.durationMinutes;cost=service.pricePLN;departureLabel=service.departure;
+    }
     if(state.cash<cost){notify("Masz za mało gotówki na ten przejazd.");return}
-    let actualHours=hours;
-    if(state.mode==="hitchhike"){const roll=Math.random();if(roll<.2)actualHours+=1+Math.random()*2;else if(roll<.35)actualHours+=hours*.35;}
-    const totalSeconds=Math.max(1,Math.ceil(actualHours*60));
+    let totalSeconds=waitMinutes+rideMinutes;
+    if(state.mode==="hitchhike"){const roll=Math.random();if(roll<.2)totalSeconds+=60+Math.floor(Math.random()*120);else if(roll<.35)totalSeconds+=Math.ceil(rideMinutes*.35);}
+    totalSeconds=Math.max(1,totalSeconds);
     state.cash-=cost;state.spent+=cost;
-    state.trip={from:state.city,to:to.id,fromName:from.name,toName:to.name,mode:state.mode,km,cost,totalSeconds,remainingSeconds:totalSeconds,elapsedSeconds:0,lastEvent:"",events:[],eventCheck:20+Math.floor(Math.random()*16)};
-    $("travel-button").disabled=true;render();save(false);notify("Wyruszasz w drogę. Bezpiecznej podróży!");
+    state.trip={from:state.city,to:to.id,fromName:from.name,toName:to.name,mode:state.mode,km,cost,totalSeconds,remainingSeconds:totalSeconds,elapsedSeconds:0,waitSeconds:waitMinutes,rideSeconds:rideMinutes,phase:waitMinutes>0?"waiting":"riding",departureLabel,lastEvent:"",events:[],eventCheck:20+Math.floor(Math.random()*16)};
+    $("travel-button").disabled=true;render();save(false);
+    notify(waitMinutes>0?"Kupiono bilet. Czekasz na odjazd.":"Wyruszasz w drogę. Bezpiecznej podróży!");
   }
   function tickTrip(){
     const t=state.trip;if(!t)return;
-    t.remainingSeconds--;t.elapsedSeconds++;advance(1/60);
+    t.remainingSeconds--;t.elapsedSeconds++;if(t.phase==="waiting"&&t.elapsedSeconds>=t.waitSeconds)t.phase="riding";advance(1/60);
     if(t.elapsedSeconds>=t.eventCheck&&t.remainingSeconds>0){
       t.eventCheck+=20+Math.floor(Math.random()*21);
       if(events.length&&Math.random()<.38){
@@ -135,18 +191,18 @@
   }
   async function init(){
     try{
-      const [manifestResponse,eventsResponse]=await Promise.all([fetch("data/countries/index.json"),fetch("data/events.json")]);
-      if(!manifestResponse.ok||!eventsResponse.ok)throw Error("Nie udało się pobrać indeksu krajów lub zdarzeń");
-      const manifest=await manifestResponse.json();events=await eventsResponse.json();
+      const [manifestResponse,eventsResponse,timetableResponse]=await Promise.all([fetch("data/countries/index.json"),fetch("data/events.json"),fetch("data/countries/pl/timetables.json")]);
+      if(!manifestResponse.ok||!eventsResponse.ok||!timetableResponse.ok)throw Error("Nie udało się pobrać indeksu krajów, zdarzeń lub rozkładu jazdy");
+      const manifest=await manifestResponse.json();events=await eventsResponse.json();timetableServices=(await timetableResponse.json()).services;
       const countryResponses=await Promise.all(manifest.countries.map(country=>fetch("data/countries/"+country.file).then(response=>{if(!response.ok)throw Error("Nie udało się pobrać bazy: "+country.name);return response.json().then(rows=>rows.map(city=>({...city,country:country.code,countryName:country.name})));})));
       cities=countryResponses.flat();
     }
     catch(err){console.error(err);$("welcome-screen").innerHTML='<div class="welcome-copy"><h1>Nie udało się<br>załadować danych.</h1><p>Odśwież stronę, aby spróbować ponownie.</p></div>';return}
 
     $("new-game").addEventListener("click",()=>startGame(false));$("continue-game").addEventListener("click",()=>startGame(true));
-    $("save-button").addEventListener("click",()=>save(true));$("inventory-list").addEventListener("click",e=>{const btn=e.target.closest("[data-use-item]");if(btn)useItem(btn.dataset.useItem)});$("rest-button").addEventListener("click",rest);$("home-button").addEventListener("click",goHome);$("travel-button").addEventListener("click",travel);
+    $("save-button").addEventListener("click",()=>save(true));$("schedule-board").addEventListener("click",e=>{const btn=e.target.closest("[data-service-id]");if(btn){state.selectedServiceId=btn.dataset.serviceId;renderEstimate();}});$("inventory-list").addEventListener("click",e=>{const btn=e.target.closest("[data-use-item]");if(btn)useItem(btn.dataset.useItem)});$("rest-button").addEventListener("click",rest);$("home-button").addEventListener("click",goHome);$("travel-button").addEventListener("click",travel);
     $("back-to-game").addEventListener("click",()=>{$("subpage-screen").classList.add("hidden");$("game-screen").classList.remove("hidden")});
-    document.querySelectorAll(".transport-option").forEach(btn=>btn.addEventListener("click",()=>{state.mode=btn.dataset.mode;document.querySelectorAll(".transport-option").forEach(b=>b.classList.toggle("selected",b===btn));renderEstimate()}));
+    document.querySelectorAll(".transport-option").forEach(btn=>btn.addEventListener("click",()=>{state.mode=btn.dataset.mode;state.selectedServiceId=null;document.querySelectorAll(".transport-option").forEach(b=>b.classList.toggle("selected",b===btn));renderEstimate()}));
     document.querySelectorAll("[data-tab]").forEach(btn=>btn.addEventListener("click",()=>openTab(btn.dataset.tab)));
     let idleTicks=0;setInterval(()=>{if(state.started&&$("welcome-screen").classList.contains("hidden")){if(state.trip)tickTrip();else{advance(1/60);render();}idleTicks++;if(idleTicks%60===0)save(false)}},1000);
     if(localStorage.getItem(SAVE_KEY))$("continue-game").classList.remove("hidden");else $("continue-game").classList.add("hidden");
