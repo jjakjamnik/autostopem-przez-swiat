@@ -28,7 +28,12 @@ Polska jest pakietem podstawowym. Niemcy, Szwecja i Dania są obecnie punktami d
 - bazowa waluta: PLN;
 - stały kurs testowy: 1 EUR = 1 USD = 4 PLN.
 
+## Testowanie rozkładu jazdy
+Wybierz połączenie obsługiwane w prototypie (np. Szczecin → Stargard, Wałcz → Poznań albo Poznań → Wrocław), następnie wybierz autobus lub pociąg. Z listy kursów wybierz godzinę i kup bilet. Gra najpierw odlicza oczekiwanie do odjazdu, a potem czas przejazdu. Przykładowy kurs Poznań → Wrocław autobusem o 19:00 pozwala sprawdzić mechanikę oczekiwania.
+
+Walutę wyświetlania można zmienić w górnym pasku. Saldo i ceny są wewnętrznie przechowywane w PLN; EUR i USD są tylko przeliczeniem prezentacyjnym.
+
 ## Ograniczenia
-Rozkład w `data/countries/pl/timetables.json` jest przykładową symulacją do testowania mechaniki, a nie rzeczywistym rozkładem przewoźników. Dystanse na obecnej mapie są orientacyjne. Docelowo połączenia i czasy przejazdów będą wynikały z osobnej sieci dróg, kolei, lotnisk i portów.
+Rozkład w `data/countries/pl/timetables.json` jest przykładową symulacją do testowania mechaniki, a nie rzeczywistym rozkładem przewoźników. Dystanse na obecnej mapie są orientacyjne, a sieć transportowa obejmuje na razie tylko wybrane przykładowe odcinki. Nie wszystkie 160 miast ma jeszcze rozkłady. Docelowo połączenia i czasy przejazdów będą wynikały z pełniejszej sieci dróg, kolei, lotnisk i portów.
 
 Zapis gry jest lokalny dla przeglądarki i urządzenia; nie synchronizuje się między urządzeniami.
