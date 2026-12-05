@@ -72,9 +72,10 @@
             <div class="transport-options" id="transport-options">
               <button class="transport-option selected" data-mode="walk"><span>🚶</span><b>Pieszo</b><small>Wolno, ale za darmo</small></button>
               <button class="transport-option" data-mode="hitchhike"><span>🚗</span><b>Autostop</b><small>Nieprzewidywalna przygoda</small></button>
-              <button class="transport-option" data-mode="bus"><span>🚌</span><b>Autobus</b><small>Płatny przejazd</small></button>
-              <button class="transport-option" data-mode="train"><span>🚆</span><b>Pociąg</b><small>Szybciej i wygodniej</small></button>
+              <button class="transport-option" data-mode="bus"><span>🚌</span><b>Autobus</b><small>Według rozkładu jazdy</small></button>
+              <button class="transport-option" data-mode="train"><span>🚆</span><b>Pociąg</b><small>Według rozkładu jazdy</small></button>
             </div>
+            <div id="schedule-board" class="schedule-board hidden"></div>
             <div class="trip-estimate"><div><small>SZACOWANY CZAS</small><strong id="estimate-time">—</strong></div><div><small>KOSZT</small><strong id="estimate-cost">—</strong></div></div>
             <button class="primary-button travel-button" id="travel-button" disabled>Wyrusz w drogę <span>↗</span></button>
             <p class="fine-print">Czasy i koszty są na razie wartościami symulacyjnymi, nie rozkładem jazdy.</p>
