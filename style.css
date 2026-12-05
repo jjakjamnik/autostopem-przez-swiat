@@ -53,3 +53,8 @@
  .player-statusbar{grid-template-columns:repeat(5,minmax(95px,1fr));row-gap:7px}
  .status-cell:nth-child(5){border-right:0}
 }
+
+.start-city-field{display:flex;flex-direction:column;gap:9px;margin:22px 0 8px;color:#a9a184;font-size:9px;letter-spacing:1.5px}
+.start-city-field select{width:100%;padding:14px 15px;background:#1a2a20;border:1px solid #687354;color:#eee2c5;font:500 14px "DM Sans",sans-serif;outline:none}
+.start-city-field select:focus{border-color:#c49b60;box-shadow:0 0 0 2px #c49b6030}
+.start-city-window .modal-footer{gap:16px;flex-wrap:wrap}
