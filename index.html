@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=forest-01">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 </head>
 <body>
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
@@ -48,7 +49,17 @@
       <div class="world-status"><span class="status-dot"></span><span>WYPRAWA W TOKU</span><i></i><b>1 LIPCA 2026</b><strong>08:00</strong><i></i><span>GOLENIÓW, POLSKA</span></div>
       <div class="top-actions"><span class="money-display">500,00 zł</span><button class="square-button" title="Ustawienia" data-open-modal="settings-modal">⚙</button><button class="square-button" title="Menu główne" id="back-to-menu">⌂</button></div>
     </header>
-    <div class="game-body">
+<section class="player-statusbar" aria-label="Stałe statystyki podróżnika">
+      <div class="status-cell"><small>DATA I CZAS</small><b id="hud-date">01.07.2026 · 08:00</b></div>
+      <div class="status-cell"><small>LOKALIZACJA</small><b id="hud-location">Goleniów</b></div>
+      <div class="status-cell money-cell"><small>GOTÓWKA</small><b id="hud-money">500,00 zł</b></div>
+      <div class="status-cell need-hud"><small>ZDROWIE</small><b id="hud-health">100%</b><i><em style="width:100%"></em></i></div>
+      <div class="status-cell need-hud"><small>GŁÓD</small><b id="hud-hunger">88%</b><i><em style="width:88%"></em></i></div>
+      <div class="status-cell need-hud"><small>PRAGNIENIE</small><b id="hud-thirst">85%</b><i><em style="width:85%"></em></i></div>
+      <div class="status-cell need-hud"><small>ENERGIA</small><b id="hud-energy">92%</b><i><em style="width:92%"></em></i></div>
+      <div class="status-cell need-hud"><small>MORALE</small><b id="hud-morale">90%</b><i><em style="width:90%"></em></i></div>
+    </section>
+        <div class="game-body">
       <aside class="side-nav">
         <div class="nav-caption">WYPRAWA</div>
         <button class="nav-item active" data-screen="world"><span>⌖</span> Świat</button>
@@ -69,13 +80,8 @@
         <section class="content-screen active" id="screen-world">
           <div class="world-layout">
             <div class="map-card panel-card">
-              <div class="card-heading"><div><span class="section-index">01 / TEREN</span><h2>Mapa okolicy</h2></div><span class="tag">MAPA SCHEMATYCZNA</span></div>
-              <div class="map-canvas">
-                <div class="map-water"></div><div class="map-forest forest-a"></div><div class="map-forest forest-b"></div><div class="map-road road-a"></div><div class="map-road road-b"></div><div class="map-route"></div>
-                <span class="map-label label-goleniow">GOLENIÓW <i></i></span><span class="map-label label-szczecin">SZCZECIN</span><span class="map-label label-nowogard">NOWOGARD</span><span class="map-label label-lake">JEZ. DĄBIE</span>
-                <span class="map-marker">⌖</span><div class="map-compass">N<br>↑</div><div class="map-scale">0 ───── 10 km</div>
-              </div>
-              <div class="map-legend"><span><i class="legend-you"></i> Twoja lokalizacja</span><span><i class="legend-road"></i> Drogi</span><span><i class="legend-city"></i> Miejscowości</span></div>
+              <div class="card-heading"><div><span class="section-index">01 / TEREN</span><h2>Mapa okolicy</h2></div><span class="tag">MAPA TERENOWA · OPENSTREETMAP</span></div>
+              <div class="map-toolbar"><span>POLSKA · ZACHODNIOPOMORSKIE</span><div><button id="map-zoom-out" title="Oddal mapę">−</button><button id="map-zoom-in" title="Przybliż mapę">+</button><button id="map-home" title="Pokaż aktualną lokalizację">⌖</button></div></div><div id="world-map" class="real-map" aria-label="Interaktywna mapa Polski"></div><div class="map-legend"><span><i class="legend-you"></i> Twoja lokalizacja</span><span><i class="legend-road"></i> Drogi</span><span><i class="legend-city"></i> Miejscowości</span></div>
             </div>
             <div class="right-stack">
               <div class="panel-card location-card"><span class="section-index">02 / TERAZ</span><h2>Goleniów</h2><p>Jesteś na początku swojej drogi. Masz plecak, trochę gotówki i cały dzień przed sobą.</p><div class="location-meta"><span>⌖ Zachodniopomorskie</span><span>☀ 18°C</span></div></div>
@@ -89,7 +95,15 @@
         </section>
 
         <section class="content-screen" id="screen-journey">
-          <div class="panel-card wide-placeholder"><span class="section-index">PLANOWANIE TRASY</span><h2>Dokąd ruszamy?</h2><p>Wybór celu, porównanie połączeń, przesiadki, godziny, koszty i mapa całej podróży będą dostępne w tym miejscu.</p><div class="placeholder-columns"><div>⌖ <b>Miejsce początkowe</b><small>Aktualna lokalizacja</small></div><div>◎ <b>Cel podróży</b><small>Wybierz miasto lub kraj</small></div><div>⇢ <b>Warianty trasy</b><small>Pieszo · autostop · transport</small></div></div><div class="future-note">DOCZELOWY WIDOK: DUŻA MAPA + DZIENNIK ETAPÓW PODRÓŻY</div></div>
+          <div class="journey-planner">
+            <div class="panel-card planner-card"><span class="section-index">PLANOWANIE TRASY</span><h2>Dokąd ruszamy?</h2>
+              <div class="planner-fields"><label>CEL PODRÓŻY<select id="travel-destination"><option value="">Wybierz miasto…</option><option value="szczecin">Szczecin</option><option value="nowogard">Nowogard</option><option value="stargard">Stargard</option><option value="koszalin">Koszalin</option></select></label><label>ŚRODEK TRANSPORTU<select id="travel-mode"><option value="walk">Pieszo</option><option value="hitchhike">Autostopem</option><option value="bus">Autobusem</option><option value="train">Pociągiem</option></select></label></div>
+              <div id="route-preview" class="route-preview">Wybierz cel, aby zobaczyć orientacyjny dystans, czas i koszt.</div>
+              <button id="start-travel" class="primary-small" disabled>ROZPOCZNIJ PODRÓŻ</button>
+              <div id="trip-progress" class="trip-progress hidden"><b id="trip-title">Podróż w toku</b><span id="trip-remaining"></span><i><em id="trip-progress-fill"></em></i><button id="cancel-travel" class="secondary-small">ZAKOŃCZ PODRÓŻ</button></div>
+            </div>
+            <div class="panel-card planner-card"><span class="section-index">PRZEBIEG WYPRAWY</span><h2>Mapa i dziennik</h2><div id="journey-map" class="real-map journey-map"></div><div id="journey-log" class="journey-log"><div class="timeline-entry"><time>08:00</time><i></i><div><b>Początek wyprawy</b><p>Jesteś w Goleniowie. Wybierz cel podróży.</p></div></div></div></div>
+          </div>
         </section>
         <section class="content-screen" id="screen-character"><div class="panel-card wide-placeholder"><span class="section-index">KARTA POSTACI</span><h2>Podróżnik</h2><p>Stan zdrowia, potrzeby, poziom doświadczenia, umiejętności, kondycja i historia postaci.</p><div class="placeholder-columns"><div>♡ <b>Potrzeby</b><small>Zdrowie, głód, pragnienie, energia, higiena, morale</small></div><div>✦ <b>Rozwój</b><small>XP, poziom i umiejętności</small></div><div>⌁ <b>Warunki</b><small>Pogoda, temperatura i zmęczenie</small></div></div></div></section>
         <section class="content-screen" id="screen-inventory"><div class="panel-card wide-placeholder"><span class="section-index">WYPOSAŻENIE</span><h2>Plecak podróżnika</h2><p>Przedmioty można kupować, znajdować, otrzymywać lub zdobywać podczas aktywności i zadań na postoju.</p><div class="placeholder-columns"><div>🥪 <b>Jedzenie i napoje</b><small>Zużycie i trwałość</small></div><div>⛺ <b>Nocleg i wyposażenie</b><small>Waga, miejsce, zastosowanie</small></div><div>🧰 <b>Narzędzia i dokumenty</b><small>Przedmioty specjalne</small></div></div><div class="future-note">ZACHOWANO PRZYGOTOWANE IKONY 50 PRZEDMIOTÓW</div></div></section>
@@ -111,6 +125,7 @@
   <div class="modal-backdrop hidden" id="about-modal" role="dialog" aria-modal="true"><div class="modal-window compact-window"><div class="modal-header"><div><span class="section-index">O GRZE</span><h2>Autostopem przez świat</h2></div><button class="modal-close" data-close-modal>×</button></div><p>Komputerowy symulator podróżowania, w którym liczy się droga, ludzie, miejsca i codzienne decyzje.</p><div class="info-setting"><b>Wizja</b><span>Leśny klimat, mapa i dziennik podróży, realistyczny transport oraz przetrwanie.</span></div><div class="info-setting"><b>Punkt startowy</b><span>Goleniów · Polska · 1 lipca 2026</span></div><div class="info-setting"><b>Projekt</b><span>Autorski projekt fanowski / niezależny.</span></div><div class="modal-footer"><span>KAŻDA DROGA MA SWOJĄ HISTORIĘ</span><button class="primary-small" data-close-modal>WRÓĆ</button></div></div></div>
   <div class="modal-backdrop hidden" id="exit-modal" role="dialog" aria-modal="true"><div class="modal-window compact-window"><div class="modal-header"><div><span class="section-index">ZAKOŃCZ</span><h2>Kończymy na dziś?</h2></div><button class="modal-close" data-close-modal>×</button></div><p>Gra działa w przeglądarce. Możesz zamknąć kartę — czas w świecie gry nie będzie wtedy płynął.</p><div class="modal-footer"><button class="secondary-small" data-close-modal>ZOSTAŃ</button><button class="primary-small" id="leave-game">WRÓĆ DO MENU</button></div></div></div>
   <div class="toast" id="toast" role="status"></div>
-  <script src="script.js?v=forest-01"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="script.js?v=map-hud-01"></script>
 </body>
 </html>
