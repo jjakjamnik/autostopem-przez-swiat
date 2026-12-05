@@ -4,7 +4,7 @@
   const $ = (id) => document.getElementById(id);
   const state = {
     started:false, date:"2026-07-01T08:00:00", startDate:"2026-07-01T08:00:00",
-    city:"szczecin", visited:["szczecin"], cash:500, needs:{health:100,hunger:88,energy:92,hygiene:90,morale:90},
+    city:"szczecin", visited:["szczecin"], cash:500, needs:{health:100,hunger:88,thirst:85,energy:92,hygiene:90,morale:90},
     km:0, spent:0, citiesVisited:1, trips:0, transport:{walk:0,hitchhike:0,bus:0,train:0},
     journal:[], selectedCity:null, mode:"walk", travelHours:0, trip:null, inventory:[{id:"water",name:"Woda",icon:"💧",qty:2},{id:"food",name:"Kanapki",icon:"🥪",qty:2},{id:"bandage",name:"Apteczka",icon:"🩹",qty:1}]
   };
@@ -29,14 +29,14 @@
   }
   function advance(hours){
     const d=currentDate();d.setTime(d.getTime()+hours*3600000);state.date=localDateTime(d);
-    state.needs.hunger=clamp(state.needs.hunger-hours*.75);
+    state.needs.hunger=clamp(state.needs.hunger-hours*.75);\n    state.needs.thirst=clamp((state.needs.thirst??85)-hours*.9);
     state.needs.energy=clamp(state.needs.energy-hours*.55);
     state.needs.hygiene=clamp(state.needs.hygiene-hours*.22);
     state.needs.morale=clamp(state.needs.morale-hours*.12);
-    state.needs.health=clamp(state.needs.health-(state.needs.hunger<12?hours*.45:0)-(state.needs.energy<8?hours*.3:0));
+    state.needs.health=clamp(state.needs.health-(state.needs.hunger<12?hours*.45:0)-(state.needs.thirst<10?hours*.65:0)-(state.needs.energy<8?hours*.3:0));
   }
   function needsMarkup(){
-    const labels={health:"Zdrowie",hunger:"Głód",energy:"Energia",hygiene:"Higiena",morale:"Morale"};
+    const labels={health:"Zdrowie",hunger:"Głód",thirst:"Nawodnienie",energy:"Energia",hygiene:"Higiena",morale:"Morale"};
     $("needs-list").innerHTML=Object.entries(labels).map(([key,label])=>{const value=Math.round(state.needs[key]);return `<div class="need-row ${value<25?"low":""}"><label>${label}</label><div class="need-track"><span style="width:${value}%"></span></div><b>${value}%</b></div>`}).join("");
   }
   function renderCities(){
@@ -63,7 +63,7 @@
     const entries=state.journal.slice(0,3);
     $("journal-preview").innerHTML=entries.length?entries.map(e=>`<div class="journal-entry"><div class="entry-date">${dateLabel(new Date(e.date))}</div><div class="entry-body"><strong>${e.title}</strong><p>${e.description}</p><span class="entry-tag">${e.type}</span></div></div>`).join(""):'<p class="muted">Twoja kronika jest jeszcze pusta. Pierwsze wspomnienie czeka za rogiem.</p>';
   }
-  function renderInventory(){const box=$("inventory-list");if(!box)return;box.innerHTML=state.inventory.map(item=>`<div class="inventory-item"><span>${item.icon} ${item.name}</span><b>×${item.qty}</b></div>`).join("")||`<p class="muted">Plecak jest pusty.</p>`;}
+  function renderInventory(){const box=$("inventory-list");if(!box)return;box.innerHTML=state.inventory.map(item=>{const actions={water:"Wypij",food:"Zjedz",bandage:"Użyj"};return `<div class="inventory-item"><span class="item-name">${item.icon} ${item.name}<small>×${item.qty}</small></span><button class="item-use" data-use-item="${item.id}" ${item.qty<1?"disabled":""}>${actions[item.id]||"Użyj"}</button></div>`}).join("")||`<p class="muted">Plecak jest pusty.</p>`;}
   function renderTrip(){const panel=$("active-trip");if(!panel)return;panel.classList.toggle("hidden",!state.trip);if(!state.trip)return;const t=state.trip,remaining=Math.max(0,t.remainingSeconds),mm=String(Math.floor(remaining/60)).padStart(2,"0"),ss=String(remaining%60).padStart(2,"0");$("trip-route").textContent=t.fromName+" → "+t.toName;$("trip-countdown").textContent=mm+":"+ss;$("trip-progress").style.width=(100*(1-remaining/t.totalSeconds))+"%";$("trip-event").textContent=t.lastEvent||"Droga mija spokojnie. Rozglądasz się za oknem.";$("trip-mode").textContent=modes[t.mode].label;}
   function render(){
     $("game-date").textContent=dateLabel(currentDate());$("game-clock").textContent=timeLabel(currentDate());$("day-count").textContent=Math.max(1,Math.floor((currentDate()-new Date(state.startDate))/86400000)+1);
@@ -75,8 +75,8 @@
     if(state.selectedCity)renderEstimate();
   }
   function startGame(load=false){
-    if(load){const saved=localStorage.getItem(SAVE_KEY);if(!saved){notify("Nie znaleziono zapisu gry.");return}try{const parsed=JSON.parse(saved);Object.assign(state,parsed);if(!Array.isArray(state.inventory))state.inventory=[{id:"water",name:"Woda",icon:"💧",qty:2},{id:"food",name:"Kanapki",icon:"🥪",qty:2},{id:"bandage",name:"Apteczka",icon:"🩹",qty:1}];if(state.trip)state.trip.lastTick=Date.now()}catch(e){notify("Zapis jest uszkodzony.");return}}
-    else {Object.assign(state,{started:true,date:"2026-07-01T08:00:00",startDate:"2026-07-01T08:00:00",city:"szczecin",visited:["szczecin"],cash:500,needs:{health:100,hunger:88,energy:92,hygiene:90,morale:90},km:0,spent:0,citiesVisited:1,trips:0,transport:{walk:0,hitchhike:0,bus:0,train:0},journal:[],selectedCity:null,mode:"walk",trip:null,inventory:[{id:"water",name:"Woda",icon:"💧",qty:2},{id:"food",name:"Kanapki",icon:"🥪",qty:2},{id:"bandage",name:"Apteczka",icon:"🩹",qty:1}]});addJournal("Początek wielkiej drogi","Pierwszy dzień wakacji. Wyruszasz z domu rodzinnego w Szczecinie. Przed Tobą cała Polska.","START")}
+    if(load){const saved=localStorage.getItem(SAVE_KEY);if(!saved){notify("Nie znaleziono zapisu gry.");return}try{const parsed=JSON.parse(saved);Object.assign(state,parsed);if(!state.needs)state.needs={};if(state.needs.thirst===undefined)state.needs.thirst=85;if(!Array.isArray(state.inventory))state.inventory=[{id:"water",name:"Woda",icon:"💧",qty:2},{id:"food",name:"Kanapki",icon:"🥪",qty:2},{id:"bandage",name:"Apteczka",icon:"🩹",qty:1}];if(state.trip)state.trip.lastTick=Date.now()}catch(e){notify("Zapis jest uszkodzony.");return}}
+    else {Object.assign(state,{started:true,date:"2026-07-01T08:00:00",startDate:"2026-07-01T08:00:00",city:"szczecin",visited:["szczecin"],cash:500,needs:{health:100,hunger:88,thirst:85,energy:92,hygiene:90,morale:90},km:0,spent:0,citiesVisited:1,trips:0,transport:{walk:0,hitchhike:0,bus:0,train:0},journal:[],selectedCity:null,mode:"walk",trip:null,inventory:[{id:"water",name:"Woda",icon:"💧",qty:2},{id:"food",name:"Kanapki",icon:"🥪",qty:2},{id:"bandage",name:"Apteczka",icon:"🩹",qty:1}]});addJournal("Początek wielkiej drogi","Pierwszy dzień wakacji. Wyruszasz z domu rodzinnego w Szczecinie. Przed Tobą cała Polska.","START")}
     state.started=true;$("welcome-screen").classList.add("hidden");$("subpage-screen").classList.add("hidden");$("game-screen").classList.remove("hidden");$("session-label").textContent="PODRÓŻ W TOKU";render();save(false);
   }
   function save(show=true){if(!state.started){if(show)notify("Najpierw rozpocznij podróż.");return}localStorage.setItem(SAVE_KEY,JSON.stringify(state));if(show)notify("Zapisano postęp podróży.");}
@@ -114,6 +114,15 @@
     if(t.remainingSeconds<=0){t.remainingSeconds=0;renderTrip();finishTravel();return}
     render();if(t.elapsedSeconds%5===0)save(false);
   }
+  function useItem(id){
+    if(state.trip){notify("Podczas podróży nie możesz teraz sięgać do plecaka.");return}
+    const item=state.inventory.find(x=>x.id===id);if(!item||item.qty<1){notify("Nie masz tego przedmiotu.");return}
+    const effects={water:{thirst:35,message:"Wypijasz wodę. Od razu czujesz się lepiej."},food:{hunger:32,energy:5,message:"Jesz kanapkę. Głód trochę odpuszcza."},bandage:{health:30,message:"Opatrujesz rany i odzyskujesz część zdrowia."}};
+    const effect=effects[id];if(!effect){notify("Tego przedmiotu nie można jeszcze użyć.");return}
+    const stat=Object.keys(effect).find(k=>k!=="message");if(state.needs[stat]>=100){notify("Nie potrzebujesz teraz tego przedmiotu.");return}
+    state.needs[stat]=clamp(state.needs[stat]+effect[stat]);item.qty--;
+    addJournal("Użyto przedmiotu: "+item.name,effect.message,"EKWIPUNEK");render();save(false);notify(effect.message);
+  }
   function rest(){if(state.trip){notify("Nie możesz odpoczywać podczas przejazdu.");return}advance(8);state.needs.energy=clamp(state.needs.energy+55);state.needs.hunger=clamp(state.needs.hunger-8);state.needs.morale=clamp(state.needs.morale+8);addJournal("Chwila odpoczynku","Osiem godzin odpoczynku pozwoliło odzyskać część sił.","PRZETRWANIE");render();save(false);notify("Odpocząłeś. Pamiętaj o jedzeniu!")}
   function goHome(){if(state.trip){notify("Najpierw dokończ aktualną podróż.");return}if(state.city==="szczecin"){notify("Jesteś już w domu rodzinnym.");return}const from=cityById(state.city),home=cityById("szczecin"),km=kmBetween(from,home);state.km+=km;state.transport.walk+=km;advance(km/4.5);state.city="szczecin";if(!state.visited.includes("szczecin"))state.visited.push("szczecin");state.needs={health:100,hunger:100,energy:100,hygiene:100,morale:100};addJournal("Powrót do domu","Po "+km+" km wracasz pieszo do Szczecina. W domu rodzinnym odzyskujesz pełnię sił.","POWRÓT");render();save(false);notify("Dom rodzinny. Wszystkie potrzeby zostały odnowione.")}
   function openTab(tab){
@@ -126,7 +135,7 @@
     try{const [c,e]=await Promise.all([fetch("data/poland.json"),fetch("data/events.json")]);if(!c.ok||!e.ok)throw Error("Nie udało się pobrać danych");cities=await c.json();events=await e.json();}
     catch(err){$("welcome-screen").innerHTML='<div class="welcome-copy"><h1>Nie udało się<br>załadować danych.</h1><p>Odśwież stronę, aby spróbować ponownie.</p></div>';return}
     $("new-game").addEventListener("click",()=>startGame(false));$("continue-game").addEventListener("click",()=>startGame(true));
-    $("save-button").addEventListener("click",()=>save(true));$("rest-button").addEventListener("click",rest);$("home-button").addEventListener("click",goHome);$("travel-button").addEventListener("click",travel);
+    $("save-button").addEventListener("click",()=>save(true));$("inventory-list").addEventListener("click",e=>{const btn=e.target.closest("[data-use-item]");if(btn)useItem(btn.dataset.useItem)});$("rest-button").addEventListener("click",rest);$("home-button").addEventListener("click",goHome);$("travel-button").addEventListener("click",travel);
     $("back-to-game").addEventListener("click",()=>{$("subpage-screen").classList.add("hidden");$("game-screen").classList.remove("hidden")});
     document.querySelectorAll(".transport-option").forEach(btn=>btn.addEventListener("click",()=>{state.mode=btn.dataset.mode;document.querySelectorAll(".transport-option").forEach(b=>b.classList.toggle("selected",b===btn));renderEstimate()}));
     document.querySelectorAll("[data-tab]").forEach(btn=>btn.addEventListener("click",()=>openTab(btn.dataset.tab)));
