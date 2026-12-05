@@ -202,7 +202,7 @@ $("start-travel").addEventListener("click",()=>{
  const t=selectedTrip();if(!t||state.trip||routePending)return;if(t.cost>state.cash){toast("Nie masz wystarczającej ilości pieniędzy.");return}
  state.cash-=t.cost;state.trip={...t,start:Date.now(),duration:t.hours*120000,from:state.city};
  $("trip-progress").classList.remove("hidden");$("trip-title").textContent="Podróż do: "+cities[t.id].name;$("start-travel").disabled=true;
- addLog("Rozpoczęcie podróży","Wyruszasz z "+cities[state.city].name+" do "+cities[t.id].name+" "+modeNames[t.mode]+".");hud();preview();updateTrip();
+ addLog("Rozpoczęcie podróży","Wyruszasz z "+cities[state.city].name+" do "+cities[t.id].name+" "+modeNames[t.mode]+".");hud();preview();saveGame(true);updateTrip();
 });
 function finishTrip(){
  const t=state.trip;if(!t)return;state.city=t.id;state.visited.add(t.id);revealAround(t.id);
