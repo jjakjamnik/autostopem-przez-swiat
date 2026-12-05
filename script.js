@@ -1,20 +1,29 @@
 (() => {
 "use strict";
 const $=id=>document.getElementById(id);
-const cities={
- goleniow:{name:"Goleniów",lat:53.5639,lon:14.8285},
- szczecin:{name:"Szczecin",lat:53.4285,lon:14.5528},
- nowogard:{name:"Nowogard",lat:53.6694,lon:15.1167},
- stargard:{name:"Stargard",lat:53.3367,lon:15.0499},
- koszalin:{name:"Koszalin",lat:54.1944,lon:16.1722},
- swinoujscie:{name:"Świnoujście",lat:53.9100,lon:14.2471}
-};
+Promise.all([
+ fetch("data/countries/pl/provinces/zachodniopomorskie/cities.json").then(r=>{if(!r.ok)throw new Error("Nie udało się wczytać miast regionu");return r.json()}),
+ fetch("data/countries/pl/provinces/zachodniopomorskie/facilities.json").then(r=>{if(!r.ok)throw new Error("Nie udało się wczytać infrastruktury regionu");return r.json()})
+]).then(([cityData,facilityData])=>{
+const featureMap=Object.fromEntries(facilityData.map(item=>[item.cityId,item.features||[]]));
+const cities=Object.fromEntries(cityData.map(city=>[city.id,{...city,features:featureMap[city.id]||city.features||[]} ]));
 const SAVE_KEY="autostopemPrzezSwiat_save_v1";
 const state={city:null,date:new Date("2026-07-01T08:00:00"),cash:500,needs:{health:100,hunger:88,thirst:85,energy:92,morale:90},xp:0,level:1,xpNext:100,trip:null,discovered:new Set(),visited:new Set()};
 function saveGame(silent=false){try{const payload={city:state.city,date:state.date.toISOString(),cash:state.cash,needs:state.needs,xp:state.xp,level:state.level,xpNext:state.xpNext,discovered:[...state.discovered],visited:[...state.visited],trip:state.trip?{...state.trip,elapsed:Date.now()-state.trip.start,start:undefined}:null,savedAt:new Date().toISOString()};localStorage.setItem(SAVE_KEY,JSON.stringify(payload));$("continue-game").disabled=false;$("continue-caption").textContent="Zapisano: "+new Date(payload.savedAt).toLocaleString("pl-PL",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});if(!silent)toast("Gra została zapisana na tym urządzeniu.");return true}catch(e){console.warn("Nie udało się zapisać gry",e);if(!silent)toast("Nie udało się zapisać gry w tej przeglądarce.");return false}}
 function loadGame(){try{const raw=localStorage.getItem(SAVE_KEY);if(!raw)return false;const p=JSON.parse(raw);if(!p||!cities[p.city])return false;state.city=p.city;state.date=new Date(p.date);state.cash=Number(p.cash)||0;state.needs={...state.needs,...p.needs};state.xp=Number(p.xp)||0;state.level=Number(p.level)||1;state.xpNext=Number(p.xpNext)||100;state.discovered=new Set(p.discovered||[p.city]);state.visited=new Set(p.visited||[p.city]);state.trip=p.trip?{...p.trip,start:Date.now()-(Number(p.trip.elapsed)||0)}:null;return true}catch(e){console.warn("Zapis jest uszkodzony",e);return false}}
 function updateSaveMenu(){const saved=!!localStorage.getItem(SAVE_KEY);$("continue-game").disabled=!saved;if(saved){try{const p=JSON.parse(localStorage.getItem(SAVE_KEY));$("continue-caption").textContent="Ostatni zapis: "+new Date(p.savedAt).toLocaleString("pl-PL",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}catch{ $("continue-caption").textContent="Dostępny zapis gry" }}}
 loadGame();
+function populateCitySelectors(){
+ const options=Object.values(cities).sort((a,b)=>a.name.localeCompare(b.name,"pl"));
+ const destination=$("travel-destination"),start=$("start-city-select");
+ destination.innerHTML='<option value="">Wybierz miasto…</option>';
+ start.innerHTML='<option value="" selected disabled>— wybierz miasto —</option>';
+ for(const city of options){
+  const d=document.createElement("option");d.value=city.id;d.textContent=city.name;destination.appendChild(d);
+  const a=document.createElement("option");a.value=city.id;a.textContent=city.name;start.appendChild(a);
+ }
+}
+populateCitySelectors();
 const speeds={walk:4.5,hitchhike:48,bus:58,train:82,plane:650,ferry:32,ship:24};
 const fares={walk:0,hitchhike:0,bus:.42,train:.58,plane:1.15,ferry:.7,ship:.5};
 const modeNames={walk:"pieszo",hitchhike:"autostopem",bus:"autobusem",train:"pociągiem",plane:"samolotem",ferry:"promem",ship:"statkiem"};
@@ -124,7 +133,7 @@ function placePlayerMarker(mapId,latlng){
  else playerLayers[mapId].setLatLng(latlng);
 }
 function initMap(id){
- const map=L.map(id,{zoomControl:true,scrollWheelZoom:true}).setView([52.1,19.4],6);
+ const map=L.map(id,{zoomControl:true,scrollWheelZoom:true}).setView([53.7,15.7],7);
  const tiles=L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,opacity:.43,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
  tileLayers[id]=tiles;cityLayers[id]={};discoveryLayers[id]={};routeLayers[id]=null;map._mapId=id;
  Object.entries(cities).forEach(([key,c])=>{
@@ -232,6 +241,9 @@ let autosaveTicks=0;setInterval(()=>{
  state.date=new Date(state.date.getTime()+30000);hud();updateTrip();autosaveTicks++;if(autosaveTicks>=10){saveGame(true);autosaveTicks=0}
 },1000);
 window.addEventListener("beforeunload",()=>saveGame(true));
-Object.entries(cities).forEach(([key,c])=>{if(key==="swinoujscie"&&!Array.from($("travel-destination").options).some(o=>o.value===key)){const o=document.createElement("option");o.value=key;o.textContent=c.name;$("travel-destination").appendChild(o)}});
 populateTransportOptions();hud();preview();updateSaveMenu();if(state.trip){$("trip-progress").classList.remove("hidden");$("trip-title").textContent="Podróż do: "+cities[state.trip.id].name;updateTrip();}
-})();
+}).catch(error=>{
+ console.error("Nie udało się uruchomić danych świata:",error);
+ const toast=document.getElementById("toast");
+ if(toast){toast.textContent="Nie udało się wczytać bazy miast. Odśwież stronę.";toast.classList.add("show");}
+});
