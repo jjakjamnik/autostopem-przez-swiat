@@ -132,11 +132,29 @@
   function renderDestinationSelect(){
     const select=$("destination-select");if(!select)return;
     const here=cityById(state.city),range=travelRange();
-    const available=cities.filter(city=>city.available!==false&&city.id!==state.city&&isWithinRange(city))
+    if(!here){
+      select.innerHTML='<option value="">Nie udało się ustalić obecnego miasta</option>';
+      return;
+    }
+    const destinations=cities.filter(city=>city.available!==false&&city.id!==state.city)
       .sort((a,b)=>kmBetween(here,a)-kmBetween(here,b));
-    select.innerHTML='<option value="">Wybierz miasto docelowe… ('+available.length+' w zasięgu)</option>'+
-      available.map(city=>'<option value="'+city.id+'">'+city.name+' · '+city.region+' · '+kmBetween(here,city)+' km</option>').join("");
-    if(state.selectedCity&&!available.some(city=>city.id===state.selectedCity))state.selectedCity=null;
+    const options=destinations.map(city=>{
+      const km=kmBetween(here,city),locked=km>range;
+      const mode=modes[state.mode]||modes.walk;
+      let estimate='';
+      if(["bus","train"].includes(state.mode)){
+        const service=timetableServices.filter(x=>x.from===state.city&&x.to===city.id&&x.mode===state.mode)
+          .map(x=>({...x,next:nextDeparture(x)})).filter(x=>x.next).sort((a,b)=>a.next-b.next)[0];
+        estimate=service?' · '+durationLabel(service.durationMinutes)+' · '+money(service.pricePLN):' · brak kursu';
+      }else{
+        const minutes=Math.max(1,Math.ceil(km/mode.speed*60));
+        const cost=Math.round(km*mode.cost);
+        estimate=' · '+durationLabel(minutes)+' · '+(cost?money(cost):'bez opłat');
+      }
+      return '<option value="'+city.id+'" '+(locked?'disabled':'')+'>'+city.name+' · '+city.region+' · '+km+' km'+estimate+(locked?' · 🔒 poza zasięgiem':'')+'</option>';
+    }).join('');
+    select.innerHTML='<option value="">Wybierz miasto docelowe… ('+destinations.filter(city=>isWithinRange(city)).length+' dostępnych)</option>'+options;
+    if(state.selectedCity&&!destinations.some(city=>city.id===state.selectedCity&&isWithinRange(city)))state.selectedCity=null;
     select.value=state.selectedCity||"";
     const line=$("progression-line");
     if(line)line.textContent='POZIOM '+currentLevel()+' · '+(state.xp||0)+' XP · ZASIĘG '+range+' KM · NASTĘPNY POZIOM: '+(100-((state.xp||0)%100))+' XP';
@@ -228,8 +246,6 @@
 
     $("new-game").addEventListener("click",()=>startGame(false));$("continue-game").addEventListener("click",()=>startGame(true));
     $("save-button").addEventListener("click",()=>save(true));$("currency-select").value=state.currency||"PLN";$("currency-select").addEventListener("change",e=>{state.currency=e.target.value;if(state.started){render();save(false)}});$("schedule-board").addEventListener("click",e=>{const btn=e.target.closest("[data-service-id]");if(btn){state.selectedServiceId=btn.dataset.serviceId;renderEstimate();}});$("inventory-list").addEventListener("click",e=>{const btn=e.target.closest("[data-use-item]");if(btn)useItem(btn.dataset.useItem)});$("rest-button").addEventListener("click",rest);$("home-button").addEventListener("click",goHome);$("travel-button").addEventListener("click",travel);$("destination-select").addEventListener("change",e=>selectCity(e.target.value));
-     $("destination-regions").addEventListener("click",e=>{const tab=e.target.closest("[data-destination-region]");if(tab){activeDestinationRegion=tab.dataset.destinationRegion;renderDestinationSelect();}});
-     $("destination-cities").addEventListener("click",e=>{const btn=e.target.closest("[data-destination-city]");if(btn)selectCity(btn.dataset.destinationCity);});
     $("back-to-game").addEventListener("click",()=>{$("subpage-screen").classList.add("hidden");$("game-screen").classList.remove("hidden")});
     document.querySelectorAll(".transport-option").forEach(btn=>btn.addEventListener("click",()=>{state.mode=btn.dataset.mode;state.selectedServiceId=null;document.querySelectorAll(".transport-option").forEach(b=>b.classList.toggle("selected",b===btn));renderEstimate()}));
     document.querySelectorAll("[data-tab]").forEach(btn=>btn.addEventListener("click",()=>openTab(btn.dataset.tab)));
