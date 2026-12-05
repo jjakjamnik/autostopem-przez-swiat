@@ -73,7 +73,7 @@
   };
   function renderScheduleBoard(){
     const board=$("schedule-board");if(!board)return;
-    if(!state.selectedCity||!["bus","train"].includes(state.mode)){board.innerHTML="";board.classList.add("hidden");return}
+    if(state.trip||!state.selectedCity||!["bus","train"].includes(state.mode)){board.innerHTML="";board.classList.add("hidden");return}
     board.classList.remove("hidden");
     const list=timetableServices.filter(x=>x.from===state.city&&x.to===state.selectedCity&&x.mode===state.mode)
       .map(x=>({...x,next:nextDeparture(x)})).filter(x=>x.next).sort((a,b)=>a.next-b.next).slice(0,5);
@@ -125,7 +125,7 @@
     $("stat-cities").textContent=state.visited.length;$("stat-spent").textContent=money(state.spent);
     const pct=Math.round(state.visited.length/cities.length*100);$("discovery-percent").textContent=pct+"%";$("discovery-bar").style.width=pct+"%";
     needsMarkup();renderCities();renderJournal();renderInventory();renderTrip();$("rest-button").disabled=!!state.trip;$("home-button").disabled=!!state.trip;document.querySelectorAll(".transport-option").forEach(b=>b.disabled=!!state.trip);
-    if(state.selectedCity)renderEstimate();$("travel-button").disabled=!!state.trip;
+    if(state.selectedCity)renderEstimate();else renderScheduleBoard();$("travel-button").disabled=!!state.trip;
   }
   function startGame(load=false){
     if(load){const saved=localStorage.getItem(SAVE_KEY);if(!saved){notify("Nie znaleziono zapisu gry.");return}try{const parsed=JSON.parse(saved);Object.assign(state,parsed);if(!state.currency)state.currency="PLN";if(!state.needs)state.needs={};if(state.needs.thirst===undefined)state.needs.thirst=85;if(!Array.isArray(state.inventory))state.inventory=[{id:"water",name:"Woda",icon:"💧",qty:2},{id:"food",name:"Kanapki",icon:"🥪",qty:2},{id:"bandage",name:"Apteczka",icon:"🩹",qty:1}];if(state.trip)state.trip.lastTick=Date.now()}catch(e){notify("Zapis jest uszkodzony.");return}}
