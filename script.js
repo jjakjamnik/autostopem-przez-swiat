@@ -172,7 +172,7 @@ function populateTransportOptions(){
  for(const mode of modes){const o=document.createElement("option");o.value=mode;o.textContent=({walk:"Pieszo",hitchhike:"Autostopem",bus:"Autobusem",train:"Pociągiem",plane:"Samolotem",ferry:"Promem",ship:"Statkiem"})[mode];select.appendChild(o)}
  select.disabled=false;select.value=modes.includes(previous)?previous:modes[0];
 }
-function discoveryRadius(){return Math.min(120,18+Math.max(0,state.level-1)*7)}
+function discoveryRadius(){return Math.min(120,23+Math.max(0,state.level-1)*8)}
 function markerStatus(key){if(state.visited.has(key))return "visited";if(state.discovered.has(key))return "discovered";return "unknown";}
 function refreshMapMarkers(){
  Object.values(maps).forEach(map=>{
