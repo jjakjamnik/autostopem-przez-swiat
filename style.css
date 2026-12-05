@@ -64,3 +64,27 @@
 .start-location-grid .city-select-field{grid-column:1/-1}
 .start-city-field select:disabled{opacity:.55;cursor:not-allowed}
 @media(max-width:620px){.start-location-grid{grid-template-columns:1fr}.start-location-grid .city-select-field{grid-column:auto}}
+
+/* Profil podróżnika i edytor awatara */
+.profile-name-field{display:flex;flex-direction:column;gap:8px;margin:0 0 18px;color:#bba77c;font-size:8px;letter-spacing:1.3px}
+.profile-name-field input,.avatar-color-controls select{width:100%;padding:10px 12px;background:#17281d;border:1px solid #71694e;color:#e8dfcc;font:12px var(--sans);letter-spacing:0}
+.avatar-editor-layout{display:grid;grid-template-columns:190px 1fr;gap:20px;align-items:stretch}
+.avatar-preview-card{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:220px;padding:15px;background:#17281d;border:1px solid var(--line);text-align:center}
+.avatar-preview-card .section-index{align-self:flex-start}
+.avatar-preview{display:grid;place-items:center;width:100%;height:130px;margin:8px 0}
+.avatar-preview .player-avatar{transform:scale(2.4);transform-origin:center}
+.avatar-preview-card>b{font:600 14px var(--serif);color:#e5dac2}
+.avatar-preview-card>small{font-size:8px;color:#a49b84;margin-top:5px}
+.avatar-color-controls{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:center}
+.avatar-color-controls label{display:flex;flex-direction:column;gap:7px;color:#bba77c;font-size:8px;letter-spacing:1.2px}
+.avatar-color-controls select{font-size:11px}
+.profile-note{font-size:9px;color:#a9a184;line-height:1.7;margin-top:16px}
+.player-avatar{--skin:#e8b34f;--hair:#46352b;--shirt:#3f9fdb;--pants:#283d70}
+.avatar-head{background:var(--skin)!important}
+.avatar-hair{top:-2px!important;width:10px;height:5px;border:0!important;border-radius:5px 5px 1px 1px;background:var(--hair)}
+.avatar-body{background:var(--shirt)!important}
+.avatar-legs{background:linear-gradient(90deg,var(--pants) 0 45%,transparent 45% 55%,var(--pants) 55% 100%)!important}
+.player-avatar-tooltip{line-height:1.55;min-width:120px}
+.player-avatar-tooltip b{display:block;color:#f0dfb8;font-size:11px}
+.player-avatar-tooltip span{display:block;color:#c5b991;font-size:9px}
+@media(max-width:620px){.avatar-editor-layout{grid-template-columns:1fr}.avatar-preview-card{min-height:180px}.avatar-color-controls{grid-template-columns:1fr 1fr}}
