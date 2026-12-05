@@ -281,7 +281,8 @@ function recordTravelSteps(trip){
  for(let i=0;i<stops.length-1;i++)state.travelSteps.push({from:stops[i].id,to:stops[i+1].id,mode:trip.mode,distance:Number(stops[i].distance)||Math.max(0,(stops[i+1].progress-stops[i].progress)*trip.distance),date:state.date.toISOString()});
 }
 function renderTravelSteps(){
- const list=$("statistics-route-list"),count=$("statistics-step-count"),total=$("statistics-route-distance");if(!list)return;
+ const list=$("statistics-route-list"),count=$("statistics-step-count"),total=$("statistics-route-distance"),visited=$("statistics-visited-count");if(!list)return;
+ if(visited)visited.textContent=state.visited.size;
  if(count)count.textContent=state.travelSteps.length;
  if(total)total.textContent=state.travelSteps.reduce((sum,step)=>sum+(Number(step.distance)||0),0).toFixed(1).replace(".",",")+" km";
  if(!state.travelSteps.length){list.innerHTML='<div class="route-history-empty">Twoje odcinki pojawią się tutaj po dotarciu do pierwszego celu.</div>';return}
