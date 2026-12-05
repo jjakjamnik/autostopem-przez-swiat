@@ -1,39 +1,62 @@
 # Autostopem przez świat
 
-Przeglądarkowy symulator podróży i przetrwania, rozwijany w czystym HTML, CSS i JavaScript. Projekt pozostaje bezpłatny w utrzymaniu: GitHub Pages + statyczne pliki JSON.
+Komputerowy symulator podróży i przetrwania. Projekt przebudowywany od podstaw, z priorytetem dla komputerów PC. Obecny etap to szkielet menu głównego i pierwszego ekranu gry — bez wdrożonych jeszcze mechanik podróży.
 
 ## Uruchomienie
-Gra działa przez GitHub Pages lub inny hosting statyczny. Dane są pobierane przez `fetch()`, więc nie należy uruchamiać jej przez bezpośrednie otwarcie pliku `index.html` jako `file://`.
+Gra działa przez GitHub Pages lub inny hosting statyczny. Nie uruchamiaj przez bezpośrednie otwarcie pliku `index.html` jako `file://`.
 
-## Aktualny prototyp
-- start wyprawy w Szczecinie: 1 lipca 2026, godz. 08:00;
-- Polska: 160 miast, po 10 na województwo;
-- trzy zagraniczne punkty demonstracyjne: Berlin, Ystad i Kopenhaga;
-- potrzeby podróżnika, ekwipunek, dziennik, statystyki i lokalny zapis gry;
-- podstawowe środki podróży: pieszo, autostop, autobus i pociąg.
+## Aktualny etap: interfejs 0.2
+- leśna stylistyka: ciemna zieleń, brąz, drewno, papier i miedziane akcenty;
+- menu główne z oknami ustawień, informacjami o projekcie i wyjściem do menu;
+- desktopowy szkielet gry z nawigacją: Świat, Podróż, Postać, Plecak, Telefon, Dziennik, Statystyki i Ustawienia;
+- ekran świata łączy mapę okolicy, dziennik oraz podstawowe informacje o podróżniku;
+- makieta telefonu z baterią i opisem przyszłych funkcji;
+- ustawienia mają zakładki: Dźwięk, Obraz, Rozgrywka, Sterowanie.
 
-## Architektura danych
-- `data/world/` — indeks świata i waluty;
-- `data/countries/<kod kraju>/` — dane poszczególnych krajów;
-- `cities.json` — lokalizacje i współrzędne;
-- `infrastructure.json` — dworce, lotniska i porty;
-- `routes.json` — odcinki i połączenia;
-- `timetables.json` — kursy, dni, godziny, czasy i ceny;
-- `data/systems/` — wspólne zasady czasu, transportu i ekonomii.
+## Ustalenia projektowe
+### Czas
+- 1 minuta rzeczywista = 30 minut w grze (założenie do testów);
+- brak ręcznego przyspieszania czasu;
+- czas płynie wyłącznie, gdy gra jest uruchomiona; po zamknięciu gry zatrzymuje się;
+- oczekiwanie, postoje, przesiadki i jazda zużywają czas w świecie gry.
 
-Polska jest pakietem podstawowym. Niemcy, Szwecja i Dania są obecnie punktami demonstracyjnymi przygotowanymi pod przyszłe rozszerzenia. Samo dodanie kraju do indeksu nie oznacza jeszcze, że jego transport jest grywalny.
+### Świat i początek
+- start gry: Goleniów, Polska;
+- data rozpoczęcia: 1 lipca 2026;
+- Szczecin pełni rolę domu rodzinnego;
+- Polska docelowo obejmie 160 miast (10 na województwo);
+- kraje mają być przechowywane w oddzielnych pakietach danych.
 
-## Czas i waluta — założenia prototypu
-- 1 minuta rzeczywista = 1 godzina w grze;
-- bazowa waluta: PLN;
-- stały kurs testowy: 1 EUR = 1 USD = 4 PLN.
+### Podróż
+- środki transportu: pieszo, autostop, autobus, pociąg, samolot, statek/prom;
+- podróż jest planowana jako trasa z odcinkami, a nie teleportacja;
+- transport publiczny opiera się na połączeniach, rozkładach, przesiadkach, postojach, czasie i cenie;
+- dłuższe i bardziej złożone podróże mogą nieść większe ryzyko komplikacji; szczegółowy system zdarzeń losowych powstanie osobno;
+- autostop polega na oczekiwaniu przy drodze i negocjowaniu przejazdu z kierowcą; kierowca może zaoferować tylko fragment trasy, inny kierunek lub zakończyć przejazd wcześniej.
 
-## Testowanie rozkładu jazdy
-Wybierz połączenie obsługiwane w prototypie (np. Szczecin → Stargard, Wałcz → Poznań albo Poznań → Wrocław), następnie wybierz autobus lub pociąg. Z listy kursów wybierz godzinę i kup bilet. Gra najpierw odlicza oczekiwanie do odjazdu, a potem czas przejazdu. Przykładowy kurs Poznań → Wrocław autobusem o 19:00 pozwala sprawdzić mechanikę oczekiwania.
+### Prezentacja podróży
+- połączenie mapy i dziennika;
+- szczegółowość średnia: godziny, postoje, mijane miasta, przesiadki i istotne zdarzenia;
+- mapa pokazuje trasę i aktualną pozycję, dziennik zapisuje przebieg etapów.
 
-Walutę wyświetlania można zmienić w górnym pasku. Saldo i ceny są wewnętrznie przechowywane w PLN; EUR i USD są tylko przeliczeniem prezentacyjnym.
+### Postać i przetrwanie
+- potrzeby: zdrowie, głód, pragnienie, energia, higiena i morale;
+- śmierć ma być trudna do osiągnięcia i zależeć od krytycznego stanu wszystkich kluczowych potrzeb;
+- powrót do domu rodzinnego w Szczecinie pozwala odnowić podstawowe potrzeby.
 
-## Ograniczenia
-Rozkład w `data/countries/pl/timetables.json` jest przykładową symulacją do testowania mechaniki, a nie rzeczywistym rozkładem przewoźników. Dystanse na obecnej mapie są orientacyjne, a sieć transportowa obejmuje na razie tylko wybrane przykładowe odcinki. Nie wszystkie 160 miast ma jeszcze rozkłady. Docelowo połączenia i czasy przejazdów będą wynikały z pełniejszej sieci dróg, kolei, lotnisk i portów.
+### Ekwipunek, aktywności i telefon
+- przedmioty można kupować, znajdować, otrzymywać lub zdobywać podczas zadań i aktywności na postoju;
+- przykład aktywności: podczas kilku godzin oczekiwania na pociąg gracz może zarabiać, np. puszczając bańki na rynku; aktywność może też przynieść przedmiot, np. ładowarkę;
+- przedmioty mają opis efektów, masę, zajętość, trwałość/liczbę użyć, cenę i zastosowania;
+- telefon ma własny interfejs, stan baterii i aplikacje;
+- telefon umożliwia sprawdzanie rozkładów i informacji transportowych również w miejscowościach bez stacji lub dworca;
+- rozładowany telefon nie udostępnia swoich funkcji;
+- powerbank może doładować telefon;
+- możliwość ładowania zależy od środka transportu: np. pociąg i samolot mogą udostępniać zasilanie, podstawowy autobus może go nie mieć;
+- ładowarka i kabel mogą być osobnymi przedmiotami.
 
-Zapis gry jest lokalny dla przeglądarki i urządzenia; nie synchronizuje się między urządzeniami.
+## Struktura danych i kodu
+Docelowo oddzielamy warstwę interfejsu, mechaniki i danych. Każdy kraj ma osobny pakiet danych. Systemy czasu, ekonomii, transportu, przetrwania, ekwipunku, wydarzeń i rozwoju postaci mają być niezależnymi modułami.
+
+## Ważne
+Obecny interfejs jest szkieletem i makietą. Nie oznacza, że działają już podróże, bateria telefonu, aktywności, zapis gry, potrzeby, ekonomia czy rozkłady. Mechaniki będą projektowane i wdrażane osobno, etapami.
