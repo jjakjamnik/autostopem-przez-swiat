@@ -371,3 +371,21 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid #d6b77c;outline-
 .top-actions .map-link{border-color:#86a9a0;background:linear-gradient(145deg,#315b57,#203d3a);color:#e0fff8}
 .inventory-diagnostics{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
 .inventory-diagnostics pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:10px 0 0;padding:12px;background:#142219;border:1px solid var(--line);color:#c9c2ad;font:10px/1.65 var(--sans);min-height:42px}
+
+/* Widoczna diagnostyka plecaka i podgląd obiektów odkrytych miast */
+.inventory-diagnostics{display:block!important;margin:14px 0 18px;padding:14px;border:1px solid #c9ae7b88;border-radius:9px;background:#17291f}
+.inventory-diagnostics>b{display:block;color:#e8d6b2;font-size:10px;letter-spacing:1.4px}
+.inventory-diagnostics p{margin:7px 0 10px;color:#c5b99c;font-size:10px;line-height:1.5}
+.inventory-diagnostics button{display:inline-flex!important;min-height:38px;align-items:center;justify-content:center;padding:0 14px!important;border:1px solid #d5bd85!important;background:#665238!important;color:#fff0ce!important;font-weight:800;letter-spacing:.7px}
+.inventory-diagnostics pre{min-height:44px;max-height:260px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:10px}
+.city-map-popup{min-width:210px;max-width:260px;color:#263528;font-family:Arial,sans-serif}
+.city-map-popup>small{font-size:9px;font-weight:800;letter-spacing:1px;color:#65734d}
+.city-map-popup h3{margin:5px 0 9px;font-size:19px;color:#263528}
+.city-popup-features{display:flex;flex-wrap:wrap;gap:5px}
+.city-popup-feature{display:inline-flex;align-items:center;gap:5px;padding:5px 7px;border:1px solid #c9bd9c;border-radius:5px;background:#f3efdf;font-size:10px}
+.city-popup-feature b{font-size:13px}
+.city-popup-empty{font-size:10px;color:#6e705e}
+.city-map-popup p{margin:9px 0;color:#666b5c;font-size:10px;line-height:1.45}
+.city-map-popup button{width:100%;padding:8px 10px;border:1px solid #536a45;border-radius:5px;background:#344d38;color:#fff0ce;font-size:9px;font-weight:800;letter-spacing:.4px}
+.city-popup-current{display:block;padding:7px;text-align:center;border-radius:5px;background:#e4e9d8;color:#405a37;font-size:9px;font-weight:800}
+@media(max-width:700px){.inventory-grid{grid-template-columns:1fr!important}.inventory-diagnostics{padding:12px}.city-map-popup{max-width:230px}}
