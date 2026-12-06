@@ -22,7 +22,11 @@
         },
         {
           "id": "lubuskie",
-          "name": "Woj. Lubuskie"
+          "name": "Woj. Lubuskie",
+          "dataPath": "data/countries/pl/provinces/lubuskie/cities.json",
+          "facilitiesPath": "data/countries/pl/provinces/lubuskie/facilities.json",
+          "villagesPath": "data/countries/pl/provinces/lubuskie/villages.json",
+          "roadsPath": "data/countries/pl/provinces/lubuskie/roads.json"
         },
         {
           "id": "lodzkie",

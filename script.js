@@ -11,14 +11,20 @@ Promise.all([
  const defaultCountry=worldIndex.defaultCountry||"pl";
  const defaultRegion=worldIndex.countries.find(c=>c.id===defaultCountry)?.regions.find(r=>r.id===worldIndex.defaultRegion);
  if(!defaultRegion?.dataPath)throw new Error("Brak domyślnej bazy regionu");
- const [cityData,villageData,facilityData]=await Promise.all([
-  fetch(defaultRegion.dataPath,{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("Baza miast: HTTP "+r.status+" ("+defaultRegion.dataPath+")");return r.json()}),
-  defaultRegion.villagesPath?fetch(defaultRegion.villagesPath,{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("Baza wsi: HTTP "+r.status+" ("+defaultRegion.villagesPath+")");return r.json()}):Promise.resolve([]),
-  fetch(defaultRegion.facilitiesPath,{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("Baza infrastruktury: HTTP "+r.status+" ("+defaultRegion.facilitiesPath+")");return r.json()})
- ]);
- const featureMap=Object.fromEntries(facilityData.map(item=>[item.settlementId||item.cityId||item.villageId,item.features||[]]));
- const cities=Object.fromEntries([...cityData,...villageData].map(city=>[city.id,{...city,regionId:defaultRegion.id,features:featureMap[city.id]||city.features||[]} ]));
- let loadedRegions=new Set([defaultRegion.id]);
+ const activeRegions=worldIndex.countries.flatMap(country=>country.regions||[]).filter(region=>region.dataPath);
+ const regionPayloads=await Promise.all(activeRegions.map(async region=>{
+  const [cityData,villageData,facilityData]=await Promise.all([
+   fetch(region.dataPath,{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("Baza miast: HTTP "+r.status+" ("+region.dataPath+")");return r.json()}),
+   region.villagesPath?fetch(region.villagesPath,{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("Baza wsi: HTTP "+r.status+" ("+region.villagesPath+")");return r.json()}):Promise.resolve([]),
+   region.facilitiesPath?fetch(region.facilitiesPath,{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("Baza infrastruktury: HTTP "+r.status+" ("+region.facilitiesPath+")");return r.json()}):Promise.resolve([])
+  ]);
+  return {region,cityData,villageData,facilityData};
+ }));
+ const cities=Object.fromEntries(regionPayloads.flatMap(({region,cityData,villageData,facilityData})=>{
+  const featureMap=Object.fromEntries(facilityData.map(item=>[item.settlementId||item.cityId||item.villageId,item.features||[]]));
+  return [...cityData,...villageData].map(city=>[city.id,{...city,regionId:region.id,regionName:region.name.replace(/^Woj\\. /,""),features:featureMap[city.id]||city.features||[]}]);
+ }));
+ let loadedRegions=new Set(activeRegions.map(region=>region.id));
 const SAVE_KEY="autostopemPrzezSwiat_save_v1";
 const ITEM_CATALOG=itemCatalog;let shopCategory="all",activeShopType="starter";
 const state={city:null,date:new Date("2026-07-01T08:00:00"),cash:100,inventory:[],equipment:{sleep:null,headphones:false},journal:[],needs:{health:100,energy:100,hunger:100,thirst:100,hygiene:100,morale:100},xp:0,level:1,xpNext:100,trip:null,travelSteps:[],discovered:new Set(),visited:new Set(),hitchhikeWaitingHours:0,hitchhike:{active:false,searching:false,waitedHours:0,nextAt:0,offer:null},gameOver:false};
@@ -118,6 +124,36 @@ const modeNames={walk:"pieszo",hitchhike:"autostopem",bus:"autobusem",train:"poc
 // W przyszłości zastąpi ją pełna baza rozkładów i przesiadek.
 const transportLinks={
  "goleniow|szczecin":["bus","train"],
+ "gorzow-wielkopolski|kostrzyn-nad-odra":["bus","train"],
+ "gorzow-wielkopolski|miedzyrzecz":["bus","train"],
+ "gorzow-wielkopolski|strzelce-krajenskie":["bus","train"],
+ "gorzow-wielkopolski|skwierzyna":["bus","train"],
+ "gorzow-wielkopolski|witnica":["bus","train"],
+ "miedzyrzecz|swiebodzin":["bus","train"],
+ "miedzyrzecz|skwierzyna":["bus"],
+ "miedzyrzecz|sulechow":["bus"],
+ "swiebodzin|sulechow":["bus","train"],
+ "swiebodzin|zielona-gora":["bus","train"],
+ "sulechow|zielona-gora":["bus","train"],
+ "zielona-gora|nowa-sol":["bus","train"],
+ "zielona-gora|zary":["bus","train"],
+ "zielona-gora|krosno-odrzanskie":["bus"],
+ "zielona-gora|nowogrod-bobrzanski":["bus"],
+ "nowa-sol|zagan":["bus","train"],
+ "zagan|zary":["bus","train"],
+ "zagan|szprotawa":["bus"],
+ "zary|lubsko":["bus"],
+ "zary|jasien":["bus"],
+ "slubice|rzepin":["bus","train"],
+ "rzepin|swiebodzin":["bus","train"],
+ "slubice|krosno-odrzanskie":["bus"],
+ "gubin|krosno-odrzanskie":["bus"],
+ "wschowa|nowa-sol":["bus"],
+ "wschowa|slawa":["bus"],
+ "drezdenko|dobiegniew":["bus","train"],
+ "strzelce-krajenskie|dobiegniew":["bus","train"],
+ "gorzow-wielkopolski|szczecin":["bus","train"],
+ "kostrzyn-nad-odra|szczecin":["bus","train"],
  "goleniow|nowogard":["bus","train"],
  "goleniow|stargard":["train"],
  "goleniow|koszalin":["train","bus"],

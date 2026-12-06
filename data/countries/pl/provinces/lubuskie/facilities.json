@@ -1,0 +1,469 @@
+[
+  {
+    "settlementId": "gorzow-wielkopolski",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "electronics_store",
+      "bar",
+      "restaurant",
+      "hotel",
+      "hostel",
+      "pharmacy",
+      "rail_station",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "zielona-gora",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "electronics_store",
+      "bar",
+      "restaurant",
+      "hotel",
+      "hostel",
+      "pharmacy",
+      "rail_station",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "nowa-sol",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "electronics_store",
+      "bar",
+      "restaurant",
+      "hotel",
+      "hostel",
+      "pharmacy",
+      "rail_station",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "zary",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "electronics_store",
+      "bar",
+      "restaurant",
+      "hotel",
+      "hostel",
+      "pharmacy",
+      "rail_station",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "zagan",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "electronics_store",
+      "bar",
+      "restaurant",
+      "hotel",
+      "hostel",
+      "pharmacy",
+      "rail_station",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "swiebodzin",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "electronics_store",
+      "bar",
+      "restaurant",
+      "hotel",
+      "hostel",
+      "pharmacy",
+      "rail_station",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "miedzyrzecz",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "electronics_store",
+      "bar",
+      "restaurant",
+      "hotel",
+      "hostel",
+      "pharmacy",
+      "rail_station",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "kostrzyn-nad-odra",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant",
+      "hotel",
+      "pharmacy",
+      "rail_station",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "sulechow",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant",
+      "hotel",
+      "pharmacy",
+      "rail_station",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "slubice",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant",
+      "hotel",
+      "pharmacy",
+      "rail_station",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "gubin",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant",
+      "hotel",
+      "pharmacy",
+      "rail_station",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "lubsko",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant",
+      "hotel",
+      "pharmacy",
+      "rail_station",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "wschowa",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant",
+      "hotel",
+      "pharmacy",
+      "rail_station",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "szprotawa",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant",
+      "hotel",
+      "pharmacy",
+      "rail_station",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "krosno-odrzanskie",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant",
+      "hotel",
+      "pharmacy",
+      "rail_station",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "drezdenko",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant",
+      "hotel",
+      "pharmacy",
+      "rail_station",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "skwierzyna",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant",
+      "hotel",
+      "pharmacy",
+      "rail_station",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "strzelce-krajenskie",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant",
+      "hotel",
+      "pharmacy",
+      "rail_station",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "kozuchow",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant",
+      "hotel",
+      "pharmacy",
+      "rail_station",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "witnica",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "rzepin",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant",
+      "hotel",
+      "pharmacy",
+      "rail_station",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "nowogrod-bobrzanski",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "zbaszynek",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant",
+      "hotel",
+      "pharmacy",
+      "rail_station",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "bytom-odrzanski",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "jasien",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "czerwiensk",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "babimost",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant",
+      "hotel",
+      "pharmacy",
+      "rail_station",
+      "bus_station",
+      "airport"
+    ]
+  },
+  {
+    "settlementId": "ilowa",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "slawa",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "hotel",
+      "pharmacy"
+    ]
+  },
+  {
+    "settlementId": "osno-lubuskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "kargowa",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "malomice",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "gozdnica",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "dobiegniew",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "slonsk",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "nowe-miasteczko",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "lagow",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "hotel"
+    ]
+  },
+  {
+    "settlementId": "pszczew",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "hotel"
+    ]
+  },
+  {
+    "settlementId": "santok",
+    "features": []
+  },
+  {
+    "settlementId": "klodawa",
+    "features": []
+  },
+  {
+    "settlementId": "bogdaniec",
+    "features": []
+  },
+  {
+    "settlementId": "deszczno",
+    "features": []
+  },
+  {
+    "settlementId": "lubiszyn",
+    "features": []
+  },
+  {
+    "settlementId": "bledzew",
+    "features": []
+  },
+  {
+    "settlementId": "brody",
+    "features": []
+  },
+  {
+    "settlementId": "trzebiel",
+    "features": []
+  },
+  {
+    "settlementId": "przewoz",
+    "features": []
+  },
+  {
+    "settlementId": "dabie",
+    "features": []
+  },
+  {
+    "settlementId": "maszewo",
+    "features": []
+  },
+  {
+    "settlementId": "otyn",
+    "features": []
+  },
+  {
+    "settlementId": "kolsko",
+    "features": []
+  },
+  {
+    "settlementId": "przelazy",
+    "features": []
+  },
+  {
+    "settlementId": "radwanow",
+    "features": []
+  }
+]
