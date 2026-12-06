@@ -25,7 +25,7 @@
         "pulawy",
         "lublin",
         "swidnik",
-        "chel m"
+        "chelm"
       ],
       "notes": "Główny korytarz drogowy regionu, łączący ważne ośrodki i zapewniający połączenia międzyregionalne."
     },
@@ -36,22 +36,11 @@
       "status": "major_corridor",
       "settlementIds": [
         "biala-podlaska",
+        "miedzyrzec-podlaski",
         "lukow",
         "lublin",
         "krasnik",
         "janow-lubelski"
-      ],
-      "notes": "Główny korytarz drogowy regionu, łączący ważne ośrodki i zapewniający połączenia międzyregionalne."
-    },
-    {
-      "id": "s19-poludnie",
-      "name": "Droga ekspresowa S19 – odcinek południowy",
-      "class": "expressway",
-      "status": "major_corridor",
-      "settlementIds": [
-        "krasnik",
-        "janow-lubelski",
-        "bilgoraj"
       ],
       "notes": "Główny korytarz drogowy regionu, łączący ważne ośrodki i zapewniający połączenia międzyregionalne."
     },
@@ -62,8 +51,8 @@
       "status": "major_corridor",
       "settlementIds": [
         "biala-podlaska",
-        "miedzyrzec-podlaski",
-        "lukow"
+        "terespol",
+        "miedzyrzec-podlaski"
       ],
       "notes": "Główny korytarz drogowy regionu, łączący ważne ośrodki i zapewniający połączenia międzyregionalne."
     },
@@ -75,7 +64,7 @@
       "settlementIds": [
         "pulawy",
         "lublin",
-        "chel m",
+        "chelm",
         "hrubieszow"
       ],
       "notes": "Główny korytarz drogowy regionu, łączący ważne ośrodki i zapewniający połączenia międzyregionalne."
@@ -157,7 +146,18 @@
       "notes": "Główny korytarz drogowy regionu, łączący ważne ośrodki i zapewniający połączenia międzyregionalne."
     },
     {
-      "id": "dk-num",
+      "id": "dk83",
+      "name": "Droga krajowa 83",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "tomaszow-lubelski",
+        "tyszowce"
+      ],
+      "notes": "Główny korytarz drogowy regionu, łączący ważne ośrodki i zapewniający połączenia międzyregionalne."
+    },
+    {
+      "id": "dk835",
       "name": "Droga krajowa 835",
       "class": "national_road",
       "status": "major_corridor",
@@ -186,7 +186,7 @@
       "status": "major_corridor",
       "settlementIds": [
         "biala-podlaska",
-        "teresp ol"
+        "terespol"
       ],
       "notes": "Główny korytarz drogowy regionu, łączący ważne ośrodki i zapewniający połączenia międzyregionalne."
     }

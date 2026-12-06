@@ -1,26 +1,16 @@
 [
   {
-    "settlementId": "annopol",
+    "settlementId": "lublin",
     "features": [
       "grocery_store",
+      "supermarket",
       "bar",
-      "bus_station"
-    ]
-  },
-  {
-    "settlementId": "baranow-sandomierski",
-    "features": [
-      "grocery_store",
-      "bar",
-      "bus_station"
-    ]
-  },
-  {
-    "settlementId": "belzyce",
-    "features": [
-      "grocery_store",
-      "bar",
-      "bus_station"
+      "restaurant",
+      "hotel",
+      "pharmacy",
+      "bus_station",
+      "rail_station",
+      "electronics_store"
     ]
   },
   {
@@ -38,23 +28,7 @@
     ]
   },
   {
-    "settlementId": "bilgoraj",
-    "features": [
-      "grocery_store",
-      "bar",
-      "bus_station"
-    ]
-  },
-  {
-    "settlementId": "bychawa",
-    "features": [
-      "grocery_store",
-      "bar",
-      "bus_station"
-    ]
-  },
-  {
-    "settlementId": "chel m",
+    "settlementId": "chelm",
     "features": [
       "grocery_store",
       "supermarket",
@@ -68,7 +42,37 @@
     ]
   },
   {
-    "settlementId": "deblin",
+    "settlementId": "zamosc",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant",
+      "hotel",
+      "pharmacy",
+      "bus_station",
+      "rail_station",
+      "electronics_store"
+    ]
+  },
+  {
+    "settlementId": "annopol",
+    "features": [
+      "grocery_store",
+      "bar",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "belzyce",
+    "features": [
+      "grocery_store",
+      "bar",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "bilgoraj",
     "features": [
       "grocery_store",
       "supermarket",
@@ -81,7 +85,39 @@
     ]
   },
   {
+    "settlementId": "bychawa",
+    "features": [
+      "grocery_store",
+      "bar",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "czemierniki",
+    "features": [
+      "grocery_store",
+      "bar",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "deblin",
+    "features": [
+      "grocery_store",
+      "bar",
+      "bus_station"
+    ]
+  },
+  {
     "settlementId": "frampol",
+    "features": [
+      "grocery_store",
+      "bar",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "goraj",
     "features": [
       "grocery_store",
       "bar",
@@ -126,6 +162,30 @@
     ]
   },
   {
+    "settlementId": "jozefow-nad-wisla",
+    "features": [
+      "grocery_store",
+      "bar",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "kamionka",
+    "features": [
+      "grocery_store",
+      "bar",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "kazimierz-dolny",
+    "features": [
+      "grocery_store",
+      "bar",
+      "bus_station"
+    ]
+  },
+  {
     "settlementId": "kock",
     "features": [
       "grocery_store",
@@ -134,7 +194,7 @@
     ]
   },
   {
-    "settlementId": "krasnobrod",
+    "settlementId": "konskowola",
     "features": [
       "grocery_store",
       "bar",
@@ -155,7 +215,39 @@
     ]
   },
   {
+    "settlementId": "krasnobrod",
+    "features": [
+      "grocery_store",
+      "bar",
+      "bus_station"
+    ]
+  },
+  {
     "settlementId": "krasnystaw",
+    "features": [
+      "grocery_store",
+      "bar",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "kurow",
+    "features": [
+      "grocery_store",
+      "bar",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "laszczow",
+    "features": [
+      "grocery_store",
+      "bar",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "leczna",
     "features": [
       "grocery_store",
       "bar",
@@ -171,21 +263,7 @@
     ]
   },
   {
-    "settlementId": "lublin",
-    "features": [
-      "grocery_store",
-      "supermarket",
-      "bar",
-      "restaurant",
-      "hotel",
-      "pharmacy",
-      "bus_station",
-      "rail_station",
-      "electronics_store"
-    ]
-  },
-  {
-    "settlementId": "leczna",
+    "settlementId": "lubycza-krolewska",
     "features": [
       "grocery_store",
       "bar",
@@ -207,6 +285,14 @@
   },
   {
     "settlementId": "miedzyrzec-podlaski",
+    "features": [
+      "grocery_store",
+      "bar",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "modliborzyce",
     "features": [
       "grocery_store",
       "bar",
@@ -254,7 +340,15 @@
     ]
   },
   {
-    "settlementId": "pionki",
+    "settlementId": "piszczac",
+    "features": [
+      "grocery_store",
+      "bar",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "poniatowa",
     "features": [
       "grocery_store",
       "bar",
@@ -278,6 +372,19 @@
     "settlementId": "radzyn-podlaski",
     "features": [
       "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant",
+      "hotel",
+      "pharmacy",
+      "bus_station",
+      "rail_station"
+    ]
+  },
+  {
+    "settlementId": "rejowiec",
+    "features": [
+      "grocery_store",
       "bar",
       "bus_station"
     ]
@@ -299,6 +406,22 @@
     ]
   },
   {
+    "settlementId": "siedliszcze",
+    "features": [
+      "grocery_store",
+      "bar",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "stoczek-lukowski",
+    "features": [
+      "grocery_store",
+      "bar",
+      "bus_station"
+    ]
+  },
+  {
     "settlementId": "swidnik",
     "features": [
       "grocery_store",
@@ -312,6 +435,14 @@
     ]
   },
   {
+    "settlementId": "szczebrzeszyn",
+    "features": [
+      "grocery_store",
+      "bar",
+      "bus_station"
+    ]
+  },
+  {
     "settlementId": "tarnogrod",
     "features": [
       "grocery_store",
@@ -320,7 +451,7 @@
     ]
   },
   {
-    "settlementId": "teresp ol",
+    "settlementId": "terespol",
     "features": [
       "grocery_store",
       "bar",
@@ -357,7 +488,7 @@
     ]
   },
   {
-    "settlementId": "wlodawa",
+    "settlementId": "urzedow",
     "features": [
       "grocery_store",
       "bar",
@@ -365,21 +496,15 @@
     ]
   },
   {
-    "settlementId": "zamosc",
+    "settlementId": "wawolnica",
     "features": [
       "grocery_store",
-      "supermarket",
       "bar",
-      "restaurant",
-      "hotel",
-      "pharmacy",
-      "bus_station",
-      "rail_station",
-      "electronics_store"
+      "bus_station"
     ]
   },
   {
-    "settlementId": "szczebrzeszyn",
+    "settlementId": "wlodawa",
     "features": [
       "grocery_store",
       "bar",
@@ -395,97 +520,10 @@
     ]
   },
   {
-    "settlementId": "modliborzyce",
+    "settlementId": "janow-podlaski",
     "features": [
       "grocery_store",
       "bar",
-      "bus_station"
-    ]
-  },
-  {
-    "settlementId": "urzedow",
-    "features": [
-      "grocery_store",
-      "bar",
-      "bus_station"
-    ]
-  },
-  {
-    "settlementId": "poniatowa",
-    "features": [
-      "grocery_store",
-      "bar",
-      "bus_station"
-    ]
-  },
-  {
-    "settlementId": "kazimierz-dolny",
-    "features": [
-      "grocery_store",
-      "bar",
-      "bus_station"
-    ]
-  },
-  {
-    "settlementId": "janowiec",
-    "features": [
-      "grocery_store",
-      "bar",
-      "bus_station"
-    ]
-  },
-  {
-    "settlementId": "skierbieszow",
-    "features": [
-      "grocery_store",
-      "bar",
-      "bus_station"
-    ]
-  },
-  {
-    "settlementId": "lubycza-krolewska",
-    "features": [
-      "grocery_store",
-      "bar",
-      "bus_station"
-    ]
-  },
-  {
-    "settlementId": "siedliszcze",
-    "features": [
-      "grocery_store",
-      "bar",
-      "bus_station"
-    ]
-  },
-  {
-    "settlementId": "cieszanow",
-    "features": [
-      "grocery_store",
-      "bar",
-      "bus_station"
-    ]
-  },
-  {
-    "settlementId": "stoczek-lukowski",
-    "features": [
-      "grocery_store",
-      "bar",
-      "bus_station"
-    ]
-  },
-  {
-    "settlementId": "sulejowek",
-    "features": [
-      "grocery_store",
-      "bar",
-      "bus_station"
-    ]
-  },
-  {
-    "settlementId": "kazimierz-dolny-lubelskie",
-    "features": [
-      "grocery_store",
       "bus_station"
     ]
   },
@@ -563,13 +601,6 @@
     "settlementId": "drelow-lubelskie",
     "features": [
       "grocery_store"
-    ]
-  },
-  {
-    "settlementId": "janow-podlaski-lubelskie",
-    "features": [
-      "grocery_store",
-      "bus_station"
     ]
   },
   {
@@ -931,12 +962,6 @@
   },
   {
     "settlementId": "turobin-v-lubelskie",
-    "features": [
-      "grocery_store"
-    ]
-  },
-  {
-    "settlementId": "goraj-lubelskie",
     "features": [
       "grocery_store"
     ]

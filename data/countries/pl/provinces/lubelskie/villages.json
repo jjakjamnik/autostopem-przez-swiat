@@ -1,17 +1,5 @@
 [
   {
-    "id": "kazimierz-dolny-lubelskie",
-    "name": "Kazimierz Dolny",
-    "region": "lubelskie",
-    "powiat": "puławski",
-    "gmina": "puławski",
-    "lat": 51.322,
-    "lon": 21.948,
-    "type": "village_center",
-    "features": [],
-    "coordinateSource": "approximate-map-centre"
-  },
-  {
     "id": "janowiec-lubelskie",
     "name": "Janowiec",
     "region": "lubelskie",
@@ -152,18 +140,6 @@
     "lat": 51.912,
     "lon": 22.871,
     "type": "small_village",
-    "features": [],
-    "coordinateSource": "approximate-map-centre"
-  },
-  {
-    "id": "janow-podlaski-lubelskie",
-    "name": "Janów Podlaski",
-    "region": "lubelskie",
-    "powiat": "bialski",
-    "gmina": "bialski",
-    "lat": 52.194,
-    "lon": 23.213,
-    "type": "village_center",
     "features": [],
     "coordinateSource": "approximate-map-centre"
   },
@@ -883,18 +859,6 @@
     "gmina": "biłgorajski",
     "lat": 50.82,
     "lon": 22.74,
-    "type": "small_village",
-    "features": [],
-    "coordinateSource": "approximate-map-centre"
-  },
-  {
-    "id": "goraj-lubelskie",
-    "name": "Goraj",
-    "region": "lubelskie",
-    "powiat": "biłgorajski",
-    "gmina": "biłgorajski",
-    "lat": 50.72,
-    "lon": 22.67,
     "type": "small_village",
     "features": [],
     "coordinateSource": "approximate-map-centre"
