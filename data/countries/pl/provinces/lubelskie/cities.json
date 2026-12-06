@@ -16,7 +16,7 @@
     "powiat": "Biała Podlaska",
     "lat": 52.032,
     "lon": 23.116,
-    "type": "metropolis",
+    "type": "regional_city",
     "features": []
   },
   {
@@ -26,7 +26,7 @@
     "powiat": "Chełm",
     "lat": 51.143,
     "lon": 23.471,
-    "type": "metropolis",
+    "type": "regional_city",
     "features": []
   },
   {
@@ -36,7 +36,7 @@
     "powiat": "Zamość",
     "lat": 50.72,
     "lon": 23.252,
-    "type": "metropolis",
+    "type": "regional_city",
     "features": []
   },
   {
