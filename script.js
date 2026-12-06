@@ -56,7 +56,7 @@ function initProfileEditor(){
 }
 
 function saveGame(silent=false){try{const payload={city:state.city,date:state.date.toISOString(),cash:state.cash,needs:state.needs,xp:state.xp,level:state.level,xpNext:state.xpNext,discovered:[...state.discovered],visited:[...state.visited],trip:state.trip?{...state.trip,elapsed:Date.now()-state.trip.start,start:undefined}:null,travelSteps:state.travelSteps,inventory:state.inventory,equipment:state.equipment,journal:state.journal,hitchhikeWaitingHours:state.hitchhikeWaitingHours,hitchhike:state.hitchhike,gameOver:state.gameOver,savedAt:new Date().toISOString()};localStorage.setItem(SAVE_KEY,JSON.stringify(payload));$("continue-game").disabled=false;$("continue-caption").textContent="Zapisano: "+new Date(payload.savedAt).toLocaleString("pl-PL",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});if(!silent)toast("Gra została zapisana na tym urządzeniu.");return true}catch(e){console.warn("Nie udało się zapisać gry",e);if(!silent)toast("Nie udało się zapisać gry w tej przeglądarce.");return false}}
-function loadGame(){try{const raw=localStorage.getItem(SAVE_KEY);if(!raw)return false;const p=JSON.parse(raw);if(!p||!cities[p.city])return false;state.city=p.city;state.date=new Date(p.date);state.cash=Number(p.cash)||0;state.needs={...state.needs,...p.needs};Object.keys(state.needs).forEach(key=>{state.needs[key]=Math.max(0,Math.min(100,Number(state.needs[key])||0))});recalculateHealth();state.hitchhikeWaitingHours=Number(p.hitchhikeWaitingHours)||0;state.hitchhike=p.hitchhike?{active:!!p.hitchhike.active,searching:false,waitedHours:Number(p.hitchhike.waitedHours)||0,nextAt:Number(p.hitchhike.nextAt)||0,offer:p.hitchhike.offer||null,offerTimeLeftHours:Number.isFinite(Number(p.hitchhike.offerTimeLeftHours))?Number(p.hitchhike.offerTimeLeftHours):(p.hitchhike.offer?1/6:0)}:{active:false,searching:false,waitedHours:0,nextAt:0,offer:null};state.gameOver=!!p.gameOver;state.xp=Math.round((Number(p.xp)||0)*10)/10;state.level=Number(p.level)||1;state.xpNext=Number(p.xpNext)||100;state.discovered=new Set(p.discovered||[p.city]);state.visited=new Set(p.visited||[p.city]);state.trip=p.trip?{...p.trip,start:Date.now()-(Number(p.trip.elapsed)||0)}:null;state.travelSteps=Array.isArray(p.travelSteps)?p.travelSteps:[];state.inventory=p.inventory||[];state.equipment=p.equipment||{sleep:null,headphones:false};state.journal=p.journal||[];renderInventory();renderJournal();return true}catch(e){console.warn("Zapis jest uszkodzony",e);return false}}
+function loadGame(){try{const raw=localStorage.getItem(SAVE_KEY);if(!raw)return false;const p=JSON.parse(raw);if(!p||!cities[p.city])return false;state.city=p.city;state.date=new Date(p.date);state.cash=Number(p.cash)||0;state.needs={...state.needs,...p.needs};Object.keys(state.needs).forEach(key=>{state.needs[key]=Math.max(0,Math.min(100,Number(state.needs[key])||0))});recalculateHealth();state.hitchhikeWaitingHours=Number(p.hitchhikeWaitingHours)||0;state.hitchhike=p.hitchhike?{active:!!p.hitchhike.active,searching:false,waitedHours:Number(p.hitchhike.waitedHours)||0,nextAt:Number(p.hitchhike.nextAt)||0,offer:p.hitchhike.offer||null,totalWaitedHours:Number(p.hitchhike.totalWaitedHours)||Number(p.hitchhike.waitedHours)||0,offerTimeLeftHours:Number.isFinite(Number(p.hitchhike.offerTimeLeftHours))?Number(p.hitchhike.offerTimeLeftHours):(p.hitchhike.offer?1/6:0)}:{active:false,searching:false,waitedHours:0,nextAt:0,offer:null};state.gameOver=!!p.gameOver;state.xp=Math.round((Number(p.xp)||0)*10)/10;state.level=Number(p.level)||1;state.xpNext=Number(p.xpNext)||100;state.discovered=new Set(p.discovered||[p.city]);state.visited=new Set(p.visited||[p.city]);state.trip=p.trip?{...p.trip,start:Date.now()-(Number(p.trip.elapsed)||0)}:null;state.travelSteps=Array.isArray(p.travelSteps)?p.travelSteps:[];state.inventory=p.inventory||[];state.equipment=p.equipment||{sleep:null,headphones:false};state.journal=p.journal||[];renderInventory();renderJournal();return true}catch(e){console.warn("Zapis jest uszkodzony",e);return false}}
 function updateSaveMenu(){const saved=!!localStorage.getItem(SAVE_KEY);$("continue-game").disabled=!saved;if(saved){try{const p=JSON.parse(localStorage.getItem(SAVE_KEY));$("continue-caption").textContent="Ostatni zapis: "+new Date(p.savedAt).toLocaleString("pl-PL",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}catch{ $("continue-caption").textContent="Dostępny zapis gry" }}}
 loadGame();
 function populateDestinationSelector(){
@@ -207,7 +207,7 @@ function startNewGame(cityId){
  localStorage.removeItem(SAVE_KEY);
  state.city=cityId;activeShopType="starter";state.date=new Date("2026-07-01T08:00:00");state.cash=100;
  state.needs={health:100,energy:100,hunger:100,thirst:100,hygiene:100,morale:100};
- state.hitchhikeWaitingHours=0;state.hitchhike={active:false,searching:false,waitedHours:0,nextAt:0,offer:null};state.gameOver=false;state.xp=0;state.level=1;state.xpNext=100;
+ state.hitchhikeWaitingHours=0;state.hitchhike={active:false,searching:false,waitedHours:0,totalWaitedHours:0,nextAt:0,offer:null};state.gameOver=false;state.xp=0;state.level=1;state.xpNext=100;
  state.trip=null;state.travelSteps=[];state.inventory=[];state.equipment={sleep:null,headphones:false};renderHitchhikePanel();
  state.journal=[];state.discovered=new Set([cityId]);state.visited=new Set([cityId]);
  // Pokaż ekran gry przed aktualizacją mapy. Błąd mapy nie może zostawić gracza w menu.
@@ -288,7 +288,7 @@ function renderHitchhikePanel(){
  offerEl.innerHTML="";
  clearHitchhikeOfferRoute();
  if(h.searching){status.textContent="Kierowca się zatrzymał. Sprawdzamy jego trasę…";return}
- if(h.active){const left=Math.max(0,h.nextAt-h.waitedHours);status.textContent="Łapiesz stopa… Czekasz już "+formatGameDuration(h.waitedHours)+" · kolejna okazja może pojawić się w każdej chwili (orientacyjnie do "+formatGameDuration(left)+").";}
+ if(h.active){const left=Math.max(0,h.nextAt-h.waitedHours);status.textContent="Łapiesz stopa… Łączny czas postoju: "+formatGameDuration(h.totalWaitedHours??h.waitedHours)+" · do kolejnej okazji orientacyjnie: "+formatGameDuration(left)+".";}
  else{status.textContent="Nie czekasz teraz na kierowcę. Zasięg ofert zależy od doświadczenia: do "+hitchhikeMaxDistance()+" km na obecnym poziomie."}
 }
 function startHitchhikeWaiting(){
@@ -297,7 +297,7 @@ function startHitchhikeWaiting(){
   state.hitchhike.active=false;state.hitchhike.waitedHours=0;state.hitchhike.nextAt=0;state.hitchhikeWaitingHours=0;
   addLog("Zakończenie łapania stopa","Kończysz oczekiwanie na kierowcę.");toast("Przestajesz łapać autostop.");
  }else{
-  state.hitchhike={active:true,searching:false,waitedHours:0,nextAt:hitchhikeWaitTime(),offer:null};state.hitchhikeWaitingHours=0;
+  state.hitchhike={active:true,searching:false,waitedHours:0,totalWaitedHours:0,nextAt:hitchhikeWaitTime(),offer:null};state.hitchhikeWaitingHours=0;
   addLog("Łapanie autostopu","Zatrzymujesz się w bezpiecznym miejscu i zaczynasz szukać kierowcy.");toast("Zaczynasz łapać autostop. Czas płynie normalnie.");
  }
  renderHitchhikePanel();saveGame(true);
@@ -320,14 +320,14 @@ async function generateDriverOffer(){
 }
 function advanceHitchhikeWait(gameHours){
  const h=state.hitchhike;if(!h||state.trip||gameHours<=0)return;
- if(h.offer){h.offerTimeLeftHours=Math.max(0,(Number(h.offerTimeLeftHours)||0)-gameHours);if(h.offerTimeLeftHours<=0){const departed=h.offer.destinationId;state.hitchhike={active:true,searching:false,waitedHours:0,nextAt:hitchhikeWaitTime(),offer:null,offerTimeLeftHours:0};state.hitchhikeWaitingHours=0;addLog("Kierowca odjechał","Nie zdążyłeś podjąć decyzji. Kierowca ruszył dalej bez Ciebie. Zaczynasz szukać kolejnej okazji.");toast("Kierowca odjechał — nie zdążyłeś zdecydować.");renderHitchhikePanel();saveGame(true);return;}renderHitchhikePanel();return;}
- h.waitedHours+=gameHours;state.hitchhikeWaitingHours=h.waitedHours;
+ if(h.offer){h.offerTimeLeftHours=Math.max(0,(Number(h.offerTimeLeftHours)||0)-gameHours);if(h.offerTimeLeftHours<=0){const departed=h.offer.destinationId;state.hitchhike={active:true,searching:false,waitedHours:0,totalWaitedHours:h.totalWaitedHours||0,nextAt:hitchhikeWaitTime(),offer:null,offerTimeLeftHours:0};state.hitchhikeWaitingHours=state.hitchhike.totalWaitedHours;addLog("Kierowca odjechał","Nie zdążyłeś podjąć decyzji. Kierowca ruszył dalej bez Ciebie. Zaczynasz szukać kolejnej okazji.");toast("Kierowca odjechał — nie zdążyłeś zdecydować.");renderHitchhikePanel();saveGame(true);return;}renderHitchhikePanel();return;}
+ h.waitedHours+=gameHours;h.totalWaitedHours=(Number(h.totalWaitedHours)||0)+gameHours;state.hitchhikeWaitingHours=h.totalWaitedHours;
  if(h.waitedHours>=h.nextAt&&!h.searching){h.active=false;h.searching=true;renderHitchhikePanel();generateDriverOffer().catch(error=>{console.warn("Nie udało się wygenerować kierowcy:",error);h.searching=false;h.active=true;h.waitedHours=0;h.nextAt=hitchhikeWaitTime();renderHitchhikePanel()});}
  else renderHitchhikePanel();
 }
 function rejectDriverOffer(){
  if(!state.hitchhike?.offer)return;
- state.hitchhike={active:true,searching:false,waitedHours:0,nextAt:hitchhikeWaitTime(),offer:null,offerTimeLeftHours:0};state.hitchhikeWaitingHours=0;
+ state.hitchhike={active:true,searching:false,waitedHours:0,totalWaitedHours:state.hitchhike.totalWaitedHours||0,nextAt:hitchhikeWaitTime(),offer:null,offerTimeLeftHours:0};state.hitchhikeWaitingHours=state.hitchhike.totalWaitedHours;
  addLog("Odrzucona oferta","Nie jedziesz z tym kierowcą. Czekasz na kolejną okazję.");renderHitchhikePanel();saveGame(true);
 }
 function acceptDriverOffer(stopId){
@@ -625,8 +625,8 @@ function updateNeedsForGameTime(gameHours){
  state.needs.thirst=Math.max(0,Math.min(100,state.needs.thirst+thirstRate*gameHours));
  state.needs.hygiene=Math.max(0,Math.min(100,state.needs.hygiene+hygieneRate*gameHours));
  if([51,53,55,56,57,61,63,65,66,67,80,81,82,95,96,99].includes(currentWeatherCode)&&state.equipment.outerwear==="rain_jacket")state.needs.morale=Math.min(100,state.needs.morale+0.5*gameHours);
- // Morale nie spada samoistnie: kara za długie, bezskuteczne łapanie stopa
- // zostanie naliczana przez osobny system oczekiwania na kierowcę.
+ // Długie oczekiwanie na poboczu stopniowo obniża morale.
+ if(state.hitchhike?.active)state.needs.morale=Math.max(0,state.needs.morale-1.5*gameHours);
  recalculateHealth();
 }
 // Czas gry liczony jest na podstawie rzeczywistego czasu działania aktywnej sesji.
