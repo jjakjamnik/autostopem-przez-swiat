@@ -767,7 +767,7 @@ function finishTrip(){
  clearActiveTrail();clearActiveTripRoute();drawCompletedRoute(t.from,t.id,t.geometry);addLog("Przyjazd do "+cities[t.id].name,"Dotarłeś na miejsce. Pokonany dystans: "+t.distance.toFixed(1)+" km. Odkryto okolicę w promieniu 25 km.");
  state.trip=null;stopTripAnimation();clearActiveTrail();clearActiveTripRoute();refreshAvatarMarkers();$("trip-progress").classList.add("hidden");$("travel-destination").value="";populateTransportOptions();$("trip-progress-fill").style.width="100%";Object.keys(maps).forEach(id=>placePlayerMarker(id,[cities[state.city].lat,cities[state.city].lon]));
  Object.values(maps).forEach(m=>m.setView([cities[state.city].lat,cities[state.city].lon],9));
- refreshMapMarkers();renderFullRouteOverlay();hud();preview();renderHitchhikePanel();renderBusTimetable();fetchWeather();saveGame(true);toast("Dotarłeś do "+cities[state.city].name+"! Okolica została odkryta.");
+ refreshMapMarkers();renderFullRouteOverlay();hud();preview();renderHitchhikePanel();renderWorkActivities();renderBusTimetable();fetchWeather();saveGame(true);toast("Dotarłeś do "+cities[state.city].name+"! Okolica została odkryta.");
 }
 let tripAnimationFrame=null;
 function animateTripMarker(){
