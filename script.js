@@ -292,7 +292,7 @@ function renderHitchhikePanel(){
  else{status.textContent="Nie czekasz teraz na kierowcę. Zasięg ofert zależy od doświadczenia: do "+hitchhikeMaxDistance()+" km na obecnym poziomie."}
 }
 function startHitchhikeWaiting(){
- if(state.trip||state.hitchhike?.searching||state.hitchhike?.offer)return;
+ if(state.trip||state.pendingBusTicket||state.hitchhike?.searching||state.hitchhike?.offer)return;
  if(state.hitchhike?.active){
   state.hitchhike.active=false;state.hitchhike.waitedHours=0;state.hitchhike.totalWaitedHours=0;state.hitchhike.nextAt=0;state.hitchhikeWaitingHours=0;
   addLog("Zakończenie łapania stopa","Kończysz oczekiwanie na kierowcę.");toast("Przestajesz łapać autostop.");
@@ -647,7 +647,7 @@ function preview(){
 $("travel-destination").addEventListener("change",()=>{populateTransportOptions();preview();const t=selectedTrip();if(t)drawRoute(t.id);else{activeRoute=null;Object.keys(maps).forEach(id=>{if(routeLayers[id]){maps[id].removeLayer(routeLayers[id]);routeLayers[id]=null}})}});
 $("travel-mode").addEventListener("change",()=>{preview();const t=selectedTrip();if(t)drawRoute(t.id)});
 $("start-travel").addEventListener("click",()=>{
- const t=selectedTrip();if(!t||state.trip||routePending)return;if(t.mode==="bus"){setScreen("phone");renderBusTimetable();toast("Wybierz konkretną godzinę odjazdu w rozkładzie jazdy.");return}if(t.cost>state.cash){toast("Nie masz wystarczającej ilości pieniędzy.");return}
+ const t=selectedTrip();if(!t||state.trip||routePending||state.pendingBusTicket)return;if(t.mode==="bus"){setScreen("phone");renderBusTimetable();toast("Wybierz konkretną godzinę odjazdu w rozkładzie jazdy.");return}if(t.cost>state.cash){toast("Nie masz wystarczającej ilości pieniędzy.");return}
  state.cash-=t.cost;state.trip={...t,start:Date.now(),duration:t.hours*180000,from:state.city,departureDate:state.date.toISOString()};$("start-shop-modal")?.classList.add("hidden");activeShopType=null;refreshAvatarMarkers();
  $("trip-progress").classList.remove("hidden");$("trip-title").textContent="Podróż do: "+cities[t.id].name;$("start-travel").disabled=true;renderHitchhikePanel();
  addLog("Rozpoczęcie podróży","Wyruszasz z "+cities[state.city].name+" do "+cities[t.id].name+" "+modeNames[t.mode]+".");hud();preview();saveGame(true);updateTrip();
@@ -657,7 +657,7 @@ function finishTrip(){
  clearActiveTrail();drawCompletedRoute(t.from,t.id,t.geometry);addLog("Przyjazd do "+cities[t.id].name,"Dotarłeś na miejsce. Pokonany dystans: "+t.distance.toFixed(1)+" km. Odkryto okolicę w promieniu 25 km.");
  state.trip=null;stopTripAnimation();clearActiveTrail();refreshAvatarMarkers();$("trip-progress").classList.add("hidden");$("travel-destination").value="";populateTransportOptions();$("trip-progress-fill").style.width="100%";Object.keys(maps).forEach(id=>placePlayerMarker(id,[cities[state.city].lat,cities[state.city].lon]));
  Object.values(maps).forEach(m=>m.setView([cities[state.city].lat,cities[state.city].lon],9));
- refreshMapMarkers();hud();preview();renderHitchhikePanel();fetchWeather();toast("Dotarłeś do "+cities[state.city].name+"! Okolica została odkryta.");
+ refreshMapMarkers();hud();preview();renderHitchhikePanel();renderBusTimetable();fetchWeather();toast("Dotarłeś do "+cities[state.city].name+"! Okolica została odkryta.");
 }
 let tripAnimationFrame=null;
 function animateTripMarker(){
