@@ -213,3 +213,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid #d6b77c;outline-
 .location-facilities{margin-top:16px;padding-top:13px;border-top:1px solid var(--line)}
 .location-facilities>small{display:block;color:var(--muted);font-size:8px;font-weight:800;letter-spacing:1.5px}
 .location-facilities .city-facility-list{margin-top:9px}
+
+
+/* Punkty sprzedaży w profilu miejscowości */
+.facility-shop-button{cursor:pointer;font:inherit;transition:background .15s,border-color .15s,transform .15s}.facility-shop-button:hover{background:#40583a;border-color:#c9ae7b;transform:translateY(-1px)}.facility-shop-button>span{font-size:10px;color:#c9ae7b}.shop-empty{grid-column:1/-1;padding:20px;text-align:center;color:#c5b27f;background:#17271d;border:1px dashed #ffffff25;font-size:11px}
