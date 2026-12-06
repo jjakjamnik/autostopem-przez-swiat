@@ -352,3 +352,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid #d6b77c;outline-
 .work-progress i{display:block;height:100%;background:#b88b55;transition:width .25s}
 .work-active>small{font-size:8px;color:#aaa18a}
 @media(max-width:700px){.work-option{gap:7px}.work-option-copy b{font-size:9px}.work-option-copy small{font-size:7px}.work-start{padding:8px 7px;font-size:7px}}
+
+/* Panel autostopu znajduje się w kolumnie obok mapy. */
+.right-stack{grid-template-rows:auto auto 1fr}.right-stack>.hitchhike-panel{margin:0}.right-stack .hitchhike-panel{background:linear-gradient(145deg,#2c4433,#24382c);border-color:rgba(201,174,123,.38)}
+@media(max-width:900px){.right-stack{grid-template-rows:auto auto auto}}

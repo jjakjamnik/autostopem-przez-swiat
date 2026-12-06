@@ -279,3 +279,6 @@ body.mobile-app{font-size:14px;padding-bottom:env(safe-area-inset-bottom);backgr
 
 .mobile-app .location-facilities{margin-top:13px;padding-top:11px}
 .mobile-app .location-facilities>small{font-size:7px}
+
+/* Panel autostopu obok mapy również w układzie mobilnym. */
+.right-stack>.hitchhike-panel{margin:0}
