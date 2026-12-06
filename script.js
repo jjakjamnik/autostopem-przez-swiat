@@ -30,6 +30,13 @@ Promise.all([
 const SAVE_KEY="autostopemPrzezSwiat_save_v1";
 const ITEM_CATALOG=itemCatalog;let shopCategory="all",activeShopType="starter";
 const state={city:null,hasPhone:false,date:new Date("2026-07-01T08:00:00"),cash:100,inventory:[],equipment:{sleep:null,headphones:false},journal:[],needs:{health:100,energy:100,hunger:100,thirst:100,hygiene:100,morale:100},xp:0,level:1,xpNext:100,trip:null,pendingBusTicket:null,travelSteps:[],discovered:new Set(),visited:new Set(),hitchhikeWaitingHours:0,hitchhike:{active:false,searching:false,waitedHours:0,nextAt:0,offer:null},activity:null,gameOver:false};
+const WORK_ACTIVITIES=[
+ {id:"bottles",icon:"♻️",name:"Zbieranie i oddawanie butelek",description:"Obejdź okolicę i zanieś zebrane butelki do punktu skupu.",hours:.5,min:2,max:8,energy:1.2},
+ {id:"flyers",icon:"📄",name:"Rozdawanie ulotek",description:"Pomóż lokalnemu punktowi dotrzeć do mieszkańców.",hours:2,min:18,max:30,energy:2.1},
+ {id:"carrying",icon:"📦",name:"Pomoc przy rozładunku",description:"Przenieś dostawę i uporządkuj towar.",hours:1.5,min:20,max:34,energy:3},
+ {id:"cleaning",icon:"🧹",name:"Drobne prace porządkowe",description:"Pomóż posprzątać podwórko lub teren wokół budynku.",hours:2,min:22,max:38,energy:2.6},
+ {id:"bubbles",icon:"🫧",name:"Puszczanie baniek na rynku",description:"Zabawiaj przechodniów. Zarobek zależy od hojności ludzi.",hours:1,min:5,max:22,energy:1}
+];
 const facilitySymbols={grocery_store:["🛒","Sklep spożywczy"],supermarket:["🏬","Market"],electronics_store:["📱","Sklep elektroniczny"],pharmacy:["💊","Apteka"],bar:["🍺","Bar"],restaurant:["🍽️","Restauracja"],hotel:["🏨","Hotel"],motel:["🛏️","Motel"],hostel:["🛌","Hostel"],airport:["✈","Lotnisko"],ferry_terminal:["⛴","Terminal promowy pasażerski"],rail_station:["🚆","Dworzec kolejowy"],bus_station:["🚌","Dworzec autobusowy"],bus_stop:["🚏","Przystanek autobusowy"],hospital:["✚","Szpital"],clinic:["⚕","Przychodnia"],university:["🎓","Uniwersytet"],national_park:["🌲","Park narodowy"]};
 const SHOP_ITEM_ACCESS=Object.fromEntries(["grocery_store","supermarket","electronics_store","restaurant","bar","pharmacy"].map(type=>[type,ITEM_CATALOG.filter(item=>(item.shopTypes||[]).includes(type)).map(item=>item.id)]));
 const SHOP_NAMES={starter:"Sklep startowy",grocery_store:"Sklep spożywczy",supermarket:"Market",electronics_store:"Sklep elektroniczny",restaurant:"Restauracja",bar:"Bar",pharmacy:"Apteka"};
@@ -660,13 +667,7 @@ const weatherCodes={0:"Bezchmurnie",1:"Pogodnie",2:"Częściowe zachmurzenie",3:
 let currentWeatherCode=null;
 async function fetchWeather(){const c=cities[state.city];if(!c)return;try{const url="https://api.open-meteo.com/v1/forecast?latitude="+c.lat+"&longitude="+c.lon+"&current=temperature_2m,weather_code&timezone=auto";const res=await fetch(url);if(!res.ok)throw new Error("weather");const data=await res.json();currentWeatherCode=data.current.weather_code;$("hud-weather").textContent=weatherCodes[data.current.weather_code]||"Warunki zmienne";$("hud-temperature").textContent=Math.round(data.current.temperature_2m)+" °C"}catch{$("hud-weather").textContent="Brak danych";$("hud-temperature").textContent="— °C"}}
 
-const WORK_ACTIVITIES=[
- {id:"bottles",icon:"♻️",name:"Zbieranie i oddawanie butelek",description:"Obejdź okolicę i zanieś zebrane butelki do punktu skupu.",hours:.5,min:2,max:8,energy:1.2},
- {id:"flyers",icon:"📄",name:"Rozdawanie ulotek",description:"Pomóż lokalnemu punktowi dotrzeć do mieszkańców.",hours:2,min:18,max:30,energy:2.1},
- {id:"carrying",icon:"📦",name:"Pomoc przy rozładunku",description:"Przenieś dostawę i uporządkuj towar.",hours:1.5,min:20,max:34,energy:3},
- {id:"cleaning",icon:"🧹",name:"Drobne prace porządkowe",description:"Pomóż posprzątać podwórko lub teren wokół budynku.",hours:2,min:22,max:38,energy:2.6},
- {id:"bubbles",icon:"🫧",name:"Puszczanie baniek na rynku",description:"Zabawiaj przechodniów. Zarobek zależy od hojności ludzi.",hours:1,min:5,max:22,energy:1}
-];
+
 function workBusyReason(){
  if(state.trip)return "Podczas podróży nie możesz podejmować pracy.";
  if(state.pendingBusTicket)return "Najpierw poczekaj na autobus albo anuluj bilet.";
