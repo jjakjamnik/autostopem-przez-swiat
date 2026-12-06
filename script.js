@@ -210,7 +210,7 @@ function startNewGame(cityId){
  state.city=cityId;state.hasPhone=false;updatePhoneAccess();activeShopType="starter";state.date=new Date("2026-07-01T08:00:00");state.cash=100;
  state.needs={health:100,energy:100,hunger:100,thirst:100,hygiene:100,morale:100};
  state.hitchhikeWaitingHours=0;state.hitchhike={active:false,searching:false,waitedHours:0,totalWaitedHours:0,nextAt:0,offer:null};state.gameOver=false;state.xp=0;state.level=1;state.xpNext=100;
- state.trip=null;state.pendingBusTicket=null;state.activity=null;state.travelSteps=[];state.inventory=[];state.equipment={sleep:null,headphones:false};renderHitchhikePanel();
+ state.trip=null;state.pendingBusTicket=null;state.activity=null;state.travelSteps=[];state.inventory=[];state.equipment={sleep:null,headphones:false};renderHitchhikePanel();renderWorkActivities();
  state.journal=[];state.discovered=new Set([cityId]);state.visited=new Set([cityId]);
  // Pokaż ekran gry przed aktualizacją mapy. Błąd mapy nie może zostawić gracza w menu.
  openGame();
@@ -718,7 +718,7 @@ function renderWorkActivities(){
   const a=state.activity,job=WORK_ACTIVITIES.find(x=>x.id===a.id);
   if(!job){state.activity=null;return renderWorkActivities()}
   const progress=Math.max(0,Math.min(100,(1-a.remainingHours/a.totalHours)*100));
-  root.innerHTML='<div class="work-active"><div class="work-active-top"><span>'+job.icon+'</span><div><b>'+job.name+'</b><small>W TRAKCIE · '+Math.max(0,a.reward).toFixed(0)+' zł po zakończeniu</small></div></div><div class="work-progress"><i style="width:'+progress+'%"></i></div><small>Pozostało około '+formatGameDuration(a.remainingHours)+' · nie przerywaj, aby odebrać wynagrodzenie</small></div>';
+  root.innerHTML='<div class="work-active"><div class="work-active-top"><span>'+job.icon+'</span><div><b>'+job.name+'</b><small>W TRAKCIE · '+Math.max(0,a.reward).toFixed(0)+' zł po zakończeniu</small></div></div><div class="work-progress"><i style="width:'+progress+'%"></i></div><small id="work-remaining">Pozostało około '+formatGameDuration(a.remainingHours)+' · nie przerywaj, aby odebrać wynagrodzenie</small></div>';
   return;
  }
  root.innerHTML=WORK_ACTIVITIES.map(job=>'<article class="work-option"><span class="activity-icon">'+job.icon+'</span><div class="work-option-copy"><b>'+job.name+'</b><small>'+job.description+'</small><small class="work-meta">'+formatGameDuration(job.hours)+' · '+job.min+'–'+job.max+' zł</small></div><button type="button" class="work-start" data-work="'+job.id+'" '+(busy?'disabled':'')+'>PRACUJ</button></article>').join("")+(busy?'<p class="work-notice">'+escapeHtml(busy)+'</p>':'<p class="work-notice">Wynagrodzenie otrzymasz po zakończeniu. W czasie pracy upływa czas, spadają potrzeby i zużywa się energia.</p>');
@@ -743,7 +743,7 @@ function advanceWorkActivity(gameHours){
   addLog("Otrzymano wynagrodzenie", "Zakończono: "+(job?.name||"praca dorywcza")+". Zarabiasz "+reward.toFixed(2).replace(".",",")+" zł.");
   toast("Praca zakończona! Otrzymujesz "+reward+" zł.");
   renderWorkActivities();hud();saveGame(true);
- }else renderWorkActivities();
+ }else{const root=$("work-activities");const fill=root?.querySelector(".work-progress i"),remaining=root?.querySelector("#work-remaining");if(fill)fill.style.width=Math.max(0,Math.min(100,(1-a.remainingHours/a.totalHours)*100))+"%";if(remaining)remaining.textContent="Pozostało około "+formatGameDuration(a.remainingHours)+" · nie przerywaj, aby odebrać wynagrodzenie";}
 }
 
 // 1 sekunda rzeczywista = 20 sekund w świecie gry; 1 godzina gry trwa 3 minuty rzeczywiste.
