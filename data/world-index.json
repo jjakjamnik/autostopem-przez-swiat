@@ -42,7 +42,11 @@
         },
         {
           "id": "malopolskie",
-          "name": "Woj. Małopolskie"
+          "name": "Woj. Małopolskie",
+          "dataPath": "data/countries/pl/provinces/malopolskie/cities.json",
+          "facilitiesPath": "data/countries/pl/provinces/malopolskie/facilities.json",
+          "villagesPath": "data/countries/pl/provinces/malopolskie/villages.json",
+          "roadsPath": "data/countries/pl/provinces/malopolskie/roads.json"
         },
         {
           "id": "mazowieckie",
