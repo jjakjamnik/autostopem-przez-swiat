@@ -1,113 +1,693 @@
 [
   {
-    "settlementId": "goleniow",
+    "settlementId": "barlinek",
     "features": [
-      "airport"
-    ],
-    "notes": "Port lotniczy Szczecin-Goleniów; jedyne lotnisko pasażerskie regionu ujęte w tej bazie.",
-    "source": "Port lotniczy Szczecin-Goleniów — oficjalna infrastruktura lotniskowa."
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant"
+    ]
   },
   {
-    "settlementId": "swinoujscie",
+    "settlementId": "barwice",
     "features": [
-      "seaport",
-      "ferry_terminal"
-    ],
-    "notes": "Port morski o podstawowym znaczeniu dla gospodarki narodowej oraz terminale promowe.",
-    "source": "Urząd Morski w Szczecinie; NIK."
+      "grocery_store"
+    ]
   },
   {
-    "settlementId": "szczecin",
+    "settlementId": "bialogard",
     "features": [
-      "seaport"
-    ],
-    "notes": "Port morski Szczecin — port o podstawowym znaczeniu dla gospodarki narodowej.",
-    "source": "Urząd Morski w Szczecinie; NIK."
+      "grocery_store",
+      "supermarket",
+      "electronics_store",
+      "bar",
+      "restaurant",
+      "hotel",
+      "hostel"
+    ]
   },
   {
-    "settlementId": "police",
+    "settlementId": "bialy-bor",
     "features": [
-      "seaport"
-    ],
-    "notes": "Port morski Police.",
-    "source": "Regionalny wykaz portów morskich."
+      "grocery_store"
+    ]
   },
   {
-    "settlementId": "kolobrzeg",
+    "settlementId": "bobolice",
     "features": [
-      "seaport"
-    ],
-    "notes": "Port morski Kołobrzeg.",
-    "source": "Regionalny wykaz portów morskich."
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "borne-sulinowo",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "hotel"
+    ]
+  },
+  {
+    "settlementId": "cedynia",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "chociwel",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "chojna",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant"
+    ]
+  },
+  {
+    "settlementId": "choszczno",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant"
+    ]
+  },
+  {
+    "settlementId": "czaplinek",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant",
+      "hotel"
+    ]
+  },
+  {
+    "settlementId": "czlopa",
+    "features": [
+      "grocery_store"
+    ]
   },
   {
     "settlementId": "darlowo",
     "features": [
-      "seaport"
+      "seaport",
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant",
+      "hotel"
     ],
     "notes": "Port morski Darłowo.",
     "source": "Regionalny wykaz portów morskich."
   },
   {
-    "settlementId": "wolin",
+    "settlementId": "debno",
     "features": [
-      "seaport"
-    ],
-    "notes": "Mały port morski w Wolinie.",
-    "source": "Regionalny wykaz portów morskich."
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant"
+    ]
   },
   {
-    "settlementId": "kamien-pomorski",
+    "settlementId": "dobra",
     "features": [
-      "seaport"
-    ],
-    "notes": "Mały port morski w Kamieniu Pomorskim.",
-    "source": "Regionalny wykaz portów morskich."
+      "grocery_store"
+    ]
   },
   {
-    "settlementId": "trzebiez",
+    "settlementId": "dobrzany",
     "features": [
-      "seaport"
-    ],
-    "notes": "Mały port morski w Trzebieży.",
-    "source": "Regionalny wykaz portów morskich."
+      "grocery_store"
+    ]
   },
   {
-    "settlementId": "nowe-warpno",
+    "settlementId": "drawno",
     "features": [
-      "seaport"
-    ],
-    "notes": "Mały port morski w Nowym Warpnie.",
-    "source": "Regionalny wykaz portów morskich."
+      "grocery_store"
+    ]
   },
   {
-    "settlementId": "stepnica",
+    "settlementId": "drawsko-pomorskie",
     "features": [
-      "seaport"
-    ],
-    "notes": "Mały port morski w Stepnicy.",
-    "source": "Regionalny wykaz portów morskich."
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant",
+      "hotel"
+    ]
   },
   {
     "settlementId": "dziwnow",
     "features": [
-      "seaport"
+      "seaport",
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "hotel"
     ],
     "notes": "Mały port morski w Dziwnowie.",
     "source": "Regionalny wykaz portów morskich."
   },
   {
-    "settlementId": "lubin",
+    "settlementId": "golczewo",
     "features": [
-      "seaport"
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "goleniow",
+    "features": [
+      "airport",
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant",
+      "hotel"
     ],
-    "notes": "Mały port morski w Lubinie na wyspie Wolin.",
+    "notes": "Port lotniczy Szczecin-Goleniów; jedyne lotnisko pasażerskie regionu ujęte w tej bazie.",
+    "source": "Port lotniczy Szczecin-Goleniów — oficjalna infrastruktura lotniskowa."
+  },
+  {
+    "settlementId": "goscino",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "gryfice",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant",
+      "hotel"
+    ]
+  },
+  {
+    "settlementId": "gryfino",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant",
+      "hotel"
+    ]
+  },
+  {
+    "settlementId": "insko",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "hotel"
+    ]
+  },
+  {
+    "settlementId": "kalisz-pomorski",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "kamien-pomorski",
+    "features": [
+      "seaport",
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant",
+      "hotel"
+    ],
+    "notes": "Mały port morski w Kamieniu Pomorskim.",
     "source": "Regionalny wykaz portów morskich."
+  },
+  {
+    "settlementId": "karlino",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "kolobrzeg",
+    "features": [
+      "seaport",
+      "grocery_store",
+      "supermarket",
+      "electronics_store",
+      "bar",
+      "restaurant",
+      "hotel",
+      "hostel"
+    ],
+    "notes": "Port morski Kołobrzeg.",
+    "source": "Regionalny wykaz portów morskich."
+  },
+  {
+    "settlementId": "koszalin",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "electronics_store",
+      "bar",
+      "restaurant",
+      "hotel",
+      "hostel"
+    ]
+  },
+  {
+    "settlementId": "lipiany",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "lobez",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant"
+    ]
+  },
+  {
+    "settlementId": "maszewo",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "mielno",
+    "features": [
+      "marina",
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "hotel"
+    ],
+    "notes": "Przystań morska w Unieściu, w obrębie Mielna.",
+    "source": "Regionalny wykaz przystani morskich."
+  },
+  {
+    "settlementId": "mieszkowice",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "miedzyzdroje",
+    "features": [
+      "marina",
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "hotel"
+    ],
+    "notes": "Przystań morska w Międzyzdrojach.",
+    "source": "Regionalny wykaz przystani morskich."
+  },
+  {
+    "settlementId": "miroslawiec",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "moryn",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "mysliborz",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant",
+      "hotel"
+    ]
+  },
+  {
+    "settlementId": "nowe-warpno",
+    "features": [
+      "seaport",
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "hotel"
+    ],
+    "notes": "Mały port morski w Nowym Warpnie.",
+    "source": "Regionalny wykaz portów morskich."
+  },
+  {
+    "settlementId": "nowogard",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant",
+      "hotel"
+    ]
+  },
+  {
+    "settlementId": "pelczyce",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "ploty",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "polanow",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "police",
+    "features": [
+      "seaport",
+      "grocery_store",
+      "supermarket",
+      "electronics_store",
+      "bar",
+      "restaurant",
+      "hotel",
+      "hostel"
+    ],
+    "notes": "Port morski Police.",
+    "source": "Regionalny wykaz portów morskich."
+  },
+  {
+    "settlementId": "polczyn-zdroj",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant",
+      "hotel"
+    ]
+  },
+  {
+    "settlementId": "pyrzyce",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant"
+    ]
+  },
+  {
+    "settlementId": "recz",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "resko",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "sianow",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "slawno",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant",
+      "hotel"
+    ]
+  },
+  {
+    "settlementId": "stargard",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "electronics_store",
+      "bar",
+      "restaurant",
+      "hotel",
+      "hostel"
+    ]
+  },
+  {
+    "settlementId": "stepnica",
+    "features": [
+      "seaport",
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "hotel"
+    ],
+    "notes": "Mały port morski w Stepnicy.",
+    "source": "Regionalny wykaz portów morskich."
+  },
+  {
+    "settlementId": "suchan",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "szczecin",
+    "features": [
+      "seaport",
+      "grocery_store",
+      "supermarket",
+      "electronics_store",
+      "bar",
+      "restaurant",
+      "hotel",
+      "motel",
+      "hostel"
+    ],
+    "notes": "Port morski Szczecin — port o podstawowym znaczeniu dla gospodarki narodowej.",
+    "source": "Urząd Morski w Szczecinie; NIK."
+  },
+  {
+    "settlementId": "szczecinek",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "electronics_store",
+      "bar",
+      "restaurant",
+      "hotel",
+      "hostel"
+    ]
+  },
+  {
+    "settlementId": "swidwin",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant"
+    ]
+  },
+  {
+    "settlementId": "swinoujscie",
+    "features": [
+      "seaport",
+      "ferry_terminal",
+      "grocery_store",
+      "supermarket",
+      "electronics_store",
+      "bar",
+      "restaurant",
+      "hotel",
+      "hostel"
+    ],
+    "notes": "Port morski o podstawowym znaczeniu dla gospodarki narodowej oraz terminale promowe.",
+    "source": "Urząd Morski w Szczecinie; NIK."
+  },
+  {
+    "settlementId": "trzcinsko-zdroj",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "trzebiatow",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant",
+      "hotel"
+    ]
+  },
+  {
+    "settlementId": "tuczno",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "tychowo",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "walcz",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "electronics_store",
+      "bar",
+      "restaurant",
+      "hotel",
+      "hostel"
+    ]
+  },
+  {
+    "settlementId": "wegorzyno",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "wolin",
+    "features": [
+      "seaport",
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "hotel"
+    ],
+    "notes": "Mały port morski w Wolinie.",
+    "source": "Regionalny wykaz portów morskich."
+  },
+  {
+    "settlementId": "zlocieniec",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant"
+    ]
+  },
+  {
+    "settlementId": "ustronie-morskie",
+    "features": [
+      "marina",
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "hotel",
+      "hostel"
+    ],
+    "notes": "Przystań morska w Ustroniu Morskim.",
+    "source": "Regionalny wykaz przystani morskich."
+  },
+  {
+    "settlementId": "sianozety",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "hotel",
+      "hostel"
+    ]
+  },
+  {
+    "settlementId": "bagicz",
+    "features": []
+  },
+  {
+    "settlementId": "gwizd",
+    "features": []
+  },
+  {
+    "settlementId": "kukinia",
+    "features": []
+  },
+  {
+    "settlementId": "kukinka",
+    "features": []
+  },
+  {
+    "settlementId": "rusowo",
+    "features": []
+  },
+  {
+    "settlementId": "wieniotowo",
+    "features": []
+  },
+  {
+    "settlementId": "rewal",
+    "features": [
+      "marina",
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "hotel",
+      "hostel"
+    ],
+    "notes": "Przystań morska w Rewalu.",
+    "source": "Regionalny wykaz przystani morskich."
+  },
+  {
+    "settlementId": "niechorze",
+    "features": [
+      "marina",
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "hotel",
+      "hostel"
+    ],
+    "notes": "Przystań morska w Niechorzu.",
+    "source": "Regionalny wykaz przystani morskich."
+  },
+  {
+    "settlementId": "pobierowo",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "hotel",
+      "hostel"
+    ]
+  },
+  {
+    "settlementId": "trzesacz",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "hotel",
+      "hostel"
+    ]
   },
   {
     "settlementId": "mrzezyno",
     "features": [
-      "seaport"
+      "seaport",
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "hotel",
+      "hostel"
     ],
     "notes": "Mały port morski w Mrzeżynie.",
     "source": "Regionalny wykaz portów morskich."
@@ -115,31 +695,35 @@
   {
     "settlementId": "dzwirzyno",
     "features": [
-      "seaport"
+      "seaport",
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "hotel",
+      "hostel"
     ],
     "notes": "Mały port morski w Dźwirzynie.",
     "source": "Regionalny wykaz portów morskich."
   },
   {
-    "settlementId": "wapnica",
+    "settlementId": "grzybowo",
     "features": [
-      "seaport"
-    ],
-    "notes": "Mały port morski w Wapnicy.",
-    "source": "Regionalny wykaz portów morskich."
-  },
-  {
-    "settlementId": "chlopy",
-    "features": [
-      "marina"
-    ],
-    "notes": "Przystań morska w Chłopach.",
-    "source": "Regionalny wykaz przystani morskich."
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "hotel",
+      "hostel"
+    ]
   },
   {
     "settlementId": "dabki",
     "features": [
-      "marina"
+      "marina",
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "hotel",
+      "hostel"
     ],
     "notes": "Przystań morska w Dąbkach.",
     "source": "Regionalny wykaz przystani morskich."
@@ -147,49 +731,238 @@
   {
     "settlementId": "jaroslawiec",
     "features": [
-      "marina"
+      "marina",
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "hotel",
+      "hostel"
     ],
     "notes": "Przystań morska w Jarosławcu.",
     "source": "Regionalny wykaz przystani morskich."
   },
   {
-    "settlementId": "mielno",
+    "settlementId": "chlopy",
     "features": [
-      "marina"
+      "marina",
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "hotel",
+      "hostel"
     ],
-    "notes": "Przystań morska w Unieściu, w obrębie Mielna.",
+    "notes": "Przystań morska w Chłopach.",
     "source": "Regionalny wykaz przystani morskich."
   },
   {
-    "settlementId": "ustronie-morskie",
+    "settlementId": "sarbinowo",
     "features": [
-      "marina"
-    ],
-    "notes": "Przystań morska w Ustroniu Morskim.",
-    "source": "Regionalny wykaz przystani morskich."
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "hotel",
+      "hostel"
+    ]
   },
   {
-    "settlementId": "rewal",
+    "settlementId": "gaski",
     "features": [
-      "marina"
-    ],
-    "notes": "Przystań morska w Rewalu.",
-    "source": "Regionalny wykaz przystani morskich."
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "hotel",
+      "hostel"
+    ]
   },
   {
-    "settlementId": "miedzyzdroje",
-    "features": [
-      "marina"
-    ],
-    "notes": "Przystań morska w Międzyzdrojach.",
-    "source": "Regionalny wykaz przystani morskich."
+    "settlementId": "chynowo",
+    "features": []
   },
   {
-    "settlementId": "niechorze",
+    "settlementId": "dargobadz",
     "features": [
-      "marina"
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "darzowice",
+    "features": []
+  },
+  {
+    "settlementId": "domyslow",
+    "features": []
+  },
+  {
+    "settlementId": "kolczewo",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "hotel",
+      "hostel"
+    ]
+  },
+  {
+    "settlementId": "wiselka",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "hotel",
+      "hostel"
+    ]
+  },
+  {
+    "settlementId": "sulomino",
+    "features": []
+  },
+  {
+    "settlementId": "warnowo",
+    "features": []
+  },
+  {
+    "settlementId": "ladzin",
+    "features": []
+  },
+  {
+    "settlementId": "zastan",
+    "features": []
+  },
+  {
+    "settlementId": "ostromice",
+    "features": []
+  },
+  {
+    "settlementId": "troszyn",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "kolbacz",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "przelewice",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "banie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "krzecin",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "bierzwnik",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "marianowo",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "pezino",
+    "features": []
+  },
+  {
+    "settlementId": "radowo-male",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "osina",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "przybiernow",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "wierzchowo",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "dygowo",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "wrzosowo",
+    "features": []
+  },
+  {
+    "settlementId": "malechowo",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "lejkowo",
+    "features": []
+  },
+  {
+    "settlementId": "ostrowiec",
+    "features": []
+  },
+  {
+    "settlementId": "niemica",
+    "features": []
+  },
+  {
+    "settlementId": "lubin",
+    "features": [
+      "seaport",
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "hotel",
+      "hostel"
     ],
-    "notes": "Przystań morska w Niechorzu.",
-    "source": "Regionalny wykaz przystani morskich."
+    "notes": "Mały port morski w Lubinie na wyspie Wolin.",
+    "source": "Regionalny wykaz portów morskich."
+  },
+  {
+    "settlementId": "trzebiez",
+    "features": [
+      "seaport",
+      "grocery_store"
+    ],
+    "notes": "Mały port morski w Trzebieży.",
+    "source": "Regionalny wykaz portów morskich."
+  },
+  {
+    "settlementId": "wapnica",
+    "features": [
+      "seaport",
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "hotel",
+      "hostel"
+    ],
+    "notes": "Mały port morski w Wapnicy.",
+    "source": "Regionalny wykaz portów morskich."
   }
 ]
