@@ -132,7 +132,7 @@ function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");set
 function recalculateHealth(){const parts=["energy","hunger","thirst","hygiene","morale"];state.needs.health=parts.reduce((sum,key)=>sum+Math.max(0,Math.min(100,Number(state.needs[key])||0)),0)/parts.length;return state.needs.health}
 function hud(){
  recalculateHealth();
- const c=cities[state.city];$("hud-date").textContent=fmtDate(state.date);$("hud-location").textContent=c?.name||"Nie wybrano";
+ const c=cities[state.city];$("hud-date").textContent=fmtDate(state.date);$("hud-location").textContent=c?.name||"Nie wybrano";const facilityList=$("hud-facilities");if(facilityList){const items=(c?.features||[]).filter(key=>facilitySymbols[key]);facilityList.innerHTML=items.length?items.map(key=>'<span class="city-facility-chip"><b>'+facilitySymbols[key][0]+'</b>'+facilitySymbols[key][1]+'</span>').join(""):'<span class="facility-empty">Brak zarejestrowanych obiektów użyteczności publicznej w bazie tej miejscowości.</span>';}
  $("hud-level").textContent=state.level;$("hud-xp").textContent=Number(state.xp||0).toFixed(1);$("hud-xp-next").textContent=state.xpNext;$("hud-xp-bar").style.width=Math.min(100,state.xp/state.xpNext*100)+"%";
  $("hud-money").textContent=state.cash.toFixed(2).replace(".",",")+" zł";
  for(const k of Object.keys(state.needs)){const value=$("hud-"+k);if(value){value.textContent=Math.round(state.needs[k])+"%";value.nextElementSibling.querySelector("em").style.width=state.needs[k]+"%"}}
@@ -153,12 +153,12 @@ document.addEventListener("fullscreenchange",()=>{$("fullscreen-button").textCon
 function setScreen(n){
  document.querySelectorAll(".content-screen").forEach(x=>x.classList.toggle("active",x.id==="screen-"+n));
  document.querySelectorAll(".nav-item[data-screen]").forEach(x=>x.classList.toggle("active",x.dataset.screen===n));
- const d={world:["ROZDZIAŁ 01 · POLSKA","Twoja okolica","Mapa regionu i aktualna sytuacja."],journey:["PLANOWANIE WYPRAWY","Zaplanuj podróż","Wybierz cel, środek transportu i ruszaj w drogę."],character:["KARTA PODRÓŻNIKA","Twoja postać","Zdrowie, potrzeby, doświadczenie i umiejętności."],inventory:["WYPOSAŻENIE","Plecak podróżnika","Przedmioty, które pomogą Ci przetrwać i ruszać dalej."],phone:["URZĄDZENIE OSOBISTE","Telefon","Informacje, mapy i rozkłady — dopóki starczy baterii."],journal:["KRONIKA WYPRAWY","Dziennik podróży","Miejsca, ludzie i historie zapisane po drodze."],statistics:["PODSUMOWANIE","Statystyki","Twoja bieżąca wyprawa i cała historia podróżnika."]}[n];
+ const d={world:["ŚWIAT I PODRÓŻ","Twoja okolica","Mapa, aktualna sytuacja i planowanie dalszej trasy."],inventory:["WYPOSAŻENIE","Plecak podróżnika","Przedmioty, które pomogą Ci przetrwać i ruszać dalej."],phone:["URZĄDZENIE OSOBISTE","Telefon","Informacje, mapy i rozkłady — dopóki starczy baterii."],journal:["KRONIKA WYPRAWY","Dziennik podróży","Miejsca, ludzie i historie zapisane po drodze."],statistics:["PODSUMOWANIE","Statystyki","Twoja bieżąca wyprawa i cała historia podróżnika."]}[n];
  $("screen-kicker").textContent=d[0];$("screen-title").textContent=d[1];$("screen-subtitle").textContent=d[2];
- if(n==="inventory")renderInventory();if(n==="journal")renderJournal();if(n==="world"||n==="journey")setTimeout(()=>Object.values(maps).forEach(m=>m.invalidateSize()),100);
+ if(n==="inventory")renderInventory();if(n==="journal")renderJournal();if(n==="world")setTimeout(()=>Object.values(maps).forEach(m=>m.invalidateSize()),100);
 }
 document.querySelectorAll("[data-screen]").forEach(b=>b.addEventListener("click",()=>setScreen(b.dataset.screen)));
-function openGame(){$("main-menu").classList.add("hidden");$("game-shell").classList.remove("hidden");setScreen("journey");setTimeout(()=>Object.values(maps).forEach(m=>m.invalidateSize()),100);hud();if(state.trip)updateTrip();fetchWeather()}
+function openGame(){$("main-menu").classList.add("hidden");$("game-shell").classList.remove("hidden");setScreen("world");setTimeout(()=>Object.values(maps).forEach(m=>m.invalidateSize()),100);hud();if(state.trip)updateTrip();fetchWeather()}
 function openMenu(){$("game-shell").classList.add("hidden");$("main-menu").classList.remove("hidden")}
 function startNewGame(cityId){
  if(!cities[cityId]){toast("Najpierw wybierz miasto startowe.");return;}
@@ -264,7 +264,7 @@ function chooseCity(key){
  if(!state.discovered.has(key)){toast("To miejsce jest jeszcze nieodkryte. Zbliż się, aby poznać okolicę.");return}
  if(key===state.city){toast("Jesteś już w "+cities[key].name+".");return}
  if(state.trip){toast("Najpierw zakończ obecną podróż.");return}
- $("travel-destination").value=key;populateTransportOptions();preview();setScreen("journey");
+ $("travel-destination").value=key;populateTransportOptions();preview();setScreen("world");
  if(maps["journey-map"]){maps["journey-map"].setView([cities[key].lat,cities[key].lon],9);drawRoute(key)}
  toast("Wybrano cel: "+cities[key].name+". Wybierz środek transportu.");
 }
@@ -431,7 +431,7 @@ function finishTrip(){
  clearActiveTrail();drawCompletedRoute(t.from,t.id,t.geometry);addLog("Przyjazd do "+cities[t.id].name,"Dotarłeś na miejsce. Pokonany dystans: "+t.distance.toFixed(1)+" km. Odkryto okolicę w promieniu 25 km.");
  state.trip=null;stopTripAnimation();clearActiveTrail();refreshAvatarMarkers();$("trip-progress").classList.add("hidden");$("travel-destination").value="";populateTransportOptions();$("trip-progress-fill").style.width="100%";Object.keys(maps).forEach(id=>placePlayerMarker(id,[cities[state.city].lat,cities[state.city].lon]));
  Object.values(maps).forEach(m=>m.setView([cities[state.city].lat,cities[state.city].lon],9));
- refreshMapMarkers();hud();preview();toast("Dotarłeś do "+cities[state.city].name+"! Okolica została odkryta.");
+ refreshMapMarkers();hud();preview();fetchWeather();toast("Dotarłeś do "+cities[state.city].name+"! Okolica została odkryta.");
 }
 let tripAnimationFrame=null;
 function animateTripMarker(){
