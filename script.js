@@ -512,6 +512,14 @@ function bindCityMarker(marker,key,city){
  const status=markerStatus(key);
  marker.bindTooltip(city.name+" · "+(status==="unknown"?"nieodkryte":status==="visited"?"odwiedzone":"odkryte"),{direction:"top",offset:[0,-7]});
  marker.bindPopup(cityPopupHtml(key),{maxWidth:290});
+ marker.on("popupopen",event=>{
+  const popupElement=event.popup.getElement();
+  if(popupElement)popupElement.addEventListener("click",handleCityPopupAction);
+ });
+ marker.on("popupclose",event=>{
+  const popupElement=event.popup.getElement();
+  if(popupElement)popupElement.removeEventListener("click",handleCityPopupAction);
+ });
  marker.on("click",()=>marker.openPopup());
 }
  function cityPinTier(city){const type=city.type||"";if(type==="metropolis"||type==="regional_city")return "pin-xl";if(type==="medium_town")return "pin-large";if(type==="small_town")return "pin-medium";return "pin-small"}
@@ -558,7 +566,13 @@ function revealAround(key){
  state.discovered.add(key);revealAtPoint([cities[key].lat,cities[key].lon]);
  populateDestinationSelector();refreshMapMarkers();
 }
-document.addEventListener("click",event=>{const goal=event.target.closest("[data-city-popup-goal]");if(goal){setTravelGoal(goal.dataset.cityPopupGoal);return}if(event.target.closest("[data-city-popup-clear-goal]")){clearTravelGoal();return}const button=event.target.closest("[data-city-popup-select]");if(button)chooseCity(button.dataset.cityPopupSelect)});
+function handleCityPopupAction(event){
+ const goal=event.target.closest("[data-city-popup-goal]");
+ if(goal){event.preventDefault();event.stopPropagation();setTravelGoal(goal.dataset.cityPopupGoal);return}
+ if(event.target.closest("[data-city-popup-clear-goal]")){event.preventDefault();event.stopPropagation();clearTravelGoal();return}
+ const button=event.target.closest("[data-city-popup-select]");
+ if(button){event.preventDefault();event.stopPropagation();chooseCity(button.dataset.cityPopupSelect)}
+}
 function setTravelGoal(key){if(!cities[key]||key===state.city)return;state.goalCity=key;refreshMapMarkers();saveGame(true);toast("Cel wyprawy: "+cities[key].name+". Czerwona pinezka wskazuje wybrany kierunek.");}
 function clearTravelGoal(){state.goalCity=null;refreshMapMarkers();saveGame(true);toast("Usunięto cel podróży.");}
 function chooseCity(key){
