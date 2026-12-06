@@ -300,7 +300,7 @@ function initMap(id){
  tileLayers[id]=tiles;cityLayers[id]={};discoveryLayers[id]={};routeLayers[id]=null;map._mapId=id;
  Object.entries(cities).forEach(([key,c])=>{
   const pinSize=cityPinSize(c);const marker=L.marker([c.lat,c.lon],{icon:L.divIcon({className:"city-pin-wrap",html:'<span class="city-pin unknown '+cityPinTier(c)+'"></span>',iconSize:[pinSize+4,pinSize+4],iconAnchor:[(pinSize+4)/2,(pinSize+4)/2]})}).addTo(map);
-  marker.bindTooltip("Nieodkryte miejsce",{direction:"top",offset:[0,-7]});marker.on("click",()=>chooseCity(key));cityLayers[id][key]=marker;
+  marker.bindTooltip(c.name+" · nieodkryte",{direction:"top",offset:[0,-7]});marker.on("click",()=>chooseCity(key));cityLayers[id][key]=marker;
  });
  maps[id]=map;if(state.city)placePlayerMarker(id,[cities[state.city].lat,cities[state.city].lon]);return map;
 }
