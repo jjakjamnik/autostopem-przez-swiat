@@ -176,7 +176,8 @@
       "bar",
       "restaurant",
       "hotel",
-      "pharmacy"
+      "pharmacy",
+      "bus_station"
     ],
     "notes": "Port lotniczy Szczecin-Goleniów; jedyne lotnisko pasażerskie regionu ujęte w tej bazie.",
     "source": "Port lotniczy Szczecin-Goleniów — oficjalna infrastruktura lotniskowa."
@@ -265,7 +266,8 @@
       "restaurant",
       "hotel",
       "hostel",
-      "pharmacy"
+      "pharmacy",
+      "bus_station"
     ]
   },
   {
@@ -356,7 +358,8 @@
       "bar",
       "restaurant",
       "hotel",
-      "pharmacy"
+      "pharmacy",
+      "bus_station"
     ]
   },
   {
@@ -481,7 +484,8 @@
       "hotel",
       "motel",
       "hostel",
-      "pharmacy"
+      "pharmacy",
+      "bus_station"
     ]
   },
   {
@@ -518,7 +522,8 @@
       "restaurant",
       "hotel",
       "hostel",
-      "pharmacy"
+      "pharmacy",
+      "bus_station"
     ],
     "notes": "Terminal pasażerski obsługujący regularne połączenia promowe.",
     "source": "Rozkłady regularnych połączeń promowych ze Świnoujścia."
