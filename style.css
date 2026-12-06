@@ -406,3 +406,6 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid #d6b77c;outline-
 .route-toggle{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border:1px solid #bca77a55;border-radius:7px;color:#e5d7b8;font-size:9px;letter-spacing:.7px;white-space:nowrap;cursor:pointer;background:#17271e}
 .route-toggle input{accent-color:#20bd59;width:15px;height:15px;margin:0}
 @media(max-width:900px){.travel-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.travel-mode-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Ekrany ekwipunku, dziennika i statystyk zaczynają się tuż pod paskiem podróżnika. */
+.game-main:has(#screen-inventory.active),.game-main:has(#screen-journal.active),.game-main:has(#screen-statistics.active){padding-top:8px}

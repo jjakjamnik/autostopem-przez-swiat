@@ -307,3 +307,6 @@ body.mobile-app{font-size:14px;padding-bottom:env(safe-area-inset-bottom);backgr
 .mobile-app .travel-mode-grid strong{font-size:13px}
 .mobile-app .map-toolbar{flex-wrap:wrap;gap:7px}
 .mobile-app .route-toggle{font-size:8px;padding:7px 8px}
+
+/* Bez pustego pasa nad zawartością ekranów Plecak, Dziennik i Statystyki. */
+.mobile-app .game-main:has(#screen-inventory.active),.mobile-app .game-main:has(#screen-journal.active),.mobile-app .game-main:has(#screen-statistics.active){padding-top:6px!important}
