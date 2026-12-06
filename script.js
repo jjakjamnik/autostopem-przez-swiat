@@ -47,7 +47,7 @@ function initProfileEditor(){
 }
 
 function saveGame(silent=false){try{const payload={city:state.city,date:state.date.toISOString(),cash:state.cash,needs:state.needs,xp:state.xp,level:state.level,xpNext:state.xpNext,discovered:[...state.discovered],visited:[...state.visited],trip:state.trip?{...state.trip,elapsed:Date.now()-state.trip.start,start:undefined}:null,travelSteps:state.travelSteps,inventory:state.inventory,equipment:state.equipment,journal:state.journal,hitchhikeWaitingHours:state.hitchhikeWaitingHours,gameOver:state.gameOver,savedAt:new Date().toISOString()};localStorage.setItem(SAVE_KEY,JSON.stringify(payload));$("continue-game").disabled=false;$("continue-caption").textContent="Zapisano: "+new Date(payload.savedAt).toLocaleString("pl-PL",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});if(!silent)toast("Gra została zapisana na tym urządzeniu.");return true}catch(e){console.warn("Nie udało się zapisać gry",e);if(!silent)toast("Nie udało się zapisać gry w tej przeglądarce.");return false}}
-function loadGame(){try{const raw=localStorage.getItem(SAVE_KEY);if(!raw)return false;const p=JSON.parse(raw);if(!p||!cities[p.city])return false;state.city=p.city;state.date=new Date(p.date);state.cash=Number(p.cash)||0;state.needs={...state.needs,...p.needs};Object.keys(state.needs).forEach(key=>{state.needs[key]=Math.max(0,Math.min(100,Number(state.needs[key])||0))});recalculateHealth();state.hitchhikeWaitingHours=Number(p.hitchhikeWaitingHours)||0;state.gameOver=!!p.gameOver;state.xp=Number(p.xp)||0;state.level=Number(p.level)||1;state.xpNext=Number(p.xpNext)||100;state.discovered=new Set(p.discovered||[p.city]);state.visited=new Set(p.visited||[p.city]);state.trip=p.trip?{...p.trip,start:Date.now()-(Number(p.trip.elapsed)||0)}:null;state.travelSteps=Array.isArray(p.travelSteps)?p.travelSteps:[];state.inventory=p.inventory||[];state.equipment=p.equipment||{sleep:null,headphones:false};state.journal=p.journal||[];renderInventory();renderJournal();return true}catch(e){console.warn("Zapis jest uszkodzony",e);return false}}
+function loadGame(){try{const raw=localStorage.getItem(SAVE_KEY);if(!raw)return false;const p=JSON.parse(raw);if(!p||!cities[p.city])return false;state.city=p.city;state.date=new Date(p.date);state.cash=Number(p.cash)||0;state.needs={...state.needs,...p.needs};Object.keys(state.needs).forEach(key=>{state.needs[key]=Math.max(0,Math.min(100,Number(state.needs[key])||0))});recalculateHealth();state.hitchhikeWaitingHours=Number(p.hitchhikeWaitingHours)||0;state.gameOver=!!p.gameOver;state.xp=Math.round((Number(p.xp)||0)*10)/10;state.level=Number(p.level)||1;state.xpNext=Number(p.xpNext)||100;state.discovered=new Set(p.discovered||[p.city]);state.visited=new Set(p.visited||[p.city]);state.trip=p.trip?{...p.trip,start:Date.now()-(Number(p.trip.elapsed)||0)}:null;state.travelSteps=Array.isArray(p.travelSteps)?p.travelSteps:[];state.inventory=p.inventory||[];state.equipment=p.equipment||{sleep:null,headphones:false};state.journal=p.journal||[];renderInventory();renderJournal();return true}catch(e){console.warn("Zapis jest uszkodzony",e);return false}}
 function updateSaveMenu(){const saved=!!localStorage.getItem(SAVE_KEY);$("continue-game").disabled=!saved;if(saved){try{const p=JSON.parse(localStorage.getItem(SAVE_KEY));$("continue-caption").textContent="Ostatni zapis: "+new Date(p.savedAt).toLocaleString("pl-PL",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}catch{ $("continue-caption").textContent="Dostępny zapis gry" }}}
 loadGame();
 function populateDestinationSelector(){
@@ -133,7 +133,7 @@ function recalculateHealth(){const parts=["energy","hunger","thirst","hygiene","
 function hud(){
  recalculateHealth();
  const c=cities[state.city];$("hud-date").textContent=fmtDate(state.date);$("hud-location").textContent=c?.name||"Nie wybrano";
- $("hud-level").textContent=state.level;$("hud-xp").textContent=state.xp;$("hud-xp-next").textContent=state.xpNext;$("hud-xp-bar").style.width=Math.min(100,state.xp/state.xpNext*100)+"%";
+ $("hud-level").textContent=state.level;$("hud-xp").textContent=Number(state.xp||0).toFixed(1);$("hud-xp-next").textContent=state.xpNext;$("hud-xp-bar").style.width=Math.min(100,state.xp/state.xpNext*100)+"%";
  $("hud-money").textContent=state.cash.toFixed(2).replace(".",",")+" zł";
  for(const k of Object.keys(state.needs)){const value=$("hud-"+k);if(value){value.textContent=Math.round(state.needs[k])+"%";value.nextElementSibling.querySelector("em").style.width=state.needs[k]+"%"}}
  for(const k of ["health","energy","hunger","thirst"]){const value=$("summary-"+k),bar=$("summary-"+k+"-bar");if(value)value.textContent=Math.round(state.needs[k])+"%";if(bar)bar.style.width=state.needs[k]+"%"}
@@ -223,19 +223,21 @@ function featureIcons(city){return (city.features||[]).filter(key=>facilitySymbo
 function featureLabels(city){const labels=(city.features||[]).filter(key=>facilitySymbols[key]).map(key=>facilitySymbols[key][0]);return labels.length?" · "+labels.join(" "):""}
 function featureTooltip(city){const labels=(city.features||[]).filter(key=>facilitySymbols[key]).map(key=>facilitySymbols[key][1]);return labels.length?" · "+labels.join(", "):""}
 function markerStatus(key){if(state.visited.has(key))return "visited";if(state.discovered.has(key))return "discovered";return "unknown";}
+ function cityPinTier(city){const type=city.type||"";if(type==="metropolis"||type==="regional_city")return "pin-xl";if(type==="medium_town")return "pin-large";if(type==="small_town")return "pin-medium";return "pin-small"}
+ function cityPinSize(city){const tier=cityPinTier(city);return tier==="pin-xl"?20:tier==="pin-large"?17:tier==="pin-medium"?14:10}
 function refreshMapMarkers(){
  Object.values(maps).forEach(map=>{
   Object.entries(cities).forEach(([key,c])=>{
    const marker=cityLayers[map._mapId]?.[key];if(!marker)return;
    const status=markerStatus(key),icons=status==="unknown"?"":featureIcons(c);
-   marker.setIcon(L.divIcon({className:"city-pin-wrap",html:'<span class="city-pin '+status+((c.type==="village_center"||c.type==="small_village")?" village":"")+'"></span>'+icons,iconSize:[Math.max(16,18+(c.features||[]).length*12),22],iconAnchor:[8,8]}));
+   const pinSize=cityPinSize(c);marker.setIcon(L.divIcon({className:"city-pin-wrap",html:'<span class="city-pin '+status+" "+cityPinTier(c)+((c.type==="village_center"||c.type==="small_village")?" village":"")+'"></span>'+icons,iconSize:[Math.max(pinSize+4,18+(c.features||[]).length*12),pinSize+4],iconAnchor:[(pinSize+4)/2,(pinSize+4)/2]}));
    marker.setTooltipContent(status==="unknown"?"Nieodkryte miejsce":c.name+(status==="visited"?" · odwiedzone":" · odkryte")+featureTooltip(c));
   });
  });
 }
 function addExperience(amount,reason){
- state.xp+=Math.max(0,Math.round(amount*10)/10);let leveled=false;
- while(state.xp>=state.xpNext){state.xp-=state.xpNext;state.level++;state.xpNext+=50;leveled=true}
+ state.xp=Math.round((state.xp+Math.max(0,Number(amount)||0))*10)/10;let leveled=false;
+ while(state.xp>=state.xpNext){state.xp=Math.round((state.xp-state.xpNext)*10)/10;state.level++;state.xpNext+=50;leveled=true}
  hud();if(leveled){addLog("Nowy poziom doświadczenia","Awans na poziom "+state.level+". Promień odkrywania wzrósł do "+discoveryRadius()+" km.");revealAround(state.city);toast("Awans! Poziom "+state.level+" — odkrywasz dalszą okolicę.")}else if(reason)toast("+"+Math.round(amount)+" XP · "+reason);
 }
 function discoveryDistance(a,b){
@@ -281,7 +283,7 @@ function registerCityMarkers(){
  Object.entries(cities).forEach(([key,c])=>{
   Object.entries(maps).forEach(([mapId,map])=>{
    if(cityLayers[mapId]?.[key])return;
-   const marker=L.marker([c.lat,c.lon],{icon:L.divIcon({className:"city-pin-wrap",html:'<span class="city-pin unknown'+((c.type==="village_center"||c.type==="small_village")?" village":"")+'"></span>',iconSize:[16,16],iconAnchor:[8,8]})}).addTo(map);
+   const pinSize=cityPinSize(c);const marker=L.marker([c.lat,c.lon],{icon:L.divIcon({className:"city-pin-wrap",html:'<span class="city-pin unknown '+cityPinTier(c)+((c.type==="village_center"||c.type==="small_village")?" village":"")+'"></span>',iconSize:[pinSize+4,pinSize+4],iconAnchor:[(pinSize+4)/2,(pinSize+4)/2]})}).addTo(map);
    marker.bindTooltip("Nieodkryte miejsce",{direction:"top",offset:[0,-7]});marker.on("click",()=>chooseCity(key));cityLayers[mapId][key]=marker;
   });
  });
@@ -291,7 +293,7 @@ function initMap(id){
  const tiles=L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,opacity:.43,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
  tileLayers[id]=tiles;cityLayers[id]={};discoveryLayers[id]={};routeLayers[id]=null;map._mapId=id;
  Object.entries(cities).forEach(([key,c])=>{
-  const marker=L.marker([c.lat,c.lon],{icon:L.divIcon({className:"city-pin-wrap",html:'<span class="city-pin unknown"></span>',iconSize:[16,16],iconAnchor:[8,8]})}).addTo(map);
+  const pinSize=cityPinSize(c);const marker=L.marker([c.lat,c.lon],{icon:L.divIcon({className:"city-pin-wrap",html:'<span class="city-pin unknown '+cityPinTier(c)+'"></span>',iconSize:[pinSize+4,pinSize+4],iconAnchor:[(pinSize+4)/2,(pinSize+4)/2]})}).addTo(map);
   marker.bindTooltip("Nieodkryte miejsce",{direction:"top",offset:[0,-7]});marker.on("click",()=>chooseCity(key));cityLayers[id][key]=marker;
  });
  maps[id]=map;if(state.city)placePlayerMarker(id,[cities[state.city].lat,cities[state.city].lon]);return map;
