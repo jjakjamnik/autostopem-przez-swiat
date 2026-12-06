@@ -1,0 +1,151 @@
+{
+  "version": 1,
+  "scope": "Główne korytarze drogowe województwa podlaskiego; geometria przejazdów jest pobierana dynamicznie z routingu drogowego.",
+  "source": "Układ głównych dróg krajowych i ekspresowych, w tym S8, S19 i S61 Via Baltica; współrzędne centrów miejscowości są przybliżone i służą mapie prototypowej.",
+  "routes": [
+    {
+      "id": "s8",
+      "name": "Droga ekspresowa S8",
+      "class": "expressway",
+      "status": "major_corridor",
+      "settlementIds": [
+        "bialystok",
+        "zambrow",
+        "lomza"
+      ],
+      "notes": "Główny korytarz drogowy województwa podlaskiego, łączący ważne ośrodki i zapewniający połączenia regionalne oraz międzyregionalne."
+    },
+    {
+      "id": "s19",
+      "name": "Droga ekspresowa S19",
+      "class": "expressway",
+      "status": "major_corridor",
+      "settlementIds": [
+        "suwalki",
+        "bialystok",
+        "siemiatycze"
+      ],
+      "notes": "Główny korytarz drogowy województwa podlaskiego, łączący ważne ośrodki i zapewniający połączenia regionalne oraz międzyregionalne."
+    },
+    {
+      "id": "s61",
+      "name": "Droga ekspresowa S61 Via Baltica",
+      "class": "expressway",
+      "status": "major_corridor",
+      "settlementIds": [
+        "suwalki",
+        "augustow",
+        "grajewo",
+        "lomza"
+      ],
+      "notes": "Główny korytarz drogowy województwa podlaskiego, łączący ważne ośrodki i zapewniający połączenia regionalne oraz międzyregionalne."
+    },
+    {
+      "id": "dk8",
+      "name": "Droga krajowa 8",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "suwalki",
+        "augustow",
+        "bialystok",
+        "zambrow"
+      ],
+      "notes": "Główny korytarz drogowy województwa podlaskiego, łączący ważne ośrodki i zapewniający połączenia regionalne oraz międzyregionalne."
+    },
+    {
+      "id": "dk16",
+      "name": "Droga krajowa 16",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "augustow",
+        "grajewo"
+      ],
+      "notes": "Główny korytarz drogowy województwa podlaskiego, łączący ważne ośrodki i zapewniający połączenia regionalne oraz międzyregionalne."
+    },
+    {
+      "id": "dk19",
+      "name": "Droga krajowa 19",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "suwalki",
+        "bialystok",
+        "siemiatycze"
+      ],
+      "notes": "Główny korytarz drogowy województwa podlaskiego, łączący ważne ośrodki i zapewniający połączenia regionalne oraz międzyregionalne."
+    },
+    {
+      "id": "dk61",
+      "name": "Droga krajowa 61",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "augustow",
+        "grajewo",
+        "lomza"
+      ],
+      "notes": "Główny korytarz drogowy województwa podlaskiego, łączący ważne ośrodki i zapewniający połączenia regionalne oraz międzyregionalne."
+    },
+    {
+      "id": "dk63",
+      "name": "Droga krajowa 63",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "lomza",
+        "kolno",
+        "suwalki"
+      ],
+      "notes": "Główny korytarz drogowy województwa podlaskiego, łączący ważne ośrodki i zapewniający połączenia regionalne oraz międzyregionalne."
+    },
+    {
+      "id": "dk65",
+      "name": "Droga krajowa 65",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "goniadz",
+        "grajewo",
+        "bialystok"
+      ],
+      "notes": "Główny korytarz drogowy województwa podlaskiego, łączący ważne ośrodki i zapewniający połączenia regionalne oraz międzyregionalne."
+    },
+    {
+      "id": "dk66",
+      "name": "Droga krajowa 66",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "zambrow",
+        "wysokie-mazowieckie",
+        "bielsk-podlaski",
+        "bransk"
+      ],
+      "notes": "Główny korytarz drogowy województwa podlaskiego, łączący ważne ośrodki i zapewniający połączenia regionalne oraz międzyregionalne."
+    },
+    {
+      "id": "dk682",
+      "name": "Droga krajowa 682",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "bialystok",
+        "lapy"
+      ],
+      "notes": "Główny korytarz drogowy województwa podlaskiego, łączący ważne ośrodki i zapewniający połączenia regionalne oraz międzyregionalne."
+    },
+    {
+      "id": "dk689",
+      "name": "Droga krajowa 689",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "bielsk-podlaski",
+        "hajnowka"
+      ],
+      "notes": "Główny korytarz drogowy województwa podlaskiego, łączący ważne ośrodki i zapewniający połączenia regionalne oraz międzyregionalne."
+    }
+  ]
+}

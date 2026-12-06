@@ -1,0 +1,22 @@
+/* Plecak v1 — nowy, odrębny interfejs */
+#screen-inventory .bag-v1{display:block;width:100%;min-height:320px;padding:24px;background:linear-gradient(145deg,#263a2b,#203327);border:1px solid #536447;border-radius:12px;box-shadow:0 10px 30px #0a130d25}
+#screen-inventory .bag-header{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:20px}
+#screen-inventory .bag-header h2{font:600 29px var(--serif);color:#e8dfc9;margin:8px 0}
+#screen-inventory .bag-header p{margin:0;color:#aaa38c;font-size:11px;line-height:1.5}
+#screen-inventory .bag-mark{font-size:40px}
+#screen-inventory .bag-capacity{display:flex;justify-content:space-between;padding:11px 14px;margin-bottom:12px;background:#1b3023;border:1px solid #536447;color:#c9bd9e;font-size:9px}
+#screen-inventory .bag-capacity b{color:#e6d3a8}
+#screen-inventory .bag-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#screen-inventory .bag-slot{display:flex;align-items:center;gap:12px;min-width:0;min-height:88px;padding:12px;background:#17271d;border:1px solid #536447;border-radius:8px}
+#screen-inventory .bag-slot.bag-empty{position:relative;justify-content:center;flex-direction:column;gap:4px;border-style:dashed;background:#1b2c21;color:#829078}
+#screen-inventory .bag-index{position:absolute;top:7px;left:9px;font-size:9px;color:#77836d}
+#screen-inventory .bag-plus{font-size:22px;color:#8e9a80}
+#screen-inventory .bag-slot small{display:block;color:#a9a184;font-size:9px;line-height:1.4}
+#screen-inventory .bag-icon{flex:0 0 38px;width:38px;text-align:center;font-size:29px}
+#screen-inventory .bag-item-copy{flex:1;min-width:0}
+#screen-inventory .bag-item-copy>b{display:block;color:#eee2c5;font-size:11px}
+#screen-inventory .bag-item-copy>small{margin-top:5px}
+#screen-inventory .bag-worn{margin-left:6px;color:#d6bd7f;font-size:8px;font-style:normal}
+#screen-inventory .bag-action{flex:0 0 auto;padding:8px 10px;border-radius:5px;background:#526b43;border:1px solid #91a16f;color:#fff0d0;font-size:8px;font-weight:800}
+#screen-inventory .bag-note{margin:12px 0 0;color:#9e9a83;font-size:9px}
+@media(max-width:700px){#screen-inventory .bag-v1{padding:14px}#screen-inventory .bag-grid{grid-template-columns:1fr;gap:8px}#screen-inventory .bag-slot{min-height:78px;padding:10px}}

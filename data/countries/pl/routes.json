@@ -1,0 +1,64 @@
+{
+  "country": "PL",
+  "version": 1,
+  "distanceUnit": "km",
+  "note": "Odcinki demonstracyjne do testowania przesiadek. Dystanse orientacyjne, do późniejszego zastąpienia siecią drogową/kolejową.",
+  "routes": [
+    {
+      "id": "pl-road-szczecin-stargard",
+      "from": "szczecin",
+      "to": "stargard",
+      "distanceKm": 37,
+      "road": true,
+      "rail": true
+    },
+    {
+      "id": "pl-road-szczecin-goleniow",
+      "from": "szczecin",
+      "to": "goleniow",
+      "distanceKm": 36,
+      "road": true,
+      "rail": true
+    },
+    {
+      "id": "pl-road-szczecin-swinoujscie",
+      "from": "szczecin",
+      "to": "swinoujscie",
+      "distanceKm": 105,
+      "road": true,
+      "rail": true
+    },
+    {
+      "id": "pl-road-szczecin-poznan",
+      "from": "szczecin",
+      "to": "poznan",
+      "distanceKm": 265,
+      "road": true,
+      "rail": true
+    },
+    {
+      "id": "pl-road-walcz-poznan",
+      "from": "walcz",
+      "to": "poznan",
+      "distanceKm": 120,
+      "road": true,
+      "rail": false
+    },
+    {
+      "id": "pl-road-poznan-wroclaw",
+      "from": "poznan",
+      "to": "wroclaw",
+      "distanceKm": 180,
+      "road": true,
+      "rail": true
+    },
+    {
+      "id": "pl-road-poznan-warszawa",
+      "from": "poznan",
+      "to": "warszawa",
+      "distanceKm": 310,
+      "road": true,
+      "rail": true
+    }
+  ]
+}

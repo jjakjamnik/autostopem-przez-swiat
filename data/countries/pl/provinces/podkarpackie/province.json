@@ -1,0 +1,23 @@
+{
+  "id": "podkarpackie",
+  "name": "Województwo podkarpackie",
+  "country": "PL",
+  "cityCount": 53,
+  "cityDataVersion": 1,
+  "source": "Wykaz miast według stanu TERYT na 1 stycznia 2026 r.; współrzędne centrów miejscowości są przybliżone i służą mapie prototypowej. Wsie wybrane ze względu na turystykę, komunikację, walory krajobrazowe i znaczenie regionalne.",
+  "settlementTypes": [
+    "metropolis",
+    "regional_city",
+    "medium_town",
+    "small_town",
+    "village_center",
+    "small_village"
+  ],
+  "villageCount": 110,
+  "settlementCount": 163,
+  "villageDataVersion": 1,
+  "facilityLocationCount": 163,
+  "facilityDataVersion": 1,
+  "roadCorridorCount": 16,
+  "roadDataVersion": 1
+}

@@ -1,0 +1,23 @@
+{
+  "id": "pomorskie",
+  "name": "Województwo pomorskie",
+  "country": "PL",
+  "cityCount": 43,
+  "cityDataVersion": 1,
+  "source": "Liczba miast: 43 według GUS, stan na 31 grudnia 2025 r. Współrzędne centrów miejscowości są przybliżone i służą mapie prototypowej. Wsie wybrane ze względu na turystykę, komunikację, wybrzeże i znaczenie regionalne.",
+  "settlementTypes": [
+    "metropolis",
+    "regional_city",
+    "medium_town",
+    "small_town",
+    "village_center",
+    "small_village"
+  ],
+  "villageCount": 54,
+  "settlementCount": 97,
+  "villageDataVersion": 1,
+  "facilityLocationCount": 97,
+  "facilityDataVersion": 1,
+  "roadCorridorCount": 12,
+  "roadDataVersion": 1
+}

@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "modes": {
+    "walk": {
+      "label": "Pieszo",
+      "requires": "road_or_path",
+      "speedKmh": 4.5,
+      "fare": "free"
+    },
+    "hitchhike": {
+      "label": "Autostop",
+      "requires": "hitchhiking_spot",
+      "speedKmh": null,
+      "fare": "free",
+      "usesPickupSimulation": true
+    },
+    "bus": {
+      "label": "Autobus",
+      "requires": "bus_station_and_scheduled_service",
+      "usesTimetable": true
+    },
+    "train": {
+      "label": "Pociąg",
+      "requires": "rail_station_and_scheduled_service",
+      "usesTimetable": true
+    },
+    "air": {
+      "label": "Samolot",
+      "requires": "airport_and_scheduled_service",
+      "usesTimetable": true
+    },
+    "ferry": {
+      "label": "Prom/statek",
+      "requires": "port_and_scheduled_service",
+      "usesTimetable": true
+    }
+  },
+  "routingRule": "Transport publiczny działa wyłącznie po istniejących odcinkach i według dostępnych kursów; podróż wieloetapowa wymaga przesiadek."
+}

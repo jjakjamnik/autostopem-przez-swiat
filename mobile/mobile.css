@@ -1,0 +1,365 @@
+/* Mobilny interfejs Autostopem przez świat */
+html,body{width:100%;min-width:0!important;max-width:100%;overflow-x:hidden!important}
+body.mobile-app{font-size:14px;padding-bottom:env(safe-area-inset-bottom);background:#142219;overscroll-behavior-x:none}
+.mobile-app .main-menu{width:100%;min-height:100svh;padding:0 18px}
+.mobile-app .menu-top{height:66px;flex-shrink:0}
+.mobile-app .menu-edition,.mobile-app .menu-footer,.mobile-app .menu-bottom{display:none}
+.mobile-app .menu-layout{display:flex;flex-direction:column;gap:18px;padding:24px 0 30px;align-items:stretch}
+.mobile-app .menu-copy{max-width:none;padding:0}
+.mobile-app .overline{font-size:9px}
+.mobile-app .menu-copy h1{font-size:clamp(43px,13vw,64px);margin:18px 0 12px}
+.mobile-app .menu-lead{font-size:12px;line-height:1.65;margin:0}
+.mobile-app .menu-actions{max-width:none;gap:9px;margin-top:22px}
+.mobile-app .menu-button{height:64px;grid-template-columns:38px 1fr 22px;padding:0 13px;border-radius:10px}
+.mobile-app .menu-button b{font-size:10px}
+.mobile-app .menu-button small{font-size:9px}
+.mobile-app .menu-art{height:210px;min-height:210px;border-radius:12px;order:-1}
+.mobile-app .art-card{left:12px;top:12px;padding:9px 12px;min-width:145px}
+.mobile-app .art-card b{font-size:20px;margin:4px 0}
+.mobile-app .art-stamp{width:65px;height:65px;right:13px;bottom:15px;font-size:7px}
+.mobile-app .art-quote{left:14px;bottom:15px;font-size:13px}
+.mobile-app .art-coordinate{right:12px;top:12px;font-size:7px}
+.mobile-app .game-shell{min-height:100svh;padding-bottom:env(safe-area-inset-bottom)}
+.mobile-app .game-topbar{height:auto;min-height:60px;padding:9px 12px;gap:8px;align-items:center;flex-wrap:wrap}
+.mobile-app .game-brand{gap:7px}
+.mobile-app .game-brand .brand-symbol{width:29px;height:29px;font-size:18px}
+.mobile-app .game-brand b{font-size:10px;letter-spacing:1px}
+.mobile-app .game-brand small{font-size:7px;letter-spacing:2px}
+.mobile-app .top-actions{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;margin-left:auto}
+.mobile-app .quick-link,.mobile-app .save-button,.mobile-app .square-button{height:32px;padding:0 8px;font-size:8px;border-radius:7px}
+.mobile-app .player-statusbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding:7px 8px;position:relative}
+.mobile-app .status-cell{min-width:0;padding:7px 6px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.mobile-app .status-cell small{font-size:7px;letter-spacing:.35px;white-space:normal}
+.mobile-app .status-cell b{font-size:11px!important;white-space:nowrap}
+.mobile-app .status-cell.need-hud b{font-size:12px!important}
+.mobile-app .status-cell:nth-child(3n){border-right:0}
+.mobile-app .status-cell i,.mobile-app .status-cell>i{display:block;margin-top:5px}
+.mobile-app .game-body{display:flex;flex-direction:column;min-height:0}
+.mobile-app .side-nav{position:sticky;top:0;z-index:500;display:flex;flex-direction:row;gap:5px;overflow-x:auto;overflow-y:hidden;padding:8px;background:#142219;border-bottom:1px solid var(--line);scrollbar-width:none}
+.mobile-app .side-nav::-webkit-scrollbar{display:none}
+.mobile-app .nav-caption{display:none}
+.mobile-app .nav-item{flex:0 0 auto;min-height:38px;padding:0 12px;border-radius:8px;font-size:10px;white-space:nowrap}
+.mobile-app .game-main{width:100%;min-width:0;padding:15px 11px 28px}
+.mobile-app .content-screen{width:100%;min-width:0}
+.mobile-app .section-heading{gap:10px;flex-wrap:wrap}
+.mobile-app .section-heading h1,.mobile-app .content-screen h1{font-size:25px}
+.mobile-app .panel-card{padding:14px;border-radius:10px;min-width:0}
+.mobile-app .world-layout,.mobile-app .journey-planner{display:flex;flex-direction:column;gap:12px}
+.mobile-app .world-layout>*{width:100%;min-width:0}
+.mobile-app .real-map{height: min(52svh,420px);min-height:260px;width:100%}
+.mobile-app .journey-planner .planner-card:first-child{order:2}
+.mobile-app .journey-planner .planner-card:last-child{order:1}
+.mobile-app .journey-planner .journey-map{height:min(44svh,340px);min-height:230px}
+.mobile-app .planner-fields{grid-template-columns:1fr}
+.mobile-app .planner-fields select,.mobile-app select,.mobile-app input,.mobile-app textarea{font-size:16px!important;min-height:42px}
+.mobile-app button{touch-action:manipulation}
+.mobile-app .placeholder-columns{grid-template-columns:1fr 1fr;gap:8px}
+.mobile-app .route-history-panel{padding:12px;margin-top:16px}
+.mobile-app .route-history-heading{align-items:flex-start;flex-direction:column}
+.mobile-app .route-history-step{gap:9px;padding:10px 0}
+.mobile-app .route-history-step b{font-size:11px}
+.mobile-app .modal-backdrop{padding:10px;align-items:flex-start;overflow-y:auto}
+.mobile-app .modal-window{width:100%;max-width:100%;max-height:none;margin:10px 0;padding:15px}
+.mobile-app .modal-header h2{font-size:22px}
+.mobile-app .modal-footer{gap:9px;flex-wrap:wrap}
+.mobile-app .modal-footer button{min-height:42px;flex:1}
+.mobile-app .settings-layout{display:flex;flex-direction:column;gap:10px}
+.mobile-app .settings-tabs{display:flex;overflow-x:auto;gap:5px}
+.mobile-app .setting-tab{flex:0 0 auto;padding:10px;font-size:10px}
+.mobile-app .settings-content{min-width:0}
+.mobile-app .avatar-editor-layout{grid-template-columns:1fr}
+.mobile-app .avatar-color-controls{grid-template-columns:1fr 1fr}
+.mobile-app .toast{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:none;text-align:center}
+@media(min-width:700px){
+ .mobile-app .main-menu{max-width:760px}
+ .mobile-app .menu-layout{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+ .mobile-app .menu-art{height:420px;min-height:420px;order:initial}
+ .mobile-app .game-main{padding:22px}
+ .mobile-app .world-layout{display:grid;grid-template-columns:1fr 1fr}
+}
+
+/* Mobilny wariant ekranu tytułowego i ładowania */
+.mobile-app .main-menu{background:radial-gradient(ellipse at 50% 38%,#29443138,transparent 60%)}.mobile-app .menu-art{box-shadow:0 18px 45px #070f0a99,0 0 0 5px #d7c49b08}.mobile-app .menu-button{border-radius:8px;backdrop-filter:blur(8px)}
+
+
+/* === Mobilne dopracowanie ekranów, placeholderów i komunikatów === */
+.mobile-app{overflow-x:hidden}
+.mobile-app .game-topbar{position:relative}
+.mobile-app .top-actions{max-width:100%;gap:6px}
+.mobile-app .quick-link,.mobile-app .save-button,.mobile-app .square-button{min-height:36px;font-size:9px}
+.mobile-app .player-statusbar{grid-template-columns:repeat(2,minmax(0,1fr));}
+.mobile-app .status-cell{overflow:hidden}
+.mobile-app .status-cell b{white-space:normal;overflow-wrap:anywhere;line-height:1.35}
+.mobile-app .game-main{padding:14px 12px 34px}
+.mobile-app .screen-heading{display:flex;align-items:flex-start;gap:12px;margin-bottom:16px;padding-bottom:13px;border-bottom:1px solid var(--line)}
+.mobile-app .screen-heading>div:first-child{min-width:0;flex:1}
+.mobile-app .screen-heading h1{font-size:clamp(24px,7vw,31px);line-height:1.15;overflow-wrap:anywhere}
+.mobile-app .screen-heading p{font-size:11px;line-height:1.55;overflow-wrap:anywhere}
+.mobile-app .day-counter{padding-left:10px;min-width:64px}
+.mobile-app .day-counter b{font-size:23px}
+.mobile-app .panel-card,.mobile-app .wide-placeholder{border-radius:12px;padding:14px}
+.mobile-app .wide-placeholder{min-height:0}
+.mobile-app .wide-placeholder h2{font-size:25px;line-height:1.2}
+.mobile-app .wide-placeholder>p,.mobile-app .phone-info p{font-size:12px;line-height:1.7}
+.mobile-app .placeholder-columns{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:20px}
+.mobile-app .placeholder-columns>div{min-width:0;min-height:100px;padding:12px;border-radius:9px;font-size:18px;overflow-wrap:anywhere}
+.mobile-app .placeholder-columns b{font-size:12px;line-height:1.3}
+.mobile-app .placeholder-columns small{font-size:10px;line-height:1.45}
+.mobile-app .local-places-panel{margin-top:12px}
+.mobile-app .local-places-panel h2{font-size:21px}
+.mobile-app .local-place-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.mobile-app .local-place-grid article{min-width:0;min-height:85px;padding:10px;border-radius:8px;font-size:17px;overflow-wrap:anywhere}
+.mobile-app .local-place-grid article b{font-size:10px;line-height:1.35}
+.mobile-app .local-place-grid article small{font-size:9px;line-height:1.4}
+.mobile-app .activity-row{align-items:flex-start;gap:8px;padding:11px 8px;flex-wrap:wrap}
+.mobile-app .activity-row>div{min-width:0}
+.mobile-app .activity-row b{font-size:11px;line-height:1.35}
+.mobile-app .activity-row small{font-size:9px;line-height:1.45}
+.mobile-app .soon{font-size:8px;padding:4px 7px}
+.mobile-app .future-note{display:block;font-size:8px;line-height:1.55;padding:10px;letter-spacing:.7px;overflow-wrap:anywhere}
+.mobile-app .phone-layout{display:flex;flex-direction:column;gap:14px;align-items:stretch}
+.mobile-app .phone-device{width:min(100%,300px);min-height:0;border-radius:30px}
+.mobile-app .phone-screen{min-height:0;padding:14px;border-radius:19px}
+.mobile-app .phone-info{padding:15px}
+.mobile-app .phone-info h2{font-size:23px;line-height:1.2}
+.mobile-app .phone-app-grid{gap:8px;margin-top:18px}
+.mobile-app .phone-app-grid button{min-width:0;min-height:68px;border-radius:9px;font-size:19px}
+.mobile-app .phone-app-grid button small{font-size:9px;line-height:1.3}
+.mobile-app .timetable-filters{display:grid;grid-template-columns:1fr;gap:10px}
+.mobile-app .timetable-board,.mobile-app .timetable-empty{min-width:0;overflow-wrap:anywhere}
+.mobile-app .modal-backdrop{padding:8px;align-items:flex-start}
+.mobile-app .modal-window{margin:8px 0;max-height:calc(100dvh - 16px);overflow-y:auto;border-radius:12px;padding:14px}
+.mobile-app .modal-header{gap:8px;padding-bottom:12px}
+.mobile-app .modal-header h2{font-size:21px;line-height:1.2;overflow-wrap:anywhere}
+.mobile-app .modal-footer{align-items:stretch;gap:8px}
+.mobile-app .modal-footer span{width:100%;font-size:8px;line-height:1.5}
+.mobile-app .modal-footer button{min-width:0;white-space:normal;line-height:1.3}
+.mobile-app .settings-content{padding:10px 0;overflow-wrap:anywhere}
+.mobile-app .setting-row,.mobile-app .range-row,.mobile-app .key-row{gap:10px;align-items:flex-start;flex-wrap:wrap}
+.mobile-app .setting-row>span{min-width:0;flex:1}
+.mobile-app .setting-row small{line-height:1.45}
+.mobile-app .toast{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));width:auto;min-width:0;max-width:none;max-height:42dvh;padding:13px 14px;font-size:12px;line-height:1.55;text-align:left;white-space:normal;overflow-wrap:anywhere;word-break:break-word;border-radius:10px}
+.mobile-app .startup-error{width:100%;max-width:100%;max-height:48dvh;margin-top:12px;padding:14px;border-radius:10px;overflow-y:auto}
+.mobile-app .startup-error h2{font-size:19px;line-height:1.25}
+.mobile-app .startup-error p{font-size:12px;line-height:1.6;overflow-wrap:anywhere;word-break:break-word}
+.mobile-app .startup-error small{font-size:10px;line-height:1.5}
+.mobile-app .startup-error button{width:100%;min-height:44px}
+@media(min-width:700px){
+ .mobile-app .player-statusbar{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .mobile-app .phone-layout{display:grid;grid-template-columns:minmax(260px,.75fr) minmax(0,1.25fr);align-items:start}
+ .mobile-app .phone-device{width:min(100%,290px)}
+ .mobile-app .phone-info{min-width:0}
+}
+@media(max-width:380px){
+ .mobile-app .player-statusbar{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .mobile-app .game-topbar{align-items:flex-start}
+ .mobile-app .top-actions{width:100%;justify-content:flex-start;margin-left:0}
+ .mobile-app .placeholder-columns,.mobile-app .local-place-grid{grid-template-columns:1fr 1fr}
+ .mobile-app .screen-heading{flex-direction:column}
+ .mobile-app .day-counter{display:flex;align-items:center;gap:8px;border-left:0;padding:0;text-align:left}
+}
+
+
+/* === Mobile layout pass 2: real single-column composition === */
+/* The mobile build must remain a phone layout even on wide Android webviews/tablets. */
+.mobile-app .phone-layout{
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:center!important;
+ gap:18px!important;
+ width:100%;
+}
+.mobile-app .phone-device{
+ display:block;
+ flex:0 0 auto;
+ width:min(100%,310px)!important;
+ max-width:310px;
+ margin:0 auto!important;
+}
+.mobile-app .phone-screen{width:100%;box-sizing:border-box}
+.mobile-app .phone-info{
+ display:block;
+ width:100%;
+ max-width:760px;
+ box-sizing:border-box;
+ margin:0 auto;
+}
+.mobile-app .phone-info ul{padding-left:19px;margin:12px 0}
+.mobile-app .phone-info li{padding:5px 0;line-height:1.55;font-size:12px}
+.mobile-app .phone-app-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));}
+.mobile-app .phone-app-grid>div{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-width:0;min-height:74px;padding:8px 4px;background:#263b2c;border:1px solid #d5c49a28;border-radius:10px;font-size:23px}
+.mobile-app .phone-app-grid>div small{font-size:9px;line-height:1.3;letter-spacing:.5px}
+.mobile-app .phone-brand{letter-spacing:2px;font-size:9px}
+.mobile-app .phone-hint{margin-top:14px;padding:10px;border-radius:8px;background:#1a2c20;font-size:10px;line-height:1.5;text-align:center}
+.mobile-app .side-nav{
+ display:grid!important;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:6px;
+ overflow:visible!important;
+ padding:9px 10px;
+ position:sticky;
+ top:0;
+}
+.mobile-app .nav-item{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:6px;
+ width:100%;
+ min-width:0;
+ min-height:42px;
+ padding:7px 5px;
+ white-space:normal;
+ text-align:center;
+ font-size:10px;
+ line-height:1.25;
+ border:1px solid #ffffff12;
+ background:#1b2c21;
+}
+.mobile-app .nav-item span{font-size:15px;flex:0 0 auto}
+.mobile-app .nav-item.active{background:#344a36;border-color:#bca77a;color:#f0dfbd}
+.mobile-app .game-topbar{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.mobile-app .game-brand{min-width:0}
+.mobile-app .top-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;gap:6px;margin:0}
+.mobile-app .top-actions>*{min-width:0;width:100%;padding:0 4px;white-space:normal;line-height:1.2;text-align:center}
+.mobile-app .player-statusbar{grid-template-columns:repeat(3,minmax(0,1fr))}
+.mobile-app .status-cell{display:flex;flex-direction:column;justify-content:center;gap:3px;min-height:52px}
+.mobile-app .status-cell small{font-size:8px;line-height:1.2}
+.mobile-app .status-cell b{font-size:12px!important}
+.mobile-app .game-main{display:block;width:100%;box-sizing:border-box}
+.mobile-app .screen-heading{width:100%;box-sizing:border-box;align-items:flex-start}
+.mobile-app .screen-heading>div:first-child{width:100%}
+.mobile-app .screen-heading p{max-width:62ch}
+.mobile-app .day-counter{flex:0 0 auto}
+.mobile-app .content-screen{display:block;box-sizing:border-box}
+.mobile-app .content-screen>*+*{margin-top:13px}
+.mobile-app .panel-card{box-sizing:border-box;width:100%;overflow-wrap:anywhere}
+.mobile-app .card-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.mobile-app .card-heading>div{min-width:0}
+.mobile-app .card-heading h2{font-size:20px;line-height:1.25}
+.mobile-app .card-heading .text-link{white-space:normal;text-align:right;font-size:9px}
+.mobile-app .section-index{font-size:8px;letter-spacing:1.5px}
+.mobile-app .world-layout,.mobile-app .journey-planner{display:flex!important;flex-direction:column!important;gap:12px}
+.mobile-app .world-layout>* ,.mobile-app .journey-planner>*{width:100%;min-width:0}
+.mobile-app .real-map,.mobile-app .journey-planner .journey-map{width:100%;max-width:100%;box-sizing:border-box}
+.mobile-app .planner-card{width:100%;box-sizing:border-box}
+.mobile-app .placeholder-columns>div{display:flex;flex-direction:column;justify-content:flex-start;gap:8px}
+.mobile-app .local-place-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.mobile-app .modal-backdrop{box-sizing:border-box}
+.mobile-app .modal-window{box-sizing:border-box;width:100%;max-width:620px}
+.mobile-app .toast{z-index:2000;white-space:normal;overflow-wrap:anywhere;word-break:normal}
+@media(min-width:700px){
+ .mobile-app .phone-layout{display:flex!important;flex-direction:column!important;align-items:center!important}
+ .mobile-app .phone-device{width:310px!important}
+ .mobile-app .phone-info{width:100%;max-width:760px}
+ .mobile-app .side-nav{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .mobile-app .game-topbar{grid-template-columns:minmax(0,1fr)}
+ .mobile-app .top-actions{display:flex;width:auto;justify-content:flex-end}
+ .mobile-app .player-statusbar{grid-template-columns:repeat(6,minmax(0,1fr))}
+}
+@media(max-width:390px){
+ .mobile-app .side-nav{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:7px}
+ .mobile-app .nav-item{font-size:9px;min-height:39px}
+ .mobile-app .top-actions{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .mobile-app .quick-link,.mobile-app .save-button,.mobile-app .square-button{font-size:8px;padding:0 2px}
+ .mobile-app .phone-device{width:min(100%,290px)!important}
+ .mobile-app .screen-heading h1{font-size:25px}
+}
+
+/* === Czytelność mobilnego HUD i skrótów === */
+.mobile-app .city-overview{grid-template-columns:1fr;gap:10px;margin:10px 10px 0;padding:12px;border-radius:10px}
+.mobile-app .city-overview-title h2{font-size:21px}
+.mobile-app .city-overview-facilities>small{font-size:7px}
+.mobile-app .city-facility-list{gap:5px}
+.mobile-app .city-facility-chip{font-size:9px;padding:6px 8px}
+.mobile-app .player-statusbar{gap:6px}
+.mobile-app .top-actions .utility-link{min-height:36px;padding:0 10px;font-size:9px;border-radius:8px}
+.mobile-app .combined-journey-block{margin-top:14px;padding-top:14px}
+
+.mobile-app .location-facilities{margin-top:13px;padding-top:11px}
+.mobile-app .location-facilities>small{font-size:7px}
+
+/* Panel autostopu obok mapy również w układzie mobilnym. */
+.right-stack>.hitchhike-panel{margin:0}
+
+
+/* Mobilny układ: mapa bezpośrednio nad panelem autostopu; praca w osobnej sekcji */
+.mobile-app .world-layout{display:flex!important;flex-direction:column!important;gap:12px}
+.mobile-app .world-layout>.map-card,.mobile-app .world-layout>.right-stack{width:100%;min-width:0}
+.mobile-app .right-stack{display:block!important}
+.mobile-app .right-stack>.hitchhike-panel{margin:0!important}
+.mobile-app .world-support-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:12px}
+
+.mobile-app .top-actions .map-link{border-color:#86a9a0;background:linear-gradient(145deg,#315b57,#203d3a);color:#e0fff8}
+
+
+/* Plecak V3: wspólny układ z desktopem, dopasowany do szerokości telefonu. */
+
+
+/* Mobilne statystyki i przełącznik pełnej trasy. */
+.mobile-app .travel-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:14px 0 10px}
+.mobile-app .travel-summary-grid>div{padding:11px;gap:6px}
+.mobile-app .travel-summary-grid span{font-size:20px}
+.mobile-app .travel-summary-grid b,.mobile-app .travel-mode-grid b{font-size:10px;line-height:1.35}
+.mobile-app .travel-mode-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:10px 0 18px}
+.mobile-app .travel-mode-grid>div{padding:10px;grid-template-columns:24px 1fr;column-gap:7px}
+.mobile-app .travel-mode-grid>div>span{font-size:19px}
+.mobile-app .travel-mode-grid strong{font-size:13px}
+.mobile-app .map-toolbar{flex-wrap:wrap;gap:7px}
+.mobile-app .route-toggle{font-size:8px;padding:7px 8px}
+
+/* Bez pustego pasa nad zawartością ekranów Plecak, Dziennik i Statystyki. */
+.mobile-app .game-main:has(#screen-inventory.active),.mobile-app .game-main:has(#screen-journal.active),.mobile-app .game-main:has(#screen-statistics.active){padding-top:6px!important}
+
+
+/* === 2026-12-06: pionowy układ mobilny i osobna zakładka Sen === */
+/* Pokazujemy wyłącznie aktywny ekran — nigdy kilka ekranów jeden pod drugim. */
+.mobile-app .content-screen{display:none!important}
+.mobile-app .content-screen.active{display:block!important}
+.mobile-app .game-shell{width:100%;max-width:100%;overflow-x:clip}
+.mobile-app .game-body{width:100%;min-width:0}
+.mobile-app .side-nav{grid-template-columns:repeat(3,minmax(0,1fr));}
+.mobile-app .game-main{min-height:55svh;padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+.mobile-app #screen-sleep{display:none}
+.mobile-app #screen-sleep.active{display:block}
+.mobile-app .sleep-screen-heading{padding:4px 2px 14px;margin-bottom:14px;border-bottom:1px solid var(--line)}
+.mobile-app .sleep-screen-heading h2{margin:7px 0;font-family:var(--display-font,Georgia,serif);font-size:clamp(23px,6vw,30px);line-height:1.2;color:var(--text)}
+.mobile-app .sleep-screen-heading p{margin:0;color:var(--muted);font-size:12px;line-height:1.6}
+.mobile-app #screen-sleep .sleep-panel{display:block!important;width:100%;box-sizing:border-box;margin:0;padding:16px;border:1px solid var(--line);border-radius:13px;background:linear-gradient(145deg,#263b2c,#1b2b20);color:#f2e7d0;box-shadow:0 12px 28px #0003}
+.mobile-app .sleep-bed-illustration{display:flex;align-items:center;gap:12px;padding:12px;margin-bottom:15px;border-radius:10px;background:#ffffff0b}
+.mobile-app .sleep-bed-illustration>span:first-child{font-size:34px}
+.mobile-app .sleep-bed-illustration>div{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}
+.mobile-app .sleep-bed-illustration b{font-size:10px;letter-spacing:1px}
+.mobile-app .sleep-bed-illustration small{font-size:10px;color:#c5c0ae}
+.mobile-app .sleep-status-dot{color:#b5c99c}
+.mobile-app #screen-sleep .sleep-panel h3{margin:8px 0;font-size:19px}
+.mobile-app #screen-sleep .sleep-panel p{font-size:12px;line-height:1.6;color:#d4d0c0}
+.mobile-app #screen-sleep .sleep-panel label{display:block;margin:16px 0 7px;font-size:9px;letter-spacing:1.3px}
+.mobile-app #screen-sleep #sleep-duration{width:100%;min-height:46px;padding:0 12px;border-radius:8px;font-size:16px!important}
+.mobile-app #screen-sleep .sleep-panel button{width:100%;min-height:46px;margin-top:12px}
+.mobile-app .sleep-progress-copy{display:flex;justify-content:space-between;gap:12px;margin:16px 0 8px;font-size:10px}
+.mobile-app .sleep-progress{display:block;height:9px;border-radius:20px;overflow:hidden;background:#ffffff20}
+.mobile-app .sleep-progress em{display:block;height:100%;border-radius:20px;background:#d3bc83}
+.mobile-app #screen-sleep .sleep-unavailable{padding:9px 10px;border-radius:8px;background:#ffffff0d;color:#e8d5a9;font-size:11px}
+@media(max-width:390px){
+ .mobile-app .side-nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .mobile-app .nav-item{min-height:42px}
+ .mobile-app .sleep-screen-heading h2{font-size:23px}
+ .mobile-app #screen-sleep .sleep-panel{padding:13px}
+}
+
+/* Delikatniejsze pinezki odkrytych miejscowości — intensywna zieleń odwiedzonych zostaje bez zmian. */
+.mobile-app .city-pin.discovered{background:#e8b66d}
+
+/* Cztery główne panele świata — jeden pod drugim na wąskim ekranie */
+.mobile-app .world-dashboard{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-auto-rows:auto;gap:12px}
+.mobile-app .world-dashboard .world-layout,.mobile-app .world-dashboard .right-stack,.mobile-app .world-dashboard .world-support-grid{display:contents!important}
+.mobile-app .world-dashboard .map-card,.mobile-app .world-dashboard .hitchhike-panel,.mobile-app .world-dashboard .location-card,.mobile-app .world-dashboard .activity-card{width:100%;min-height:0;height:auto}
+.mobile-app .world-dashboard .map-card .real-map{min-height:260px}
+.mobile-app .save-slot-list{grid-template-columns:1fr}
+.mobile-app .save-slot-card{min-height:0;padding:13px}
+.mobile-app .save-slot-actions{flex-wrap:wrap}
+
+/* Instalacja mobilnej wersji jako aplikacji PWA */
+.mobile-app .install-app-button{border-color:rgba(143,190,126,.65);background:linear-gradient(120deg,#294b35,#1b3225)}
+.mobile-app .install-app-button[hidden]{display:none!important}

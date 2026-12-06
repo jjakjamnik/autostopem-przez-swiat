@@ -1,0 +1,234 @@
+{
+  "country": "PL",
+  "note": "Prototypowa ewidencja węzłów. Dostępność usług jest przypisana do konkretnego miasta, nie globalnie.",
+  "nodes": [
+    {
+      "city": "szczecin",
+      "facilities": [
+        "bus_station",
+        "rail_station",
+        "airport",
+        "seaport"
+      ],
+      "services": [
+        "bus",
+        "train",
+        "air",
+        "ferry"
+      ]
+    },
+    {
+      "city": "goleniow",
+      "facilities": [
+        "bus_station",
+        "rail_station",
+        "airport"
+      ],
+      "services": [
+        "bus",
+        "train",
+        "air"
+      ]
+    },
+    {
+      "city": "nowogard",
+      "facilities": [
+        "bus_station",
+        "rail_station"
+      ],
+      "services": [
+        "bus",
+        "train"
+      ]
+    },
+    {
+      "city": "swinoujscie",
+      "facilities": [
+        "bus_station",
+        "rail_station",
+        "seaport"
+      ],
+      "services": [
+        "bus",
+        "train",
+        "ferry"
+      ]
+    },
+    {
+      "city": "stargard",
+      "facilities": [
+        "bus_station",
+        "rail_station"
+      ],
+      "services": [
+        "bus",
+        "train"
+      ]
+    },
+    {
+      "city": "koszalin",
+      "facilities": [
+        "bus_station",
+        "rail_station"
+      ],
+      "services": [
+        "bus",
+        "train"
+      ]
+    },
+    {
+      "city": "kolobrzeg",
+      "facilities": [
+        "bus_station",
+        "rail_station",
+        "seaport"
+      ],
+      "services": [
+        "bus",
+        "train",
+        "ferry"
+      ]
+    },
+    {
+      "city": "szczecinek",
+      "facilities": [
+        "bus_station",
+        "rail_station"
+      ],
+      "services": [
+        "bus",
+        "train"
+      ]
+    },
+    {
+      "city": "walcz",
+      "facilities": [
+        "bus_station",
+        "rail_station"
+      ],
+      "services": [
+        "bus",
+        "train"
+      ]
+    },
+    {
+      "city": "poznan",
+      "facilities": [
+        "bus_station",
+        "rail_station",
+        "airport"
+      ],
+      "services": [
+        "bus",
+        "train",
+        "air"
+      ]
+    },
+    {
+      "city": "wroclaw",
+      "facilities": [
+        "bus_station",
+        "rail_station",
+        "airport"
+      ],
+      "services": [
+        "bus",
+        "train",
+        "air"
+      ]
+    },
+    {
+      "city": "warszawa",
+      "facilities": [
+        "bus_station",
+        "rail_station",
+        "airport"
+      ],
+      "services": [
+        "bus",
+        "train",
+        "air"
+      ]
+    },
+    {
+      "city": "krakow",
+      "facilities": [
+        "bus_station",
+        "rail_station",
+        "airport"
+      ],
+      "services": [
+        "bus",
+        "train",
+        "air"
+      ]
+    },
+    {
+      "city": "gdansk",
+      "facilities": [
+        "bus_station",
+        "rail_station",
+        "airport",
+        "seaport"
+      ],
+      "services": [
+        "bus",
+        "train",
+        "air",
+        "ferry"
+      ]
+    },
+    {
+      "city": "katowice",
+      "facilities": [
+        "bus_station",
+        "rail_station",
+        "airport"
+      ],
+      "services": [
+        "bus",
+        "train",
+        "air"
+      ]
+    },
+    {
+      "city": "lublin",
+      "facilities": [
+        "bus_station",
+        "rail_station",
+        "airport"
+      ],
+      "services": [
+        "bus",
+        "train",
+        "air"
+      ]
+    },
+    {
+      "city": "rzeszow",
+      "facilities": [
+        "bus_station",
+        "rail_station",
+        "airport"
+      ],
+      "services": [
+        "bus",
+        "train",
+        "air"
+      ]
+    },
+    {
+      "city": "lodz",
+      "facilities": [
+        "bus_station",
+        "rail_station",
+        "airport"
+      ],
+      "services": [
+        "bus",
+        "train",
+        "air"
+      ]
+    }
+  ]
+}

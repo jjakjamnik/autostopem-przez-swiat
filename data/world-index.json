@@ -1,0 +1,213 @@
+{
+  "version": 1,
+  "defaultCountry": "pl",
+  "defaultRegion": "zachodniopomorskie",
+  "countries": [
+    {
+      "id": "pl",
+      "name": "Polska",
+      "administrativeLabel": "Województwo",
+      "regions": [
+        {
+          "id": "dolnoslaskie",
+          "name": "Woj. Dolnośląskie",
+          "dataPath": "data/countries/pl/provinces/dolnoslaskie/cities.json",
+          "facilitiesPath": "data/countries/pl/provinces/dolnoslaskie/facilities.json",
+          "villagesPath": "data/countries/pl/provinces/dolnoslaskie/villages.json",
+          "roadsPath": "data/countries/pl/provinces/dolnoslaskie/roads.json"
+        },
+        {
+          "id": "kujawsko-pomorskie",
+          "name": "Woj. Kujawsko-pomorskie",
+          "dataPath": "data/countries/pl/provinces/kujawsko-pomorskie/cities.json",
+          "facilitiesPath": "data/countries/pl/provinces/kujawsko-pomorskie/facilities.json",
+          "villagesPath": "data/countries/pl/provinces/kujawsko-pomorskie/villages.json",
+          "roadsPath": "data/countries/pl/provinces/kujawsko-pomorskie/roads.json"
+        },
+        {
+          "id": "lubelskie",
+          "name": "Woj. Lubelskie",
+          "dataPath": "data/countries/pl/provinces/lubelskie/cities.json",
+          "facilitiesPath": "data/countries/pl/provinces/lubelskie/facilities.json",
+          "villagesPath": "data/countries/pl/provinces/lubelskie/villages.json",
+          "roadsPath": "data/countries/pl/provinces/lubelskie/roads.json"
+        },
+        {
+          "id": "lubuskie",
+          "name": "Woj. Lubuskie",
+          "dataPath": "data/countries/pl/provinces/lubuskie/cities.json",
+          "facilitiesPath": "data/countries/pl/provinces/lubuskie/facilities.json",
+          "villagesPath": "data/countries/pl/provinces/lubuskie/villages.json",
+          "roadsPath": "data/countries/pl/provinces/lubuskie/roads.json"
+        },
+        {
+          "id": "lodzkie",
+          "name": "Woj. Łódzkie",
+          "dataPath": "data/countries/pl/provinces/lodzkie/cities.json",
+          "facilitiesPath": "data/countries/pl/provinces/lodzkie/facilities.json",
+          "villagesPath": "data/countries/pl/provinces/lodzkie/villages.json",
+          "roadsPath": "data/countries/pl/provinces/lodzkie/roads.json"
+        },
+        {
+          "id": "malopolskie",
+          "name": "Woj. Małopolskie",
+          "dataPath": "data/countries/pl/provinces/malopolskie/cities.json",
+          "facilitiesPath": "data/countries/pl/provinces/malopolskie/facilities.json",
+          "villagesPath": "data/countries/pl/provinces/malopolskie/villages.json",
+          "roadsPath": "data/countries/pl/provinces/malopolskie/roads.json"
+        },
+        {
+          "id": "mazowieckie",
+          "name": "Woj. Mazowieckie",
+          "dataPath": "data/countries/pl/provinces/mazowieckie/cities.json",
+          "facilitiesPath": "data/countries/pl/provinces/mazowieckie/facilities.json",
+          "villagesPath": "data/countries/pl/provinces/mazowieckie/villages.json",
+          "roadsPath": "data/countries/pl/provinces/mazowieckie/roads.json"
+        },
+        {
+          "id": "opolskie",
+          "name": "Woj. Opolskie",
+          "dataPath": "data/countries/pl/provinces/opolskie/cities.json",
+          "facilitiesPath": "data/countries/pl/provinces/opolskie/facilities.json",
+          "villagesPath": "data/countries/pl/provinces/opolskie/villages.json",
+          "roadsPath": "data/countries/pl/provinces/opolskie/roads.json"
+        },
+        {
+          "id": "podkarpackie",
+          "name": "Woj. Podkarpackie",
+          "dataPath": "data/countries/pl/provinces/podkarpackie/cities.json",
+          "facilitiesPath": "data/countries/pl/provinces/podkarpackie/facilities.json",
+          "villagesPath": "data/countries/pl/provinces/podkarpackie/villages.json",
+          "roadsPath": "data/countries/pl/provinces/podkarpackie/roads.json"
+        },
+        {
+          "id": "podlaskie",
+          "name": "Woj. Podlaskie",
+          "dataPath": "data/countries/pl/provinces/podlaskie/cities.json",
+          "facilitiesPath": "data/countries/pl/provinces/podlaskie/facilities.json",
+          "villagesPath": "data/countries/pl/provinces/podlaskie/villages.json",
+          "roadsPath": "data/countries/pl/provinces/podlaskie/roads.json"
+        },
+        {
+          "id": "pomorskie",
+          "name": "Woj. Pomorskie",
+          "dataPath": "data/countries/pl/provinces/pomorskie/cities.json",
+          "facilitiesPath": "data/countries/pl/provinces/pomorskie/facilities.json",
+          "villagesPath": "data/countries/pl/provinces/pomorskie/villages.json",
+          "roadsPath": "data/countries/pl/provinces/pomorskie/roads.json"
+        },
+        {
+          "id": "slaskie",
+          "name": "Woj. Śląskie",
+          "dataPath": "data/countries/pl/provinces/slaskie/cities.json",
+          "facilitiesPath": "data/countries/pl/provinces/slaskie/facilities.json",
+          "villagesPath": "data/countries/pl/provinces/slaskie/villages.json",
+          "roadsPath": "data/countries/pl/provinces/slaskie/roads.json"
+        },
+        {
+          "id": "swietokrzyskie",
+          "name": "Woj. Świętokrzyskie",
+          "dataPath": "data/countries/pl/provinces/swietokrzyskie/cities.json",
+          "facilitiesPath": "data/countries/pl/provinces/swietokrzyskie/facilities.json",
+          "villagesPath": "data/countries/pl/provinces/swietokrzyskie/villages.json",
+          "roadsPath": "data/countries/pl/provinces/swietokrzyskie/roads.json"
+        },
+        {
+          "id": "warminsko-mazurskie",
+          "name": "Woj. Warmińsko-mazurskie",
+          "dataPath": "data/countries/pl/provinces/warminsko-mazurskie/cities.json",
+          "facilitiesPath": "data/countries/pl/provinces/warminsko-mazurskie/facilities.json",
+          "villagesPath": "data/countries/pl/provinces/warminsko-mazurskie/villages.json",
+          "roadsPath": "data/countries/pl/provinces/warminsko-mazurskie/roads.json"
+        },
+        {
+          "id": "wielkopolskie",
+          "name": "Woj. Wielkopolskie",
+          "dataPath": "data/countries/pl/provinces/wielkopolskie/cities.json",
+          "facilitiesPath": "data/countries/pl/provinces/wielkopolskie/facilities.json",
+          "villagesPath": "data/countries/pl/provinces/wielkopolskie/villages.json",
+          "roadsPath": "data/countries/pl/provinces/wielkopolskie/roads.json"
+        },
+        {
+          "id": "zachodniopomorskie",
+          "name": "Woj. Zachodniopomorskie",
+          "dataPath": "data/countries/pl/provinces/zachodniopomorskie/cities.json",
+          "facilitiesPath": "data/countries/pl/provinces/zachodniopomorskie/facilities.json",
+          "villagesPath": "data/countries/pl/provinces/zachodniopomorskie/villages.json",
+          "roadsPath": "data/countries/pl/provinces/zachodniopomorskie/roads.json"
+        }
+      ]
+    },
+    {
+      "id": "de",
+      "name": "Niemcy",
+      "administrativeLabel": "Kraj związkowy (land)",
+      "regions": [
+        {
+          "id": "baden-wuerttemberg",
+          "name": "Badenia-Wirtembergia"
+        },
+        {
+          "id": "bayern",
+          "name": "Bawaria"
+        },
+        {
+          "id": "berlin",
+          "name": "Berlin"
+        },
+        {
+          "id": "brandenburg",
+          "name": "Brandenburgia"
+        },
+        {
+          "id": "bremen",
+          "name": "Brema"
+        },
+        {
+          "id": "hamburg",
+          "name": "Hamburg"
+        },
+        {
+          "id": "hessen",
+          "name": "Hesja"
+        },
+        {
+          "id": "mecklenburg-vorpommern",
+          "name": "Meklemburgia-Pomorze Przednie"
+        },
+        {
+          "id": "niedersachsen",
+          "name": "Dolna Saksonia"
+        },
+        {
+          "id": "nordrhein-westfalen",
+          "name": "Nadrenia Północna-Westfalia"
+        },
+        {
+          "id": "rheinland-pfalz",
+          "name": "Nadrenia-Palatynat"
+        },
+        {
+          "id": "saarland",
+          "name": "Saara"
+        },
+        {
+          "id": "sachsen",
+          "name": "Saksonia"
+        },
+        {
+          "id": "sachsen-anhalt",
+          "name": "Saksonia-Anhalt"
+        },
+        {
+          "id": "schleswig-holstein",
+          "name": "Szlezwik-Holsztyn"
+        },
+        {
+          "id": "thueringen",
+          "name": "Turyngia"
+        }
+      ]
+    }
+  ]
+}

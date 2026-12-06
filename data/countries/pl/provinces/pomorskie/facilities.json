@@ -1,0 +1,843 @@
+[
+  {
+    "settlementId": "gdansk",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "electronics_store",
+      "bar",
+      "restaurant",
+      "hotel",
+      "hostel",
+      "pharmacy",
+      "bus_station",
+      "rail_station",
+      "airport"
+    ]
+  },
+  {
+    "settlementId": "gdynia",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "electronics_store",
+      "bar",
+      "restaurant",
+      "hotel",
+      "hostel",
+      "pharmacy",
+      "bus_station",
+      "rail_station",
+      "ferry_terminal"
+    ]
+  },
+  {
+    "settlementId": "sopot",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "electronics_store",
+      "bar",
+      "restaurant",
+      "hotel",
+      "hostel",
+      "pharmacy",
+      "bus_station",
+      "rail_station"
+    ]
+  },
+  {
+    "settlementId": "slupsk",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "electronics_store",
+      "bar",
+      "restaurant",
+      "hotel",
+      "hostel",
+      "pharmacy",
+      "bus_station",
+      "rail_station"
+    ]
+  },
+  {
+    "settlementId": "tczew",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "electronics_store",
+      "bar",
+      "restaurant",
+      "hotel",
+      "hostel",
+      "pharmacy",
+      "bus_station",
+      "rail_station"
+    ]
+  },
+  {
+    "settlementId": "rumia",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant",
+      "hotel",
+      "pharmacy",
+      "bus_station",
+      "rail_station"
+    ]
+  },
+  {
+    "settlementId": "wejherowo",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "electronics_store",
+      "bar",
+      "restaurant",
+      "hotel",
+      "hostel",
+      "pharmacy",
+      "bus_station",
+      "rail_station"
+    ]
+  },
+  {
+    "settlementId": "starogard-gdanski",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "electronics_store",
+      "bar",
+      "restaurant",
+      "hotel",
+      "hostel",
+      "pharmacy",
+      "bus_station",
+      "rail_station"
+    ]
+  },
+  {
+    "settlementId": "chojnice",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "electronics_store",
+      "bar",
+      "restaurant",
+      "hotel",
+      "hostel",
+      "pharmacy",
+      "bus_station",
+      "rail_station"
+    ]
+  },
+  {
+    "settlementId": "kwidzyn",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "electronics_store",
+      "bar",
+      "restaurant",
+      "hotel",
+      "hostel",
+      "pharmacy",
+      "bus_station",
+      "rail_station"
+    ]
+  },
+  {
+    "settlementId": "malbork",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "electronics_store",
+      "bar",
+      "restaurant",
+      "hotel",
+      "hostel",
+      "pharmacy",
+      "bus_station",
+      "rail_station"
+    ]
+  },
+  {
+    "settlementId": "lebork",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "electronics_store",
+      "bar",
+      "restaurant",
+      "hotel",
+      "hostel",
+      "pharmacy",
+      "bus_station",
+      "rail_station"
+    ]
+  },
+  {
+    "settlementId": "pruszcz-gdanski",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "electronics_store",
+      "bar",
+      "restaurant",
+      "hotel",
+      "hostel",
+      "pharmacy",
+      "bus_station",
+      "rail_station"
+    ]
+  },
+  {
+    "settlementId": "reda",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "pharmacy",
+      "bus_station",
+      "rail_station"
+    ]
+  },
+  {
+    "settlementId": "koscierzyna",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "pharmacy",
+      "bus_station",
+      "rail_station"
+    ]
+  },
+  {
+    "settlementId": "bytow",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "pharmacy",
+      "bus_station",
+      "rail_station"
+    ]
+  },
+  {
+    "settlementId": "kartuzy",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "pharmacy",
+      "bus_station",
+      "rail_station"
+    ]
+  },
+  {
+    "settlementId": "ustka",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "pharmacy",
+      "bus_station",
+      "rail_station",
+      "hotel",
+      "hostel"
+    ]
+  },
+  {
+    "settlementId": "czluchow",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "pharmacy",
+      "bus_station",
+      "rail_station"
+    ]
+  },
+  {
+    "settlementId": "puck",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "pharmacy",
+      "bus_station",
+      "rail_station",
+      "hotel",
+      "hostel"
+    ]
+  },
+  {
+    "settlementId": "czersk",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "pharmacy",
+      "bus_station",
+      "rail_station"
+    ]
+  },
+  {
+    "settlementId": "nowy-dwor-gdanski",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "pharmacy",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "miastko",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "pharmacy",
+      "bus_station",
+      "rail_station"
+    ]
+  },
+  {
+    "settlementId": "wladyslawowo",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "pharmacy",
+      "bus_station",
+      "rail_station",
+      "hotel",
+      "hostel"
+    ]
+  },
+  {
+    "settlementId": "sztum",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "pharmacy",
+      "bus_station",
+      "rail_station"
+    ]
+  },
+  {
+    "settlementId": "prabuty",
+    "features": [
+      "grocery_store",
+      "bus_station",
+      "rail_station"
+    ]
+  },
+  {
+    "settlementId": "pelplin",
+    "features": [
+      "grocery_store",
+      "bus_station",
+      "rail_station"
+    ]
+  },
+  {
+    "settlementId": "zukowo",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "pharmacy",
+      "bus_station",
+      "rail_station"
+    ]
+  },
+  {
+    "settlementId": "skarszewy",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "gniew",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "czarne",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "kobylnica",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "brusy",
+    "features": [
+      "grocery_store",
+      "bus_station",
+      "rail_station"
+    ]
+  },
+  {
+    "settlementId": "debrzno",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "dzierzgon",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "nowy-staw",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "skorcz",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "kepice",
+    "features": [
+      "grocery_store",
+      "bus_station",
+      "rail_station"
+    ]
+  },
+  {
+    "settlementId": "leba",
+    "features": [
+      "grocery_store",
+      "bus_station",
+      "rail_station",
+      "hotel",
+      "hostel",
+      "restaurant"
+    ]
+  },
+  {
+    "settlementId": "hel",
+    "features": [
+      "grocery_store",
+      "bus_station",
+      "rail_station",
+      "hotel",
+      "hostel",
+      "restaurant",
+      "ferry_terminal"
+    ]
+  },
+  {
+    "settlementId": "czarna-woda",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "jastarnia",
+    "features": [
+      "grocery_store",
+      "bus_station",
+      "rail_station",
+      "hotel",
+      "hostel",
+      "restaurant"
+    ]
+  },
+  {
+    "settlementId": "krynica-morska",
+    "features": [
+      "grocery_store",
+      "bus_station",
+      "hotel",
+      "hostel",
+      "restaurant"
+    ]
+  },
+  {
+    "settlementId": "rowy",
+    "features": [
+      "grocery_store",
+      "bus_stop"
+    ]
+  },
+  {
+    "settlementId": "debina",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "smoldzino",
+    "features": [
+      "grocery_store",
+      "bus_stop"
+    ]
+  },
+  {
+    "settlementId": "kluki",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "gardna-wielka",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "damnica",
+    "features": [
+      "grocery_store",
+      "bus_stop"
+    ]
+  },
+  {
+    "settlementId": "debnica-kaszubska",
+    "features": [
+      "grocery_store",
+      "bus_stop"
+    ]
+  },
+  {
+    "settlementId": "potegowo",
+    "features": [
+      "grocery_store",
+      "bus_stop"
+    ]
+  },
+  {
+    "settlementId": "sasino",
+    "features": [
+      "grocery_store",
+      "bus_stop"
+    ]
+  },
+  {
+    "settlementId": "lubiatowo",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "bialogora",
+    "features": [
+      "grocery_store",
+      "bus_stop"
+    ]
+  },
+  {
+    "settlementId": "debki",
+    "features": [
+      "grocery_store",
+      "bus_stop"
+    ]
+  },
+  {
+    "settlementId": "karwia",
+    "features": [
+      "grocery_store",
+      "bus_stop"
+    ]
+  },
+  {
+    "settlementId": "jastrzebia-gora",
+    "features": [
+      "grocery_store",
+      "bus_stop"
+    ]
+  },
+  {
+    "settlementId": "chalupy",
+    "features": [
+      "grocery_store",
+      "bus_stop"
+    ]
+  },
+  {
+    "settlementId": "kuznica",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "rewa",
+    "features": [
+      "grocery_store",
+      "bus_stop"
+    ]
+  },
+  {
+    "settlementId": "mechelinki",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "swornegacie",
+    "features": [
+      "grocery_store",
+      "bus_stop"
+    ]
+  },
+  {
+    "settlementId": "charzykowy",
+    "features": [
+      "grocery_store",
+      "bus_stop"
+    ]
+  },
+  {
+    "settlementId": "wdzydze-kiszewskie",
+    "features": [
+      "grocery_store",
+      "bus_stop"
+    ]
+  },
+  {
+    "settlementId": "szymbark",
+    "features": [
+      "grocery_store",
+      "bus_stop"
+    ]
+  },
+  {
+    "settlementId": "wiezyca",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "chmielno",
+    "features": [
+      "grocery_store",
+      "bus_stop"
+    ]
+  },
+  {
+    "settlementId": "ostrzyce",
+    "features": [
+      "grocery_store",
+      "bus_stop"
+    ]
+  },
+  {
+    "settlementId": "stezyca",
+    "features": [
+      "grocery_store",
+      "bus_stop"
+    ]
+  },
+  {
+    "settlementId": "lapalice",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "wiele",
+    "features": [
+      "grocery_store",
+      "bus_stop"
+    ]
+  },
+  {
+    "settlementId": "karsin",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "rytel",
+    "features": [
+      "grocery_store",
+      "bus_stop"
+    ]
+  },
+  {
+    "settlementId": "odry",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "borsk",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "stegna",
+    "features": [
+      "grocery_store",
+      "bus_stop"
+    ]
+  },
+  {
+    "settlementId": "sztutowo",
+    "features": [
+      "grocery_store",
+      "bus_stop"
+    ]
+  },
+  {
+    "settlementId": "katy-rybackie",
+    "features": [
+      "grocery_store",
+      "bus_stop"
+    ]
+  },
+  {
+    "settlementId": "piaski",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "mikoszewo",
+    "features": [
+      "grocery_store",
+      "bus_stop"
+    ]
+  },
+  {
+    "settlementId": "juszkowo",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "pszczolki",
+    "features": [
+      "grocery_store",
+      "bus_stop"
+    ]
+  },
+  {
+    "settlementId": "trabki-wielkie",
+    "features": [
+      "grocery_store",
+      "bus_stop"
+    ]
+  },
+  {
+    "settlementId": "przywidz",
+    "features": [
+      "grocery_store",
+      "bus_stop"
+    ]
+  },
+  {
+    "settlementId": "nowa-karczma",
+    "features": [
+      "grocery_store",
+      "bus_stop"
+    ]
+  },
+  {
+    "settlementId": "lipusz",
+    "features": [
+      "grocery_store",
+      "bus_stop"
+    ]
+  },
+  {
+    "settlementId": "dziemiany",
+    "features": [
+      "grocery_store",
+      "bus_stop"
+    ]
+  },
+  {
+    "settlementId": "osieczna",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "zblewo",
+    "features": [
+      "grocery_store",
+      "bus_stop"
+    ]
+  },
+  {
+    "settlementId": "bobowo",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "pelplin-rudno",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "biala-gora",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "gardeja",
+    "features": [
+      "grocery_store",
+      "bus_stop"
+    ]
+  },
+  {
+    "settlementId": "sadlinki",
+    "features": [
+      "grocery_store",
+      "bus_stop"
+    ]
+  },
+  {
+    "settlementId": "ryjewo",
+    "features": [
+      "grocery_store",
+      "bus_stop"
+    ]
+  },
+  {
+    "settlementId": "lichnowy",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "lisewo-malborskie",
+    "features": [
+      "grocery_store"
+    ]
+  }
+]

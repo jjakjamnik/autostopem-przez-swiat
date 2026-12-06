@@ -1,0 +1,23 @@
+{
+  "id": "lodzkie",
+  "name": "Województwo łódzkie",
+  "country": "PL",
+  "cityCount": 60,
+  "cityDataVersion": 1,
+  "source": "60 miast według GUS – Statystyczne Vademecum Samorządowca, stan na 31 grudnia 2025 r. Wsie i inne miejscowości wybrane ze względu na znaczenie komunikacyjne, regionalne, turystyczne i położenie na głównych trasach. Współrzędne centrów miejscowości są przybliżone i służą mapie prototypowej.",
+  "settlementTypes": [
+    "metropolis",
+    "regional_city",
+    "medium_town",
+    "small_town",
+    "village_center",
+    "small_village"
+  ],
+  "villageCount": 76,
+  "settlementCount": 136,
+  "villageDataVersion": 1,
+  "facilityLocationCount": 136,
+  "facilityDataVersion": 1,
+  "roadCorridorCount": 19,
+  "roadDataVersion": 1
+}

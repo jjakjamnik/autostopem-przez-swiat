@@ -1,0 +1,23 @@
+{
+  "id": "slaskie",
+  "name": "Województwo śląskie",
+  "country": "PL",
+  "cityCount": 75,
+  "cityDataVersion": 1,
+  "source": "Wykaz 75 miast według zestawienia aktualnego na 2026 r.; współrzędne centrów miejscowości są przybliżone i służą mapie prototypowej. Wsie wybrane ze względu na turystykę, komunikację, walory krajobrazowe i znaczenie regionalne.",
+  "settlementTypes": [
+    "metropolis",
+    "regional_city",
+    "medium_town",
+    "small_town",
+    "village_center",
+    "small_village"
+  ],
+  "villageCount": 69,
+  "settlementCount": 144,
+  "villageDataVersion": 1,
+  "facilityLocationCount": 144,
+  "facilityDataVersion": 1,
+  "roadCorridorCount": 16,
+  "roadDataVersion": 1
+}

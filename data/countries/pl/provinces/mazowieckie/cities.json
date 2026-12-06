@@ -1,0 +1,1142 @@
+[
+  {
+    "id": "warszawa",
+    "name": "Warszawa",
+    "region": "mazowieckie",
+    "powiat": "Warszawa",
+    "lat": 52.229,
+    "lon": 21.012,
+    "type": "metropolis",
+    "features": []
+  },
+  {
+    "id": "radom",
+    "name": "Radom",
+    "region": "mazowieckie",
+    "powiat": "Radom",
+    "lat": 51.402,
+    "lon": 21.148,
+    "type": "regional_city",
+    "features": []
+  },
+  {
+    "id": "plock",
+    "name": "Płock",
+    "region": "mazowieckie",
+    "powiat": "Płock",
+    "lat": 52.546,
+    "lon": 19.706,
+    "type": "regional_city",
+    "features": []
+  },
+  {
+    "id": "siedlce",
+    "name": "Siedlce",
+    "region": "mazowieckie",
+    "powiat": "Siedlce",
+    "lat": 52.167,
+    "lon": 22.29,
+    "type": "regional_city",
+    "features": []
+  },
+  {
+    "id": "ostroleka",
+    "name": "Ostrołęka",
+    "region": "mazowieckie",
+    "powiat": "Ostrołęka",
+    "lat": 53.084,
+    "lon": 21.575,
+    "type": "regional_city",
+    "features": []
+  },
+  {
+    "id": "pruszkow",
+    "name": "Pruszków",
+    "region": "mazowieckie",
+    "powiat": "pruszkowski",
+    "lat": 52.17,
+    "lon": 20.812,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "legionowo",
+    "name": "Legionowo",
+    "region": "mazowieckie",
+    "powiat": "legionowski",
+    "lat": 52.401,
+    "lon": 20.926,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "piaseczno",
+    "name": "Piaseczno",
+    "region": "mazowieckie",
+    "powiat": "piaseczyński",
+    "lat": 52.075,
+    "lon": 21.027,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "marki",
+    "name": "Marki",
+    "region": "mazowieckie",
+    "powiat": "wołomiński",
+    "lat": 52.326,
+    "lon": 21.104,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "zabki",
+    "name": "Ząbki",
+    "region": "mazowieckie",
+    "powiat": "wołomiński",
+    "lat": 52.292,
+    "lon": 21.116,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "otwock",
+    "name": "Otwock",
+    "region": "mazowieckie",
+    "powiat": "otwocki",
+    "lat": 52.105,
+    "lon": 21.267,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "ciechanow",
+    "name": "Ciechanów",
+    "region": "mazowieckie",
+    "powiat": "ciechanowski",
+    "lat": 52.881,
+    "lon": 20.619,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "minsk-mazowiecki",
+    "name": "Mińsk Mazowiecki",
+    "region": "mazowieckie",
+    "powiat": "miński",
+    "lat": 52.179,
+    "lon": 21.573,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "zyrardow",
+    "name": "Żyrardów",
+    "region": "mazowieckie",
+    "powiat": "żyrardowski",
+    "lat": 52.055,
+    "lon": 20.445,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "grodzisk-mazowiecki",
+    "name": "Grodzisk Mazowiecki",
+    "region": "mazowieckie",
+    "powiat": "grodziski",
+    "lat": 52.104,
+    "lon": 20.633,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "wolomin",
+    "name": "Wołomin",
+    "region": "mazowieckie",
+    "powiat": "wołomiński",
+    "lat": 52.34,
+    "lon": 21.243,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "sochaczew",
+    "name": "Sochaczew",
+    "region": "mazowieckie",
+    "powiat": "sochaczewski",
+    "lat": 52.229,
+    "lon": 20.238,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "mlawa",
+    "name": "Mława",
+    "region": "mazowieckie",
+    "powiat": "mławski",
+    "lat": 53.113,
+    "lon": 20.384,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "kobylka",
+    "name": "Kobyłka",
+    "region": "mazowieckie",
+    "powiat": "wołomiński",
+    "lat": 52.34,
+    "lon": 21.196,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "nowy-dwor-mazowiecki",
+    "name": "Nowy Dwór Mazowiecki",
+    "region": "mazowieckie",
+    "powiat": "nowodworski",
+    "lat": 52.431,
+    "lon": 20.716,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "wyszkow",
+    "name": "Wyszków",
+    "region": "mazowieckie",
+    "powiat": "wyszkowski",
+    "lat": 52.592,
+    "lon": 21.458,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "piastow",
+    "name": "Piastów",
+    "region": "mazowieckie",
+    "powiat": "pruszkowski",
+    "lat": 52.184,
+    "lon": 20.839,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "sulejowek",
+    "name": "Sulejówek",
+    "region": "mazowieckie",
+    "powiat": "miński",
+    "lat": 52.252,
+    "lon": 21.27,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "plonsk",
+    "name": "Płońsk",
+    "region": "mazowieckie",
+    "powiat": "płoński",
+    "lat": 52.624,
+    "lon": 20.375,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "ostrow-mazowiecka",
+    "name": "Ostrów Mazowiecka",
+    "region": "mazowieckie",
+    "powiat": "ostrowski",
+    "lat": 52.803,
+    "lon": 21.895,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "jozefow",
+    "name": "Józefów",
+    "region": "mazowieckie",
+    "powiat": "otwocki",
+    "lat": 52.138,
+    "lon": 21.235,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "pultusk",
+    "name": "Pułtusk",
+    "region": "mazowieckie",
+    "powiat": "pułtuski",
+    "lat": 52.702,
+    "lon": 21.083,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "lomianki",
+    "name": "Łomianki",
+    "region": "mazowieckie",
+    "powiat": "warszawski zachodni",
+    "lat": 52.334,
+    "lon": 20.886,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "sokolow-podlaski",
+    "name": "Sokołów Podlaski",
+    "region": "mazowieckie",
+    "powiat": "sokołowski",
+    "lat": 52.407,
+    "lon": 22.253,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "zielonka",
+    "name": "Zielonka",
+    "region": "mazowieckie",
+    "powiat": "wołomiński",
+    "lat": 52.303,
+    "lon": 21.16,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "garwolin",
+    "name": "Garwolin",
+    "region": "mazowieckie",
+    "powiat": "garwoliński",
+    "lat": 51.897,
+    "lon": 21.615,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "grojec",
+    "name": "Grójec",
+    "region": "mazowieckie",
+    "powiat": "grójecki",
+    "lat": 51.862,
+    "lon": 20.867,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "konstancin-jeziorna",
+    "name": "Konstancin-Jeziorna",
+    "region": "mazowieckie",
+    "powiat": "piaseczyński",
+    "lat": 52.086,
+    "lon": 21.118,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "sierpc",
+    "name": "Sierpc",
+    "region": "mazowieckie",
+    "powiat": "sierpecki",
+    "lat": 52.856,
+    "lon": 19.669,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "gostynin",
+    "name": "Gostynin",
+    "region": "mazowieckie",
+    "powiat": "gostyniński",
+    "lat": 52.43,
+    "lon": 19.462,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "ozarow-mazowiecki",
+    "name": "Ożarów Mazowiecki",
+    "region": "mazowieckie",
+    "powiat": "warszawski zachodni",
+    "lat": 52.211,
+    "lon": 20.798,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "milanowek",
+    "name": "Milanówek",
+    "region": "mazowieckie",
+    "powiat": "grodziski",
+    "lat": 52.118,
+    "lon": 20.672,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "przasnysz",
+    "name": "Przasnysz",
+    "region": "mazowieckie",
+    "powiat": "przasnyski",
+    "lat": 53.02,
+    "lon": 20.881,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "radzymin",
+    "name": "Radzymin",
+    "region": "mazowieckie",
+    "powiat": "wołomiński",
+    "lat": 52.416,
+    "lon": 21.184,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "pionki",
+    "name": "Pionki",
+    "region": "mazowieckie",
+    "powiat": "radomski",
+    "lat": 51.477,
+    "lon": 21.45,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "kozienice",
+    "name": "Kozienice",
+    "region": "mazowieckie",
+    "powiat": "kozienicki",
+    "lat": 51.583,
+    "lon": 21.547,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "brwinow",
+    "name": "Brwinów",
+    "region": "mazowieckie",
+    "powiat": "pruszkowski",
+    "lat": 52.143,
+    "lon": 20.716,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "gora-kalwaria",
+    "name": "Góra Kalwaria",
+    "region": "mazowieckie",
+    "powiat": "piaseczyński",
+    "lat": 51.976,
+    "lon": 21.216,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "blonie",
+    "name": "Błonie",
+    "region": "mazowieckie",
+    "powiat": "warszawski zachodni",
+    "lat": 52.198,
+    "lon": 20.617,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "warka",
+    "name": "Warka",
+    "region": "mazowieckie",
+    "powiat": "grójecki",
+    "lat": 51.785,
+    "lon": 21.19,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "wegrow",
+    "name": "Węgrów",
+    "region": "mazowieckie",
+    "powiat": "węgrowski",
+    "lat": 52.399,
+    "lon": 22.016,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "szydlowiec",
+    "name": "Szydłowiec",
+    "region": "mazowieckie",
+    "powiat": "szydłowiecki",
+    "lat": 51.228,
+    "lon": 20.86,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "karczew",
+    "name": "Karczew",
+    "region": "mazowieckie",
+    "powiat": "otwocki",
+    "lat": 52.077,
+    "lon": 21.25,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "makow-mazowiecki",
+    "name": "Maków Mazowiecki",
+    "region": "mazowieckie",
+    "powiat": "makowski",
+    "lat": 52.864,
+    "lon": 21.1,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "zuromin",
+    "name": "Żuromin",
+    "region": "mazowieckie",
+    "powiat": "żuromiński",
+    "lat": 53.066,
+    "lon": 19.908,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "tluszcz",
+    "name": "Tłuszcz",
+    "region": "mazowieckie",
+    "powiat": "wołomiński",
+    "lat": 52.431,
+    "lon": 21.436,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "nasielsk",
+    "name": "Nasielsk",
+    "region": "mazowieckie",
+    "powiat": "nowodworski",
+    "lat": 52.589,
+    "lon": 20.806,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "zwolen",
+    "name": "Zwoleń",
+    "region": "mazowieckie",
+    "powiat": "zwoleński",
+    "lat": 51.356,
+    "lon": 21.588,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "losice",
+    "name": "Łosice",
+    "region": "mazowieckie",
+    "powiat": "łosicki",
+    "lat": 52.211,
+    "lon": 22.718,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "lochow",
+    "name": "Łochów",
+    "region": "mazowieckie",
+    "powiat": "węgrowski",
+    "lat": 52.531,
+    "lon": 21.681,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "bialobrzegi",
+    "name": "Białobrzegi",
+    "region": "mazowieckie",
+    "powiat": "białobrzeski",
+    "lat": 51.647,
+    "lon": 20.95,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "mszczonow",
+    "name": "Mszczonów",
+    "region": "mazowieckie",
+    "powiat": "żyrardowski",
+    "lat": 51.974,
+    "lon": 20.52,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "serock",
+    "name": "Serock",
+    "region": "mazowieckie",
+    "powiat": "legionowski",
+    "lat": 52.511,
+    "lon": 21.07,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "przysucha",
+    "name": "Przysucha",
+    "region": "mazowieckie",
+    "powiat": "przysuski",
+    "lat": 51.358,
+    "lon": 20.628,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "lipsko",
+    "name": "Lipsko",
+    "region": "mazowieckie",
+    "powiat": "lipski",
+    "lat": 51.159,
+    "lon": 21.649,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "skaryszew",
+    "name": "Skaryszew",
+    "region": "mazowieckie",
+    "powiat": "radomski",
+    "lat": 51.31,
+    "lon": 21.253,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "tarczyn",
+    "name": "Tarczyn",
+    "region": "mazowieckie",
+    "powiat": "piaseczyński",
+    "lat": 51.981,
+    "lon": 20.833,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "pilawa",
+    "name": "Pilawa",
+    "region": "mazowieckie",
+    "powiat": "garwoliński",
+    "lat": 51.959,
+    "lon": 21.531,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "laskarzew",
+    "name": "Łaskarzew",
+    "region": "mazowieckie",
+    "powiat": "garwoliński",
+    "lat": 51.79,
+    "lon": 21.592,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "ilza",
+    "name": "Iłża",
+    "region": "mazowieckie",
+    "powiat": "radomski",
+    "lat": 51.163,
+    "lon": 21.239,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "gabin",
+    "name": "Gąbin",
+    "region": "mazowieckie",
+    "powiat": "płocki",
+    "lat": 52.398,
+    "lon": 19.735,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "jedlnia-letnisko",
+    "name": "Jedlnia-Letnisko",
+    "region": "mazowieckie",
+    "powiat": "radomski",
+    "lat": 51.43,
+    "lon": 21.336,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "raciaz",
+    "name": "Raciąż",
+    "region": "mazowieckie",
+    "powiat": "płoński",
+    "lat": 52.781,
+    "lon": 20.117,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "podkowa-lesna",
+    "name": "Podkowa Leśna",
+    "region": "mazowieckie",
+    "powiat": "grodziski",
+    "lat": 52.123,
+    "lon": 20.727,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "halinow",
+    "name": "Halinów",
+    "region": "mazowieckie",
+    "powiat": "miński",
+    "lat": 52.229,
+    "lon": 21.355,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "mrozy",
+    "name": "Mrozy",
+    "region": "mazowieckie",
+    "powiat": "miński",
+    "lat": 52.167,
+    "lon": 21.802,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "zelechow",
+    "name": "Żelechów",
+    "region": "mazowieckie",
+    "powiat": "garwoliński",
+    "lat": 51.811,
+    "lon": 21.897,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "nowe-miasto-nad-pilica",
+    "name": "Nowe Miasto nad Pilicą",
+    "region": "mazowieckie",
+    "powiat": "grójecki",
+    "lat": 51.619,
+    "lon": 20.576,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "myszyniec",
+    "name": "Myszyniec",
+    "region": "mazowieckie",
+    "powiat": "ostrołęcki",
+    "lat": 53.38,
+    "lon": 21.35,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "zakroczym",
+    "name": "Zakroczym",
+    "region": "mazowieckie",
+    "powiat": "nowodworski",
+    "lat": 52.434,
+    "lon": 20.612,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "chorzele",
+    "name": "Chorzele",
+    "region": "mazowieckie",
+    "powiat": "przasnyski",
+    "lat": 53.26,
+    "lon": 20.897,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "glinojeck",
+    "name": "Glinojeck",
+    "region": "mazowieckie",
+    "powiat": "ciechanowski",
+    "lat": 52.819,
+    "lon": 20.291,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "kaluszyn",
+    "name": "Kałuszyn",
+    "region": "mazowieckie",
+    "powiat": "miński",
+    "lat": 52.211,
+    "lon": 21.808,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "rozan",
+    "name": "Różan",
+    "region": "mazowieckie",
+    "powiat": "makowski",
+    "lat": 52.888,
+    "lon": 21.392,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "drobin",
+    "name": "Drobin",
+    "region": "mazowieckie",
+    "powiat": "płocki",
+    "lat": 52.737,
+    "lon": 19.989,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "ceglow",
+    "name": "Cegłów",
+    "region": "mazowieckie",
+    "powiat": "miński",
+    "lat": 52.147,
+    "lon": 21.737,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "wyszogrod",
+    "name": "Wyszogród",
+    "region": "mazowieckie",
+    "powiat": "płocki",
+    "lat": 52.389,
+    "lon": 20.19,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "siennica",
+    "name": "Siennica",
+    "region": "mazowieckie",
+    "powiat": "miński",
+    "lat": 52.092,
+    "lon": 21.617,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "mogielnica",
+    "name": "Mogielnica",
+    "region": "mazowieckie",
+    "powiat": "grójecki",
+    "lat": 51.694,
+    "lon": 20.722,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "kosow-lacki",
+    "name": "Kosów Lacki",
+    "region": "mazowieckie",
+    "powiat": "sokołowski",
+    "lat": 52.596,
+    "lon": 22.148,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "sochocin",
+    "name": "Sochocin",
+    "region": "mazowieckie",
+    "powiat": "płoński",
+    "lat": 52.688,
+    "lon": 20.473,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "dobre",
+    "name": "Dobre",
+    "region": "mazowieckie",
+    "powiat": "miński",
+    "lat": 52.321,
+    "lon": 21.999,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "sanniki",
+    "name": "Sanniki",
+    "region": "mazowieckie",
+    "powiat": "gostyniński",
+    "lat": 52.331,
+    "lon": 19.868,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "brok",
+    "name": "Brok",
+    "region": "mazowieckie",
+    "powiat": "ostrowski",
+    "lat": 52.699,
+    "lon": 21.857,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "biezun",
+    "name": "Bieżuń",
+    "region": "mazowieckie",
+    "powiat": "żuromiński",
+    "lat": 52.962,
+    "lon": 19.89,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "mordy",
+    "name": "Mordy",
+    "region": "mazowieckie",
+    "powiat": "siedlecki",
+    "lat": 52.211,
+    "lon": 22.517,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "nowe-miasto",
+    "name": "Nowe Miasto",
+    "region": "mazowieckie",
+    "powiat": "płoński",
+    "lat": 52.656,
+    "lon": 20.629,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "wiskitki",
+    "name": "Wiskitki",
+    "region": "mazowieckie",
+    "powiat": "żyrardowski",
+    "lat": 52.088,
+    "lon": 20.388,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "lubowidz",
+    "name": "Lubowidz",
+    "region": "mazowieckie",
+    "powiat": "żuromiński",
+    "lat": 53.034,
+    "lon": 19.846,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "maciejowice",
+    "name": "Maciejowice",
+    "region": "mazowieckie",
+    "powiat": "garwoliński",
+    "lat": 51.692,
+    "lon": 21.553,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "latowicz",
+    "name": "Latowicz",
+    "region": "mazowieckie",
+    "powiat": "miński",
+    "lat": 52.026,
+    "lon": 21.809,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "jastrzab",
+    "name": "Jastrząb",
+    "region": "mazowieckie",
+    "powiat": "szydłowiecki",
+    "lat": 51.248,
+    "lon": 20.947,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "bodzanow",
+    "name": "Bodzanów",
+    "region": "mazowieckie",
+    "powiat": "płocki",
+    "lat": 52.499,
+    "lon": 20.03,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "osieck",
+    "name": "Osieck",
+    "region": "mazowieckie",
+    "powiat": "otwocki",
+    "lat": 51.966,
+    "lon": 21.42,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "odrzywol",
+    "name": "Odrzywół",
+    "region": "mazowieckie",
+    "powiat": "przysuski",
+    "lat": 51.52,
+    "lon": 20.556,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "magnuszew",
+    "name": "Magnuszew",
+    "region": "mazowieckie",
+    "powiat": "kozienicki",
+    "lat": 51.762,
+    "lon": 21.382,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "czerwinsk-nad-wisla",
+    "name": "Czerwińsk nad Wisłą",
+    "region": "mazowieckie",
+    "powiat": "płoński",
+    "lat": 52.398,
+    "lon": 20.309,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "sienno",
+    "name": "Sienno",
+    "region": "mazowieckie",
+    "powiat": "lipski",
+    "lat": 51.087,
+    "lon": 21.484,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "przytyk",
+    "name": "Przytyk",
+    "region": "mazowieckie",
+    "powiat": "radomski",
+    "lat": 51.466,
+    "lon": 20.906,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "jadow",
+    "name": "Jadów",
+    "region": "mazowieckie",
+    "powiat": "wołomiński",
+    "lat": 52.478,
+    "lon": 21.631,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "solec-nad-wisla",
+    "name": "Solec nad Wisłą",
+    "region": "mazowieckie",
+    "powiat": "lipski",
+    "lat": 51.136,
+    "lon": 21.765,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "wysmierzyce",
+    "name": "Wyśmierzyce",
+    "region": "mazowieckie",
+    "powiat": "białobrzeski",
+    "lat": 51.625,
+    "lon": 20.813,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "glowaczow",
+    "name": "Głowaczów",
+    "region": "mazowieckie",
+    "powiat": "kozienicki",
+    "lat": 51.626,
+    "lon": 21.32,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "gielniow",
+    "name": "Gielniów",
+    "region": "mazowieckie",
+    "powiat": "przysuski",
+    "lat": 51.4,
+    "lon": 20.482,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "ciepielow",
+    "name": "Ciepielów",
+    "region": "mazowieckie",
+    "powiat": "lipski",
+    "lat": 51.249,
+    "lon": 21.574,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "kazanow",
+    "name": "Kazanów",
+    "region": "mazowieckie",
+    "powiat": "zwoleński",
+    "lat": 51.276,
+    "lon": 21.469,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "malkinia-gorna",
+    "name": "Małkinia Górna",
+    "region": "mazowieckie",
+    "powiat": "ostrowski",
+    "lat": 52.693,
+    "lon": 22.028,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "stanislawow",
+    "name": "Stanisławów",
+    "region": "mazowieckie",
+    "powiat": "miński",
+    "lat": 52.291,
+    "lon": 21.548,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "starozreby",
+    "name": "Staroźreby",
+    "region": "mazowieckie",
+    "powiat": "płocki",
+    "lat": 52.632,
+    "lon": 19.985,
+    "type": "small_town",
+    "features": []
+  }
+]

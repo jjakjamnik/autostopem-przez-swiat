@@ -1,0 +1,210 @@
+{
+  "version": 1,
+  "scope": "Główne korytarze drogowe województwa małopolskiego; geometria przejazdów jest pobierana dynamicznie z routingu drogowego.",
+  "source": "Układ głównych dróg krajowych i ekspresowych; współrzędne centrów miejscowości są przybliżone i służą mapie prototypowej.",
+  "routes": [
+    {
+      "id": "a4",
+      "name": "Autostrada A4",
+      "class": "motorway",
+      "status": "major_corridor",
+      "settlementIds": [
+        "krakow",
+        "wieliczka",
+        "bochnia",
+        "brzesko",
+        "tarnow"
+      ],
+      "notes": "Główny korytarz drogowy regionu, łączący ważne ośrodki i zapewniający połączenia międzyregionalne."
+    },
+    {
+      "id": "s7",
+      "name": "Droga ekspresowa S7",
+      "class": "expressway",
+      "status": "major_corridor",
+      "settlementIds": [
+        "krakow",
+        "miechow"
+      ],
+      "notes": "Główny korytarz drogowy regionu, łączący ważne ośrodki i zapewniający połączenia międzyregionalne."
+    },
+    {
+      "id": "dk7",
+      "name": "Droga krajowa 7",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "krakow",
+        "miechow"
+      ],
+      "notes": "Główny korytarz drogowy regionu, łączący ważne ośrodki i zapewniający połączenia międzyregionalne."
+    },
+    {
+      "id": "dk47",
+      "name": "Droga krajowa 47 – Zakopianka",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "krakow",
+        "wieliczka",
+        "myslenice",
+        "rabka-zdroj",
+        "nowy-targ",
+        "zakopane"
+      ],
+      "notes": "Główny korytarz drogowy regionu, łączący ważne ośrodki i zapewniający połączenia międzyregionalne."
+    },
+    {
+      "id": "dk75",
+      "name": "Droga krajowa 75",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "krakow",
+        "brzesko",
+        "nowy-sacz",
+        "krynica-zdroj"
+      ],
+      "notes": "Główny korytarz drogowy regionu, łączący ważne ośrodki i zapewniający połączenia międzyregionalne."
+    },
+    {
+      "id": "dk94",
+      "name": "Droga krajowa 94",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "krakow",
+        "wieliczka",
+        "bochnia",
+        "brzesko",
+        "tarnow"
+      ],
+      "notes": "Główny korytarz drogowy regionu, łączący ważne ośrodki i zapewniający połączenia międzyregionalne."
+    },
+    {
+      "id": "dk28",
+      "name": "Droga krajowa 28",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "wadowice",
+        "sucha-beskidzka",
+        "makow-podhalanski",
+        "limanowa",
+        "nowy-sacz",
+        "gorlice"
+      ],
+      "notes": "Główny korytarz drogowy regionu, łączący ważne ośrodki i zapewniający połączenia międzyregionalne."
+    },
+    {
+      "id": "dk52",
+      "name": "Droga krajowa 52",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "krakow",
+        "skawina",
+        "wadowice",
+        "andrychow",
+        "kety"
+      ],
+      "notes": "Główny korytarz drogowy regionu, łączący ważne ośrodki i zapewniający połączenia międzyregionalne."
+    },
+    {
+      "id": "dk79",
+      "name": "Droga krajowa 79",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "krakow",
+        "krzeszowice",
+        "trzebinia",
+        "chrzanow"
+      ],
+      "notes": "Główny korytarz drogowy regionu, łączący ważne ośrodki i zapewniający połączenia międzyregionalne."
+    },
+    {
+      "id": "dk44",
+      "name": "Droga krajowa 44",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "krakow",
+        "skawina",
+        "zator",
+        "oswiecim"
+      ],
+      "notes": "Główny korytarz drogowy regionu, łączący ważne ośrodki i zapewniający połączenia międzyregionalne."
+    },
+    {
+      "id": "dk49",
+      "name": "Droga krajowa 49",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "nowy-targ"
+      ],
+      "notes": "Główny korytarz drogowy regionu, łączący ważne ośrodki i zapewniający połączenia międzyregionalne."
+    },
+    {
+      "id": "dk87",
+      "name": "Droga krajowa 87",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "nowy-sacz",
+        "stary-sacz",
+        "piwniczna-zdroj"
+      ],
+      "notes": "Główny korytarz drogowy regionu, łączący ważne ośrodki i zapewniający połączenia międzyregionalne."
+    },
+    {
+      "id": "dk73",
+      "name": "Droga krajowa 73",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "tarnow",
+        "dabrowa-tarnowska"
+      ],
+      "notes": "Główny korytarz drogowy regionu, łączący ważne ośrodki i zapewniający połączenia międzyregionalne."
+    },
+    {
+      "id": "dk4",
+      "name": "Droga krajowa 4",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "krakow",
+        "bochnia",
+        "brzesko",
+        "tarnow"
+      ],
+      "notes": "Główny korytarz drogowy regionu, łączący ważne ośrodki i zapewniający połączenia międzyregionalne."
+    },
+    {
+      "id": "dk96",
+      "name": "Droga krajowa 96",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "tarnow",
+        "wojnicz",
+        "zakliczyn"
+      ],
+      "notes": "Główny korytarz drogowy regionu, łączący ważne ośrodki i zapewniający połączenia międzyregionalne."
+    },
+    {
+      "id": "dk77",
+      "name": "Droga krajowa 77",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "krakow",
+        "niepolomice",
+        "bochnia"
+      ],
+      "notes": "Główny korytarz drogowy regionu, łączący ważne ośrodki i zapewniający połączenia międzyregionalne."
+    }
+  ]
+}

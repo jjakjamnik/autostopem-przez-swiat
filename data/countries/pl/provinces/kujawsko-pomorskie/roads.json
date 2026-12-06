@@ -1,0 +1,165 @@
+{
+  "version": 1,
+  "scope": "Główne korytarze drogowe województwa kujawsko-pomorskiego; trasy przejazdów wyznaczane dynamicznie przez routing drogowy.",
+  "source": "Układ głównych dróg krajowych i ekspresowych; współrzędne centrów miejscowości są przybliżone i służą mapie prototypowej.",
+  "routes": [
+    {
+      "id": "a1",
+      "name": "Autostrada A1",
+      "class": "motorway",
+      "status": "major_corridor",
+      "settlementIds": [
+        "grudziadz",
+        "swiecie",
+        "torun",
+        "wloclawek"
+      ],
+      "notes": "Główny korytarz północ–południe przez region."
+    },
+    {
+      "id": "s5",
+      "name": "Droga ekspresowa S5",
+      "class": "expressway",
+      "status": "major_corridor",
+      "settlementIds": [
+        "bydgoszcz",
+        "szubin",
+        "znin"
+      ],
+      "notes": "Połączenie Bydgoszczy z południową częścią województwa."
+    },
+    {
+      "id": "s10",
+      "name": "Droga ekspresowa S10",
+      "class": "expressway",
+      "status": "major_corridor",
+      "settlementIds": [
+        "bydgoszcz",
+        "solec-kujawski",
+        "torun"
+      ],
+      "notes": "Główny korytarz Bydgoszcz–Toruń."
+    },
+    {
+      "id": "dk10",
+      "name": "Droga krajowa 10",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "bydgoszcz",
+        "solec-kujawski",
+        "torun",
+        "lipno"
+      ],
+      "notes": "Połączenie zachodniej i wschodniej części województwa."
+    },
+    {
+      "id": "dk15",
+      "name": "Droga krajowa 15",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "gniewkowo",
+        "torun",
+        "golub-dobrzyn",
+        "brodnica"
+      ],
+      "notes": "Szlak Toruń–Brodnica."
+    },
+    {
+      "id": "dk16",
+      "name": "Droga krajowa 16",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "grudziadz",
+        "lasin"
+      ],
+      "notes": "Połączenie Grudziądza z północno-wschodnią częścią regionu."
+    },
+    {
+      "id": "dk25",
+      "name": "Droga krajowa 25",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "bydgoszcz",
+        "inowroclaw",
+        "strzelno"
+      ],
+      "notes": "Korytarz Bydgoszcz–Inowrocław–Kujawy."
+    },
+    {
+      "id": "dk55",
+      "name": "Droga krajowa 55",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "grudziadz",
+        "radzyn-chelminski"
+      ],
+      "notes": "Połączenie Grudziądza z południową częścią regionu."
+    },
+    {
+      "id": "dk62",
+      "name": "Droga krajowa 62",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "strzelno",
+        "kruszwica",
+        "wloclawek"
+      ],
+      "notes": "Szlak przez zachodnie Kujawy i okolice Gopła."
+    },
+    {
+      "id": "dk67",
+      "name": "Droga krajowa 67",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "lipno",
+        "wloclawek"
+      ],
+      "notes": "Połączenie Lipna z Włocławkiem."
+    },
+    {
+      "id": "dk80",
+      "name": "Droga krajowa 80",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "bydgoszcz",
+        "solec-kujawski",
+        "torun"
+      ],
+      "notes": "Trasa wzdłuż doliny Wisły."
+    },
+    {
+      "id": "dk91",
+      "name": "Droga krajowa 91",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "grudziadz",
+        "swiecie",
+        "torun",
+        "wloclawek"
+      ],
+      "notes": "Alternatywny korytarz wzdłuż Wisły."
+    },
+    {
+      "id": "dk25-south",
+      "name": "Droga krajowa 25 – odcinek południowy",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "inowroclaw",
+        "strzelno",
+        "mogilno",
+        "znin"
+      ],
+      "notes": "Połączenie Kujaw z Pałukami."
+    }
+  ]
+}

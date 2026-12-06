@@ -1,0 +1,23 @@
+{
+  "id": "mazowieckie",
+  "name": "Województwo mazowieckie",
+  "country": "PL",
+  "cityCount": 114,
+  "cityDataVersion": 1,
+  "source": "Wykaz 114 miast według stanu na 2026 r., obejmujący trzy miejscowości, które uzyskały status miasta 1 stycznia 2026 r. (Małkinia Górna, Stanisławów, Staroźreby). Źródła: GUS, TERYT oraz wykaz miast; współrzędne centrów miejscowości są przybliżone.",
+  "settlementTypes": [
+    "metropolis",
+    "regional_city",
+    "medium_town",
+    "small_town",
+    "village_center",
+    "small_village"
+  ],
+  "villageCount": 90,
+  "settlementCount": 204,
+  "villageDataVersion": 1,
+  "facilityLocationCount": 204,
+  "facilityDataVersion": 1,
+  "roadCorridorCount": 22,
+  "roadDataVersion": 1
+}

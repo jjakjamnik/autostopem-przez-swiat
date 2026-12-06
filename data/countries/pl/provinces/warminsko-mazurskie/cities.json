@@ -1,0 +1,502 @@
+[
+  {
+    "id": "olsztyn",
+    "name": "Olsztyn",
+    "region": "warminsko-mazurskie",
+    "powiat": "Olsztyn",
+    "lat": 53.778,
+    "lon": 20.48,
+    "type": "metropolis",
+    "features": []
+  },
+  {
+    "id": "elblag",
+    "name": "Elbląg",
+    "region": "warminsko-mazurskie",
+    "powiat": "Elbląg",
+    "lat": 54.156,
+    "lon": 19.404,
+    "type": "regional_city",
+    "features": []
+  },
+  {
+    "id": "elk",
+    "name": "Ełk",
+    "region": "warminsko-mazurskie",
+    "powiat": "ełcki",
+    "lat": 53.828,
+    "lon": 22.364,
+    "type": "regional_city",
+    "features": []
+  },
+  {
+    "id": "ostroda",
+    "name": "Ostróda",
+    "region": "warminsko-mazurskie",
+    "powiat": "ostródzki",
+    "lat": 53.697,
+    "lon": 19.964,
+    "type": "regional_city",
+    "features": []
+  },
+  {
+    "id": "ilawa",
+    "name": "Iława",
+    "region": "warminsko-mazurskie",
+    "powiat": "iławski",
+    "lat": 53.596,
+    "lon": 19.568,
+    "type": "regional_city",
+    "features": []
+  },
+  {
+    "id": "gizycko",
+    "name": "Giżycko",
+    "region": "warminsko-mazurskie",
+    "powiat": "giżycki",
+    "lat": 54.04,
+    "lon": 21.765,
+    "type": "regional_city",
+    "features": []
+  },
+  {
+    "id": "ketrzyn",
+    "name": "Kętrzyn",
+    "region": "warminsko-mazurskie",
+    "powiat": "kętrzyński",
+    "lat": 54.076,
+    "lon": 21.375,
+    "type": "regional_city",
+    "features": []
+  },
+  {
+    "id": "braniewo",
+    "name": "Braniewo",
+    "region": "warminsko-mazurskie",
+    "powiat": "braniewski",
+    "lat": 54.379,
+    "lon": 19.819,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "bartoszyce",
+    "name": "Bartoszyce",
+    "region": "warminsko-mazurskie",
+    "powiat": "bartoszycki",
+    "lat": 54.253,
+    "lon": 20.808,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "dzialdowo",
+    "name": "Działdowo",
+    "region": "warminsko-mazurskie",
+    "powiat": "działdowski",
+    "lat": 53.239,
+    "lon": 20.17,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "mragowo",
+    "name": "Mrągowo",
+    "region": "warminsko-mazurskie",
+    "powiat": "mrągowski",
+    "lat": 53.865,
+    "lon": 21.305,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "szczytno",
+    "name": "Szczytno",
+    "region": "warminsko-mazurskie",
+    "powiat": "szczycieński",
+    "lat": 53.563,
+    "lon": 20.993,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "pisz",
+    "name": "Pisz",
+    "region": "warminsko-mazurskie",
+    "powiat": "piski",
+    "lat": 53.628,
+    "lon": 21.812,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "olecko",
+    "name": "Olecko",
+    "region": "warminsko-mazurskie",
+    "powiat": "olecki",
+    "lat": 54.034,
+    "lon": 22.507,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "goldap",
+    "name": "Gołdap",
+    "region": "warminsko-mazurskie",
+    "powiat": "gołdapski",
+    "lat": 54.306,
+    "lon": 22.304,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "wegorzewo",
+    "name": "Węgorzewo",
+    "region": "warminsko-mazurskie",
+    "powiat": "węgorzewski",
+    "lat": 54.216,
+    "lon": 21.737,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "nowe-miasto-lubawskie",
+    "name": "Nowe Miasto Lubawskie",
+    "region": "warminsko-mazurskie",
+    "powiat": "nowomiejski",
+    "lat": 53.42,
+    "lon": 19.596,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "nidzica",
+    "name": "Nidzica",
+    "region": "warminsko-mazurskie",
+    "powiat": "nidzicki",
+    "lat": 53.36,
+    "lon": 20.427,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "morag",
+    "name": "Morąg",
+    "region": "warminsko-mazurskie",
+    "powiat": "ostródzki",
+    "lat": 53.917,
+    "lon": 19.926,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "paslek",
+    "name": "Pasłęk",
+    "region": "warminsko-mazurskie",
+    "powiat": "elbląski",
+    "lat": 54.061,
+    "lon": 19.659,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "lidzbark-warminski",
+    "name": "Lidzbark Warmiński",
+    "region": "warminsko-mazurskie",
+    "powiat": "lidzbarski",
+    "lat": 54.126,
+    "lon": 20.579,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "reszel",
+    "name": "Reszel",
+    "region": "warminsko-mazurskie",
+    "powiat": "kętrzyński",
+    "lat": 54.05,
+    "lon": 21.145,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "orneta",
+    "name": "Orneta",
+    "region": "warminsko-mazurskie",
+    "powiat": "lidzbarski",
+    "lat": 54.114,
+    "lon": 20.132,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "pieniezno",
+    "name": "Pieniężno",
+    "region": "warminsko-mazurskie",
+    "powiat": "braniewski",
+    "lat": 54.236,
+    "lon": 20.126,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "frombork",
+    "name": "Frombork",
+    "region": "warminsko-mazurskie",
+    "powiat": "braniewski",
+    "lat": 54.358,
+    "lon": 19.681,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "tolkmicko",
+    "name": "Tolkmicko",
+    "region": "warminsko-mazurskie",
+    "powiat": "elbląski",
+    "lat": 54.321,
+    "lon": 19.526,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "mlynary",
+    "name": "Młynary",
+    "region": "warminsko-mazurskie",
+    "powiat": "elbląski",
+    "lat": 54.187,
+    "lon": 19.722,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "pasym",
+    "name": "Pasym",
+    "region": "warminsko-mazurskie",
+    "powiat": "szczycieński",
+    "lat": 53.65,
+    "lon": 20.79,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "biskupiec",
+    "name": "Biskupiec",
+    "region": "warminsko-mazurskie",
+    "powiat": "olsztyński",
+    "lat": 53.864,
+    "lon": 20.956,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "barczewo",
+    "name": "Barczewo",
+    "region": "warminsko-mazurskie",
+    "powiat": "olsztyński",
+    "lat": 53.831,
+    "lon": 20.692,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "dobre-miasto",
+    "name": "Dobre Miasto",
+    "region": "warminsko-mazurskie",
+    "powiat": "olsztyński",
+    "lat": 53.987,
+    "lon": 20.397,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "olsztynek",
+    "name": "Olsztynek",
+    "region": "warminsko-mazurskie",
+    "powiat": "olsztyński",
+    "lat": 53.583,
+    "lon": 20.285,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "jeziorany",
+    "name": "Jeziorany",
+    "region": "warminsko-mazurskie",
+    "powiat": "olsztyński",
+    "lat": 53.976,
+    "lon": 20.747,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "bisztynek",
+    "name": "Bisztynek",
+    "region": "warminsko-mazurskie",
+    "powiat": "bartoszycki",
+    "lat": 54.086,
+    "lon": 20.901,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "sepopol",
+    "name": "Sępopol",
+    "region": "warminsko-mazurskie",
+    "powiat": "bartoszycki",
+    "lat": 54.269,
+    "lon": 21.015,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "gorowo-ilaweckie",
+    "name": "Górowo Iławeckie",
+    "region": "warminsko-mazurskie",
+    "powiat": "bartoszycki",
+    "lat": 54.286,
+    "lon": 20.493,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "korsze",
+    "name": "Korsze",
+    "region": "warminsko-mazurskie",
+    "powiat": "kętrzyński",
+    "lat": 54.171,
+    "lon": 21.139,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "ruciane-nida",
+    "name": "Ruciane-Nida",
+    "region": "warminsko-mazurskie",
+    "powiat": "piski",
+    "lat": 53.643,
+    "lon": 21.546,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "mikolajki",
+    "name": "Mikołajki",
+    "region": "warminsko-mazurskie",
+    "powiat": "mrągowski",
+    "lat": 53.802,
+    "lon": 21.571,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "ryn",
+    "name": "Ryn",
+    "region": "warminsko-mazurskie",
+    "powiat": "giżycki",
+    "lat": 53.938,
+    "lon": 21.546,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "orzysz",
+    "name": "Orzysz",
+    "region": "warminsko-mazurskie",
+    "powiat": "piski",
+    "lat": 53.809,
+    "lon": 21.949,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "biala-piska",
+    "name": "Biała Piska",
+    "region": "warminsko-mazurskie",
+    "powiat": "piski",
+    "lat": 53.612,
+    "lon": 22.064,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "wielbark",
+    "name": "Wielbark",
+    "region": "warminsko-mazurskie",
+    "powiat": "szczycieński",
+    "lat": 53.398,
+    "lon": 20.946,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "lidzbark",
+    "name": "Lidzbark",
+    "region": "warminsko-mazurskie",
+    "powiat": "działdowski",
+    "lat": 53.263,
+    "lon": 19.826,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "lubawa",
+    "name": "Lubawa",
+    "region": "warminsko-mazurskie",
+    "powiat": "iławski",
+    "lat": 53.504,
+    "lon": 19.75,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "susz",
+    "name": "Susz",
+    "region": "warminsko-mazurskie",
+    "powiat": "iławski",
+    "lat": 53.717,
+    "lon": 19.337,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "kisielice",
+    "name": "Kisielice",
+    "region": "warminsko-mazurskie",
+    "powiat": "iławski",
+    "lat": 53.608,
+    "lon": 19.264,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "milomlyn",
+    "name": "Miłomłyn",
+    "region": "warminsko-mazurskie",
+    "powiat": "ostródzki",
+    "lat": 53.764,
+    "lon": 19.838,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "zalewo",
+    "name": "Zalewo",
+    "region": "warminsko-mazurskie",
+    "powiat": "iławski",
+    "lat": 53.845,
+    "lon": 19.606,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "milakowo",
+    "name": "Miłakowo",
+    "region": "warminsko-mazurskie",
+    "powiat": "ostródzki",
+    "lat": 54.01,
+    "lon": 20.071,
+    "type": "small_town",
+    "features": []
+  }
+]

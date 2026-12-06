@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "basePackage": "PL",
+  "countries": [
+    {
+      "code": "PL",
+      "name": "Polska",
+      "dataPath": "countries/pl",
+      "package": "base",
+      "available": true
+    },
+    {
+      "code": "DE",
+      "name": "Niemcy",
+      "dataPath": "countries/de",
+      "package": "dlc",
+      "available": false
+    },
+    {
+      "code": "SE",
+      "name": "Szwecja",
+      "dataPath": "countries/se",
+      "package": "dlc",
+      "available": false
+    },
+    {
+      "code": "DK",
+      "name": "Dania",
+      "dataPath": "countries/dk",
+      "package": "dlc",
+      "available": false
+    }
+  ]
+}

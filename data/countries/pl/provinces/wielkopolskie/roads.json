@@ -1,0 +1,180 @@
+{
+  "version": 1,
+  "scope": "Główne korytarze drogowe województwa wielkopolskiego; geometria przejazdów jest pobierana dynamicznie z routingu drogowego.",
+  "source": "Układ głównych dróg krajowych i ekspresowych; współrzędne centrów miejscowości są przybliżone i służą mapie prototypowej.",
+  "routes": [
+    {
+      "id": "a2",
+      "name": "Autostrada A2",
+      "class": "motorway",
+      "status": "major_corridor",
+      "settlementIds": [
+        "nowy-tomysl",
+        "poznan",
+        "kostrzyn",
+        "wrzesnia",
+        "konin"
+      ],
+      "notes": "Główny korytarz zachód–wschód przez Poznań."
+    },
+    {
+      "id": "s5",
+      "name": "Droga ekspresowa S5",
+      "class": "expressway",
+      "status": "major_corridor",
+      "settlementIds": [
+        "leszno",
+        "koscian",
+        "poznan",
+        "gniezno"
+      ],
+      "notes": "Oś północ–południe łącząca Leszno, Poznań i Gniezno."
+    },
+    {
+      "id": "s8",
+      "name": "Droga ekspresowa S8",
+      "class": "expressway",
+      "status": "major_corridor",
+      "settlementIds": [
+        "kepno"
+      ],
+      "notes": "Połączenie południowo-wschodniego skraju regionu z siecią dróg ekspresowych."
+    },
+    {
+      "id": "s10",
+      "name": "Droga ekspresowa S10",
+      "class": "expressway",
+      "status": "major_corridor",
+      "settlementIds": [
+        "pila"
+      ],
+      "notes": "Korytarz w kierunku Bydgoszczy i Szczecina."
+    },
+    {
+      "id": "dk11",
+      "name": "Droga krajowa 11",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "pila",
+        "oborniki",
+        "poznan",
+        "srem",
+        "jarocin",
+        "ostrow-wielkopolski",
+        "kepno"
+      ],
+      "notes": "Główny szlak północ–południe regionu."
+    },
+    {
+      "id": "dk12",
+      "name": "Droga krajowa 12",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "leszno",
+        "gostyn",
+        "pleszew",
+        "kalisz"
+      ],
+      "notes": "Korytarz zachód–wschód przez południową Wielkopolskę."
+    },
+    {
+      "id": "dk15",
+      "name": "Droga krajowa 15",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "gniezno",
+        "wrzesnia",
+        "jarocin",
+        "krotoszyn"
+      ],
+      "notes": "Połączenie Gniezna z południem województwa."
+    },
+    {
+      "id": "dk22",
+      "name": "Droga krajowa 22",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "zlotow"
+      ],
+      "notes": "Połączenie północnej Wielkopolski z Pomorzem."
+    },
+    {
+      "id": "dk24",
+      "name": "Droga krajowa 24",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "miedzychod",
+        "sierakow"
+      ],
+      "notes": "Szlak przez zachodnią część regionu."
+    },
+    {
+      "id": "dk25",
+      "name": "Droga krajowa 25",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "pila",
+        "chodziez",
+        "gniezno",
+        "konin",
+        "kalisz",
+        "ostrow-wielkopolski"
+      ],
+      "notes": "Oś północ–południe przez wschodnią część województwa."
+    },
+    {
+      "id": "dk32",
+      "name": "Droga krajowa 32",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "poznan",
+        "grodzisk-wielkopolski",
+        "wolsztyn"
+      ],
+      "notes": "Połączenie Poznania z zachodnią Wielkopolską."
+    },
+    {
+      "id": "dk36",
+      "name": "Droga krajowa 36",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "rawicz",
+        "krotoszyn"
+      ],
+      "notes": "Trasa południowa przez Rawicz i Krotoszyn."
+    },
+    {
+      "id": "dk39",
+      "name": "Droga krajowa 39",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "kepno"
+      ],
+      "notes": "Korytarz w rejonie Kępna."
+    },
+    {
+      "id": "dk92",
+      "name": "Droga krajowa 92",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "nowy-tomysl",
+        "poznan",
+        "swarzedz",
+        "wrzesnia",
+        "slupca",
+        "konin"
+      ],
+      "notes": "Alternatywny szlak równoległy do A2."
+    }
+  ]
+}

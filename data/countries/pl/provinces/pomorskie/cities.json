@@ -1,0 +1,432 @@
+[
+  {
+    "id": "gdansk",
+    "name": "Gdańsk",
+    "region": "pomorskie",
+    "powiat": "Gdańsk",
+    "lat": 54.352,
+    "lon": 18.646,
+    "type": "metropolis",
+    "features": []
+  },
+  {
+    "id": "gdynia",
+    "name": "Gdynia",
+    "region": "pomorskie",
+    "powiat": "Gdynia",
+    "lat": 54.5189,
+    "lon": 18.5305,
+    "type": "metropolis",
+    "features": []
+  },
+  {
+    "id": "sopot",
+    "name": "Sopot",
+    "region": "pomorskie",
+    "powiat": "Sopot",
+    "lat": 54.4416,
+    "lon": 18.5601,
+    "type": "regional_city",
+    "features": []
+  },
+  {
+    "id": "slupsk",
+    "name": "Słupsk",
+    "region": "pomorskie",
+    "powiat": "słupski",
+    "lat": 54.4641,
+    "lon": 17.0287,
+    "type": "regional_city",
+    "features": []
+  },
+  {
+    "id": "tczew",
+    "name": "Tczew",
+    "region": "pomorskie",
+    "powiat": "tczewski",
+    "lat": 54.0924,
+    "lon": 18.7779,
+    "type": "regional_city",
+    "features": []
+  },
+  {
+    "id": "rumia",
+    "name": "Rumia",
+    "region": "pomorskie",
+    "powiat": "wejherowski",
+    "lat": 54.5708,
+    "lon": 18.388,
+    "type": "regional_city",
+    "features": []
+  },
+  {
+    "id": "wejherowo",
+    "name": "Wejherowo",
+    "region": "pomorskie",
+    "powiat": "wejherowski",
+    "lat": 54.6057,
+    "lon": 18.2356,
+    "type": "regional_city",
+    "features": []
+  },
+  {
+    "id": "starogard-gdanski",
+    "name": "Starogard Gdański",
+    "region": "pomorskie",
+    "powiat": "starogardzki",
+    "lat": 53.9639,
+    "lon": 18.5264,
+    "type": "regional_city",
+    "features": []
+  },
+  {
+    "id": "chojnice",
+    "name": "Chojnice",
+    "region": "pomorskie",
+    "powiat": "chojnicki",
+    "lat": 53.6955,
+    "lon": 17.5682,
+    "type": "regional_city",
+    "features": []
+  },
+  {
+    "id": "kwidzyn",
+    "name": "Kwidzyn",
+    "region": "pomorskie",
+    "powiat": "kwidzyński",
+    "lat": 53.7355,
+    "lon": 18.9311,
+    "type": "regional_city",
+    "features": []
+  },
+  {
+    "id": "malbork",
+    "name": "Malbork",
+    "region": "pomorskie",
+    "powiat": "malborski",
+    "lat": 54.0359,
+    "lon": 19.0266,
+    "type": "regional_city",
+    "features": []
+  },
+  {
+    "id": "lebork",
+    "name": "Lębork",
+    "region": "pomorskie",
+    "powiat": "lęborski",
+    "lat": 54.5392,
+    "lon": 17.7501,
+    "type": "regional_city",
+    "features": []
+  },
+  {
+    "id": "pruszcz-gdanski",
+    "name": "Pruszcz Gdański",
+    "region": "pomorskie",
+    "powiat": "gdański",
+    "lat": 54.2622,
+    "lon": 18.6363,
+    "type": "regional_city",
+    "features": []
+  },
+  {
+    "id": "reda",
+    "name": "Reda",
+    "region": "pomorskie",
+    "powiat": "wejherowski",
+    "lat": 54.6053,
+    "lon": 18.3472,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "koscierzyna",
+    "name": "Kościerzyna",
+    "region": "pomorskie",
+    "powiat": "kościerski",
+    "lat": 54.1223,
+    "lon": 17.9812,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "bytow",
+    "name": "Bytów",
+    "region": "pomorskie",
+    "powiat": "bytowski",
+    "lat": 54.1706,
+    "lon": 17.4919,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "kartuzy",
+    "name": "Kartuzy",
+    "region": "pomorskie",
+    "powiat": "kartuski",
+    "lat": 54.3342,
+    "lon": 18.1972,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "ustka",
+    "name": "Ustka",
+    "region": "pomorskie",
+    "powiat": "słupski",
+    "lat": 54.5805,
+    "lon": 16.8619,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "czluchow",
+    "name": "Człuchów",
+    "region": "pomorskie",
+    "powiat": "człuchowski",
+    "lat": 53.6672,
+    "lon": 17.3588,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "puck",
+    "name": "Puck",
+    "region": "pomorskie",
+    "powiat": "pucki",
+    "lat": 54.7179,
+    "lon": 18.4084,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "czersk",
+    "name": "Czersk",
+    "region": "pomorskie",
+    "powiat": "chojnicki",
+    "lat": 53.795,
+    "lon": 17.9765,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "nowy-dwor-gdanski",
+    "name": "Nowy Dwór Gdański",
+    "region": "pomorskie",
+    "powiat": "nowodworski",
+    "lat": 54.2131,
+    "lon": 19.1177,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "miastko",
+    "name": "Miastko",
+    "region": "pomorskie",
+    "powiat": "bytowski",
+    "lat": 54.001,
+    "lon": 16.982,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "wladyslawowo",
+    "name": "Władysławowo",
+    "region": "pomorskie",
+    "powiat": "pucki",
+    "lat": 54.7908,
+    "lon": 18.4009,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "sztum",
+    "name": "Sztum",
+    "region": "pomorskie",
+    "powiat": "sztumski",
+    "lat": 53.9204,
+    "lon": 19.0307,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "prabuty",
+    "name": "Prabuty",
+    "region": "pomorskie",
+    "powiat": "kwidzyński",
+    "lat": 53.755,
+    "lon": 19.205,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "pelplin",
+    "name": "Pelplin",
+    "region": "pomorskie",
+    "powiat": "tczewski",
+    "lat": 53.928,
+    "lon": 18.697,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "zukowo",
+    "name": "Żukowo",
+    "region": "pomorskie",
+    "powiat": "kartuski",
+    "lat": 54.342,
+    "lon": 18.365,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "skarszewy",
+    "name": "Skarszewy",
+    "region": "pomorskie",
+    "powiat": "starogardzki",
+    "lat": 54.069,
+    "lon": 18.445,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "gniew",
+    "name": "Gniew",
+    "region": "pomorskie",
+    "powiat": "tczewski",
+    "lat": 53.835,
+    "lon": 18.823,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "czarne",
+    "name": "Czarne",
+    "region": "pomorskie",
+    "powiat": "człuchowski",
+    "lat": 53.684,
+    "lon": 16.938,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "kobylnica",
+    "name": "Kobylnica",
+    "region": "pomorskie",
+    "powiat": "słupski",
+    "lat": 54.439,
+    "lon": 16.997,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "brusy",
+    "name": "Brusy",
+    "region": "pomorskie",
+    "powiat": "chojnicki",
+    "lat": 53.884,
+    "lon": 17.718,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "debrzno",
+    "name": "Debrzno",
+    "region": "pomorskie",
+    "powiat": "człuchowski",
+    "lat": 53.538,
+    "lon": 17.236,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "dzierzgon",
+    "name": "Dzierzgoń",
+    "region": "pomorskie",
+    "powiat": "sztumski",
+    "lat": 53.921,
+    "lon": 19.347,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "nowy-staw",
+    "name": "Nowy Staw",
+    "region": "pomorskie",
+    "powiat": "malborski",
+    "lat": 54.137,
+    "lon": 19.009,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "skorcz",
+    "name": "Skórcz",
+    "region": "pomorskie",
+    "powiat": "starogardzki",
+    "lat": 53.795,
+    "lon": 18.525,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "kepice",
+    "name": "Kępice",
+    "region": "pomorskie",
+    "powiat": "słupski",
+    "lat": 54.241,
+    "lon": 16.889,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "leba",
+    "name": "Łeba",
+    "region": "pomorskie",
+    "powiat": "lęborski",
+    "lat": 54.7605,
+    "lon": 17.5563,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "hel",
+    "name": "Hel",
+    "region": "pomorskie",
+    "powiat": "pucki",
+    "lat": 54.608,
+    "lon": 18.801,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "czarna-woda",
+    "name": "Czarna Woda",
+    "region": "pomorskie",
+    "powiat": "starogardzki",
+    "lat": 53.844,
+    "lon": 18.108,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "jastarnia",
+    "name": "Jastarnia",
+    "region": "pomorskie",
+    "powiat": "pucki",
+    "lat": 54.696,
+    "lon": 18.678,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "krynica-morska",
+    "name": "Krynica Morska",
+    "region": "pomorskie",
+    "powiat": "nowodworski",
+    "lat": 54.3805,
+    "lon": 19.444,
+    "type": "small_town",
+    "features": []
+  }
+]

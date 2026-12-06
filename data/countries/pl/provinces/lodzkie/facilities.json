@@ -1,0 +1,1188 @@
+[
+  {
+    "settlementId": "aleksandrow-lodzki",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant",
+      "hotel",
+      "pharmacy",
+      "bus_station",
+      "rail_station"
+    ]
+  },
+  {
+    "settlementId": "belchatow",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "electronics_store",
+      "bar",
+      "restaurant",
+      "hotel",
+      "hostel",
+      "pharmacy",
+      "bus_station",
+      "rail_station"
+    ]
+  },
+  {
+    "settlementId": "biala-rawska",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "pharmacy",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "bialaczow",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "pharmacy",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "blaszki",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "pharmacy",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "boleslawiec-lodzkie",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "pharmacy",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "bolimow",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "pharmacy",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "brzeziny",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant",
+      "hotel",
+      "pharmacy",
+      "bus_station",
+      "rail_station"
+    ]
+  },
+  {
+    "settlementId": "dabrowice",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "pharmacy",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "drzewica",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "pharmacy",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "dzialoszyn",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "pharmacy",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "glowno",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "pharmacy",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "grabow",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "pharmacy",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "inowlodz",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "pharmacy",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "jezow",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "pharmacy",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "kamiensk",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "pharmacy",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "kiernozia",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "pharmacy",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "koluszki",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant",
+      "hotel",
+      "pharmacy",
+      "bus_station",
+      "rail_station"
+    ]
+  },
+  {
+    "settlementId": "konstantynow-lodzki",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant",
+      "hotel",
+      "pharmacy",
+      "bus_station",
+      "rail_station"
+    ]
+  },
+  {
+    "settlementId": "krosniewice",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "pharmacy",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "kutno",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "electronics_store",
+      "bar",
+      "restaurant",
+      "hotel",
+      "hostel",
+      "pharmacy",
+      "bus_station",
+      "rail_station"
+    ]
+  },
+  {
+    "settlementId": "lask",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant",
+      "hotel",
+      "pharmacy",
+      "bus_station",
+      "rail_station"
+    ]
+  },
+  {
+    "settlementId": "leczyca",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant",
+      "hotel",
+      "pharmacy",
+      "bus_station",
+      "rail_station"
+    ]
+  },
+  {
+    "settlementId": "lowicz",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "electronics_store",
+      "bar",
+      "restaurant",
+      "hotel",
+      "hostel",
+      "pharmacy",
+      "bus_station",
+      "rail_station"
+    ]
+  },
+  {
+    "settlementId": "lutomiersk",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "pharmacy",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "lututow",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "pharmacy",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "opoczno",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "electronics_store",
+      "bar",
+      "restaurant",
+      "hotel",
+      "hostel",
+      "pharmacy",
+      "bus_station",
+      "rail_station"
+    ]
+  },
+  {
+    "settlementId": "osjakow",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "pharmacy",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "ozorkow",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant",
+      "hotel",
+      "pharmacy",
+      "bus_station",
+      "rail_station"
+    ]
+  },
+  {
+    "settlementId": "pabianice",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "electronics_store",
+      "bar",
+      "restaurant",
+      "hotel",
+      "hostel",
+      "pharmacy",
+      "bus_station",
+      "rail_station"
+    ]
+  },
+  {
+    "settlementId": "pajeczno",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "pharmacy",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "parzeczew",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "pharmacy",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "piatek",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "pharmacy",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "poddebice",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "pharmacy",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "przedborz",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "pharmacy",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "radomsko",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "electronics_store",
+      "bar",
+      "restaurant",
+      "hotel",
+      "hostel",
+      "pharmacy",
+      "bus_station",
+      "rail_station"
+    ]
+  },
+  {
+    "settlementId": "rawa-mazowiecka",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant",
+      "hotel",
+      "pharmacy",
+      "bus_station",
+      "rail_station"
+    ]
+  },
+  {
+    "settlementId": "rozprza",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "pharmacy",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "rzgow",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "pharmacy",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "sieradz",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "electronics_store",
+      "bar",
+      "restaurant",
+      "hotel",
+      "hostel",
+      "pharmacy",
+      "bus_station",
+      "rail_station"
+    ]
+  },
+  {
+    "settlementId": "strykow",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "pharmacy",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "sulejow",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "pharmacy",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "szadek",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "pharmacy",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "tomaszow-mazowiecki",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "electronics_store",
+      "bar",
+      "restaurant",
+      "hotel",
+      "hostel",
+      "pharmacy",
+      "bus_station",
+      "rail_station"
+    ]
+  },
+  {
+    "settlementId": "tuszyn",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "pharmacy",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "ujazd",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "pharmacy",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "uniejow",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "pharmacy",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "warta",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "pharmacy",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "wielun",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "electronics_store",
+      "bar",
+      "restaurant",
+      "hotel",
+      "hostel",
+      "pharmacy",
+      "bus_station",
+      "rail_station"
+    ]
+  },
+  {
+    "settlementId": "wieruszow",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant",
+      "hotel",
+      "pharmacy",
+      "bus_station",
+      "rail_station"
+    ]
+  },
+  {
+    "settlementId": "wolborz",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "pharmacy",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "zarnow",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "pharmacy",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "zdunska-wola",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "electronics_store",
+      "bar",
+      "restaurant",
+      "hotel",
+      "hostel",
+      "pharmacy",
+      "bus_station",
+      "rail_station"
+    ]
+  },
+  {
+    "settlementId": "zelow",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "pharmacy",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "zgierz",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "electronics_store",
+      "bar",
+      "restaurant",
+      "hotel",
+      "hostel",
+      "pharmacy",
+      "bus_station",
+      "rail_station"
+    ]
+  },
+  {
+    "settlementId": "zloczew",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "pharmacy",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "zychlin",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "pharmacy",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "lodz",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "electronics_store",
+      "bar",
+      "restaurant",
+      "hotel",
+      "hostel",
+      "pharmacy",
+      "bus_station",
+      "rail_station"
+    ]
+  },
+  {
+    "settlementId": "piotrkow-trybunalski",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "electronics_store",
+      "bar",
+      "restaurant",
+      "hotel",
+      "hostel",
+      "pharmacy",
+      "bus_station",
+      "rail_station"
+    ]
+  },
+  {
+    "settlementId": "skierniewice",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "electronics_store",
+      "bar",
+      "restaurant",
+      "hotel",
+      "hostel",
+      "pharmacy",
+      "bus_station",
+      "rail_station"
+    ]
+  },
+  {
+    "settlementId": "nieborow",
+    "features": [
+      "grocery_store",
+      "restaurant",
+      "hotel",
+      "hostel"
+    ]
+  },
+  {
+    "settlementId": "arkadia",
+    "features": [
+      "grocery_store",
+      "restaurant",
+      "hotel",
+      "hostel"
+    ]
+  },
+  {
+    "settlementId": "spala",
+    "features": [
+      "grocery_store",
+      "restaurant",
+      "hotel",
+      "hostel",
+      "bus_stop"
+    ]
+  },
+  {
+    "settlementId": "smardzewice",
+    "features": [
+      "grocery_store",
+      "restaurant",
+      "hotel",
+      "hostel",
+      "bus_stop"
+    ]
+  },
+  {
+    "settlementId": "konewka",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "inowloz-kolonia",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "tum",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "oporow",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "zarnowica",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "sromow",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "lowicz-okolice",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "walewice",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "bielawy",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "sobota",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "bolimowski-park",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "puszcza-bolimowska",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "rogow",
+    "features": [
+      "grocery_store",
+      "restaurant",
+      "hotel",
+      "hostel",
+      "bus_stop"
+    ]
+  },
+  {
+    "settlementId": "przygleb",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "kolacinek",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "ziewanice",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "domaniewice",
+    "features": [
+      "grocery_store",
+      "bus_stop"
+    ]
+  },
+  {
+    "settlementId": "glinnik",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "arturówek",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "las-lagiewnicki",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "ksawerow",
+    "features": [
+      "grocery_store",
+      "bus_stop"
+    ]
+  },
+  {
+    "settlementId": "dobron",
+    "features": [
+      "grocery_store",
+      "bus_stop"
+    ]
+  },
+  {
+    "settlementId": "dlutow",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "tuszyn-las",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "wiaczyn-dolny",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "moszczenica",
+    "features": [
+      "grocery_store",
+      "bus_stop"
+    ]
+  },
+  {
+    "settlementId": "wolborz-zalew",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "sulejow-podklasztorze",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "smardzewice-zalew",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "inowlodz-zamek",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "przedborz-park",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "majkowice",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "chelmno-nad-nerem",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "spycimierz",
+    "features": [
+      "grocery_store",
+      "restaurant",
+      "hotel",
+      "hostel",
+      "bus_stop"
+    ]
+  },
+  {
+    "settlementId": "borysew",
+    "features": [
+      "grocery_store",
+      "restaurant",
+      "hotel",
+      "hostel",
+      "bus_stop"
+    ]
+  },
+  {
+    "settlementId": "poddębice-term",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "jeziorsko",
+    "features": [
+      "grocery_store",
+      "restaurant",
+      "hotel",
+      "hostel"
+    ]
+  },
+  {
+    "settlementId": "glinno",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "burzenin",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "warta-okolice",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "zloczew-okolice",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "zlota-gora",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "wieruszow-okolice",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "mirkow",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "lututow-okolice",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "wielun-okolice",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "mokrsko",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "osjakow-okolice",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "dylow",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "sulmierzyce",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "szczercow",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "kluki",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "zelow-okolice",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "kleszczow",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "radomsko-okolice",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "kamieńsk-okolice",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "opoczno-okolice",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "drzewica-okolice",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "inowlodz-pilica",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "rawa-okolice",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "biala-rawska-okolice",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "kutno-okolice",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "zychlin-okolice",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "krośniewice-okolice",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "leczyca-okolice",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "piatek-okolice",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "sieradz-okolice",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "zdunska-okolice",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "lask-okolice",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "uniejow-okolice",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "pabianice-okolice",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "zgierz-okolice",
+    "features": [
+      "grocery_store"
+    ]
+  }
+]
