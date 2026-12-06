@@ -208,3 +208,8 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid #d6b77c;outline-
 .top-actions .phone-link{border-color:#79a6a0;background:linear-gradient(145deg,#315b57,#203d3a);color:#e0fff8}
 .top-actions .utility-link:hover{transform:translateY(-2px);filter:brightness(1.13)}
 @media(max-width:1250px){.city-overview{margin-left:18px;margin-right:18px}}
+
+/* Infrastruktura należy do karty 02 / TERAZ */
+.location-facilities{margin-top:16px;padding-top:13px;border-top:1px solid var(--line)}
+.location-facilities>small{display:block;color:var(--muted);font-size:8px;font-weight:800;letter-spacing:1.5px}
+.location-facilities .city-facility-list{margin-top:9px}
