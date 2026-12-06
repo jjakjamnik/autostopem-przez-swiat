@@ -1,0 +1,992 @@
+[
+  {
+    "settlementId": "annopol",
+    "features": [
+      "grocery_store",
+      "bar",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "baranow-sandomierski",
+    "features": [
+      "grocery_store",
+      "bar",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "belzyce",
+    "features": [
+      "grocery_store",
+      "bar",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "biala-podlaska",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant",
+      "hotel",
+      "pharmacy",
+      "bus_station",
+      "rail_station",
+      "electronics_store"
+    ]
+  },
+  {
+    "settlementId": "bilgoraj",
+    "features": [
+      "grocery_store",
+      "bar",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "bychawa",
+    "features": [
+      "grocery_store",
+      "bar",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "chel m",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant",
+      "hotel",
+      "pharmacy",
+      "bus_station",
+      "rail_station",
+      "electronics_store"
+    ]
+  },
+  {
+    "settlementId": "deblin",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant",
+      "hotel",
+      "pharmacy",
+      "bus_station",
+      "rail_station"
+    ]
+  },
+  {
+    "settlementId": "frampol",
+    "features": [
+      "grocery_store",
+      "bar",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "hrubieszow",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant",
+      "hotel",
+      "pharmacy",
+      "bus_station",
+      "rail_station"
+    ]
+  },
+  {
+    "settlementId": "izbica",
+    "features": [
+      "grocery_store",
+      "bar",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "janow-lubelski",
+    "features": [
+      "grocery_store",
+      "bar",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "jozefow",
+    "features": [
+      "grocery_store",
+      "bar",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "kock",
+    "features": [
+      "grocery_store",
+      "bar",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "krasnobrod",
+    "features": [
+      "grocery_store",
+      "bar",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "krasnik",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant",
+      "hotel",
+      "pharmacy",
+      "bus_station",
+      "rail_station"
+    ]
+  },
+  {
+    "settlementId": "krasnystaw",
+    "features": [
+      "grocery_store",
+      "bar",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "lubartow",
+    "features": [
+      "grocery_store",
+      "bar",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "lublin",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant",
+      "hotel",
+      "pharmacy",
+      "bus_station",
+      "rail_station",
+      "electronics_store"
+    ]
+  },
+  {
+    "settlementId": "leczna",
+    "features": [
+      "grocery_store",
+      "bar",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "lukow",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant",
+      "hotel",
+      "pharmacy",
+      "bus_station",
+      "rail_station"
+    ]
+  },
+  {
+    "settlementId": "miedzyrzec-podlaski",
+    "features": [
+      "grocery_store",
+      "bar",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "naleczow",
+    "features": [
+      "grocery_store",
+      "bar",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "opole-lubelskie",
+    "features": [
+      "grocery_store",
+      "bar",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "ostrow-lubelski",
+    "features": [
+      "grocery_store",
+      "bar",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "parczew",
+    "features": [
+      "grocery_store",
+      "bar",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "piaski",
+    "features": [
+      "grocery_store",
+      "bar",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "pionki",
+    "features": [
+      "grocery_store",
+      "bar",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "pulawy",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant",
+      "hotel",
+      "pharmacy",
+      "bus_station",
+      "rail_station"
+    ]
+  },
+  {
+    "settlementId": "radzyn-podlaski",
+    "features": [
+      "grocery_store",
+      "bar",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "rejowiec-fabryczny",
+    "features": [
+      "grocery_store",
+      "bar",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "ryki",
+    "features": [
+      "grocery_store",
+      "bar",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "swidnik",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant",
+      "hotel",
+      "pharmacy",
+      "bus_station",
+      "rail_station"
+    ]
+  },
+  {
+    "settlementId": "tarnogrod",
+    "features": [
+      "grocery_store",
+      "bar",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "teresp ol",
+    "features": [
+      "grocery_store",
+      "bar",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "tomaszow-lubelski",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant",
+      "hotel",
+      "pharmacy",
+      "bus_station",
+      "rail_station"
+    ]
+  },
+  {
+    "settlementId": "turobin",
+    "features": [
+      "grocery_store",
+      "bar",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "tyszowce",
+    "features": [
+      "grocery_store",
+      "bar",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "wlodawa",
+    "features": [
+      "grocery_store",
+      "bar",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "zamosc",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant",
+      "hotel",
+      "pharmacy",
+      "bus_station",
+      "rail_station",
+      "electronics_store"
+    ]
+  },
+  {
+    "settlementId": "szczebrzeszyn",
+    "features": [
+      "grocery_store",
+      "bar",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "zwierzyniec",
+    "features": [
+      "grocery_store",
+      "bar",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "modliborzyce",
+    "features": [
+      "grocery_store",
+      "bar",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "urzedow",
+    "features": [
+      "grocery_store",
+      "bar",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "poniatowa",
+    "features": [
+      "grocery_store",
+      "bar",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "kazimierz-dolny",
+    "features": [
+      "grocery_store",
+      "bar",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "janowiec",
+    "features": [
+      "grocery_store",
+      "bar",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "skierbieszow",
+    "features": [
+      "grocery_store",
+      "bar",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "lubycza-krolewska",
+    "features": [
+      "grocery_store",
+      "bar",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "siedliszcze",
+    "features": [
+      "grocery_store",
+      "bar",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "cieszanow",
+    "features": [
+      "grocery_store",
+      "bar",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "stoczek-lukowski",
+    "features": [
+      "grocery_store",
+      "bar",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "sulejowek",
+    "features": [
+      "grocery_store",
+      "bar",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "kazimierz-dolny-lubelskie",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "janowiec-lubelskie",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "wojciechow-lubelskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "kolonia-naleczow-lubelskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "polesie-lubelskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "sobibor-lubelskie",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "okuninka-lubelskie",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "wola-uh r uska-lubelskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "sosnowica-lubelskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "kozlowka-lubelskie",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "michow-lubelskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "firlej-lubelskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "drelow-lubelskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "janow-podlaski-lubelskie",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "konstantynow-lubelskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "kodeń-lubelskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "slawatycze-lubelskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "hanna-lubelskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "polichna-lubelskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "goscieradow-lubelskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "modliborzyce-v-lubelskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "biala-laka-lubelskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "guciow-lubelskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "hamernia-lubelskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "susiec-lubelskie",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "re bizanty-lubelskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "huta-roznaniecka-lubelskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "jozefow-roztoczanski-lubelskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "gorecko-koscielne-lubelskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "tarnowola-lubelskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "tereszpol-lubelskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "biala-gora-lubelskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "szur-lubelskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "zamosc-sitaniec-lubelskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "skierbieszow-v-lubelskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "krasnobrod-v-lubelskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "tarnawatka-lubelskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "bełżec-lubelskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "horyniec-lubelskie",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "narol-v-lubelskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "susiec-v-lubelskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "zwierzyniec-v-lubelskie",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "roztocze-lubelskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "biala-podlaska-v-lubelskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "podedworze-lubelskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "parczew-v-lubelskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "ludwin-lubelskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "lak e-lubelskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "nadrybie-lubelskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "deblin-v-lubelskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "ryki-v-lubelskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "pulawy-v-lubelskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "kurów-lubelskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "markuszow-lubelskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "garbow-lubelskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "krzczonow-lubelskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "jabłonna-lubelskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "wierzchowiska-lubelskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "mełgiew-lubelskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "fajsławice-lubelskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "siennica-rozana-lubelskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "re jowiec-lubelskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "wol a-lubelskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "dubienka-lubelskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "dorohusk-lubelskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "werbkowice-lubelskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "mircze-lubelskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "telatyn-lubelskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "ulag-lubelskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "grabowiec-lubelskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "komarow-lubelskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "adamow-lubelskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "radecznica-lubelskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "turobin-v-lubelskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "goraj-lubelskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "frampol-v-lubelskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "biszcza-lubelskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "potok-gorny-lubelskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "krzeszow-lubelskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "harasiuki-lubelskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "janow-v-lubelskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "biala-lubelskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "modliborzyce-v2-lubelskie",
+    "features": [
+      "grocery_store"
+    ]
+  }
+]

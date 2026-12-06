@@ -1,0 +1,23 @@
+{
+  "id": "lubelskie",
+  "name": "Województwo lubelskie",
+  "country": "PL",
+  "cityCount": 53,
+  "cityDataVersion": 1,
+  "source": "Wykaz miejscowości miejskich według rejestru TERYT/GUS (stan 2026); współrzędne centrów miejscowości są przybliżone i służą mapie prototypowej. Wsie wybrane ze względu na turystykę, komunikację, walory krajobrazowe i znaczenie regionalne.",
+  "settlementTypes": [
+    "metropolis",
+    "regional_city",
+    "medium_town",
+    "small_town",
+    "village_center",
+    "small_village"
+  ],
+  "villageCount": 83,
+  "settlementCount": 136,
+  "villageDataVersion": 1,
+  "facilityLocationCount": 136,
+  "facilityDataVersion": 1,
+  "roadCorridorCount": 15,
+  "roadDataVersion": 1
+}

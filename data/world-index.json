@@ -26,7 +26,11 @@
         },
         {
           "id": "lubelskie",
-          "name": "Woj. Lubelskie"
+          "name": "Woj. Lubelskie",
+          "dataPath": "data/countries/pl/provinces/lubelskie/cities.json",
+          "facilitiesPath": "data/countries/pl/provinces/lubelskie/facilities.json",
+          "villagesPath": "data/countries/pl/provinces/lubelskie/villages.json",
+          "roadsPath": "data/countries/pl/provinces/lubelskie/roads.json"
         },
         {
           "id": "lubuskie",

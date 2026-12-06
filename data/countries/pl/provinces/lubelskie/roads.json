@@ -1,0 +1,194 @@
+{
+  "version": 1,
+  "scope": "Główne korytarze drogowe województwa lubelskiego; geometria przejazdów jest pobierana dynamicznie z routingu drogowego.",
+  "source": "Układ głównych dróg krajowych i ekspresowych; współrzędne centrów miejscowości są przybliżone i służą mapie prototypowej.",
+  "routes": [
+    {
+      "id": "s17",
+      "name": "Droga ekspresowa S17",
+      "class": "expressway",
+      "status": "major_corridor",
+      "settlementIds": [
+        "lublin",
+        "swidnik",
+        "pulawy",
+        "ryki"
+      ],
+      "notes": "Główny korytarz drogowy regionu, łączący ważne ośrodki i zapewniający połączenia międzyregionalne."
+    },
+    {
+      "id": "s12",
+      "name": "Droga ekspresowa S12",
+      "class": "expressway",
+      "status": "major_corridor",
+      "settlementIds": [
+        "pulawy",
+        "lublin",
+        "swidnik",
+        "chel m"
+      ],
+      "notes": "Główny korytarz drogowy regionu, łączący ważne ośrodki i zapewniający połączenia międzyregionalne."
+    },
+    {
+      "id": "s19",
+      "name": "Droga ekspresowa S19",
+      "class": "expressway",
+      "status": "major_corridor",
+      "settlementIds": [
+        "biala-podlaska",
+        "lukow",
+        "lublin",
+        "krasnik",
+        "janow-lubelski"
+      ],
+      "notes": "Główny korytarz drogowy regionu, łączący ważne ośrodki i zapewniający połączenia międzyregionalne."
+    },
+    {
+      "id": "s19-poludnie",
+      "name": "Droga ekspresowa S19 – odcinek południowy",
+      "class": "expressway",
+      "status": "major_corridor",
+      "settlementIds": [
+        "krasnik",
+        "janow-lubelski",
+        "bilgoraj"
+      ],
+      "notes": "Główny korytarz drogowy regionu, łączący ważne ośrodki i zapewniający połączenia międzyregionalne."
+    },
+    {
+      "id": "dk2",
+      "name": "Droga krajowa 2",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "biala-podlaska",
+        "miedzyrzec-podlaski",
+        "lukow"
+      ],
+      "notes": "Główny korytarz drogowy regionu, łączący ważne ośrodki i zapewniający połączenia międzyregionalne."
+    },
+    {
+      "id": "dk12",
+      "name": "Droga krajowa 12",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "pulawy",
+        "lublin",
+        "chel m",
+        "hrubieszow"
+      ],
+      "notes": "Główny korytarz drogowy regionu, łączący ważne ośrodki i zapewniający połączenia międzyregionalne."
+    },
+    {
+      "id": "dk17",
+      "name": "Droga krajowa 17",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "lublin",
+        "krasnystaw",
+        "zamosc",
+        "tomaszow-lubelski"
+      ],
+      "notes": "Główny korytarz drogowy regionu, łączący ważne ośrodki i zapewniający połączenia międzyregionalne."
+    },
+    {
+      "id": "dk19",
+      "name": "Droga krajowa 19",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "biala-podlaska",
+        "miedzyrzec-podlaski",
+        "lukow",
+        "lublin",
+        "krasnik"
+      ],
+      "notes": "Główny korytarz drogowy regionu, łączący ważne ośrodki i zapewniający połączenia międzyregionalne."
+    },
+    {
+      "id": "dk48",
+      "name": "Droga krajowa 48",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "deblin",
+        "ryki"
+      ],
+      "notes": "Główny korytarz drogowy regionu, łączący ważne ośrodki i zapewniający połączenia międzyregionalne."
+    },
+    {
+      "id": "dk63",
+      "name": "Droga krajowa 63",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "lukow",
+        "radzyn-podlaski",
+        "parczew"
+      ],
+      "notes": "Główny korytarz drogowy regionu, łączący ważne ośrodki i zapewniający połączenia międzyregionalne."
+    },
+    {
+      "id": "dk74",
+      "name": "Droga krajowa 74",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "krasnik",
+        "janow-lubelski",
+        "bilgoraj",
+        "szczebrzeszyn",
+        "zamosc"
+      ],
+      "notes": "Główny korytarz drogowy regionu, łączący ważne ośrodki i zapewniający połączenia międzyregionalne."
+    },
+    {
+      "id": "dk82",
+      "name": "Droga krajowa 82",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "lublin",
+        "leczna",
+        "wlodawa"
+      ],
+      "notes": "Główny korytarz drogowy regionu, łączący ważne ośrodki i zapewniający połączenia międzyregionalne."
+    },
+    {
+      "id": "dk-num",
+      "name": "Droga krajowa 835",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "lublin",
+        "bilgoraj",
+        "tarnogrod"
+      ],
+      "notes": "Główny korytarz drogowy regionu, łączący ważne ośrodki i zapewniający połączenia międzyregionalne."
+    },
+    {
+      "id": "dk17-east",
+      "name": "Droga krajowa 17 – kierunek granica",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "zamosc",
+        "tomaszow-lubelski"
+      ],
+      "notes": "Główny korytarz drogowy regionu, łączący ważne ośrodki i zapewniający połączenia międzyregionalne."
+    },
+    {
+      "id": "dk68",
+      "name": "Droga krajowa 68",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "biala-podlaska",
+        "teresp ol"
+      ],
+      "notes": "Główny korytarz drogowy regionu, łączący ważne ośrodki i zapewniający połączenia międzyregionalne."
+    }
+  ]
+}

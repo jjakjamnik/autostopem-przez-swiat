@@ -1,0 +1,532 @@
+[
+  {
+    "id": "annopol",
+    "name": "Annopol",
+    "region": "lubelskie",
+    "powiat": "kraśnicki",
+    "lat": 50.885,
+    "lon": 21.857,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "baranow-sandomierski",
+    "name": "Baranów Sandomierski",
+    "region": "lubelskie",
+    "powiat": "puławski",
+    "lat": 51.557,
+    "lon": 21.847,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "belzyce",
+    "name": "Bełżyce",
+    "region": "lubelskie",
+    "powiat": "lubelski",
+    "lat": 51.175,
+    "lon": 22.28,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "biala-podlaska",
+    "name": "Biała Podlaska",
+    "region": "lubelskie",
+    "powiat": "Biała Podlaska",
+    "lat": 52.032,
+    "lon": 23.116,
+    "type": "metropolis",
+    "features": []
+  },
+  {
+    "id": "bilgoraj",
+    "name": "Biłgoraj",
+    "region": "lubelskie",
+    "powiat": "biłgorajski",
+    "lat": 50.541,
+    "lon": 22.722,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "bychawa",
+    "name": "Bychawa",
+    "region": "lubelskie",
+    "powiat": "lubelski",
+    "lat": 51.016,
+    "lon": 22.533,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "chel m",
+    "name": "Chełm",
+    "region": "lubelskie",
+    "powiat": "Chełm",
+    "lat": 51.143,
+    "lon": 23.471,
+    "type": "metropolis",
+    "features": []
+  },
+  {
+    "id": "deblin",
+    "name": "Dęblin",
+    "region": "lubelskie",
+    "powiat": "rycki",
+    "lat": 51.559,
+    "lon": 21.848,
+    "type": "regional_city",
+    "features": []
+  },
+  {
+    "id": "frampol",
+    "name": "Frampol",
+    "region": "lubelskie",
+    "powiat": "biłgorajski",
+    "lat": 50.672,
+    "lon": 22.67,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "hrubieszow",
+    "name": "Hrubieszów",
+    "region": "lubelskie",
+    "powiat": "hrubieszowski",
+    "lat": 50.805,
+    "lon": 23.893,
+    "type": "regional_city",
+    "features": []
+  },
+  {
+    "id": "izbica",
+    "name": "Izbica",
+    "region": "lubelskie",
+    "powiat": "krasnostawski",
+    "lat": 50.888,
+    "lon": 23.153,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "janow-lubelski",
+    "name": "Janów Lubelski",
+    "region": "lubelskie",
+    "powiat": "janowski",
+    "lat": 50.706,
+    "lon": 22.411,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "jozefow",
+    "name": "Józefów",
+    "region": "lubelskie",
+    "powiat": "biłgorajski",
+    "lat": 50.482,
+    "lon": 23.055,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "kock",
+    "name": "Kock",
+    "region": "lubelskie",
+    "powiat": "lubartowski",
+    "lat": 51.639,
+    "lon": 22.444,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "krasnobrod",
+    "name": "Krasnobród",
+    "region": "lubelskie",
+    "powiat": "zamojski",
+    "lat": 50.545,
+    "lon": 23.214,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "krasnik",
+    "name": "Kraśnik",
+    "region": "lubelskie",
+    "powiat": "kraśnicki",
+    "lat": 50.923,
+    "lon": 22.227,
+    "type": "regional_city",
+    "features": []
+  },
+  {
+    "id": "krasnystaw",
+    "name": "Krasnystaw",
+    "region": "lubelskie",
+    "powiat": "krasnostawski",
+    "lat": 50.985,
+    "lon": 23.174,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "lubartow",
+    "name": "Lubartów",
+    "region": "lubelskie",
+    "powiat": "lubartowski",
+    "lat": 51.46,
+    "lon": 22.609,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "lublin",
+    "name": "Lublin",
+    "region": "lubelskie",
+    "powiat": "Lublin",
+    "lat": 51.246,
+    "lon": 22.568,
+    "type": "metropolis",
+    "features": []
+  },
+  {
+    "id": "leczna",
+    "name": "Łęczna",
+    "region": "lubelskie",
+    "powiat": "łęczyński",
+    "lat": 51.301,
+    "lon": 22.881,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "lukow",
+    "name": "Łuków",
+    "region": "lubelskie",
+    "powiat": "łukowski",
+    "lat": 51.929,
+    "lon": 22.38,
+    "type": "regional_city",
+    "features": []
+  },
+  {
+    "id": "miedzyrzec-podlaski",
+    "name": "Międzyrzec Podlaski",
+    "region": "lubelskie",
+    "powiat": "bialski",
+    "lat": 51.986,
+    "lon": 22.782,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "naleczow",
+    "name": "Nałęczów",
+    "region": "lubelskie",
+    "powiat": "puławski",
+    "lat": 51.286,
+    "lon": 22.215,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "opole-lubelskie",
+    "name": "Opole Lubelskie",
+    "region": "lubelskie",
+    "powiat": "opolski",
+    "lat": 51.147,
+    "lon": 21.968,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "ostrow-lubelski",
+    "name": "Ostrów Lubelski",
+    "region": "lubelskie",
+    "powiat": "lubartowski",
+    "lat": 51.494,
+    "lon": 22.853,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "parczew",
+    "name": "Parczew",
+    "region": "lubelskie",
+    "powiat": "parczewski",
+    "lat": 51.64,
+    "lon": 22.9,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "piaski",
+    "name": "Piaski",
+    "region": "lubelskie",
+    "powiat": "świdnicki",
+    "lat": 51.139,
+    "lon": 22.849,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "pionki",
+    "name": "Poniatowa",
+    "region": "lubelskie",
+    "powiat": "opolski",
+    "lat": 51.179,
+    "lon": 22.068,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "pulawy",
+    "name": "Puławy",
+    "region": "lubelskie",
+    "powiat": "puławski",
+    "lat": 51.416,
+    "lon": 21.969,
+    "type": "regional_city",
+    "features": []
+  },
+  {
+    "id": "radzyn-podlaski",
+    "name": "Radzyń Podlaski",
+    "region": "lubelskie",
+    "powiat": "radzyński",
+    "lat": 51.783,
+    "lon": 22.617,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "rejowiec-fabryczny",
+    "name": "Rejowiec Fabryczny",
+    "region": "lubelskie",
+    "powiat": "chełmski",
+    "lat": 51.114,
+    "lon": 23.247,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "ryki",
+    "name": "Ryki",
+    "region": "lubelskie",
+    "powiat": "rycki",
+    "lat": 51.625,
+    "lon": 21.932,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "swidnik",
+    "name": "Świdnik",
+    "region": "lubelskie",
+    "powiat": "świdnicki",
+    "lat": 51.218,
+    "lon": 22.697,
+    "type": "regional_city",
+    "features": []
+  },
+  {
+    "id": "tarnogrod",
+    "name": "Tarnogród",
+    "region": "lubelskie",
+    "powiat": "biłgorajski",
+    "lat": 50.36,
+    "lon": 22.741,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "teresp ol",
+    "name": "Terespol",
+    "region": "lubelskie",
+    "powiat": "bialski",
+    "lat": 52.075,
+    "lon": 23.616,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "tomaszow-lubelski",
+    "name": "Tomaszów Lubelski",
+    "region": "lubelskie",
+    "powiat": "tomaszowski",
+    "lat": 50.447,
+    "lon": 23.417,
+    "type": "regional_city",
+    "features": []
+  },
+  {
+    "id": "turobin",
+    "name": "Turobin",
+    "region": "lubelskie",
+    "powiat": "biłgorajski",
+    "lat": 50.823,
+    "lon": 22.742,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "tyszowce",
+    "name": "Tyszowce",
+    "region": "lubelskie",
+    "powiat": "tomaszowski",
+    "lat": 50.62,
+    "lon": 23.72,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "wlodawa",
+    "name": "Włodawa",
+    "region": "lubelskie",
+    "powiat": "włodawski",
+    "lat": 51.55,
+    "lon": 23.55,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "zamosc",
+    "name": "Zamość",
+    "region": "lubelskie",
+    "powiat": "Zamość",
+    "lat": 50.72,
+    "lon": 23.252,
+    "type": "metropolis",
+    "features": []
+  },
+  {
+    "id": "szczebrzeszyn",
+    "name": "Szczebrzeszyn",
+    "region": "lubelskie",
+    "powiat": "zamojski",
+    "lat": 50.694,
+    "lon": 22.979,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "zwierzyniec",
+    "name": "Zwierzyniec",
+    "region": "lubelskie",
+    "powiat": "zamojski",
+    "lat": 50.615,
+    "lon": 22.975,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "modliborzyce",
+    "name": "Modliborzyce",
+    "region": "lubelskie",
+    "powiat": "janowski",
+    "lat": 50.754,
+    "lon": 22.329,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "urzedow",
+    "name": "Urzędów",
+    "region": "lubelskie",
+    "powiat": "kraśnicki",
+    "lat": 50.994,
+    "lon": 22.143,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "poniatowa",
+    "name": "Poniatowa",
+    "region": "lubelskie",
+    "powiat": "opolski",
+    "lat": 51.179,
+    "lon": 22.068,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "kazimierz-dolny",
+    "name": "Kazimierz Dolny",
+    "region": "lubelskie",
+    "powiat": "puławski",
+    "lat": 51.322,
+    "lon": 21.948,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "janowiec",
+    "name": "Janowiec",
+    "region": "lubelskie",
+    "powiat": "puławski",
+    "lat": 51.323,
+    "lon": 21.89,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "skierbieszow",
+    "name": "Skierbieszów",
+    "region": "lubelskie",
+    "powiat": "zamojski",
+    "lat": 50.85,
+    "lon": 23.36,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "lubycza-krolewska",
+    "name": "Lubycza Królewska",
+    "region": "lubelskie",
+    "powiat": "tomaszowski",
+    "lat": 50.34,
+    "lon": 23.52,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "siedliszcze",
+    "name": "Siedliszcze",
+    "region": "lubelskie",
+    "powiat": "chełmski",
+    "lat": 51.194,
+    "lon": 23.164,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "cieszanow",
+    "name": "Cieszanów",
+    "region": "lubelskie",
+    "powiat": "biłgorajski",
+    "lat": 50.245,
+    "lon": 23.131,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "stoczek-lukowski",
+    "name": "Stoczek Łukowski",
+    "region": "lubelskie",
+    "powiat": "łukowski",
+    "lat": 51.961,
+    "lon": 21.971,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "sulejowek",
+    "name": "Ulan-Majorat",
+    "region": "lubelskie",
+    "powiat": "radzyński",
+    "lat": 51.778,
+    "lon": 22.608,
+    "type": "small_town",
+    "features": []
+  }
+]
