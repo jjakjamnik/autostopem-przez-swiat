@@ -102,7 +102,11 @@
         },
         {
           "id": "warminsko-mazurskie",
-          "name": "Woj. Warmińsko-mazurskie"
+          "name": "Woj. Warmińsko-mazurskie",
+          "dataPath": "data/countries/pl/provinces/warminsko-mazurskie/cities.json",
+          "facilitiesPath": "data/countries/pl/provinces/warminsko-mazurskie/facilities.json",
+          "villagesPath": "data/countries/pl/provinces/warminsko-mazurskie/villages.json",
+          "roadsPath": "data/countries/pl/provinces/warminsko-mazurskie/roads.json"
         },
         {
           "id": "wielkopolskie",

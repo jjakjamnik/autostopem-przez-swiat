@@ -1,0 +1,978 @@
+[
+  {
+    "settlementId": "olsztyn",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant",
+      "hotel",
+      "pharmacy",
+      "bus_station",
+      "rail_station",
+      "electronics_store"
+    ]
+  },
+  {
+    "settlementId": "elblag",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant",
+      "hotel",
+      "pharmacy",
+      "bus_station",
+      "rail_station"
+    ]
+  },
+  {
+    "settlementId": "elk",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant",
+      "hotel",
+      "pharmacy",
+      "bus_station",
+      "rail_station"
+    ]
+  },
+  {
+    "settlementId": "ostroda",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant",
+      "hotel",
+      "pharmacy",
+      "bus_station",
+      "rail_station"
+    ]
+  },
+  {
+    "settlementId": "ilawa",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant",
+      "hotel",
+      "pharmacy",
+      "bus_station",
+      "rail_station"
+    ]
+  },
+  {
+    "settlementId": "gizycko",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant",
+      "hotel",
+      "pharmacy",
+      "bus_station",
+      "rail_station"
+    ]
+  },
+  {
+    "settlementId": "ketrzyn",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant",
+      "hotel",
+      "pharmacy",
+      "bus_station",
+      "rail_station"
+    ]
+  },
+  {
+    "settlementId": "braniewo",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "pharmacy",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "bartoszyce",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "pharmacy",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "dzialdowo",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "pharmacy",
+      "bus_station",
+      "rail_station"
+    ]
+  },
+  {
+    "settlementId": "mragowo",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "pharmacy",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "szczytno",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "pharmacy",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "pisz",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "pharmacy",
+      "bus_station",
+      "rail_station"
+    ]
+  },
+  {
+    "settlementId": "olecko",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "pharmacy",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "goldap",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "pharmacy",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "wegorzewo",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "pharmacy",
+      "bus_station",
+      "rail_station"
+    ]
+  },
+  {
+    "settlementId": "nowe-miasto-lubawskie",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "pharmacy",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "nidzica",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "pharmacy",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "morag",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "pharmacy",
+      "bus_station",
+      "rail_station"
+    ]
+  },
+  {
+    "settlementId": "paslek",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "pharmacy",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "lidzbark-warminski",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "pharmacy",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "reszel",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "orneta",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "pharmacy",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "pieniezno",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "frombork",
+    "features": [
+      "grocery_store",
+      "bus_station",
+      "pharmacy"
+    ]
+  },
+  {
+    "settlementId": "tolkmicko",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "mlynary",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "pasym",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "biskupiec",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "pharmacy",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "barczewo",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "pharmacy",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "dobre-miasto",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "pharmacy",
+      "bus_station",
+      "rail_station"
+    ]
+  },
+  {
+    "settlementId": "olsztynek",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "pharmacy",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "jeziorany",
+    "features": [
+      "grocery_store",
+      "bus_station",
+      "pharmacy"
+    ]
+  },
+  {
+    "settlementId": "bisztynek",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "sepopol",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "gorowo-ilaweckie",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "korsze",
+    "features": [
+      "grocery_store",
+      "bus_station",
+      "pharmacy"
+    ]
+  },
+  {
+    "settlementId": "ruciane-nida",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "mikolajki",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "ryn",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "orzysz",
+    "features": [
+      "grocery_store",
+      "bus_station",
+      "pharmacy"
+    ]
+  },
+  {
+    "settlementId": "biala-piska",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "wielbark",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "lidzbark",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "lubawa",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "pharmacy",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "susz",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "kisielice",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "milomlyn",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "zalewo",
+    "features": [
+      "grocery_store",
+      "bus_station",
+      "pharmacy"
+    ]
+  },
+  {
+    "settlementId": "milakowo",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "stare-jablonki-wm",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "swieta-lipka-wm",
+    "features": [
+      "grocery_store",
+      "hotel"
+    ]
+  },
+  {
+    "settlementId": "gierloz-wm",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "mamerki-wm",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "sztynort-wm",
+    "features": [
+      "grocery_store",
+      "hotel"
+    ]
+  },
+  {
+    "settlementId": "harsz-wm",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "kadzidlowo-wm",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "krutyn-wm",
+    "features": [
+      "grocery_store",
+      "hotel"
+    ]
+  },
+  {
+    "settlementId": "ukta-wm",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "popielno-wm",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "wejsuny-wm",
+    "features": [
+      "grocery_store",
+      "hotel"
+    ]
+  },
+  {
+    "settlementId": "karwica-wm",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "spychowo-wm",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "narty-wm",
+    "features": [
+      "grocery_store",
+      "hotel"
+    ]
+  },
+  {
+    "settlementId": "jedwabno-wm",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "gietrzwald-wm",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "purda-wm",
+    "features": [
+      "grocery_store",
+      "hotel"
+    ]
+  },
+  {
+    "settlementId": "kadyny-wm",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "suchacz-wm",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "krynica-morska-wm",
+    "features": [
+      "grocery_store",
+      "hotel"
+    ]
+  },
+  {
+    "settlementId": "katy-rybackie-wm",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "siemiany-wm",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "jerzwald-wm",
+    "features": [
+      "grocery_store",
+      "hotel"
+    ]
+  },
+  {
+    "settlementId": "kurzetnik-wm",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "sorkwity-wm",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "piecki-wm",
+    "features": [
+      "grocery_store",
+      "hotel"
+    ]
+  },
+  {
+    "settlementId": "rozogi-wm",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "dabrowno-wm",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "grunwald-wm",
+    "features": [
+      "grocery_store",
+      "hotel"
+    ]
+  },
+  {
+    "settlementId": "stebark-wm",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "wilkasy-wm",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "bogaczewo-wm",
+    "features": [
+      "grocery_store",
+      "hotel"
+    ]
+  },
+  {
+    "settlementId": "szymonka-wm",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "kosewo-wm",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "szestno-wm",
+    "features": [
+      "grocery_store",
+      "hotel"
+    ]
+  },
+  {
+    "settlementId": "dzwierzuty-wm",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "nowe-guty-wm",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "kal-wm",
+    "features": [
+      "grocery_store",
+      "hotel"
+    ]
+  },
+  {
+    "settlementId": "barciany-wm",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "srokowo-wm",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "warpuny-wm",
+    "features": [
+      "grocery_store",
+      "hotel"
+    ]
+  },
+  {
+    "settlementId": "wipsowo-wm",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "franknowo-wm",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "klebark-wielki-wm",
+    "features": [
+      "grocery_store",
+      "hotel"
+    ]
+  },
+  {
+    "settlementId": "rybno-wm",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "frednowy-wm",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "urowo-wm",
+    "features": [
+      "grocery_store",
+      "hotel"
+    ]
+  },
+  {
+    "settlementId": "mikolajki-p-wm",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "beldany-wm",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "iznota-wm",
+    "features": [
+      "grocery_store",
+      "hotel"
+    ]
+  },
+  {
+    "settlementId": "wierzba-wm",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "nowy-most-wm",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "krzyze-wm",
+    "features": [
+      "grocery_store",
+      "hotel"
+    ]
+  },
+  {
+    "settlementId": "tuchlin-wm",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "rozy-nsk-wm",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "stare-juchy-wm",
+    "features": [
+      "grocery_store",
+      "hotel"
+    ]
+  },
+  {
+    "settlementId": "wydminy-wm",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "milki-wm",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "ruda-warmia-wm",
+    "features": [
+      "grocery_store",
+      "hotel"
+    ]
+  },
+  {
+    "settlementId": "borki-wm",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "czarna-wies-wm",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "pruska-wies-wm",
+    "features": [
+      "grocery_store",
+      "hotel"
+    ]
+  },
+  {
+    "settlementId": "wilkowo-wm",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "lankiejmy-wm",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "gorklo-wm",
+    "features": [
+      "grocery_store",
+      "hotel"
+    ]
+  },
+  {
+    "settlementId": "rydzewo-wm",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "paprotki-wm",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "silec-wm",
+    "features": [
+      "grocery_store",
+      "hotel"
+    ]
+  },
+  {
+    "settlementId": "reszel-wies-wm",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "krekole-wm",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "lidzbark-wies-wm",
+    "features": [
+      "grocery_store",
+      "hotel"
+    ]
+  },
+  {
+    "settlementId": "samborowo-wm",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "zalewo-wies-wm",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "suszwies-wm",
+    "features": [
+      "grocery_store",
+      "hotel"
+    ]
+  },
+  {
+    "settlementId": "nowinka-wm",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "maldyty-wm",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "pasym-wies-wm",
+    "features": [
+      "grocery_store",
+      "hotel"
+    ]
+  },
+  {
+    "settlementId": "targowo-wm",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "janowiec-wm",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "napiwoda-wm",
+    "features": [
+      "grocery_store",
+      "hotel"
+    ]
+  },
+  {
+    "settlementId": "wielka-pusz-wm",
+    "features": [
+      "grocery_store"
+    ]
+  }
+]

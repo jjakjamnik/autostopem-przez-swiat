@@ -1,0 +1,183 @@
+{
+  "version": 1,
+  "scope": "Główne korytarze drogowe województwa warmińsko-mazurskiego; geometria przejazdów jest pobierana dynamicznie z routingu drogowego.",
+  "source": "Układ głównych dróg krajowych i ekspresowych, w tym S7, S16 i S51; współrzędne centrów miejscowości są przybliżone i służą mapie prototypowej.",
+  "routes": [
+    {
+      "id": "s7",
+      "name": "Droga ekspresowa S7",
+      "class": "expressway",
+      "status": "major_corridor",
+      "settlementIds": [
+        "elblag",
+        "olsztyn",
+        "ostroda",
+        "dzialdowo"
+      ],
+      "notes": "Główny korytarz drogowy regionu, łączący ośrodki miejskie i turystyczne."
+    },
+    {
+      "id": "s16",
+      "name": "Droga ekspresowa S16",
+      "class": "expressway",
+      "status": "major_corridor",
+      "settlementIds": [
+        "elblag",
+        "ostroda",
+        "olsztyn",
+        "biskupiec",
+        "elk"
+      ],
+      "notes": "Główny korytarz drogowy regionu, łączący ośrodki miejskie i turystyczne."
+    },
+    {
+      "id": "s51",
+      "name": "Droga ekspresowa S51",
+      "class": "expressway",
+      "status": "major_corridor",
+      "settlementIds": [
+        "olsztyn",
+        "olsztynek"
+      ],
+      "notes": "Główny korytarz drogowy regionu, łączący ośrodki miejskie i turystyczne."
+    },
+    {
+      "id": "dk7",
+      "name": "Droga krajowa 7",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "elblag",
+        "ostroda",
+        "olsztynek",
+        "dzialdowo"
+      ],
+      "notes": "Główny korytarz drogowy regionu, łączący ośrodki miejskie i turystyczne."
+    },
+    {
+      "id": "dk15",
+      "name": "Droga krajowa 15",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "nowe-miasto-lubawskie",
+        "lubawa",
+        "ostroda"
+      ],
+      "notes": "Główny korytarz drogowy regionu, łączący ośrodki miejskie i turystyczne."
+    },
+    {
+      "id": "dk16",
+      "name": "Droga krajowa 16",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "elblag",
+        "ostroda",
+        "olsztyn",
+        "biskupiec",
+        "mragowo",
+        "gizycko",
+        "elk"
+      ],
+      "notes": "Główny korytarz drogowy regionu, łączący ośrodki miejskie i turystyczne."
+    },
+    {
+      "id": "dk22",
+      "name": "Droga krajowa 22",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "elblag",
+        "braniewo"
+      ],
+      "notes": "Główny korytarz drogowy regionu, łączący ośrodki miejskie i turystyczne."
+    },
+    {
+      "id": "dk51",
+      "name": "Droga krajowa 51",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "olsztyn",
+        "dobre-miasto",
+        "lidzbark-warminski",
+        "bartoszyce"
+      ],
+      "notes": "Główny korytarz drogowy regionu, łączący ośrodki miejskie i turystyczne."
+    },
+    {
+      "id": "dk53",
+      "name": "Droga krajowa 53",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "olsztyn",
+        "szczytno"
+      ],
+      "notes": "Główny korytarz drogowy regionu, łączący ośrodki miejskie i turystyczne."
+    },
+    {
+      "id": "dk57",
+      "name": "Droga krajowa 57",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "bartoszyce",
+        "biskupiec",
+        "szczytno",
+        "dzialdowo"
+      ],
+      "notes": "Główny korytarz drogowy regionu, łączący ośrodki miejskie i turystyczne."
+    },
+    {
+      "id": "dk58",
+      "name": "Droga krajowa 58",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "szczytno",
+        "ruciane-nida",
+        "pisz"
+      ],
+      "notes": "Główny korytarz drogowy regionu, łączący ośrodki miejskie i turystyczne."
+    },
+    {
+      "id": "dk59",
+      "name": "Droga krajowa 59",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "mragowo",
+        "mikolajki",
+        "gizycko"
+      ],
+      "notes": "Główny korytarz drogowy regionu, łączący ośrodki miejskie i turystyczne."
+    },
+    {
+      "id": "dk63",
+      "name": "Droga krajowa 63",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "wegorzewo",
+        "gizycko",
+        "pisz",
+        "elk"
+      ],
+      "notes": "Główny korytarz drogowy regionu, łączący ośrodki miejskie i turystyczne."
+    },
+    {
+      "id": "dk65",
+      "name": "Droga krajowa 65",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "goldap",
+        "olecko",
+        "elk"
+      ],
+      "notes": "Główny korytarz drogowy regionu, łączący ośrodki miejskie i turystyczne."
+    }
+  ]
+}
