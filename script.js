@@ -212,9 +212,9 @@ function setScreen(n,allowStation=false){
  if(n==="phone"&&!state.hasPhone&&!allowStation){toast("Nie masz jeszcze telefonu. Skorzystaj z dworca lub przystanku, aby kupić bilet.");return;}
  document.querySelectorAll(".content-screen").forEach(x=>x.classList.toggle("active",x.id==="screen-"+n));
  document.querySelectorAll(".nav-item[data-screen]").forEach(x=>x.classList.toggle("active",x.dataset.screen===n));
- const d={world:["ŚWIAT I PODRÓŻ","Twoja okolica","Mapa, aktualna sytuacja i planowanie dalszej trasy."],inventory:["PLECAK","Zawartość plecaka","Przedmioty, które pomogą Ci przetrwać i ruszać dalej."],phone:["URZĄDZENIE OSOBISTE","Telefon","Informacje, mapy i rozkłady — dopóki starczy baterii."],journal:["KRONIKA WYPRAWY","Dziennik podróży","Miejsca, ludzie i historie zapisane po drodze."],statistics:["PODSUMOWANIE","Statystyki","Twoja bieżąca wyprawa i cała historia podróżnika."]}[n];
+ const d={world:["ŚWIAT I PODRÓŻ","Twoja okolica","Mapa, aktualna sytuacja i planowanie dalszej trasy."],phone:["URZĄDZENIE OSOBISTE","Telefon","Informacje, mapy i rozkłady — dopóki starczy baterii."],journal:["KRONIKA WYPRAWY","Dziennik podróży","Miejsca, ludzie i historie zapisane po drodze."],statistics:["PODSUMOWANIE","Statystyki","Twoja bieżąca wyprawa i cała historia podróżnika."]}[n];
  $("screen-kicker").textContent=d[0];$("screen-title").textContent=d[1];$("screen-subtitle").textContent=d[2];
- if(n==="inventory")renderInventory();if(n==="journal")renderJournal();if(n==="phone")renderBusTimetable();if(n==="world")setTimeout(()=>Object.values(maps).forEach(m=>m.invalidateSize()),100);
+ if(n==="journal")renderJournal();if(n==="phone")renderBusTimetable();if(n==="world")setTimeout(()=>Object.values(maps).forEach(m=>m.invalidateSize()),100);
 }
 document.querySelectorAll("[data-screen]").forEach(b=>b.addEventListener("click",()=>setScreen(b.dataset.screen)));
 function openGame(){$("main-menu").classList.add("hidden");$("game-shell").classList.remove("hidden");setScreen("world");setTimeout(()=>Object.values(maps).forEach(m=>m.invalidateSize()),100);hud();if(state.trip)updateTrip();fetchWeather()}
