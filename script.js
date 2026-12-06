@@ -279,8 +279,8 @@ function renderHitchhikePanel(){
  const button=$("hitchhike-wait-button"),status=$("hitchhike-status"),offerEl=$("hitchhike-offer");
  if(!button||!status||!offerEl)return;
  const h=state.hitchhike||{active:false,searching:false,waitedHours:0,nextAt:0,offer:null};
- button.disabled=!!state.trip||!!h.searching||!!h.offer;
- button.textContent=h.active?"PRZESTAŃ CZEKAĆ NA STOPA":"ŁAP AUTOSTOP";
+ button.disabled=!!state.trip||!!state.pendingBusTicket;
+ button.textContent=(h.active||h.searching||h.offer)?"PRZESTAŃ ŁAPAĆ STOPA":"ŁAP AUTOSTOP";
  if(h.offer){
   drawHitchhikeOfferRoute(h.offer);
   const offer=h.offer,stops=(offer.routeStops||[]).filter(stop=>stop.id!==offer.from);
@@ -296,22 +296,27 @@ function renderHitchhikePanel(){
  else{status.textContent="Nie czekasz teraz na kierowcę. Zasięg ofert zależy od doświadczenia: do "+hitchhikeMaxDistance()+" km na obecnym poziomie."}
 }
 function startHitchhikeWaiting(){
- if(state.trip||state.pendingBusTicket||state.hitchhike?.searching||state.hitchhike?.offer)return;
- if(state.hitchhike?.active){
-  state.hitchhike.active=false;state.hitchhike.waitedHours=0;state.hitchhike.totalWaitedHours=0;state.hitchhike.nextAt=0;state.hitchhikeWaitingHours=0;
-  addLog("Zakończenie łapania stopa","Kończysz oczekiwanie na kierowcę.");toast("Przestajesz łapać autostop.");
+ if(state.trip||state.pendingBusTicket)return;
+ const h=state.hitchhike||{};
+ if(h.active||h.searching||h.offer){
+  state.hitchhike={active:false,searching:false,waitedHours:0,totalWaitedHours:0,nextAt:0,offer:null,offerTimeLeftHours:0};
+  state.hitchhikeWaitingHours=0;
+  addLog("Zakończenie łapania stopa","Kończysz łapanie autostopu. Kierowcy nie będą już szukani, a bieżąca oferta zostaje anulowana.");
+  toast("Przestajesz łapać stopa. Możesz teraz podjąć pracę.");
  }else{
   state.hitchhike={active:true,searching:false,waitedHours:0,totalWaitedHours:0,nextAt:hitchhikeWaitTime(),offer:null};state.hitchhikeWaitingHours=0;
   addLog("Łapanie autostopu","Zatrzymujesz się w bezpiecznym miejscu i zaczynasz szukać kierowcy.");toast("Zaczynasz łapać autostop. Czas płynie normalnie.");
  }
- renderHitchhikePanel();saveGame(true);
+ renderHitchhikePanel();renderWorkActivities();saveGame(true);
 }
 async function generateDriverOffer(){
+ const requestState=state.hitchhike;
  const from=state.city,origin=cities[from],maxDistance=hitchhikeMaxDistance();
  if(!origin)return;
  const candidates=Object.values(cities).filter(city=>city.id!==from&&discoveryDistance(origin,city)<=maxDistance*1.3).sort(()=>Math.random()-.5).slice(0,7);
  const results=await Promise.all(candidates.map(async city=>{const route=await fetchRoadRoute(from,city.id);return route&&route.distance>=5&&route.distance<=maxDistance?{city,route}:null}));
  const options=results.filter(Boolean);
+ if(state.hitchhike!==requestState||!state.hitchhike?.searching)return;
  if(!options.length){
   state.hitchhike={active:true,searching:false,waitedHours:0,totalWaitedHours:state.hitchhike.totalWaitedHours||0,nextAt:hitchhikeWaitTime(),offer:null};state.hitchhikeWaitingHours=state.hitchhike.totalWaitedHours;
   addLog("Brak okazji","Tym razem nikt nie zatrzymał się na Twojej trasie. Czekasz dalej.");toast("Nikt się nie zatrzymał. Próbujesz dalej.");
