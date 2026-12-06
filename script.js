@@ -24,7 +24,7 @@ Promise.all([
   const featureMap=Object.fromEntries(facilityData.map(item=>[item.settlementId||item.cityId||item.villageId,item.features||[]]));
   return [...cityData,...villageData].map(city=>[city.id,{...city,regionId:region.id,regionName:region.name.replace(/^Woj\. /,""),features:featureMap[city.id]||city.features||[]}]);
  }));
- const longDistanceRailHubs=new Set(["szczecin","poznan","warszawa","gdansk","wroclaw","krakow","katowice","lublin","bialystok","olsztyn","lodz","torun","bydgoszcz","rzeszow","zielona-gora","gorzow-wielkopolski","opole","kielce"]);
+ const longDistanceRailHubs=new Set(["goleniow","szczecin","poznan","warszawa","gdansk","wroclaw","krakow","katowice","lublin","bialystok","olsztyn","lodz","torun","bydgoszcz","rzeszow","zielona-gora","gorzow-wielkopolski","opole","kielce"]);
  Object.values(cities).forEach(city=>{if(longDistanceRailHubs.has(city.id)&&!city.features.includes("rail_station"))city.features.push("rail_station")});
  let loadedRegions=new Set(activeRegions.map(region=>region.id));
 const SAVE_KEY="autostopemPrzezSwiat_save_v1";
@@ -603,7 +603,7 @@ function preview(){
 $("travel-destination").addEventListener("change",()=>{populateTransportOptions();preview();const t=selectedTrip();if(t)drawRoute(t.id);else{activeRoute=null;Object.keys(maps).forEach(id=>{if(routeLayers[id]){maps[id].removeLayer(routeLayers[id]);routeLayers[id]=null}})}});
 $("travel-mode").addEventListener("change",()=>{preview();const t=selectedTrip();if(t)drawRoute(t.id)});
 $("start-travel").addEventListener("click",()=>{
- const t=selectedTrip();if(!t||state.trip||routePending||state.pendingBusTicket)return;if(t.mode==="bus"){if(!state.hasPhone){toast("Do zakupu biletu autobusowego potrzebujesz telefonu. Kup go w sklepie elektronicznym.");return;}setScreen("phone");renderBusTimetable();toast("Wybierz konkretną godzinę odjazdu w rozkładzie jazdy.");return}if(t.cost>state.cash){toast("Nie masz wystarczającej ilości pieniędzy.");return}
+ const t=selectedTrip();if(!t||state.trip||routePending||state.pendingBusTicket)return;if(t.mode==="bus"||t.mode==="train"){if(!state.hasPhone){toast("Aby kupić bilet, odwiedź dworzec autobusowy lub kolejowy w tej miejscowości albo skorzystaj z telefonu.");return;}timetableAccessMode="phone";$("timetable-mode").value=t.mode;setScreen("phone");renderBusTimetable();toast("Wybierz konkretną godzinę odjazdu w rozkładzie jazdy.");return}if(t.cost>state.cash){toast("Nie masz wystarczającej ilości pieniędzy.");return}
  state.cash-=t.cost;state.trip={...t,start:Date.now(),duration:t.hours*180000,from:state.city,departureDate:state.date.toISOString()};$("start-shop-modal")?.classList.add("hidden");activeShopType=null;refreshAvatarMarkers();
  $("trip-progress").classList.remove("hidden");$("trip-title").textContent="Podróż do: "+cities[t.id].name;$("start-travel").disabled=true;renderHitchhikePanel();
  addLog("Rozpoczęcie podróży","Wyruszasz z "+cities[state.city].name+" do "+cities[t.id].name+" "+modeNames[t.mode]+".");hud();preview();saveGame(true);updateTrip();
