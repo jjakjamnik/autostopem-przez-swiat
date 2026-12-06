@@ -22,7 +22,7 @@ Promise.all([
  }));
  const cities=Object.fromEntries(regionPayloads.flatMap(({region,cityData,villageData,facilityData})=>{
   const featureMap=Object.fromEntries(facilityData.map(item=>[item.settlementId||item.cityId||item.villageId,item.features||[]]));
-  return [...cityData,...villageData].map(city=>[city.id,{...city,regionId:region.id,regionName:region.name.replace(/^Woj\\. /,""),features:featureMap[city.id]||city.features||[]}]);
+  return [...cityData,...villageData].map(city=>[city.id,{...city,regionId:region.id,regionName:region.name.replace(/^Woj\. /,""),features:featureMap[city.id]||city.features||[]}]);
  }));
  let loadedRegions=new Set(activeRegions.map(region=>region.id));
 const SAVE_KEY="autostopemPrzezSwiat_save_v1";
@@ -132,26 +132,26 @@ const transportLinks={
  "miedzyrzecz|swiebodzin":["bus","train"],
  "miedzyrzecz|skwierzyna":["bus"],
  "miedzyrzecz|sulechow":["bus"],
- "swiebodzin|sulechow":["bus","train"],
+ "sulechow|swiebodzin":["bus","train"],
  "swiebodzin|zielona-gora":["bus","train"],
  "sulechow|zielona-gora":["bus","train"],
- "zielona-gora|nowa-sol":["bus","train"],
- "zielona-gora|zary":["bus","train"],
- "zielona-gora|krosno-odrzanskie":["bus"],
- "zielona-gora|nowogrod-bobrzanski":["bus"],
+ "nowa-sol|zielona-gora":["bus","train"],
+ "zary|zielona-gora":["bus","train"],
+ "krosno-odrzanskie|zielona-gora":["bus"],
+ "nowogrod-bobrzanski|zielona-gora":["bus"],
  "nowa-sol|zagan":["bus","train"],
  "zagan|zary":["bus","train"],
- "zagan|szprotawa":["bus"],
- "zary|lubsko":["bus"],
- "zary|jasien":["bus"],
- "slubice|rzepin":["bus","train"],
+ "szprotawa|zagan":["bus"],
+ "lubsko|zary":["bus"],
+ "jasien|zary":["bus"],
+ "rzepin|slubice":["bus","train"],
  "rzepin|swiebodzin":["bus","train"],
- "slubice|krosno-odrzanskie":["bus"],
+ "krosno-odrzanskie|slubice":["bus"],
  "gubin|krosno-odrzanskie":["bus"],
- "wschowa|nowa-sol":["bus"],
- "wschowa|slawa":["bus"],
- "drezdenko|dobiegniew":["bus","train"],
- "strzelce-krajenskie|dobiegniew":["bus","train"],
+ "nowa-sol|wschowa":["bus"],
+ "slawa|wschowa":["bus"],
+ "dobiegniew|drezdenko":["bus","train"],
+ "dobiegniew|strzelce-krajenskie":["bus","train"],
  "gorzow-wielkopolski|szczecin":["bus","train"],
  "kostrzyn-nad-odra|szczecin":["bus","train"],
  "goleniow|nowogard":["bus","train"],
