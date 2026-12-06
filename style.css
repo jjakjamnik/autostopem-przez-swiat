@@ -11,6 +11,10 @@
 .real-map .leaflet-tile{filter:sepia(.22) saturate(.58) hue-rotate(15deg) brightness(.92)}
 .city-pin-wrap{background:transparent;border:0}
 .city-pin{display:block;width:12px;height:12px;border:2px solid #f4edda;border-radius:50%;box-shadow:0 1px 6px #142016cc;box-sizing:border-box}
+.city-pin.pin-xl{width:20px;height:20px;border-width:2.5px}
+.city-pin.pin-large{width:17px;height:17px;border-width:2px}
+.city-pin.pin-medium{width:14px;height:14px;border-width:1.8px}
+.city-pin.pin-small{width:10px;height:10px;border-width:1.5px}
 .city-pin.visited{background:#20bd59;box-shadow:0 0 0 3px #20bd5944,0 1px 6px #142016cc}
 .city-pin.discovered{background:#d58a32}
  .city-pin.unknown{background:#687d91;opacity:.95}
