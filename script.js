@@ -144,6 +144,7 @@ function hud(){
  const heading=document.querySelector(".location-card h2");if(heading)heading.textContent=travel?"W PODRÓŻY":(c?.name||"Brak lokalizacji");
  const loc=document.querySelector(".location-card p");if(loc)loc.textContent=travel?"Trasa: "+(cities[travel.from]?.name||"—")+" → "+(cities[travel.id]?.name||"—")+". W trakcie podróży nie możesz korzystać ze sklepów ani usług w mijanych miejscowościach.":!c?"Rozpocznij nową wyprawę i wybierz miasto startowe.":state.visited.has(state.city)?"To miejsce jest już częścią Twojej historii. Możesz ruszyć dalej i odkrywać kolejne okolice.":"Dotarłeś do nowego miasta. Rozejrzyj się — okolica została właśnie odkryta.";
  const meta=document.querySelector(".location-card .location-meta");if(meta)meta.innerHTML=travel?"<span>🚶 W drodze do: "+escapeHtml(cities[travel.id]?.name||"—")+"</span>":"<span>⌖ "+escapeHtml(c?.regionName||"Zachodniopomorskie")+"</span>";
+ const tripPanel=$("location-trip-status");if(tripPanel){tripPanel.classList.toggle("hidden",!travel);if(travel){const progress=tripProgress(travel),departure=travel.departureDate?new Date(travel.departureDate):new Date(state.date.getTime()-progress.elapsed*20),arrival=new Date(departure.getTime()+Number(travel.hours||0)*3600000);$("location-trip-start").textContent="START: "+departure.toLocaleString("pl-PL",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});$("location-trip-arrival").textContent="DOTARCIE: "+arrival.toLocaleString("pl-PL",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});$("location-trip-remaining").textContent="Pozostało: "+formatGameDuration(progress.left/180000)+" w grze · ok. "+Math.ceil(progress.left/60000)+" min rzeczywistych";$("location-trip-progress-fill").style.width=(progress.ratio*100)+"%";}}
 }
 function showModal(id){const e=$(id);if(e)e.classList.remove("hidden")}
 function closeModal(el){el.closest(".modal-backdrop")?.classList.add("hidden")}
@@ -430,7 +431,7 @@ $("travel-destination").addEventListener("change",()=>{populateTransportOptions(
 $("travel-mode").addEventListener("change",()=>{preview();const t=selectedTrip();if(t)drawRoute(t.id)});
 $("start-travel").addEventListener("click",()=>{
  const t=selectedTrip();if(!t||state.trip||routePending)return;if(t.cost>state.cash){toast("Nie masz wystarczającej ilości pieniędzy.");return}
- state.cash-=t.cost;state.trip={...t,start:Date.now(),duration:t.hours*180000,from:state.city};$("start-shop-modal")?.classList.add("hidden");activeShopType=null;refreshAvatarMarkers();
+ state.cash-=t.cost;state.trip={...t,start:Date.now(),duration:t.hours*180000,from:state.city,departureDate:state.date.toISOString()};$("start-shop-modal")?.classList.add("hidden");activeShopType=null;refreshAvatarMarkers();
  $("trip-progress").classList.remove("hidden");$("trip-title").textContent="Podróż do: "+cities[t.id].name;$("start-travel").disabled=true;
  addLog("Rozpoczęcie podróży","Wyruszasz z "+cities[state.city].name+" do "+cities[t.id].name+" "+modeNames[t.mode]+".");hud();preview();saveGame(true);updateTrip();
 });
@@ -457,7 +458,7 @@ function stopTripAnimation(){
 }
 function updateTrip(){
  if(!state.trip)return;const t=state.trip,progress=tripProgress(t),left=progress.left,pct=progress.ratio*100;
- $("trip-progress-fill").style.width=pct+"%";$("trip-remaining").textContent="Pozostało: "+formatGameDuration(left/180000)+" w grze · ok. "+Math.ceil(left/60000)+" min rzeczywistych";
+ $("trip-progress-fill").style.width=pct+"%";$("trip-remaining").textContent="Pozostało: "+formatGameDuration(left/180000)+" w grze · ok. "+Math.ceil(left/60000)+" min rzeczywistych";const panelFill=$("location-trip-progress-fill"),panelRemaining=$("location-trip-remaining");if(panelFill)panelFill.style.width=pct+"%";if(panelRemaining)panelRemaining.textContent="Pozostało: "+formatGameDuration(left/180000)+" w grze · ok. "+Math.ceil(left/60000)+" min rzeczywistych";
  updatePlayerMarker(t,progress.ratio);startTripAnimation();
  if(left<=0){stopTripAnimation();finishTrip()}
 }
