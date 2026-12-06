@@ -165,7 +165,7 @@ function openMenu(){$("game-shell").classList.add("hidden");$("main-menu").class
 function startNewGame(cityId){
  if(!cities[cityId]){toast("Najpierw wybierz miasto startowe.");return;}
  localStorage.removeItem(SAVE_KEY);
- state.city=cityId;state.date=new Date("2026-07-01T08:00:00");state.cash=500;
+ state.city=cityId;activeShopType="starter";state.date=new Date("2026-07-01T08:00:00");state.cash=500;
  state.needs={health:100,energy:100,hunger:100,thirst:100,hygiene:100,morale:100};
  state.hitchhikeWaitingHours=0;state.gameOver=false;state.xp=0;state.level=1;state.xpNext=100;
  state.trip=null;state.travelSteps=[];state.inventory=[];state.equipment={sleep:null,headphones:false};
