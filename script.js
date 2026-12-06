@@ -407,6 +407,10 @@ function acceptDriverOffer(stopId){
  renderHitchhikePanel();hud();preview();saveGame(true);updateTrip();
 }
 $("hitchhike-wait-button")?.addEventListener("click",startHitchhikeWaiting);
+document.addEventListener("pointerover",event=>{const stop=event.target.closest("[data-hitchhike-stop]");if(stop)setRouteCityHighlight(stop.dataset.hitchhikeStop,true)});
+document.addEventListener("pointerout",event=>{const stop=event.target.closest("[data-hitchhike-stop]");if(stop&&!stop.contains(event.relatedTarget))setRouteCityHighlight(stop.dataset.hitchhikeStop,false)});
+document.addEventListener("focusin",event=>{const stop=event.target.closest("[data-hitchhike-stop]");if(stop)setRouteCityHighlight(stop.dataset.hitchhikeStop,true)});
+document.addEventListener("focusout",event=>{const stop=event.target.closest("[data-hitchhike-stop]");if(stop)setRouteCityHighlight(stop.dataset.hitchhikeStop,false)});
 document.addEventListener("click",event=>{const stop=event.target.closest("[data-hitchhike-stop]");if(stop){acceptDriverOffer(stop.dataset.hitchhikeStop);return}if(event.target.closest("[data-hitchhike-reject]"))rejectDriverOffer()});
 renderHitchhikePanel();
 
@@ -430,12 +434,19 @@ function bindCityMarker(marker,key,city){
 }
  function cityPinTier(city){const type=city.type||"";if(type==="metropolis"||type==="regional_city")return "pin-xl";if(type==="medium_town")return "pin-large";if(type==="small_town")return "pin-medium";return "pin-small"}
  function cityPinSize(city){const tier=cityPinTier(city);return tier==="pin-xl"?20:tier==="pin-large"?17:tier==="pin-medium"?14:10}
+function setRouteCityHighlight(cityId,active){
+ const marker=cityLayers["world-map"]?.[cityId],city=cities[cityId];if(!marker||!city||!window.L)return;
+ const status=markerStatus(cityId),pinSize=cityPinSize(city);
+ marker.setIcon(L.divIcon({className:"city-pin-wrap",html:'<span class="city-pin '+status+" "+cityPinTier(city)+(active?' route-hover':'')+'"></span>',iconSize:[pinSize+4,pinSize+4],iconAnchor:[(pinSize+4)/2,(pinSize+4)/2]}));
+ marker.setZIndexOffset(active?1800:0);
+}
 function refreshMapMarkers(){
  Object.values(maps).forEach(map=>{
   Object.entries(cities).forEach(([key,c])=>{
    const marker=cityLayers[map._mapId]?.[key];if(!marker)return;
    const status=markerStatus(key);
    const pinSize=cityPinSize(c);marker.setIcon(L.divIcon({className:"city-pin-wrap",html:'<span class="city-pin '+status+" "+cityPinTier(c)+'"></span>',iconSize:[pinSize+4,pinSize+4],iconAnchor:[(pinSize+4)/2,(pinSize+4)/2]}));
+   marker.setZIndexOffset(0);
    marker.setTooltipContent(c.name+" · "+(status==="unknown"?"nieodkryte":status==="visited"?"odwiedzone":"odkryte")+(status==="unknown"?"":featureTooltip(c)));if(marker.getPopup())marker.setPopupContent(cityPopupHtml(key));
   });
  });

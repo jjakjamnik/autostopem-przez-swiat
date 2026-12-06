@@ -387,8 +387,12 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid #d6b77c;outline-
 /* PLECAK — pojedynczy, odtworzony ekran magazynu przedmiotów */
 
 
-/* Plecak: ukryj wspólny nagłówek ekranu, bo ma własny nagłówek wewnątrz. */
-.game-main:has(#screen-inventory.active) > .screen-heading{display:none!important}
+/* Plecak i telefon mają własne nagłówki wewnętrzne — bez pustego wspólnego nagłówka nad treścią. */
+.game-main:has(#screen-inventory.active) > .screen-heading,
+.game-main:has(#screen-phone.active) > .screen-heading{display:none!important}
+.phone-layout{align-items:start;margin-top:0}
+.city-pin.route-hover{animation:route-city-pulse .65s ease-in-out infinite alternate;filter:drop-shadow(0 0 7px #ffe16b) drop-shadow(0 0 12px #f4a940);transform:scale(1.7);transform-origin:center}
+@keyframes route-city-pulse{from{opacity:.65}to{opacity:1}}
 
 
 /* Dziennik i statystyki podróży. */
