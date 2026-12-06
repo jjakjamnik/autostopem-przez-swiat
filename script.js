@@ -28,9 +28,9 @@ Promise.all([
  Object.values(cities).forEach(city=>{if(longDistanceRailHubs.has(city.id)&&!city.features.includes("rail_station"))city.features.push("rail_station")});
  let loadedRegions=new Set(activeRegions.map(region=>region.id));
 const SAVE_KEY="autostopemPrzezSwiat_save_v1";
-const BACKPACK_KEY="autostopemPrzezSwiat_backpack_v2";
+const BAG_STORAGE_KEY="autostopem_bag_v1";
 const ITEM_CATALOG=itemCatalog;let shopCategory="all",activeShopType="starter";
-const state={city:null,hasPhone:false,date:new Date("2026-07-01T08:00:00"),cash:100,inventory:[],equipment:{sleep:null,headphones:false},journal:[],needs:{health:100,energy:100,hunger:100,thirst:100,hygiene:100,morale:100},xp:0,level:1,xpNext:100,trip:null,pendingBusTicket:null,travelSteps:[],discovered:new Set(),visited:new Set(),hitchhikeWaitingHours:0,hitchhike:{active:false,searching:false,waitedHours:0,nextAt:0,offer:null},activity:null,gameOver:false};
+const state={city:null,hasPhone:false,date:new Date("2026-07-01T08:00:00"),cash:100,bag:{version:1,slots:Array(10).fill(null),worn:{}},journal:[],needs:{health:100,energy:100,hunger:100,thirst:100,hygiene:100,morale:100},xp:0,level:1,xpNext:100,trip:null,pendingBusTicket:null,travelSteps:[],discovered:new Set(),visited:new Set(),hitchhikeWaitingHours:0,hitchhike:{active:false,searching:false,waitedHours:0,nextAt:0,offer:null},activity:null,gameOver:false};
 const WORK_ACTIVITIES=[
  {id:"bottles",icon:"♻️",name:"Zbieranie i oddawanie butelek",description:"Obejdź okolicę i zanieś zebrane butelki do punktu skupu.",hours:.5,min:2,max:8,energy:1.2},
  {id:"flyers",icon:"📄",name:"Rozdawanie ulotek",description:"Pomóż lokalnemu punktowi dotrzeć do mieszkańców.",hours:2,min:18,max:30,energy:2.1},
@@ -65,8 +65,8 @@ function initProfileEditor(){
  applyAvatarPreview();
 }
 
-function saveGame(silent=false){try{writeBackpackSnapshot();const payload={city:state.city,date:state.date.toISOString(),cash:state.cash,needs:state.needs,xp:state.xp,level:state.level,xpNext:state.xpNext,discovered:[...state.discovered],visited:[...state.visited],trip:state.trip?{...state.trip,elapsed:Date.now()-state.trip.start,start:undefined}:null,hasPhone:state.hasPhone,pendingBusTicket:state.pendingBusTicket,activity:state.activity,travelSteps:state.travelSteps,inventory:state.inventory,equipment:state.equipment,journal:state.journal,hitchhikeWaitingHours:state.hitchhikeWaitingHours,hitchhike:state.hitchhike,gameOver:state.gameOver,savedAt:new Date().toISOString()};localStorage.setItem(SAVE_KEY,JSON.stringify(payload));$("continue-game").disabled=false;$("continue-caption").textContent="Zapisano: "+new Date(payload.savedAt).toLocaleString("pl-PL",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});if(!silent)toast("Gra została zapisana na tym urządzeniu.");return true}catch(e){console.warn("Nie udało się zapisać gry",e);if(!silent)toast("Nie udało się zapisać gry w tej przeglądarce.");return false}}
-function loadGame(){try{const raw=localStorage.getItem(SAVE_KEY);if(!raw)return false;const p=JSON.parse(raw);if(!p||!cities[p.city])return false;state.city=p.city;state.date=new Date(p.date);state.cash=Number(p.cash)||0;state.needs={...state.needs,...p.needs};Object.keys(state.needs).forEach(key=>{state.needs[key]=Math.max(0,Math.min(100,Number(state.needs[key])||0))});recalculateHealth();state.hitchhikeWaitingHours=Number(p.hitchhikeWaitingHours)||0;state.hitchhike=p.hitchhike?{active:!!p.hitchhike.active,searching:false,waitedHours:Number(p.hitchhike.waitedHours)||0,nextAt:Number(p.hitchhike.nextAt)||0,offer:p.hitchhike.offer||null,totalWaitedHours:Number(p.hitchhike.totalWaitedHours)||Number(p.hitchhike.waitedHours)||0,offerTimeLeftHours:Number.isFinite(Number(p.hitchhike.offerTimeLeftHours))?Number(p.hitchhike.offerTimeLeftHours):(p.hitchhike.offer?1/6:0)}:{active:false,searching:false,waitedHours:0,nextAt:0,offer:null};state.gameOver=!!p.gameOver;state.xp=Math.round((Number(p.xp)||0)*10)/10;state.level=Number(p.level)||1;state.xpNext=Number(p.xpNext)||100;state.discovered=new Set(p.discovered||[p.city]);state.visited=new Set(p.visited||[p.city]);state.trip=p.trip?{...p.trip,start:Date.now()-(Number(p.trip.elapsed)||0)}:null;state.pendingBusTicket=p.pendingBusTicket||null;state.activity=p.activity&&Number(p.activity.remainingHours)>0?p.activity:null;state.hasPhone=!!p.hasPhone||!!(state.pendingBusTicket&&!state.pendingBusTicket.mode);state.travelSteps=Array.isArray(p.travelSteps)?p.travelSteps:[];state.inventory=normalizeBackpack(p.inventory);state.equipment=p.equipment&&typeof p.equipment==="object"?p.equipment:{sleep:null,headphones:false};if(!state.inventory.length){const backup=readBackpackSnapshot();if(backup.items.length)state.inventory=backup.items;if(!p.equipment&&backup.equipment)state.equipment=backup.equipment;}writeBackpackSnapshot();state.journal=Array.isArray(p.journal)?p.journal:[];renderInventory();renderJournal();renderWorkActivities();return true}catch(e){console.warn("Zapis jest uszkodzony",e);return false}}
+function saveGame(silent=false){try{persistBag();const payload={city:state.city,date:state.date.toISOString(),cash:state.cash,needs:state.needs,xp:state.xp,level:state.level,xpNext:state.xpNext,discovered:[...state.discovered],visited:[...state.visited],trip:state.trip?{...state.trip,elapsed:Date.now()-state.trip.start,start:undefined}:null,hasPhone:state.hasPhone,pendingBusTicket:state.pendingBusTicket,activity:state.activity,travelSteps:state.travelSteps,bag:state.bag,journal:state.journal,hitchhikeWaitingHours:state.hitchhikeWaitingHours,hitchhike:state.hitchhike,gameOver:state.gameOver,savedAt:new Date().toISOString()};localStorage.setItem(SAVE_KEY,JSON.stringify(payload));$("continue-game").disabled=false;$("continue-caption").textContent="Zapisano: "+new Date(payload.savedAt).toLocaleString("pl-PL",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});if(!silent)toast("Gra została zapisana na tym urządzeniu.");return true}catch(e){console.warn("Nie udało się zapisać gry",e);if(!silent)toast("Nie udało się zapisać gry w tej przeglądarce.");return false}}
+function loadGame(){try{const raw=localStorage.getItem(SAVE_KEY);if(!raw)return false;const p=JSON.parse(raw);if(!p||!cities[p.city])return false;state.city=p.city;state.date=new Date(p.date);state.cash=Number(p.cash)||0;state.needs={...state.needs,...p.needs};Object.keys(state.needs).forEach(key=>{state.needs[key]=Math.max(0,Math.min(100,Number(state.needs[key])||0))});recalculateHealth();state.hitchhikeWaitingHours=Number(p.hitchhikeWaitingHours)||0;state.hitchhike=p.hitchhike?{active:!!p.hitchhike.active,searching:false,waitedHours:Number(p.hitchhike.waitedHours)||0,nextAt:Number(p.hitchhike.nextAt)||0,offer:p.hitchhike.offer||null,totalWaitedHours:Number(p.hitchhike.totalWaitedHours)||Number(p.hitchhike.waitedHours)||0,offerTimeLeftHours:Number.isFinite(Number(p.hitchhike.offerTimeLeftHours))?Number(p.hitchhike.offerTimeLeftHours):(p.hitchhike.offer?1/6:0)}:{active:false,searching:false,waitedHours:0,nextAt:0,offer:null};state.gameOver=!!p.gameOver;state.xp=Math.round((Number(p.xp)||0)*10)/10;state.level=Number(p.level)||1;state.xpNext=Number(p.xpNext)||100;state.discovered=new Set(p.discovered||[p.city]);state.visited=new Set(p.visited||[p.city]);state.trip=p.trip?{...p.trip,start:Date.now()-(Number(p.trip.elapsed)||0)}:null;state.pendingBusTicket=p.pendingBusTicket||null;state.activity=p.activity&&Number(p.activity.remainingHours)>0?p.activity:null;state.hasPhone=!!p.hasPhone||!!(state.pendingBusTicket&&!state.pendingBusTicket.mode);state.travelSteps=Array.isArray(p.travelSteps)?p.travelSteps:[];state.bag=normalizeBag(p.bag||legacyBagImport(p.inventory,p.equipment));persistBag();state.journal=Array.isArray(p.journal)?p.journal:[];renderBag();renderJournal();renderWorkActivities();return true}catch(e){console.warn("Zapis jest uszkodzony",e);return false}}
 function updateSaveMenu(){const saved=!!localStorage.getItem(SAVE_KEY);$("continue-game").disabled=!saved;if(saved){try{const p=JSON.parse(localStorage.getItem(SAVE_KEY));$("continue-caption").textContent="Ostatni zapis: "+new Date(p.savedAt).toLocaleString("pl-PL",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}catch{ $("continue-caption").textContent="Dostępny zapis gry" }}}
 loadGame();
 function populateDestinationSelector(){
@@ -214,7 +214,7 @@ function setScreen(n,allowStation=false){
  document.querySelectorAll(".nav-item[data-screen]").forEach(x=>x.classList.toggle("active",x.dataset.screen===n));
  const d={world:["ŚWIAT I PODRÓŻ","Twoja okolica","Mapa, aktualna sytuacja i planowanie dalszej trasy."],inventory:["WYPOSAŻENIE PODRÓŻNIKA","Plecak","Wszystkie przedmioty, które zabierasz ze sobą w podróż."],phone:["URZĄDZENIE OSOBISTE","Telefon","Informacje, mapy i rozkłady — dopóki starczy baterii."],journal:["KRONIKA WYPRAWY","Dziennik podróży","Miejsca, ludzie i historie zapisane po drodze."],statistics:["PODSUMOWANIE","Statystyki","Twoja bieżąca wyprawa i cała historia podróżnika."]}[n];
  $("screen-kicker").textContent=d[0];$("screen-title").textContent=d[1];$("screen-subtitle").textContent=d[2];
- if(n==="journal")renderJournal();if(n==="inventory")renderInventory();if(n==="phone")renderBusTimetable();if(n==="world")setTimeout(()=>Object.values(maps).forEach(m=>m.invalidateSize()),100);
+ if(n==="journal")renderJournal();if(n==="inventory")renderBag();if(n==="phone")renderBusTimetable();if(n==="world")setTimeout(()=>Object.values(maps).forEach(m=>m.invalidateSize()),100);
 }
 document.querySelectorAll("[data-screen]").forEach(b=>b.addEventListener("click",()=>setScreen(b.dataset.screen)));
 function openGame(){$("main-menu").classList.add("hidden");$("game-shell").classList.remove("hidden");setScreen("world");setTimeout(()=>Object.values(maps).forEach(m=>m.invalidateSize()),100);hud();if(state.trip)updateTrip();fetchWeather()}
@@ -225,7 +225,7 @@ function startNewGame(cityId){
  state.city=cityId;state.hasPhone=false;updatePhoneAccess();activeShopType="starter";state.date=new Date("2026-07-01T08:00:00");state.cash=100;
  state.needs={health:100,energy:100,hunger:100,thirst:100,hygiene:100,morale:100};
  state.hitchhikeWaitingHours=0;state.hitchhike={active:false,searching:false,waitedHours:0,totalWaitedHours:0,nextAt:0,offer:null};state.gameOver=false;state.xp=0;state.level=1;state.xpNext=100;
- state.trip=null;state.pendingBusTicket=null;state.activity=null;state.travelSteps=[];state.inventory=[];state.equipment={sleep:null,headphones:false};writeBackpackSnapshot();renderInventory();renderHitchhikePanel();renderWorkActivities();
+ state.trip=null;state.pendingBusTicket=null;state.activity=null;state.travelSteps=[];state.bag=createEmptyBag();persistBag();renderBag();renderHitchhikePanel();renderWorkActivities();
  state.journal=[];state.discovered=new Set([cityId]);state.visited=new Set([cityId]);
  // Pokaż ekran gry przed aktualizacją mapy. Błąd mapy nie może zostawić gracza w menu.
  openGame();
@@ -252,95 +252,21 @@ $("continue-game").addEventListener("click",()=>{if(!loadGame()){toast("Nie znal
 $("save-game").addEventListener("click",()=>saveGame(false));
 function addLog(title,desc){const stamp=state.date.toISOString();state.journal.unshift({date:stamp,title:String(title),description:String(desc)});const e=document.createElement("div");e.className="timeline-entry";e.innerHTML='<time></time><i></i><div><b></b><p></p></div>';const d=new Date(stamp);e.querySelector("time").textContent=d.toLocaleDateString("pl-PL",{day:"2-digit",month:"2-digit"})+" · "+d.toLocaleTimeString("pl-PL",{hour:"2-digit",minute:"2-digit"});e.querySelector("b").textContent=title;e.querySelector("p").textContent=desc;$("journey-log").prepend(e);renderJournal();saveGame(true)}
 function renderJournal(){const el=$("journal-entries");if(!el)return;$("journal-count").textContent=state.journal.length+" wpisów";$("journal-current-date").textContent=state.date.toLocaleDateString("pl-PL");$("journal-current-location").textContent=state.trip?"W drodze":(cities[state.city]?.name||"—");el.innerHTML=state.journal.map(x=>{const d=new Date(x.date);return '<article class="journal-entry"><time><b>'+d.toLocaleTimeString("pl-PL",{hour:"2-digit",minute:"2-digit"})+'</b><small>'+d.toLocaleDateString("pl-PL")+'</small></time><i></i><div><b>'+escapeHtml(x.title)+'</b><p>'+escapeHtml(x.description)+'</p></div></article>'}).join("")||'<div class="journal-empty">Twoja historia zacznie się tutaj.</div>'}
-/* PLECAK V3 — jeden magazyn przedmiotów, wyposażenie pozostaje w slotach plecaka. */
-const BACKPACK_V3_KEY="autostopemPrzezSwiat_backpack_v3";
-function normalizeBackpack(items){
- if(!Array.isArray(items))return [];
- const merged=new Map();
- for(const entry of items){
-  if(!entry||typeof entry.id!=="string"||!entry.id)continue;
-  const qty=Math.max(1,Math.floor(Number(entry.qty)||1));
-  merged.set(entry.id,(merged.get(entry.id)||0)+qty);
- }
- return [...merged.entries()].slice(0,10).map(([id,qty])=>({id,qty}));
-}
-function readBackpackSnapshot(){
- for(const key of [BACKPACK_V3_KEY,BACKPACK_KEY]){
-  try{
-   const data=JSON.parse(localStorage.getItem(key)||"null");
-   if(data&&Array.isArray(data.items))return {items:normalizeBackpack(data.items),equipment:data.equipment&&typeof data.equipment==="object"?data.equipment:null};
-  }catch(error){console.warn("Nie udało się odczytać kopii plecaka",key,error)}
- }
- return {items:[],equipment:null};
-}
-function writeBackpackSnapshot(){
- try{
-  const snapshot={version:3,items:normalizeBackpack(state.inventory),equipment:state.equipment||{sleep:null,headphones:false},updatedAt:new Date().toISOString()};
-  localStorage.setItem(BACKPACK_V3_KEY,JSON.stringify(snapshot));
-  localStorage.setItem(BACKPACK_KEY,JSON.stringify(snapshot));
-  return true;
- }catch(error){console.warn("Nie udało się zabezpieczyć plecaka",error);return false}
-}
-function slots(){return normalizeBackpack(state.inventory).length}
-function addToBackpack(id,qty=1){
- if(!ITEM_CATALOG.some(item=>item.id===id))return false;
- state.inventory=normalizeBackpack(state.inventory);
- const amount=Math.max(1,Math.floor(Number(qty)||1));
- const own=state.inventory.find(entry=>entry.id===id);
- if(own)own.qty+=amount;
- else{if(state.inventory.length>=10)return false;state.inventory.push({id,qty:amount})}
- writeBackpackSnapshot();return true;
-}
-function removeFromBackpack(id,qty=1){
- const entry=state.inventory.find(item=>item.id===id);if(!entry)return false;
- entry.qty-=Math.max(1,Math.floor(Number(qty)||1));
- if(entry.qty<=0){
-  state.inventory=state.inventory.filter(item=>item.id!==id);
-  const def=ITEM_CATALOG.find(item=>item.id===id);
-  if(def?.equipment){
-   if(def.equipment==="headphones")state.equipment.headphones=false;
-   else if(state.equipment?.[def.equipment]===id)delete state.equipment[def.equipment];
-  }
- }
- writeBackpackSnapshot();return true;
-}
-function isItemEquipped(item){
- if(!item?.equipment)return false;
- return item.equipment==="headphones"?state.equipment?.headphones===true:state.equipment?.[item.equipment]===item.id;
-}
-function renderInventory(){
- const root=$("backpack-root"),grid=$("backpack-slots"),count=$("backpack-count");
- if(!root||!grid)return;
- state.inventory=normalizeBackpack(state.inventory);
- if(count)count.textContent=state.inventory.length+" / 10";
- grid.innerHTML=Array.from({length:10},(_,index)=>{
-  const entry=state.inventory[index];
-  if(!entry)return '<div class="bp-slot bp-empty"><span class="bp-number">'+(index+1)+'</span><span class="bp-plus">＋</span><small>PUSTY SLOT</small></div>';
-  const item=ITEM_CATALOG.find(def=>def.id===entry.id);
-  if(!item)return '<div class="bp-slot"><span class="bp-icon">📦</span><div class="bp-info"><b>'+escapeHtml(entry.id)+'</b><small>'+entry.qty+' szt. · nieznany przedmiot</small></div></div>';
-  const equipped=isItemEquipped(item);
-  const action=item.equipment?(equipped?"ZDEJMIJ":"ZAŁÓŻ"):(item.effects?"UŻYJ":"INFO");
-  return '<article class="bp-slot bp-filled"><span class="bp-icon">'+(item.icon||"📦")+'</span><div class="bp-info"><b>'+escapeHtml(item.name)+(equipped?'<i class="bp-equipped">ZAŁOŻONO</i>':"")+'</b><small>'+entry.qty+' szt. · '+escapeHtml(item.effect||"Przedmiot podróżny")+'</small></div><button type="button" class="bp-action" data-backpack-action="'+(item.equipment?"equip":item.effects?"use":"info")+'" data-item-id="'+escapeHtml(item.id)+'">'+action+'</button></article>';
- }).join("");
-}
-function useItem(id){
- const entry=state.inventory.find(item=>item.id===id),item=ITEM_CATALOG.find(def=>def.id===id);
- if(!entry||!item)return;
- if(item.equipment){
-  const wasEquipped=isItemEquipped(item);
-  if(item.equipment==="headphones")state.equipment.headphones=!wasEquipped;
-  else if(wasEquipped)delete state.equipment[item.equipment];
-  else state.equipment[item.equipment]=id;
-  addLog(wasEquipped?"Zdjęto wyposażenie":"Założono wyposażenie",item.name);
-  writeBackpackSnapshot();renderInventory();saveGame(true);return;
- }
- if(!item.effects){toast(item.name+": "+(item.effect||"Nie można użyć tego przedmiotu."));return;}
- Object.entries(item.effects).forEach(([key,value])=>{if(state.needs[key]!==undefined)state.needs[key]=Math.min(100,Math.max(0,state.needs[key]+Number(value||0)))});
- removeFromBackpack(id,1);recalculateHealth();addLog("Użyto: "+item.name,item.effect||"");hud();renderInventory();saveGame(true);
-}
+/* PLECAK v1: nowy model danych, bez starego renderera i starych helperów. */
+function createEmptyBag(){return {version:1,slots:Array(10).fill(null),worn:{}}}
+function normalizeBag(raw){const bag=createEmptyBag();if(!raw||typeof raw!=="object")return bag;(Array.isArray(raw.slots)?raw.slots:[]).slice(0,10).forEach((x,i)=>{if(x&&typeof x.itemId==="string"&&ITEM_CATALOG.some(d=>d.id===x.itemId))bag.slots[i]={itemId:x.itemId,quantity:Math.max(1,Math.floor(Number(x.quantity)||1))}});bag.worn=raw.worn&&typeof raw.worn==="object"?{...raw.worn}:{};Object.keys(bag.worn).forEach(s=>{if(!bag.slots.some(x=>x&&x.itemId===bag.worn[s]))delete bag.worn[s]});return bag}
+function legacyBagImport(items,equipment){const bag=createEmptyBag(),m=new Map();if(Array.isArray(items))items.forEach(x=>{if(x&&typeof x.id==="string"&&ITEM_CATALOG.some(d=>d.id===x.id))m.set(x.id,(m.get(x.id)||0)+Math.max(1,Math.floor(Number(x.qty)||1)))});let i=0;for(const [itemId,quantity] of m){if(i>=10)break;bag.slots[i++]={itemId,quantity}}if(equipment&&typeof equipment==="object")Object.entries(equipment).forEach(([s,id])=>{if(typeof id==="string"&&bag.slots.some(x=>x&&x.itemId===id))bag.worn[s]=id;else if(s==="headphones"&&id===true){const x=bag.slots.find(x=>x&&ITEM_CATALOG.find(d=>d.id===x.itemId)?.equipment==="headphones");if(x)bag.worn.headphones=x.itemId}});return bag}
+function persistBag(){try{localStorage.setItem(BAG_STORAGE_KEY,JSON.stringify(state.bag));return true}catch(e){console.warn("Błąd zapisu plecaka",e);return false}}
+function bagUsedSlots(){return state.bag.slots.filter(Boolean).length}
+function bagFind(id){return state.bag.slots.find(x=>x&&x.itemId===id)||null}
+function bagAdd(id,qty=1){if(!ITEM_CATALOG.some(x=>x.id===id))return false;const n=Math.max(1,Math.floor(Number(qty)||1)),own=bagFind(id);if(own)own.quantity+=n;else{const i=state.bag.slots.findIndex(x=>!x);if(i<0)return false;state.bag.slots[i]={itemId:id,quantity:n}}persistBag();return true}
+function bagRemove(id,qty=1){const x=bagFind(id);if(!x)return false;x.quantity-=Math.max(1,Math.floor(Number(qty)||1));if(x.quantity<=0){state.bag.slots[state.bag.slots.indexOf(x)]=null;Object.keys(state.bag.worn).forEach(s=>{if(state.bag.worn[s]===id)delete state.bag.worn[s]})}persistBag();return true}
+function bagIsWorn(item){return !!item?.equipment&&state.bag.worn[item.equipment]===item.id}
+function renderBag(){const root=$("bag-root"),grid=$("bag-slots"),count=$("bag-count");if(!root||!grid)return;if(count)count.textContent=bagUsedSlots()+" / 10";grid.innerHTML=state.bag.slots.map((x,i)=>{if(!x)return '<div class="bag-slot bag-empty"><span class="bag-index">'+(i+1)+'</span><span class="bag-plus">＋</span><small>PUSTY SLOT</small></div>';const item=ITEM_CATALOG.find(d=>d.id===x.itemId);if(!item)return '<div class="bag-slot">Nieznany przedmiot</div>';const worn=bagIsWorn(item),action=item.equipment?(worn?"ZDEJMIJ":"ZAŁÓŻ"):(item.effects?"UŻYJ":"INFO");return '<article class="bag-slot bag-filled"><span class="bag-icon">'+(item.icon||"📦")+'</span><div class="bag-item-copy"><b>'+escapeHtml(item.name)+(worn?'<i class="bag-worn">ZAŁOŻONO</i>':"")+'</b><small>'+x.quantity+' szt. · '+escapeHtml(item.effect||"Przedmiot podróżny")+'</small></div><button class="bag-action" data-bag-action="'+(item.equipment?"wear":item.effects?"use":"info")+'" data-item-id="'+escapeHtml(item.id)+'">'+action+'</button></article>'}).join("")}
+function useBagItem(id){const x=bagFind(id),item=ITEM_CATALOG.find(d=>d.id===id);if(!x||!item)return;if(item.equipment){const worn=bagIsWorn(item);if(worn)delete state.bag.worn[item.equipment];else state.bag.worn[item.equipment]=id;persistBag();addLog(worn?"Zdjęto wyposażenie":"Założono wyposażenie",item.name);renderBag();saveGame(true);return}if(!item.effects){toast(item.name+": "+(item.effect||"Nie można użyć tego przedmiotu."));return}Object.entries(item.effects).forEach(([k,v])=>{if(state.needs[k]!==undefined)state.needs[k]=Math.max(0,Math.min(100,state.needs[k]+Number(v||0)))});bagRemove(id,1);recalculateHealth();addLog("Użyto: "+item.name,item.effect||"");hud();renderBag();saveGame(true)}
 function openFacilityShop(type){if(state.trip){toast("Zakupy będą dostępne dopiero po dotarciu do miasta.");return}const allowed=SHOP_ITEM_ACCESS[type];if(!allowed)return toast("W tej miejscowości nie ma takiego punktu sprzedaży.");activeShopType=type;shopCategory="all";document.querySelectorAll("[data-shop-category]").forEach(button=>button.classList.toggle("active",button.dataset.shopCategory==="all"));$("shop-kind-label").textContent=SHOP_NAMES[type]||"Sklep";$("shop-title").textContent=type==="restaurant"?"Zamów coś do jedzenia":type==="bar"?"Oferta baru":"Wybierz produkty";$("shop-description").textContent=type==="restaurant"||type==="bar"?"Kupujesz gotowe jedzenie i napoje dostępne na miejscu.":"Asortyment zależy od rodzaju sklepu i miejscowości.";showModal("start-shop-modal");renderShop()}
 function openAvailableShop(){if(state.trip){toast("Podczas podróży nie możesz robić zakupów.");return}const features=cities[state.city]?.features||[];const type=["supermarket","grocery_store","electronics_store","pharmacy","restaurant","bar"].find(key=>features.includes(key));if(!type){toast("W tej miejscowości nie ma dostępnego sklepu ani lokalu gastronomicznego.");return}openFacilityShop(type)}
-function renderShop(){const el=$("shop-items");if(!el)return;$("shop-cash").textContent=state.cash.toFixed(2).replace(".",",")+" zł";$("shop-slots").textContent="Plecak: "+slots()+" / 10";const allowed=activeShopType==="starter"?ITEM_CATALOG.filter(item=>item.id!=="smartphone").map(item=>item.id):(SHOP_ITEM_ACCESS[activeShopType]||[]);const products=ITEM_CATALOG.filter(item=>allowed.includes(item.id)&&!(item.id==="smartphone"&&state.hasPhone)&&(shopCategory==="all"||item.group===shopCategory));el.innerHTML=products.length?products.map(x=>'<article class="shop-item"><span>'+x.icon+'</span><div><b>'+x.name+'</b><small>'+x.effect+'</small></div><strong>'+x.price+' zł</strong><button data-buy="'+x.id+'" '+(state.cash<x.price?'disabled':'')+'>KUP</button></article>').join(""):'<div class="shop-empty">Ten punkt nie prowadzi sprzedaży produktów z tej kategorii.</div>'}
+function renderShop(){const el=$("shop-items");if(!el)return;$("shop-cash").textContent=state.cash.toFixed(2).replace(".",",")+" zł";$("shop-slots").textContent="Plecak: "+bagUsedSlots()+" / 10";const allowed=activeShopType==="starter"?ITEM_CATALOG.filter(item=>item.id!=="smartphone").map(item=>item.id):(SHOP_ITEM_ACCESS[activeShopType]||[]);const products=ITEM_CATALOG.filter(item=>allowed.includes(item.id)&&!(item.id==="smartphone"&&state.hasPhone)&&(shopCategory==="all"||item.group===shopCategory));el.innerHTML=products.length?products.map(x=>'<article class="shop-item"><span>'+x.icon+'</span><div><b>'+x.name+'</b><small>'+x.effect+'</small></div><strong>'+x.price+' zł</strong><button data-buy="'+x.id+'" '+(state.cash<x.price?'disabled':'')+'>KUP</button></article>').join(""):'<div class="shop-empty">Ten punkt nie prowadzi sprzedaży produktów z tej kategorii.</div>'}
 function buyItem(id){
  if(state.trip){toast("Podczas podróży zakupy są zablokowane.");return}
  const item=ITEM_CATALOG.find(entry=>entry.id===id);
@@ -348,15 +274,15 @@ function buyItem(id){
  if(!item||!allowed.includes(id))return toast("Tego produktu nie ma w tym punkcie.");
  if(id==="smartphone"&&state.hasPhone)return toast("Masz już telefon.");
  if(state.cash<item.price)return toast("Nie masz wystarczającej ilości pieniędzy.");
- if(id!=="smartphone"&&!state.inventory.some(entry=>entry.id===id)&&slots()>=10)return toast("Plecak jest pełny. Wykorzystano 10 z 10 slotów.");
- if(id!=="smartphone"&&!addToBackpack(id,1))return toast("Nie udało się dodać przedmiotu do plecaka.");
+ if(id!=="smartphone"&&!!!bagFind(id)&&bagUsedSlots()>=10)return toast("Plecak jest pełny. Wykorzystano 10 z 10 slotów.");
+ if(id!=="smartphone"&&!bagAdd(id,1))return toast("Nie udało się dodać przedmiotu do plecaka.");
  state.cash-=item.price;
  if(id==="smartphone"){state.hasPhone=true;updatePhoneAccess();addLog("Zakup telefonu","Kupiono telefon. Od teraz możesz korzystać z rozkładów i aplikacji mobilnych.");toast("Telefon kupiony! Dostęp do rozkładów jest już aktywny.");}
  else addLog("Zakup: "+item.name,"Kupiono "+item.name+" za "+item.price+" zł.");
- hud();renderShop();renderInventory();saveGame(true);
+ hud();renderShop();renderBag();saveGame(true);
 }
-document.addEventListener("click",e=>{const work=e.target.closest("[data-work]");if(work){startWorkActivity(work.dataset.work);return}const b=e.target.closest("[data-buy]");if(b){buyItem(b.dataset.buy);return}const u=e.target.closest("[data-backpack-action]");if(u){if(u.dataset.backpackAction==="info"){const item=ITEM_CATALOG.find(x=>x.id===u.dataset.itemId);if(item)toast(item.name+": "+(item.effect||"Przedmiot podróżny"));}else useItem(u.dataset.itemId);return}const c=e.target.closest("[data-shop-category]");if(c){shopCategory=c.dataset.shopCategory;document.querySelectorAll("[data-shop-category]").forEach(z=>z.classList.toggle("active",z===c));renderShop();return}const a=e.target.closest("[data-phone-app]");if(a){const app=a.dataset.phoneApp;$("phone-app-title").textContent=({map:"Mapa",timetable:"Rozkład jazdy",weather:"Pogoda",contacts:"Kontakty",shop:"Sklep",music:"Muzyka"})[app]||"Aplikacja";$("phone-app-description").textContent=app==="shop"?"Sklep podróżnika. Przeglądaj dostępne przedmioty i kupuj wyposażenie, jedzenie oraz napoje.":app==="music"?"Odtwarzacz muzyki. Ta funkcja jako pierwsza zostanie wyłączona przy uszkodzeniu telefonu.":"Ta aplikacja zostanie połączona z mechanikami gry w kolejnym etapie.";document.querySelectorAll("[data-phone-app]").forEach(z=>z.classList.toggle("selected",z===a));if(app==="shop"){openAvailableShop();}if(app==="timetable"){setScreen("phone");renderBusTimetable();}}});
-$("finish-start-shopping")?.addEventListener("click",()=>{$("start-shop-modal")?.classList.add("hidden");activeShopType="starter";renderInventory();saveGame(true)});
+document.addEventListener("click",e=>{const work=e.target.closest("[data-work]");if(work){startWorkActivity(work.dataset.work);return}const b=e.target.closest("[data-buy]");if(b){buyItem(b.dataset.buy);return}const u=e.target.closest("[data-bag-action]");if(u){if(u.dataset.bagAction==="info"){const item=ITEM_CATALOG.find(x=>x.id===u.dataset.itemId);if(item)toast(item.name+": "+(item.effect||"Przedmiot podróżny"));}else useBagItem(u.dataset.itemId);return}const c=e.target.closest("[data-shop-category]");if(c){shopCategory=c.dataset.shopCategory;document.querySelectorAll("[data-shop-category]").forEach(z=>z.classList.toggle("active",z===c));renderShop();return}const a=e.target.closest("[data-phone-app]");if(a){const app=a.dataset.phoneApp;$("phone-app-title").textContent=({map:"Mapa",timetable:"Rozkład jazdy",weather:"Pogoda",contacts:"Kontakty",shop:"Sklep",music:"Muzyka"})[app]||"Aplikacja";$("phone-app-description").textContent=app==="shop"?"Sklep podróżnika. Przeglądaj dostępne przedmioty i kupuj wyposażenie, jedzenie oraz napoje.":app==="music"?"Odtwarzacz muzyki. Ta funkcja jako pierwsza zostanie wyłączona przy uszkodzeniu telefonu.":"Ta aplikacja zostanie połączona z mechanikami gry w kolejnym etapie.";document.querySelectorAll("[data-phone-app]").forEach(z=>z.classList.toggle("selected",z===a));if(app==="shop"){openAvailableShop();}if(app==="timetable"){setScreen("phone");renderBusTimetable();}}});
+$("finish-start-shopping")?.addEventListener("click",()=>{$("start-shop-modal")?.classList.add("hidden");activeShopType="starter";renderBag();saveGame(true)});
 document.addEventListener("click",event=>{const facility=event.target.closest("[data-facility-shop]");if(facility)openFacilityShop(facility.dataset.facilityShop);const transport=event.target.closest("[data-transport-facility]");if(transport){const type=transport.dataset.transportFacility,mode=type==="rail_station"?"train":"bus";timetableAccessMode="station";$("timetable-mode").value=mode;$("timetable-search").value="";setScreen("phone",true);renderBusTimetable();$("phone-app-title").textContent=type==="rail_station"?"Tablica odjazdów · dworzec kolejowy":"Tablica odjazdów · dworzec autobusowy";$("phone-app-description").textContent="Kup bilet na miejscu. Nie potrzebujesz telefonu.";}});
 
 $("timetable-mode")?.addEventListener("change",()=>{timetableAccessMode=state.hasPhone?"phone":"station";renderBusTimetable();});
@@ -833,7 +759,7 @@ function updateNeedsForGameTime(gameHours){
  state.needs.hunger=Math.max(0,Math.min(100,state.needs.hunger+hungerRate*gameHours));
  state.needs.thirst=Math.max(0,Math.min(100,state.needs.thirst+thirstRate*gameHours));
  state.needs.hygiene=Math.max(0,Math.min(100,state.needs.hygiene+hygieneRate*gameHours));
- if([51,53,55,56,57,61,63,65,66,67,80,81,82,95,96,99].includes(currentWeatherCode)&&state.equipment.outerwear==="rain_jacket")state.needs.morale=Math.min(100,state.needs.morale+0.5*gameHours);
+ if([51,53,55,56,57,61,63,65,66,67,80,81,82,95,96,99].includes(currentWeatherCode)&&state.bag.worn.outerwear==="rain_jacket")state.needs.morale=Math.min(100,state.needs.morale+0.5*gameHours);
  // Długie oczekiwanie na poboczu stopniowo obniża morale.
  if(state.hitchhike?.active)state.needs.morale=Math.max(0,state.needs.morale-1.5*gameHours);
  recalculateHealth();
@@ -866,7 +792,7 @@ document.addEventListener("visibilitychange",()=>{
 });
 window.addEventListener("pagehide",()=>saveGame(true));
 window.addEventListener("beforeunload",()=>saveGame(true));
-populateTransportOptions();updatePhoneAccess();hud();preview();renderInventory();renderJournal();renderWorkActivities();renderBusTimetable();updateSaveMenu();clearInterval(loadingPulse);finishLoadingScreen();if(state.trip){$("trip-progress").classList.remove("hidden");$("trip-title").textContent="Podróż do: "+cities[state.trip.id].name;updateTrip();}
+populateTransportOptions();updatePhoneAccess();hud();preview();renderBag();renderJournal();renderWorkActivities();renderBusTimetable();updateSaveMenu();clearInterval(loadingPulse);finishLoadingScreen();if(state.trip){$("trip-progress").classList.remove("hidden");$("trip-title").textContent="Podróż do: "+cities[state.trip.id].name;updateTrip();}
 }).catch(error=>{
  clearInterval(loadingPulse);finishLoadingScreen(error);
  console.error("Nie udało się uruchomić danych świata:",error);

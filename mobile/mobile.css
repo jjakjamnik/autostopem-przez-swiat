@@ -79,7 +79,6 @@ body.mobile-app{font-size:14px;padding-bottom:env(safe-area-inset-bottom);backgr
 }
 
 /* Mobilny wariant ekranu tytułowego i ładowania */
-.mobile-app .loading-screen{grid-template-columns:1fr;grid-template-rows:40svh 1fr;min-height:100svh}.mobile-app .loading-scene{min-height:0;border-right:0;border-bottom:1px solid #d6c49b30}.mobile-app .loading-content{padding:20px 22px;justify-content:flex-start}.mobile-app .loading-moon{width:90px;top:10%;right:18%}.mobile-app .loading-pines{height:55%}.mobile-app .loading-pines i{border-left-width:19px;border-right-width:19px;border-bottom-width:125px}.mobile-app .loading-road{width:48%;left:37%;bottom:-65%;height:120%}.mobile-app .loading-road-line{left:58%;bottom:-20%;height:60%}.mobile-app .loading-sign{top:11%;left:5%;padding:10px 12px}.mobile-app .loading-sign span,.mobile-app .loading-sign small{font-size:6px}.mobile-app .loading-sign b{font-size:21px;margin:7px 0 9px}.mobile-app .loading-backpack{bottom:8%;left:20%;font-size:40px}.mobile-app .loading-brand b{font-size:16px}.mobile-app .loading-emblem{width:42px;height:42px;font-size:24px}.mobile-app .loading-quote{margin:14px 0 22px;font-size:15px}.mobile-app .loading-foot{margin-top:24px;font-size:6px}
 .mobile-app .main-menu{background:radial-gradient(ellipse at 50% 38%,#29443138,transparent 60%)}.mobile-app .menu-art{box-shadow:0 18px 45px #070f0a99,0 0 0 5px #d7c49b08}.mobile-app .menu-button{border-radius:8px;backdrop-filter:blur(8px)}
 
 
@@ -292,8 +291,6 @@ body.mobile-app{font-size:14px;padding-bottom:env(safe-area-inset-bottom);backgr
 .mobile-app .world-support-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:12px}
 
 .mobile-app .top-actions .map-link{border-color:#86a9a0;background:linear-gradient(145deg,#315b57,#203d3a);color:#e0fff8}
-.mobile-app .inventory-diagnostics pre{font-size:9px}
 
 
 /* Plecak V3: wspólny układ z desktopem, dopasowany do szerokości telefonu. */
-@media(max-width:700px){.mobile-app .bp-grid{grid-template-columns:1fr}.mobile-app .backpack-v3{padding:14px}}
