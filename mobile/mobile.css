@@ -266,3 +266,13 @@ body.mobile-app{font-size:14px;padding-bottom:env(safe-area-inset-bottom);backgr
  .mobile-app .phone-device{width:min(100%,290px)!important}
  .mobile-app .screen-heading h1{font-size:25px}
 }
+
+/* === Czytelność mobilnego HUD i skrótów === */
+.mobile-app .city-overview{grid-template-columns:1fr;gap:10px;margin:10px 10px 0;padding:12px;border-radius:10px}
+.mobile-app .city-overview-title h2{font-size:21px}
+.mobile-app .city-overview-facilities>small{font-size:7px}
+.mobile-app .city-facility-list{gap:5px}
+.mobile-app .city-facility-chip{font-size:9px;padding:6px 8px}
+.mobile-app .player-statusbar{gap:6px}
+.mobile-app .top-actions .utility-link{min-height:36px;padding:0 10px;font-size:9px;border-radius:8px}
+.mobile-app .combined-journey-block{margin-top:14px;padding-top:14px}
