@@ -74,7 +74,11 @@
         },
         {
           "id": "podlaskie",
-          "name": "Woj. Podlaskie"
+          "name": "Woj. Podlaskie",
+          "dataPath": "data/countries/pl/provinces/podlaskie/cities.json",
+          "facilitiesPath": "data/countries/pl/provinces/podlaskie/facilities.json",
+          "villagesPath": "data/countries/pl/provinces/podlaskie/villages.json",
+          "roadsPath": "data/countries/pl/provinces/podlaskie/roads.json"
         },
         {
           "id": "pomorskie",
