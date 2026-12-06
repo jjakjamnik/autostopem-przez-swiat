@@ -126,6 +126,11 @@
         <section class="content-screen" id="screen-statistics"><div class="panel-card wide-placeholder"><span class="section-index">DROGA, KTÓRĄ PRZEBYŁEŚ</span><h2>Statystyki</h2><p>Oddzielne statystyki bieżącej wyprawy oraz całej historii podróżnika.</p><div class="placeholder-columns"><div><span id="statistics-route-distance">0,0 km</span> <b>Dystans</b><small>Łącznie w zapisanych odcinkach</small></div><div><span id="statistics-step-count">0</span> <b>Odcinki podróży</b><small>Kolejne miasta na trasie</small></div><div><span id="statistics-visited-count">1</span> <b>Odwiedzone miasta</b><small>Odkryte lokalizacje</small></div></div><div class="route-history-panel"><div class="route-history-heading"><h3>Przebyta trasa</h3><span>KOLEJNOŚĆ ODCINKÓW</span></div><div id="statistics-route-list" class="route-history-list"><div class="route-history-empty">Twoje odcinki pojawią się tutaj po dotarciu do pierwszego celu.</div></div></div></div></section>
       </main>
     </div>
+    <div class="quick-inventory-bar" id="quick-inventory-bar" aria-label="Szybki ekwipunek">
+      <div class="quick-inventory-label"><span>EKWIPUNEK</span><small>1–0 · SZYBKI DOSTĘP</small></div>
+      <div class="quick-inventory-slots" id="quick-inventory-slots"></div>
+      <button type="button" class="quick-inventory-open" data-screen="inventory" title="Otwórz pełny plecak">PLECAK ↗</button>
+    </div>
   </section>
 
   <div class="modal-backdrop hidden" id="start-city-modal" role="dialog" aria-modal="true" aria-labelledby="start-city-title"><div class="modal-window compact-window start-city-window"><div class="modal-header"><div><span class="section-index">NOWA WYPRAWA</span><h2 id="start-city-title">Wybierz miejscowość startową</h2></div><button class="modal-close" data-close-modal>×</button></div><p>To tutaj rozpoczniesz swoją historię. Wybór miasta określi Twoją pierwszą lokalizację, dostępne połączenia i najbliższą okolicę.</p><div class="start-location-grid">
@@ -159,6 +164,6 @@
   <div class="modal-backdrop hidden" id="exit-modal" role="dialog" aria-modal="true"><div class="modal-window compact-window"><div class="modal-header"><div><span class="section-index">ZAKOŃCZ</span><h2>Kończymy na dziś?</h2></div><button class="modal-close" data-close-modal>×</button></div><p>Gra działa w przeglądarce. Możesz zamknąć kartę — czas w świecie gry nie będzie wtedy płynął.</p><div class="modal-footer"><button class="secondary-small" data-close-modal>ZOSTAŃ</button><button class="primary-small" id="leave-game">WRÓĆ DO MENU</button></div></div></div>
   <div class="toast" id="toast" role="status"></div>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script src="script.js?v=backpack-rebuild-20261206-2"></script>
+  <script src="script.js?v=quickbar-20261206-1"></script>
 </body>
 </html>

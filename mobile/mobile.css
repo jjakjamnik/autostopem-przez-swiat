@@ -293,3 +293,13 @@ body.mobile-app{font-size:14px;padding-bottom:env(safe-area-inset-bottom);backgr
 
 .mobile-app .top-actions .map-link{border-color:#86a9a0;background:linear-gradient(145deg,#315b57,#203d3a);color:#e0fff8}
 .mobile-app .inventory-diagnostics pre{font-size:9px}
+
+/* Mobilny szybki ekwipunek: przewijany pasek na dole ekranu */
+.mobile-app .quick-inventory-bar{left:0;right:0;gap:7px;padding:6px 8px calc(6px + env(safe-area-inset-bottom));min-height:72px}
+.mobile-app .quick-inventory-label{min-width:58px;font-size:7px;letter-spacing:.7px}
+.mobile-app .quick-inventory-label small{font-size:5px;letter-spacing:0}
+.mobile-app .quick-inventory-slots{display:flex;flex:1;min-width:0;overflow-x:auto;gap:4px;scrollbar-width:thin;padding:2px}
+.mobile-app .quick-slot{flex:0 0 45px;height:52px}
+.mobile-app .quick-slot-icon,.mobile-app .quick-slot>b{font-size:21px}
+.mobile-app .quick-inventory-open{height:36px;padding:0 7px;font-size:7px}
+.mobile-app .game-main{padding-bottom:100px}

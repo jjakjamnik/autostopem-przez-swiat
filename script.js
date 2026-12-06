@@ -299,6 +299,19 @@ function renderInventory(){
  const active=Object.entries(state.equipment||{}).filter(([slot,id])=>id&&slot!=="headphones").map(([slot,id])=>ITEM_CATALOG.find(item=>item.id===id)?.name).filter(Boolean);
  if(state.equipment?.headphones)active.push("Słuchawki");
  const summary=$("equipment-summary");if(summary)summary.textContent=active.length?"ZAŁOŻONE: "+active.join(" · "):"Nie masz aktualnie założonego wyposażenia.";
+ renderQuickInventory();
+}
+function renderQuickInventory(){
+ const bar=$("quick-inventory-slots");if(!bar)return;
+ state.inventory=normalizeBackpack(state.inventory);
+ bar.innerHTML=Array.from({length:10},(_,index)=>{
+  const entry=state.inventory[index];
+  if(!entry)return '<button type="button" class="quick-slot empty" disabled aria-label="Pusty slot '+(index+1)+'"><small>'+(index+1)+'</small><b>＋</b></button>';
+  const item=ITEM_CATALOG.find(def=>def.id===entry.id);
+  if(!item)return '<button type="button" class="quick-slot filled" data-use="'+escapeHtml(entry.id)+'" title="'+escapeHtml(entry.id)+'"><small>'+(index+1)+'</small><b>📦</b><em>×'+entry.qty+'</em></button>';
+  const equipped=isItemEquipped(item);
+  return '<button type="button" class="quick-slot filled'+(equipped?' equipped':'')+'" data-use="'+escapeHtml(item.id)+'" title="'+escapeHtml(item.name+' — '+(item.effect||'przedmiot podróżny'))+'" aria-label="'+escapeHtml(item.name+', '+entry.qty+' sztuk'+(equipped?', założono':''))+'"><small>'+(index+1)+'</small><b class="quick-slot-icon">'+item.icon+'</b>'+(entry.qty>1?'<em>×'+entry.qty+'</em>':'')+(equipped?'<i class="quick-equipped-mark">✓</i>':'')+'</button>';
+ }).join("");
 }
 function useItem(id){
  const entry=state.inventory.find(item=>item.id===id),item=ITEM_CATALOG.find(def=>def.id===id);
