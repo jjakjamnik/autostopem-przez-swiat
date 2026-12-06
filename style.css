@@ -388,7 +388,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid #d6b77c;outline-
 
 
 /* Wszystkie podstrony mają własne nagłówki. Wspólny nagłówek zostaje tylko na ekranie świata. */
-.game-main:has(.content-screen.active:not(#screen-world)) > .screen-heading{display:none!important}
+/* Wspólny nagłówek znajduje się wewnątrz ekranu świata, więc inne podstrony go nie dziedziczą. */
 .phone-layout{align-items:start;margin-top:0}
 .city-pin.route-hover{animation:route-city-pulse .65s ease-in-out infinite alternate;filter:drop-shadow(0 0 7px #ffe16b) drop-shadow(0 0 12px #f4a940);transform:scale(1.7);transform-origin:center}
 @keyframes route-city-pulse{from{opacity:.65}to{opacity:1}}
