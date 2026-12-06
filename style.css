@@ -240,3 +240,86 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid #d6b77c;outline-
 .hitchhike-reject{margin-top:12px;padding:8px 0;border:0;background:transparent;color:var(--muted,#777);font-size:.75rem;font-weight:700;cursor:pointer}
 .other-transport-panel{padding-top:18px;border-top:1px solid rgba(120,130,110,.18)}
 @media(max-width:700px){.hitchhike-panel{padding:15px;margin-bottom:18px}.hitchhike-panel-heading{gap:6px}.hitchhike-panel-heading .tag{font-size:.58rem}.hitchhike-stop-options{grid-template-columns:1fr}.hitchhike-offer-card{padding:12px}}
+
+
+/* Czytelna karta rozmowy z kierowcą — paleta leśna i miedziane akcenty */
+.hitchhike-panel{
+ background:linear-gradient(145deg,#263d2d 0%,#1d3024 100%);
+ border:1px solid #71805a;
+ box-shadow:0 12px 28px rgba(4,12,7,.22);
+ color:#eee5d2;
+}
+.hitchhike-panel-heading .section-index{color:#d0ad75}
+.hitchhike-panel-heading .tag{background:#17271e;border-color:#a17b4c;color:#e0c18c}
+.hitchhike-panel>p{color:#c9c2ad}
+.hitchhike-status{
+ background:#17271e;
+ border:1px solid rgba(198,166,111,.35);
+ color:#e7dcc5;
+}
+.hitchhike-offer-card{
+ background:linear-gradient(145deg,#17271e,#1b2e22);
+ border:1px solid #b18450;
+ box-shadow:inset 0 1px rgba(255,255,255,.035),0 8px 20px rgba(0,0,0,.18);
+ color:#eee5d2;
+}
+.hitchhike-driver-title>span{
+ background:#59442d;
+ border:1px solid #b18450;
+ color:#f0d7a8;
+}
+.hitchhike-driver-title b{color:#f1e5ce;font:600 19px var(--serif)}
+.hitchhike-driver-title small,.hitchhike-stop-button small{color:#c2b79e}
+.hitchhike-offer-meta{
+ padding:10px 12px;
+ border:1px solid rgba(202,174,124,.2);
+ border-radius:9px;
+ background:#203629;
+ color:#cfc4aa;
+}
+.hitchhike-offer-meta b{color:#f0d4a0}
+.hitchhike-offer-card>p{color:#eadfc9}
+.hitchhike-stop-button{
+ min-height:92px;
+ padding:13px 14px;
+ border:1px solid #667752;
+ background:linear-gradient(145deg,#2c4432,#24392b);
+ color:#f0e5cf;
+ box-shadow:0 3px 8px rgba(0,0,0,.12);
+ transition:background .16s,border-color .16s,transform .16s,box-shadow .16s;
+}
+.hitchhike-stop-button b{font-size:14px;color:#f2e7d2}
+.hitchhike-stop-button small{font-size:11px}
+.hitchhike-stop-button>span{
+ color:#e2bd82;
+ font-size:9px;
+ letter-spacing:1.1px;
+}
+.hitchhike-stop-button:hover{
+ background:linear-gradient(145deg,#405a3d,#304a34);
+ border-color:#d0a267;
+ box-shadow:0 5px 14px rgba(0,0,0,.2);
+ transform:translateY(-2px);
+}
+.hitchhike-stop-button:focus-visible{outline:2px solid #e0b879;outline-offset:3px}
+.hitchhike-reject{
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ min-height:34px;
+ padding:8px 12px;
+ border:1px solid rgba(196,133,105,.45);
+ border-radius:7px;
+ background:rgba(104,48,38,.22);
+ color:#e2b3a0;
+ font-size:9px;
+ letter-spacing:.7px;
+}
+.hitchhike-reject:hover{background:rgba(130,61,45,.4);border-color:#c98770;color:#ffe0d1}
+@media(max-width:700px){
+ .hitchhike-panel{padding:15px}
+ .hitchhike-offer-card{padding:13px}
+ .hitchhike-driver-title b{font-size:17px}
+ .hitchhike-offer-meta{display:grid;gap:7px}
+ .hitchhike-stop-button{min-height:76px}
+}
