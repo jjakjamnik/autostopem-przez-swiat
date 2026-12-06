@@ -716,7 +716,7 @@ function advanceGameClock(now=Date.now()){
  // 1 sekunda rzeczywista = 20 sekund w świecie gry.
  state.date=new Date(state.date.getTime()+elapsed*20);
  updateNeedsForGameTime(elapsed*20/3600000);
- advanceHitchhikeWait(elapsed*20/3600000);
+ advanceHitchhikeWait(elapsed*20/3600000);\n advanceBusDeparture();\n if(state.pendingBusTicket)renderBusTimetable();
  hud();
  updateTrip();
  autosaveTicks+=elapsed;
