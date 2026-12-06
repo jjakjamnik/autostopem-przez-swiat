@@ -24,6 +24,8 @@ Promise.all([
   const featureMap=Object.fromEntries(facilityData.map(item=>[item.settlementId||item.cityId||item.villageId,item.features||[]]));
   return [...cityData,...villageData].map(city=>[city.id,{...city,regionId:region.id,regionName:region.name.replace(/^Woj\. /,""),features:featureMap[city.id]||city.features||[]}]);
  }));
+ const longDistanceRailHubs=new Set(["szczecin","poznan","warszawa","gdansk","wroclaw","krakow","katowice","lublin","bialystok","olsztyn","lodz","torun","bydgoszcz","rzeszow","zielona-gora","gorzow-wielkopolski","opole","kielce"]);
+ Object.values(cities).forEach(city=>{if(longDistanceRailHubs.has(city.id)&&!city.features.includes("rail_station"))city.features.push("rail_station")});
  let loadedRegions=new Set(activeRegions.map(region=>region.id));
 const SAVE_KEY="autostopemPrzezSwiat_save_v1";
 const ITEM_CATALOG=itemCatalog;let shopCategory="all",activeShopType="starter";
@@ -56,7 +58,7 @@ function initProfileEditor(){
 }
 
 function saveGame(silent=false){try{const payload={city:state.city,date:state.date.toISOString(),cash:state.cash,needs:state.needs,xp:state.xp,level:state.level,xpNext:state.xpNext,discovered:[...state.discovered],visited:[...state.visited],trip:state.trip?{...state.trip,elapsed:Date.now()-state.trip.start,start:undefined}:null,hasPhone:state.hasPhone,pendingBusTicket:state.pendingBusTicket,activity:state.activity,travelSteps:state.travelSteps,inventory:state.inventory,equipment:state.equipment,journal:state.journal,hitchhikeWaitingHours:state.hitchhikeWaitingHours,hitchhike:state.hitchhike,gameOver:state.gameOver,savedAt:new Date().toISOString()};localStorage.setItem(SAVE_KEY,JSON.stringify(payload));$("continue-game").disabled=false;$("continue-caption").textContent="Zapisano: "+new Date(payload.savedAt).toLocaleString("pl-PL",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});if(!silent)toast("Gra została zapisana na tym urządzeniu.");return true}catch(e){console.warn("Nie udało się zapisać gry",e);if(!silent)toast("Nie udało się zapisać gry w tej przeglądarce.");return false}}
-function loadGame(){try{const raw=localStorage.getItem(SAVE_KEY);if(!raw)return false;const p=JSON.parse(raw);if(!p||!cities[p.city])return false;state.city=p.city;state.date=new Date(p.date);state.cash=Number(p.cash)||0;state.needs={...state.needs,...p.needs};Object.keys(state.needs).forEach(key=>{state.needs[key]=Math.max(0,Math.min(100,Number(state.needs[key])||0))});recalculateHealth();state.hitchhikeWaitingHours=Number(p.hitchhikeWaitingHours)||0;state.hitchhike=p.hitchhike?{active:!!p.hitchhike.active,searching:false,waitedHours:Number(p.hitchhike.waitedHours)||0,nextAt:Number(p.hitchhike.nextAt)||0,offer:p.hitchhike.offer||null,totalWaitedHours:Number(p.hitchhike.totalWaitedHours)||Number(p.hitchhike.waitedHours)||0,offerTimeLeftHours:Number.isFinite(Number(p.hitchhike.offerTimeLeftHours))?Number(p.hitchhike.offerTimeLeftHours):(p.hitchhike.offer?1/6:0)}:{active:false,searching:false,waitedHours:0,nextAt:0,offer:null};state.gameOver=!!p.gameOver;state.xp=Math.round((Number(p.xp)||0)*10)/10;state.level=Number(p.level)||1;state.xpNext=Number(p.xpNext)||100;state.discovered=new Set(p.discovered||[p.city]);state.visited=new Set(p.visited||[p.city]);state.trip=p.trip?{...p.trip,start:Date.now()-(Number(p.trip.elapsed)||0)}:null;state.pendingBusTicket=p.pendingBusTicket||null;state.activity=p.activity&&Number(p.activity.remainingHours)>0?p.activity:null;state.hasPhone=!!p.hasPhone||!!state.pendingBusTicket;state.travelSteps=Array.isArray(p.travelSteps)?p.travelSteps:[];state.inventory=p.inventory||[];state.equipment=p.equipment||{sleep:null,headphones:false};state.journal=p.journal||[];renderInventory();renderJournal();renderWorkActivities();return true}catch(e){console.warn("Zapis jest uszkodzony",e);return false}}
+function loadGame(){try{const raw=localStorage.getItem(SAVE_KEY);if(!raw)return false;const p=JSON.parse(raw);if(!p||!cities[p.city])return false;state.city=p.city;state.date=new Date(p.date);state.cash=Number(p.cash)||0;state.needs={...state.needs,...p.needs};Object.keys(state.needs).forEach(key=>{state.needs[key]=Math.max(0,Math.min(100,Number(state.needs[key])||0))});recalculateHealth();state.hitchhikeWaitingHours=Number(p.hitchhikeWaitingHours)||0;state.hitchhike=p.hitchhike?{active:!!p.hitchhike.active,searching:false,waitedHours:Number(p.hitchhike.waitedHours)||0,nextAt:Number(p.hitchhike.nextAt)||0,offer:p.hitchhike.offer||null,totalWaitedHours:Number(p.hitchhike.totalWaitedHours)||Number(p.hitchhike.waitedHours)||0,offerTimeLeftHours:Number.isFinite(Number(p.hitchhike.offerTimeLeftHours))?Number(p.hitchhike.offerTimeLeftHours):(p.hitchhike.offer?1/6:0)}:{active:false,searching:false,waitedHours:0,nextAt:0,offer:null};state.gameOver=!!p.gameOver;state.xp=Math.round((Number(p.xp)||0)*10)/10;state.level=Number(p.level)||1;state.xpNext=Number(p.xpNext)||100;state.discovered=new Set(p.discovered||[p.city]);state.visited=new Set(p.visited||[p.city]);state.trip=p.trip?{...p.trip,start:Date.now()-(Number(p.trip.elapsed)||0)}:null;state.pendingBusTicket=p.pendingBusTicket||null;state.activity=p.activity&&Number(p.activity.remainingHours)>0?p.activity:null;state.hasPhone=!!p.hasPhone||!!(state.pendingBusTicket&&!state.pendingBusTicket.mode);state.travelSteps=Array.isArray(p.travelSteps)?p.travelSteps:[];state.inventory=p.inventory||[];state.equipment=p.equipment||{sleep:null,headphones:false};state.journal=p.journal||[];renderInventory();renderJournal();renderWorkActivities();return true}catch(e){console.warn("Zapis jest uszkodzony",e);return false}}
 function updateSaveMenu(){const saved=!!localStorage.getItem(SAVE_KEY);$("continue-game").disabled=!saved;if(saved){try{const p=JSON.parse(localStorage.getItem(SAVE_KEY));$("continue-caption").textContent="Ostatni zapis: "+new Date(p.savedAt).toLocaleString("pl-PL",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}catch{ $("continue-caption").textContent="Dostępny zapis gry" }}}
 loadGame();
 function populateDestinationSelector(){
@@ -117,8 +119,8 @@ function populateCountryAndRegionSelectors(){
 }
 populateCountryAndRegionSelectors();
 populateDestinationSelector();
-const speeds={walk:4.5,hitchhike:48,bus:58,train:82,plane:650,ferry:32,ship:24};
-const fares={walk:0,hitchhike:0,bus:.42,train:.58,plane:1.15,ferry:.7,ship:.5};
+const speeds={walk:4.5,hitchhike:48,bus:58,train:105,plane:650,ferry:32,ship:24};
+const fares={walk:0,hitchhike:0,bus:.42,train:.72,plane:1.15,ferry:.7,ship:.5};
 const modeNames={walk:"pieszo",hitchhike:"autostopem",bus:"autobusem",train:"pociągiem",plane:"samolotem",ferry:"promem",ship:"statkiem"};
 // Jawna sieć połączeń: środek transportu istnieje tylko na wskazanym odcinku.
 // W przyszłości zastąpi ją pełna baza rozkładów i przesiadek.
@@ -161,7 +163,11 @@ const transportLinks={
  // Docelowe przykłady połączeń międzynarodowych (aktywne po dodaniu tych miast do bazy):
  "berlin|warszawa":["plane","train","bus"],
  "poznan|warszawa":["train","bus"],
- "swinoujscie|ystad":["ferry"]
+ "swinoujscie|ystad":["ferry"], 
+ "szczecin|poznan":["bus","train"],"szczecin|gdansk":["train"],"szczecin|wroclaw":["train"],
+ "poznan|gdansk":["train"],"poznan|wroclaw":["train"],"poznan|krakow":["train"],
+ "warszawa|gdansk":["train"],"warszawa|krakow":["train"],"warszawa|lublin":["train"],"warszawa|bialystok":["train"],"warszawa|olsztyn":["train"],"warszawa|lodz":["train"],"warszawa|katowice":["train"],"warszawa|rzeszow":["train"],
+ "wroclaw|krakow":["train"],"wroclaw|katowice":["train"],"gdansk|olsztyn":["train"],"gdansk|bydgoszcz":["train"],"katowice|krakow":["train"],"katowice|rzeszow":["train"],"krakow|rzeszow":["train"],"torun|poznan":["train"],"bydgoszcz|poznan":["train"],
 };
 let maps={},tileLayers={},cityLayers={},discoveryLayers={},routeLayers={},completedRouteLayers={},routeCache={},playerLayers={},activeRoute=null,routePending=false;
 const hitchhikeOfferLayers={};let activeHitchhikeOfferKey=null;
@@ -172,7 +178,7 @@ function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");set
 function recalculateHealth(){const parts=["energy","hunger","thirst","hygiene","morale"];state.needs.health=parts.reduce((sum,key)=>sum+Math.max(0,Math.min(100,Number(state.needs[key])||0)),0)/parts.length;return state.needs.health}
 function hud(){
  recalculateHealth();
- const c=cities[state.city],travel=state.trip;$("hud-date").textContent=fmtDate(state.date);$("hud-location").textContent=travel?"W PODRÓŻY":(c?.name||"Nie wybrano");const facilityList=$("hud-facilities");if(facilityList){if(travel){facilityList.innerHTML="<span class=\"facility-empty\">W drodze: "+escapeHtml(cities[travel.from]?.name||"—")+" → "+escapeHtml(cities[travel.id]?.name||"—")+". Sklepy i lokalne obiekty będą dostępne po dotarciu.</span>"}else{const items=(c?.features||[]).filter(key=>facilitySymbols[key]);const shopTypes=["grocery_store","supermarket","electronics_store","bar","restaurant","pharmacy"];facilityList.innerHTML=items.length?items.map(key=>shopTypes.includes(key)?'<button type="button" class="city-facility-chip facility-shop-button" data-facility-shop="'+key+'"><b>'+facilitySymbols[key][0]+'</b>'+facilitySymbols[key][1]+'<span>↗</span></button>':'<span class="city-facility-chip"><b>'+facilitySymbols[key][0]+'</b>'+facilitySymbols[key][1]+'</span>').join(""):'<span class="facility-empty">Brak zarejestrowanych obiektów w tej miejscowości.</span>';}}
+ const c=cities[state.city],travel=state.trip;$("hud-date").textContent=fmtDate(state.date);$("hud-location").textContent=travel?"W PODRÓŻY":(c?.name||"Nie wybrano");const facilityList=$("hud-facilities");if(facilityList){if(travel){facilityList.innerHTML="<span class=\"facility-empty\">W drodze: "+escapeHtml(cities[travel.from]?.name||"—")+" → "+escapeHtml(cities[travel.id]?.name||"—")+". Sklepy i lokalne obiekty będą dostępne po dotarciu.</span>"}else{const items=(c?.features||[]).filter(key=>facilitySymbols[key]);const shopTypes=["grocery_store","supermarket","electronics_store","bar","restaurant","pharmacy"];const transportTypes=["bus_station","bus_stop","rail_station"];facilityList.innerHTML=items.length?items.map(key=>transportTypes.includes(key)?'<button type="button" class="city-facility-chip facility-shop-button facility-transport-button" data-transport-facility="'+key+'"><b>'+facilitySymbols[key][0]+'</b>'+facilitySymbols[key][1]+'<span>↗</span></button>':shopTypes.includes(key)?'<button type="button" class="city-facility-chip facility-shop-button" data-facility-shop="'+key+'"><b>'+facilitySymbols[key][0]+'</b>'+facilitySymbols[key][1]+'<span>↗</span></button>':'<span class="city-facility-chip"><b>'+facilitySymbols[key][0]+'</b>'+facilitySymbols[key][1]+'</span>').join(""):'<span class="facility-empty">Brak zarejestrowanych obiektów w tej miejscowości.</span>';}}
  $("hud-level").textContent=state.level;$("hud-xp").textContent=Number(state.xp||0).toFixed(1);$("hud-xp-next").textContent=state.xpNext;$("hud-xp-bar").style.width=Math.min(100,state.xp/state.xpNext*100)+"%";
  $("hud-money").textContent=state.cash.toFixed(2).replace(".",",")+" zł";
  for(const k of Object.keys(state.needs)){const value=$("hud-"+k);if(value){value.textContent=Math.round(state.needs[k])+"%";value.nextElementSibling.querySelector("em").style.width=state.needs[k]+"%"}}
@@ -194,8 +200,8 @@ document.querySelectorAll("[data-setting-tab]").forEach(b=>b.addEventListener("c
 $("fullscreen-button").addEventListener("click",async()=>{try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen()}catch{toast("Pełny ekran niedostępny.")}});
 document.addEventListener("fullscreenchange",()=>{$("fullscreen-button").textContent=document.fullscreenElement?"WYŁĄCZ":"WŁĄCZ"});
 function updatePhoneAccess(){document.querySelectorAll('[data-screen="phone"]').forEach(button=>button.classList.toggle("hidden",!state.hasPhone));}
-function setScreen(n){
- if(n==="phone"&&!state.hasPhone){toast("Nie masz jeszcze telefonu. Kup go w sklepie elektronicznym.");return;}
+function setScreen(n,allowStation=false){
+ if(n==="phone"&&!state.hasPhone&&!allowStation){toast("Nie masz jeszcze telefonu. Skorzystaj z dworca lub przystanku, aby kupić bilet.");return;}
  document.querySelectorAll(".content-screen").forEach(x=>x.classList.toggle("active",x.id==="screen-"+n));
  document.querySelectorAll(".nav-item[data-screen]").forEach(x=>x.classList.toggle("active",x.dataset.screen===n));
  const d={world:["ŚWIAT I PODRÓŻ","Twoja okolica","Mapa, aktualna sytuacja i planowanie dalszej trasy."],inventory:["WYPOSAŻENIE","Plecak podróżnika","Przedmioty, które pomogą Ci przetrwać i ruszać dalej."],phone:["URZĄDZENIE OSOBISTE","Telefon","Informacje, mapy i rozkłady — dopóki starczy baterii."],journal:["KRONIKA WYPRAWY","Dziennik podróży","Miejsca, ludzie i historie zapisane po drodze."],statistics:["PODSUMOWANIE","Statystyki","Twoja bieżąca wyprawa i cała historia podróżnika."]}[n];
@@ -247,17 +253,17 @@ function buyItem(id){if(state.trip){toast("Podczas podróży zakupy są zablokow
 function useItem(id){const x=state.inventory.find(z=>z.id===id),d=ITEM_CATALOG.find(z=>z.id===id);if(!x||!d)return;if(d.equipment){if(d.equipment==="sleep"){state.equipment.sleep=id;x.qty--;if(!x.qty)state.inventory=state.inventory.filter(z=>z.id!==id);addLog("Założono wyposażenie",d.name+" będzie używany podczas odpoczynku.");renderInventory();return}if(d.equipment==="headphones"){state.equipment.headphones=true;x.qty--;if(!x.qty)state.inventory=state.inventory.filter(z=>z.id!==id);addLog("Założono słuchawki","Możesz teraz korzystać z muzyki w telefonie.");renderInventory();return}if(state.equipment[d.equipment]===id){delete state.equipment[d.equipment];addLog("Zdjęto wyposażenie",d.name+" wraca do plecaka.");renderInventory();return}state.equipment[d.equipment]=id;addLog("Założono wyposażenie",d.name+" jest teraz aktywnym wyposażeniem.");renderInventory();return}if(!d.effects)return;Object.entries(d.effects).forEach(([k,v])=>state.needs[k]=Math.min(100,state.needs[k]+v));recalculateHealth();x.qty--;if(!x.qty)state.inventory=state.inventory.filter(z=>z.id!==id);addLog("Użyto: "+d.name,d.effect);hud();renderInventory()}
 document.addEventListener("click",e=>{const work=e.target.closest("[data-work]");if(work){startWorkActivity(work.dataset.work);return}const b=e.target.closest("[data-buy]");if(b){buyItem(b.dataset.buy);return}const u=e.target.closest("[data-use]");if(u){useItem(u.dataset.use);return}const c=e.target.closest("[data-shop-category]");if(c){shopCategory=c.dataset.shopCategory;document.querySelectorAll("[data-shop-category]").forEach(z=>z.classList.toggle("active",z===c));renderShop();return}const a=e.target.closest("[data-phone-app]");if(a){const app=a.dataset.phoneApp;$("phone-app-title").textContent=({map:"Mapa",timetable:"Rozkład jazdy",weather:"Pogoda",contacts:"Kontakty",shop:"Sklep",music:"Muzyka"})[app]||"Aplikacja";$("phone-app-description").textContent=app==="shop"?"Sklep podróżnika. Przeglądaj dostępne przedmioty i kupuj wyposażenie, jedzenie oraz napoje.":app==="music"?"Odtwarzacz muzyki. Ta funkcja jako pierwsza zostanie wyłączona przy uszkodzeniu telefonu.":"Ta aplikacja zostanie połączona z mechanikami gry w kolejnym etapie.";document.querySelectorAll("[data-phone-app]").forEach(z=>z.classList.toggle("selected",z===a));if(app==="shop"){openAvailableShop();}if(app==="timetable"){setScreen("phone");renderBusTimetable();}}});
 $("finish-start-shopping")?.addEventListener("click",()=>{$("start-shop-modal")?.classList.add("hidden");activeShopType="starter";renderInventory();saveGame(true)});
-document.addEventListener("click",event=>{const facility=event.target.closest("[data-facility-shop]");if(facility)openFacilityShop(facility.dataset.facilityShop)});
+document.addEventListener("click",event=>{const facility=event.target.closest("[data-facility-shop]");if(facility)openFacilityShop(facility.dataset.facilityShop);const transport=event.target.closest("[data-transport-facility]");if(transport){const type=transport.dataset.transportFacility,mode=type==="rail_station"?"train":"bus";timetableAccessMode="station";$("timetable-mode").value=mode;$("timetable-search").value="";setScreen("phone",true);renderBusTimetable();$("phone-app-title").textContent=type==="rail_station"?"Tablica odjazdów · dworzec kolejowy":"Tablica odjazdów · dworzec autobusowy";$("phone-app-description").textContent="Kup bilet na miejscu. Nie potrzebujesz telefonu.";}});
 
-$("timetable-mode")?.addEventListener("change",renderBusTimetable);
+$("timetable-mode")?.addEventListener("change",()=>{timetableAccessMode=state.hasPhone?"phone":"station";renderBusTimetable();});
 $("timetable-search")?.addEventListener("input",renderBusTimetable);
-document.addEventListener("click",event=>{const book=event.target.closest("[data-book-bus]");if(book){bookBusDeparture(book.dataset.bookBus,book.dataset.departure);return}if(event.target.closest("[data-cancel-bus-ticket]"))cancelBusTicket();});
+document.addEventListener("click",event=>{const book=event.target.closest("[data-book-bus]");if(book){bookBusDeparture(book.dataset.bookBus,book.dataset.departure,book.dataset.mode||"bus");return}if(event.target.closest("[data-cancel-bus-ticket]"))cancelBusTicket();});
 
 function availableModes(from,to){
  const key=[from,to].sort().join("|");
  const linked=transportLinks[key]||[];
  // Pieszo i autostopem są opcjami bazowymi na dostępnych drogach lądowych.
- return ["walk",...linked];
+ return ["walk",...linked.filter(mode=>mode!=="train"||(km(cities[from],cities[to])>=120&&cities[from].features?.includes("rail_station")&&cities[to].features?.includes("rail_station")))];
 }
 function populateTransportOptions(){
  const destination=$("travel-destination").value,select=$("travel-mode");
@@ -474,85 +480,21 @@ function renderTravelSteps(){
  list.innerHTML=state.travelSteps.map((step,i)=>'<div class="route-history-step"><span class="route-history-number">'+(i+1)+'</span><div><b>'+escapeHtml(cities[step.from]?.name||step.from)+' – '+escapeHtml(cities[step.to]?.name||step.to)+'</b><small>'+(modeNames[step.mode]||"podróż")+' · '+(Number(step.distance)||0).toFixed(1).replace(".",",")+' km</small></div></div>').join("");
 }
 
-let busBookingInProgress=false;
-function busServiceFrequency(cityId){
- const type=cities[cityId]?.type||"small_town";
- return type==="metropolis"||type==="regional_city"?60:type==="medium_town"?120:180;
-}
-function busRouteDestinations(from){
- return Object.entries(transportLinks).flatMap(([key,modes])=>{
-  if(!modes.includes("bus"))return [];
-  const [a,b]=key.split("|"),to=a===from?b:b===from?a:null;
-  return to&&cities[to]?[to]:[];
- }).sort((a,b)=>cities[a].name.localeCompare(cities[b].name,"pl"));
-}
-function nextBusDepartures(from,to,count=2){
- const frequency=busServiceFrequency(from),hash=[...String(from+"|"+to)].reduce((n,ch)=>n+ch.charCodeAt(0),0),offset=(hash%3)*10;
- const out=[];
- for(let day=0;day<4&&out.length<count;day++){
-  const base=new Date(state.date);base.setDate(base.getDate()+day);base.setHours(0,0,0,0);
-  for(let minute=360+offset;minute<=1320;minute+=frequency){
-   const departure=new Date(base.getTime()+minute*60000);
-   if(departure>state.date)out.push(departure);
-   if(out.length>=count)break;
-  }
- }
- return out;
-}
-function busFare(distance){return Math.max(8,Math.round(distance*.42*100)/100)}
-function renderBusTimetable(){
- const board=$("bus-timetable-list");if(!board)return;
- if(!state.hasPhone){board.innerHTML='<div class="timetable-empty"><b>📵 Nie masz telefonu</b><p>Rozkłady autobusów i zakup biletów są dostępne dopiero po kupieniu telefonu w sklepie elektronicznym.</p></div>';return;}
- const search=($("timetable-search")?.value||"").trim().toLocaleLowerCase("pl");
- if(state.pendingBusTicket){
-  const t=state.pendingBusTicket,dep=new Date(t.departureAt),mins=Math.max(0,Math.ceil((dep-state.date)/60000));
-  board.innerHTML='<div class="bus-ticket-wait"><b>🎫 Masz kupiony bilet</b><strong>'+escapeHtml(cities[t.from]?.name||t.from)+' → '+escapeHtml(cities[t.id]?.name||t.id)+'</strong><span>Odjazd: '+dep.toLocaleDateString("pl-PL",{day:"2-digit",month:"2-digit"})+' · '+dep.toLocaleTimeString("pl-PL",{hour:"2-digit",minute:"2-digit"})+'</span><span>Do odjazdu: '+formatGameDuration(mins/60)+'</span><small>Możesz korzystać z usług i sklepów w '+escapeHtml(cities[t.from]?.name||"tej miejscowości")+' aż do odjazdu.</small><button class="secondary-small" data-cancel-bus-ticket>ANULUJ BILET</button></div>';
-  return;
- }
- if(state.trip){board.innerHTML='<div class="timetable-empty"><b>Jesteś w podróży</b><p>Rozkład kolejnych autobusów będzie dostępny po dotarciu do '+escapeHtml(cities[state.trip.id]?.name||"celu")+'.</p></div>';return;}
- const destinations=busRouteDestinations(state.city).filter(id=>!search||cities[id].name.toLocaleLowerCase("pl").includes(search));
- if(!destinations.length){board.innerHTML='<div class="timetable-empty"><b>Brak autobusów z tej miejscowości</b><p>W bazie nie ma jeszcze bezpośredniego połączenia autobusowego z '+escapeHtml(cities[state.city]?.name||"tym miejscem")+'.</p></div>';return;}
- const cards=[];
- destinations.forEach(id=>{
-  const city=cities[id],distance=routeCache[state.city+"-"+id]?.distance||routeCache[id+"-"+state.city]?.distance||km(cities[state.city],city);
-  nextBusDepartures(state.city,id,2).forEach(dep=>{
-   const hours=distance/speeds.bus,arr=new Date(dep.getTime()+hours*3600000),cost=busFare(distance);
-   cards.push({id,dep,arr,distance,hours,cost});
-  });
- });
- cards.sort((a,b)=>a.dep-b.dep);
- board.innerHTML=cards.map(x=>'<article class="bus-departure"><div class="bus-time"><b>'+x.dep.toLocaleTimeString("pl-PL",{hour:"2-digit",minute:"2-digit"})+'</b><small>'+x.dep.toLocaleDateString("pl-PL",{day:"2-digit",month:"2-digit"})+'</small></div><div class="bus-route"><b>'+escapeHtml(cities[state.city].name)+' → '+escapeHtml(cities[x.id].name)+'</b><small>Przyjazd '+x.arr.toLocaleTimeString("pl-PL",{hour:"2-digit",minute:"2-digit"})+' · '+formatGameDuration(x.hours)+' · '+x.distance.toFixed(1).replace(".",",")+' km</small></div><div class="bus-price"><b>'+x.cost.toFixed(2).replace(".",",")+' zł</b><button data-book-bus="'+x.id+'" data-departure="'+x.dep.toISOString()+'" '+(state.cash<x.cost?'disabled':'')+'>KUP BILET</button></div></article>').join("");
-}
-async function bookBusDeparture(to,departureAt){
- if(state.trip||state.pendingBusTicket)return;
- if(!busRouteDestinations(state.city).includes(to))return toast("Brak takiego połączenia autobusowego.");
- const departure=new Date(departureAt);if(!(departure>state.date))return toast("Ten autobus już odjechał.");
- busBookingInProgress=true;
- const from=state.city,route=await fetchRoadRoute(from,to);busBookingInProgress=false;if(departure<=state.date)return toast("Autobus odjechał, zanim udało się kupić bilet.");
- const distance=route?.distance||km(cities[from],cities[to]),hours=distance/speeds.bus,cost=busFare(distance);
- if(state.cash<cost)return toast("Nie masz wystarczającej ilości pieniędzy na bilet.");
- state.cash-=cost;
- state.pendingBusTicket={from,id:to,departureAt:departure.toISOString(),distance,hours,cost,geometry:route?.geometry||null,routeStops:buildRouteStops(from,to,route?.geometry||null,distance),routeSource:route?"OSM":"estimate"};
- addLog("Kupiono bilet autobusowy","Bilet na trasę "+cities[from].name+" → "+cities[to].name+". Odjazd o "+departure.toLocaleTimeString("pl-PL",{hour:"2-digit",minute:"2-digit"})+". Cena: "+cost.toFixed(2)+" zł.");
- renderBusTimetable();hud();saveGame(true);toast("Bilet kupiony. Pamiętaj o godzinie odjazdu!");
-}
-function cancelBusTicket(){
- if(!state.pendingBusTicket)return;
- const ticket=state.pendingBusTicket;state.cash+=ticket.cost;state.pendingBusTicket=null;
- addLog("Anulowano bilet autobusowy","Anulowano bilet do "+cities[ticket.id].name+". Zwrócono pełną kwotę.");
- renderBusTimetable();hud();saveGame(true);toast("Bilet anulowany, pieniądze zwrócone.");
-}
-function departOnBus(){
- const ticket=state.pendingBusTicket;if(!ticket||state.trip)return;
- state.pendingBusTicket=null;
- state.trip={...ticket,mode:"bus",start:Date.now(),duration:ticket.hours*180000,from:ticket.from,departureDate:ticket.departureAt};
- $("start-shop-modal")?.classList.add("hidden");activeShopType=null;refreshAvatarMarkers();
- $("trip-progress").classList.remove("hidden");$("trip-title").textContent="Autobus do: "+cities[ticket.id].name;$("start-travel").disabled=true;
- addLog("Odjazd autobusu","Autobus rusza z "+cities[ticket.from].name+" do "+cities[ticket.id].name+".");renderBusTimetable();hud();preview();saveGame(true);updateTrip();
-}
-function advanceBusDeparture(){
- if(state.pendingBusTicket&&state.date>=new Date(state.pendingBusTicket.departureAt))departOnBus();
-}
+let busBookingInProgress=false,timetableAccessMode="phone";
+function timetableMode(){return $("timetable-mode")?.value==="train"?"train":"bus"}
+function serviceFrequency(cityId,mode="bus"){const type=cities[cityId]?.type||"small_town";return mode==="train"?(type==="metropolis"?240:type==="regional_city"?360:480):(type==="metropolis"||type==="regional_city"?60:type==="medium_town"?120:180)}
+function busServiceFrequency(id){return serviceFrequency(id,"bus")}
+function transportRouteDestinations(from,mode="bus"){return Object.entries(transportLinks).flatMap(([key,modes])=>{if(!modes.includes(mode))return [];const [a,b]=key.split("|"),to=a===from?b:b===from?a:null;if(!to||!cities[to])return [];if(mode==="train"&&(km(cities[from],cities[to])<120||!cities[from].features?.includes("rail_station")||!cities[to].features?.includes("rail_station")))return [];return [to]}).sort((a,b)=>cities[a].name.localeCompare(cities[b].name,"pl"))}
+function busRouteDestinations(from){return transportRouteDestinations(from,"bus")}
+function nextTransportDepartures(from,to,count=2,mode="bus"){const frequency=serviceFrequency(from,mode),hash=[...String(from+"|"+to+"|"+mode)].reduce((n,ch)=>n+ch.charCodeAt(0),0),offset=mode==="train"?(hash%4)*15:(hash%3)*10,first=mode==="train"?300:360,last=mode==="train"?1380:1320,out=[];for(let day=0;day<8&&out.length<count;day++){const base=new Date(state.date);base.setDate(base.getDate()+day);base.setHours(0,0,0,0);for(let minute=first+offset;minute<=last;minute+=frequency){const dep=new Date(base.getTime()+minute*60000);if(dep>state.date)out.push(dep);if(out.length>=count)break}}return out}
+function nextBusDepartures(from,to,count=2){return nextTransportDepartures(from,to,count,"bus")}
+function transportFare(distance,mode="bus"){return Math.max(mode==="train"?18:8,Math.round(distance*(mode==="train"?.72:.42)*100)/100)}
+function busFare(distance){return transportFare(distance,"bus")}
+function renderBusTimetable(){const board=$("bus-timetable-list");if(!board)return;const mode=timetableMode(),train=mode==="train",noun=train?"pociągów":"autobusów";if(!state.hasPhone&&timetableAccessMode!=="station"){board.innerHTML='<div class="timetable-empty"><b>📵 Nie masz telefonu</b><p>Skorzystaj z dworca lub przystanku w aktualnej miejscowości. Telefon pozwala sprawdzać rozkłady z dowolnego miejsca.</p></div>';return}const search=($("timetable-search")?.value||"").trim().toLocaleLowerCase("pl");if(state.pendingBusTicket){const t=state.pendingBusTicket,dep=new Date(t.departureAt),mins=Math.max(0,Math.ceil((dep-state.date)/60000)),name=t.mode==="train"?"pociąg":"autobus";board.innerHTML='<div class="bus-ticket-wait"><b>🎫 Masz kupiony bilet · '+name.toUpperCase()+'</b><strong>'+escapeHtml(cities[t.from]?.name||t.from)+' → '+escapeHtml(cities[t.id]?.name||t.id)+'</strong><span>Odjazd: '+dep.toLocaleDateString("pl-PL",{day:"2-digit",month:"2-digit"})+' · '+dep.toLocaleTimeString("pl-PL",{hour:"2-digit",minute:"2-digit"})+'</span><span>Do odjazdu: '+formatGameDuration(mins/60)+'</span><small>Możesz korzystać z usług i sklepów w '+escapeHtml(cities[t.from]?.name||"tej miejscowości")+' aż do odjazdu.</small><button class="secondary-small" data-cancel-bus-ticket>ANULUJ BILET</button></div>';return}if(state.trip){board.innerHTML='<div class="timetable-empty"><b>Jesteś w podróży</b><p>Rozkład '+noun+' będzie dostępny po dotarciu do '+escapeHtml(cities[state.trip.id]?.name||"celu")+'.</p></div>';return}const destinations=transportRouteDestinations(state.city,mode).filter(id=>!search||cities[id].name.toLocaleLowerCase("pl").includes(search));if(!destinations.length){board.innerHTML='<div class="timetable-empty"><b>Brak '+noun+' z tej miejscowości</b><p>'+(train?"Pociągi obsługują tu przede wszystkim dalekobieżne połączenia między większymi węzłami.":"W bazie nie ma jeszcze bezpośredniego połączenia autobusowego.")+'</p></div>';return}const cards=[];destinations.forEach(id=>{const distance=routeCache[state.city+"-"+id]?.distance||routeCache[id+"-"+state.city]?.distance||km(cities[state.city],cities[id]);nextTransportDepartures(state.city,id,2,mode).forEach(dep=>{const hours=distance/speeds[mode],arr=new Date(dep.getTime()+hours*3600000),cost=transportFare(distance,mode);cards.push({id,dep,arr,distance,hours,cost})})});cards.sort((x,y)=>x.dep-y.dep);const icon=train?"🚆":"🚌",heading=train?"ODJAZDY POCIĄGÓW DALEKOBIEŻNYCH":"ODJAZDY AUTOBUSÓW";board.innerHTML='<div class="timetable-heading">'+icon+' '+heading+'</div>'+cards.map(x=>'<article class="bus-departure"><div class="bus-time"><b>'+x.dep.toLocaleTimeString("pl-PL",{hour:"2-digit",minute:"2-digit"})+'</b><small>'+x.dep.toLocaleDateString("pl-PL",{day:"2-digit",month:"2-digit"})+'</small></div><div class="bus-route"><strong>'+escapeHtml(cities[state.city].name)+' → '+escapeHtml(cities[x.id].name)+'</strong><small>Przyjazd '+x.arr.toLocaleTimeString("pl-PL",{hour:"2-digit",minute:"2-digit"})+' · '+formatGameDuration(x.hours)+' · '+x.distance.toFixed(1).replace(".",",")+' km</small></div><div class="bus-price"><b>'+x.cost.toFixed(2).replace(".",",")+' zł</b><button data-book-bus="'+x.id+'" data-mode="'+mode+'" data-departure="'+x.dep.toISOString()+'" '+(state.cash<x.cost?'disabled':'')+'>KUP BILET</button></div></article>').join("")}
+async function bookBusDeparture(to,departureAt,mode="bus"){if(state.trip||state.pendingBusTicket)return;if(!transportRouteDestinations(state.city,mode).includes(to))return toast("Brak takiego połączenia.");const departure=new Date(departureAt);if(!(departure>state.date))return toast("Ten kurs już odjechał.");busBookingInProgress=true;const from=state.city,route=await fetchRoadRoute(from,to);busBookingInProgress=false;if(departure<=state.date)return toast("Kurs odjechał, zanim udało się kupić bilet.");const distance=route?.distance||km(cities[from],cities[to]),hours=distance/speeds[mode],cost=transportFare(distance,mode);if(state.cash<cost)return toast("Nie masz wystarczającej ilości pieniędzy na bilet.");state.cash-=cost;state.pendingBusTicket={from,id:to,mode,departureAt:departure.toISOString(),distance,hours,cost,geometry:route?.geometry||null,routeStops:buildRouteStops(from,to,route?.geometry||null,distance),routeSource:route?"OSM":"estimate"};addLog("Kupiono bilet "+(mode==="train"?"kolejowy":"autobusowy"),"Bilet na trasę "+cities[from].name+" → "+cities[to].name+". Odjazd o "+departure.toLocaleTimeString("pl-PL",{hour:"2-digit",minute:"2-digit"})+". Cena: "+cost.toFixed(2)+" zł.");renderBusTimetable();hud();saveGame(true);toast("Bilet kupiony. Pamiętaj o godzinie odjazdu!")}
+function cancelBusTicket(){if(!state.pendingBusTicket)return;const ticket=state.pendingBusTicket;state.cash+=ticket.cost;state.pendingBusTicket=null;addLog("Anulowano bilet "+(ticket.mode==="train"?"kolejowy":"autobusowy"),"Anulowano bilet do "+cities[ticket.id].name+". Zwrócono pełną kwotę.");renderBusTimetable();hud();saveGame(true);toast("Bilet anulowany, pieniądze zwrócone.")}
+function departOnBus(){const ticket=state.pendingBusTicket;if(!ticket||state.trip)return;state.pendingBusTicket=null;const mode=ticket.mode||"bus",name=mode==="train"?"Pociąg":"Autobus";state.trip={...ticket,mode,start:Date.now(),duration:ticket.hours*180000,from:ticket.from,departureDate:ticket.departureAt};$("start-shop-modal")?.classList.add("hidden");activeShopType=null;refreshAvatarMarkers();$("trip-progress").classList.remove("hidden");$("trip-title").textContent=name+" do: "+cities[ticket.id].name;$("start-travel").disabled=true;addLog("Odjazd "+(mode==="train"?"pociągu":"autobusu"),name+" rusza z "+cities[ticket.from].name+" do "+cities[ticket.id].name+".");renderBusTimetable();hud();preview();saveGame(true);updateTrip()}
+function advanceBusDeparture(){if(state.pendingBusTicket&&state.date>=new Date(state.pendingBusTicket.departureAt))departOnBus()}
 function selectedTrip(){
  const id=$("travel-destination").value,mode=$("travel-mode").value;if(!id||!cities[id]||!state.discovered.has(id)||id===state.city||!availableModes(state.city,id).includes(mode))return null;
  const a=cities[state.city],b=cities[id],route=routeCache[state.city+"-"+id]||routeCache[id+"-"+state.city];
