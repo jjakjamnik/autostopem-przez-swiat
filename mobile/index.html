@@ -14,8 +14,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=interface-clean-01">
-  <link rel="stylesheet" href="mobile/mobile.css?v=interface-clean-01">
+  <link rel="stylesheet" href="style.css?v=interface-clean-02">
+  <link rel="stylesheet" href="mobile/mobile.css?v=interface-clean-02">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 </head>
 <body class="mobile-app">
@@ -36,17 +36,7 @@
       <div class="loading-foot"><span>MAPY · LUDZIE · HISTORIE</span><span>WERSJA 0.3</span></div>
     </div>
   
-<div class="combined-journey-block">
-          <div class="journey-planner">
-            <div class="panel-card planner-card"><span class="section-index">PLANOWANIE TRASY</span><h2>Dokąd ruszamy?</h2>
-              <div class="planner-fields"><label>CEL PODRÓŻY<select id="travel-destination"><option value="">Wczytywanie miast…</option></select></label><label>ŚRODEK TRANSPORTU<select id="travel-mode" disabled><option value="">Najpierw wybierz cel podróży</option></select></label></div>
-              <div id="route-preview" class="route-preview">Wybierz cel, aby zobaczyć orientacyjny dystans, czas i koszt.</div>
-              <button id="start-travel" class="primary-small" disabled>ROZPOCZNIJ PODRÓŻ</button>
-              <div id="trip-progress" class="trip-progress hidden"><b id="trip-title">Podróż w toku</b><span id="trip-remaining"></span><i><em id="trip-progress-fill"></em></i><button id="cancel-travel" class="secondary-small">ZAKOŃCZ PODRÓŻ</button></div>
-            </div>
-            <div class="panel-card planner-card"><span class="section-index">PRZEBIEG WYPRAWY</span><h2>Mapa i dziennik</h2><div id="journey-map" class="real-map journey-map"></div><div id="journey-log" class="journey-log"><div class="timeline-entry"><time>08:00</time><i></i><div><b>Początek wyprawy</b><p>Jesteś w Goleniowie. Wybierz cel podróży.</p></div></div></div></div>
-          </div>
-        </div>
+
 </section>
   <section id="main-menu" class="main-menu">
     <div class="menu-top"><div class="brand"><span class="brand-symbol">✳</span><span><b>AUTOSTOPEM</b><small>PRZEZ ŚWIAT</small></span></div><div class="menu-edition">EDYCJA PODRÓŻNIKA <i></i> PROJEKT 01</div></div>
@@ -112,7 +102,7 @@
       <main class="game-main">
         <div class="screen-heading"><div><div class="eyebrow" id="screen-kicker">ROZDZIAŁ 01 · POLSKA</div><h1 id="screen-title">Twoja okolica</h1><p id="screen-subtitle">Pierwszy dzień wyprawy. Wszystko dopiero się zaczyna.</p></div><div class="day-counter"><small>DZIEŃ WYPRAWY</small><b>01</b></div></div>
 
-        <section class="content-screen" id="screen-world">
+        <section class="content-screen active" id="screen-world">
           <div class="world-layout">
             <div class="map-card panel-card">
               <div class="card-heading"><div><span class="section-index">01 / TEREN</span><h2>Mapa okolicy</h2></div><span class="tag">MAPA TERENOWA · OPENSTREETMAP</span></div>
@@ -127,7 +117,17 @@
             <div class="panel-card journal-card"><div class="card-heading"><div><span class="section-index">04 / KRONIKA</span><h2>Dziennik podróży</h2></div><button class="text-link" data-screen="journal">OTWÓRZ DZIENNIK ↗</button></div><div class="timeline-entry"><time>08:00</time><i></i><div><b>Początek wyprawy</b><p>Wyruszasz z Goleniowa. Przed Tobą nieznana droga.</p></div></div><div class="timeline-entry muted-entry"><time>— —</time><i></i><div><b>Na kolejne wspomnienia jest jeszcze czas</b><p>Odwiedzone miejsca i wydarzenia pojawią się tutaj.</p></div></div></div>
             <div class="panel-card needs-card"><div class="card-heading"><div><span class="section-index">05 / PODRÓŻNIK</span><h2>Twoje samopoczucie</h2></div><button class="text-link" data-screen="statistics">STATYSTYKI ↗</button></div><div class="need-line"><span>Zdrowie</span><div><i id="summary-health-bar" style="width:100%"></i></div><b id="summary-health">100%</b></div><div class="need-line"><span>Głód</span><div><i id="summary-hunger-bar" style="width:100%"></i></div><b id="summary-hunger">100%</b></div><div class="need-line"><span>Nawodnienie</span><div><i id="summary-thirst-bar" style="width:100%"></i></div><b id="summary-thirst">100%</b></div><div class="need-line"><span>Energia</span><div><i id="summary-energy-bar" style="width:100%"></i></div><b id="summary-energy">100%</b></div></div>
           </div>
-        </section>
+        <div class="combined-journey-block">
+          <div class="journey-planner">
+            <div class="panel-card planner-card"><span class="section-index">PLANOWANIE TRASY</span><h2>Dokąd ruszamy?</h2>
+              <div class="planner-fields"><label>CEL PODRÓŻY<select id="travel-destination"><option value="">Wczytywanie miast…</option></select></label><label>ŚRODEK TRANSPORTU<select id="travel-mode" disabled><option value="">Najpierw wybierz cel podróży</option></select></label></div>
+              <div id="route-preview" class="route-preview">Wybierz cel, aby zobaczyć orientacyjny dystans, czas i koszt.</div>
+              <button id="start-travel" class="primary-small" disabled>ROZPOCZNIJ PODRÓŻ</button>
+              <div id="trip-progress" class="trip-progress hidden"><b id="trip-title">Podróż w toku</b><span id="trip-remaining"></span><i><em id="trip-progress-fill"></em></i><button id="cancel-travel" class="secondary-small">ZAKOŃCZ PODRÓŻ</button></div>
+            </div>
+            <div class="panel-card planner-card"><span class="section-index">PRZEBIEG WYPRAWY</span><h2>Mapa i dziennik</h2><div id="journey-map" class="real-map journey-map"></div><div id="journey-log" class="journey-log"><div class="timeline-entry"><time>08:00</time><i></i><div><b>Początek wyprawy</b><p>Jesteś w Goleniowie. Wybierz cel podróży.</p></div></div></div></div>
+          </div>
+        </div></section>
 
         
         
@@ -169,9 +169,9 @@
   <div class="modal-backdrop hidden" id="exit-modal" role="dialog" aria-modal="true"><div class="modal-window compact-window"><div class="modal-header"><div><span class="section-index">ZAKOŃCZ</span><h2>Kończymy na dziś?</h2></div><button class="modal-close" data-close-modal>×</button></div><p>Gra działa w przeglądarce. Możesz zamknąć kartę — czas w świecie gry nie będzie wtedy płynął.</p><div class="modal-footer"><button class="secondary-small" data-close-modal>ZOSTAŃ</button><button class="primary-small" id="leave-game">WRÓĆ DO MENU</button></div></div></div>
   <div class="toast" id="toast" role="status"></div>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script src="script.js?v=interface-clean-01"></script>
+  <script src="script.js?v=interface-clean-02"></script>
 <script>
-if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("mobile/sw.js?v=interface-clean-01").catch(() => {})); }
+if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("mobile/sw.js?v=interface-clean-02").catch(() => {})); }
 </script>
 </body>
 </html>
