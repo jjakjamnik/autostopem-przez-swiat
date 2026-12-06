@@ -528,7 +528,14 @@ function bindCityMarker(marker,key,city){
  });
  marker.on("click",()=>marker.openPopup());
 }
- function cityPinTier(city){const type=city.type||"";if(type==="metropolis"||type==="regional_city")return "pin-xl";if(type==="medium_town")return "pin-large";if(type==="small_town")return "pin-medium";return "pin-small"}
+ const mapPinGroups=[{id:"metropolis",label:"Metropolie"},{id:"regional_city",label:"Miasta regionalne"},{id:"medium_town",label:"Średnie miasta"},{id:"small_town",label:"Małe miejscowości"}];
+ const mapPinVisibility=(()=>{const defaults={metropolis:true,regional_city:true,medium_town:false,small_town:false};try{return {...defaults,...JSON.parse(localStorage.getItem("autostopem_map_pin_visibility")||"{}")}}catch(_){return defaults}})();
+ function cityPinGroup(city){const type=city.type||"";if(type==="metropolis")return "metropolis";if(type==="regional_city")return "regional_city";if(type==="medium_town")return "medium_town";return "small_town"}
+ function cityPinVisible(city){return mapPinVisibility[cityPinGroup(city)]!==false}
+ function applyMapPinVisibility(){Object.entries(maps).forEach(([mapId,map])=>{Object.entries(cities).forEach(([key,city])=>{const marker=cityLayers[mapId]?.[key];if(!marker)return;const visible=cityPinVisible(city);if(visible&&!map.hasLayer(marker))marker.addTo(map);else if(!visible&&map.hasLayer(marker))map.removeLayer(marker)})})}
+ function updateMapPinFilterCounts(){const counts=Object.fromEntries(mapPinGroups.map(group=>[group.id,0]));Object.values(cities).forEach(city=>{counts[cityPinGroup(city)]++});mapPinGroups.forEach(group=>{const count=$("map-pin-count-"+group.id);if(count)count.textContent=counts[group.id].toLocaleString("pl-PL")})}
+ function setupMapPinFilters(){const panel=$("map-pin-filters");if(!panel)return;panel.querySelectorAll("[data-map-pin-filter]").forEach(input=>{const group=input.dataset.mapPinFilter;input.checked=mapPinVisibility[group]!==false;input.addEventListener("change",()=>{mapPinVisibility[group]=input.checked;try{localStorage.setItem("autostopem_map_pin_visibility",JSON.stringify(mapPinVisibility))}catch(_){}applyMapPinVisibility()})});updateMapPinFilterCounts();applyMapPinVisibility()}
+ function cityPinTier(city){const type=city.type||"";if(type==="metropolis"||type==="regional_city")return "pin-xl";if(type==="medium_town")return "pin-large";if(type==="small_town"||type==="village_center")return "pin-medium";return "pin-small"}
  function cityPinSize(city){const tier=cityPinTier(city);return tier==="pin-xl"?20:tier==="pin-large"?17:tier==="pin-medium"?14:10}
 function setRouteCityHighlight(cityId,active){
  const marker=cityLayers["world-map"]?.[cityId],city=cities[cityId];if(!marker||!city||!window.L)return;
@@ -546,6 +553,7 @@ function refreshMapMarkers(){
    marker.setTooltipContent(c.name+" · "+(status==="unknown"?"nieodkryte":status==="visited"?"odwiedzone":"odkryte")+(status==="unknown"?"":featureTooltip(c)));if(marker.getPopup())marker.setPopupContent(cityPopupHtml(key));
   });
  });
+ applyMapPinVisibility();
 }
 function addExperience(amount,reason){
  state.xp=Math.round((state.xp+Math.max(0,Number(amount)||0))*10)/10;let leveled=false;
@@ -622,6 +630,7 @@ function initMap(id){
 }
 if(window.L){
  initMap("world-map");
+ setupMapPinFilters();
  if(state.city)revealAround(state.city);refreshMapMarkers();
  const routeToggle=$("full-route-toggle");if(routeToggle){routeToggle.checked=showFullRoute;routeToggle.addEventListener("change",()=>{showFullRoute=routeToggle.checked;localStorage.setItem("autostopem_show_full_route",String(showFullRoute));renderFullRouteOverlay()})}
  renderFullRouteOverlay();
