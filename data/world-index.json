@@ -82,7 +82,11 @@
         },
         {
           "id": "wielkopolskie",
-          "name": "Woj. Wielkopolskie"
+          "name": "Woj. Wielkopolskie",
+          "dataPath": "data/countries/pl/provinces/wielkopolskie/cities.json",
+          "facilitiesPath": "data/countries/pl/provinces/wielkopolskie/facilities.json",
+          "villagesPath": "data/countries/pl/provinces/wielkopolskie/villages.json",
+          "roadsPath": "data/countries/pl/provinces/wielkopolskie/roads.json"
         },
         {
           "id": "zachodniopomorskie",
