@@ -327,3 +327,28 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid #d6b77c;outline-
 /* Rozkład autobusów i rezerwacja kursu */
 .bus-timetable-list{display:grid;gap:8px;margin-top:12px}.timetable-note{color:#a9a184;font-size:10px;line-height:1.5;margin:8px 0}.bus-departure{display:grid;grid-template-columns:68px minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px;background:#203629;border:1px solid #536447;border-radius:8px}.bus-time b{display:block;font-size:19px;color:#e5c88c}.bus-time small,.bus-route small{display:block;color:#b8b097;font-size:10px;margin-top:3px}.bus-route b{font-size:12px;color:#f0e5ce}.bus-price{text-align:right;display:grid;gap:6px;justify-items:end}.bus-price b{font-size:12px;color:#e5c88c}.bus-price button,.bus-ticket-wait button{padding:8px 10px;background:#b88a50;color:#1b241b;border:1px solid #d5b77b;border-radius:5px;font-weight:800;font-size:9px;letter-spacing:.5px;cursor:pointer}.bus-price button:disabled{opacity:.4;cursor:not-allowed}.bus-ticket-wait{display:grid;gap:9px;padding:15px;background:#243a2a;border:1px solid #b88a50;border-radius:8px;color:#eee5d2}.bus-ticket-wait strong{font:600 19px var(--serif);color:#e5c88c}.bus-ticket-wait span,.bus-ticket-wait small{font-size:11px;color:#c9c1a8}.bus-ticket-wait button{justify-self:start;background:#533d30;color:#f2dfc8;border-color:#946a50}.timetable-empty{font-size:11px}.timetable-board{font-size:11px}
 @media(max-width:620px){.bus-departure{grid-template-columns:58px minmax(0,1fr);gap:8px}.bus-price{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;width:100%;padding-top:7px;border-top:1px solid #536447}.bus-price button{min-height:36px}}
+
+
+/* Praca dorywcza */
+.work-intro{margin:8px 0 12px;color:#b4ad98;font-size:10px;line-height:1.6}
+.work-activities{display:grid;gap:8px}
+.work-option{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.work-option-copy{flex:1;min-width:0}
+.work-option-copy b,.work-option-copy small{display:block}
+.work-option-copy b{font-size:10px;color:#e0d5bf}
+.work-option-copy small{font-size:8px;color:#a49d88;line-height:1.45;margin-top:3px}
+.work-option-copy .work-meta{color:#c6ad7c;letter-spacing:.3px}
+.work-start{border:1px solid #71805c;background:#344b36;color:#eee4cf;padding:8px 10px;font-size:8px;letter-spacing:1px;white-space:nowrap}
+.work-start:hover:not(:disabled){background:#496347}
+.work-start:disabled{opacity:.35;cursor:not-allowed}
+.work-notice{margin:8px 0 0;color:#9e9a84;font-size:8px;line-height:1.5}
+.work-active{padding:13px;border:1px solid rgba(189,138,85,.4);border-radius:10px;background:rgba(189,138,85,.08)}
+.work-active-top{display:flex;align-items:center;gap:10px}
+.work-active-top>span{font-size:23px}
+.work-active-top b,.work-active-top small{display:block}
+.work-active-top b{font-size:11px;color:#e8dfcc}
+.work-active-top small{font-size:8px;color:#c9ad78;margin-top:4px}
+.work-progress{height:6px;background:#142319;border-radius:8px;overflow:hidden;margin:12px 0 7px}
+.work-progress i{display:block;height:100%;background:#b88b55;transition:width .25s}
+.work-active>small{font-size:8px;color:#aaa18a}
+@media(max-width:700px){.work-option{gap:7px}.work-option-copy b{font-size:9px}.work-option-copy small{font-size:7px}.work-start{padding:8px 7px;font-size:7px}}
