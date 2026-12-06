@@ -50,7 +50,11 @@
         },
         {
           "id": "opolskie",
-          "name": "Woj. Opolskie"
+          "name": "Woj. Opolskie",
+          "dataPath": "data/countries/pl/provinces/opolskie/cities.json",
+          "facilitiesPath": "data/countries/pl/provinces/opolskie/facilities.json",
+          "villagesPath": "data/countries/pl/provinces/opolskie/villages.json",
+          "roadsPath": "data/countries/pl/provinces/opolskie/roads.json"
         },
         {
           "id": "podkarpackie",

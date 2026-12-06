@@ -1,0 +1,372 @@
+[
+  {
+    "id": "opole",
+    "name": "Opole",
+    "region": "opolskie",
+    "powiat": "Opole",
+    "lat": 50.6751,
+    "lon": 17.9213,
+    "type": "metropolis",
+    "features": []
+  },
+  {
+    "id": "kedzierzyn-kozle",
+    "name": "Kędzierzyn-Koźle",
+    "region": "opolskie",
+    "powiat": "kędzierzyńsko-kozielski",
+    "lat": 50.3498,
+    "lon": 18.2261,
+    "type": "regional_city",
+    "features": []
+  },
+  {
+    "id": "nysa",
+    "name": "Nysa",
+    "region": "opolskie",
+    "powiat": "nyski",
+    "lat": 50.4738,
+    "lon": 17.3344,
+    "type": "regional_city",
+    "features": []
+  },
+  {
+    "id": "brzeg",
+    "name": "Brzeg",
+    "region": "opolskie",
+    "powiat": "brzeski",
+    "lat": 50.8608,
+    "lon": 17.4674,
+    "type": "regional_city",
+    "features": []
+  },
+  {
+    "id": "kluczbork",
+    "name": "Kluczbork",
+    "region": "opolskie",
+    "powiat": "kluczborski",
+    "lat": 50.9728,
+    "lon": 18.2137,
+    "type": "regional_city",
+    "features": []
+  },
+  {
+    "id": "prudnik",
+    "name": "Prudnik",
+    "region": "opolskie",
+    "powiat": "prudnicki",
+    "lat": 50.3217,
+    "lon": 17.5749,
+    "type": "regional_city",
+    "features": []
+  },
+  {
+    "id": "glucholazy",
+    "name": "Głuchołazy",
+    "region": "opolskie",
+    "powiat": "nyski",
+    "lat": 50.3154,
+    "lon": 17.3835,
+    "type": "regional_city",
+    "features": []
+  },
+  {
+    "id": "strzelce-opolskie",
+    "name": "Strzelce Opolskie",
+    "region": "opolskie",
+    "powiat": "strzelecki",
+    "lat": 50.5107,
+    "lon": 18.3006,
+    "type": "regional_city",
+    "features": []
+  },
+  {
+    "id": "glubczyce",
+    "name": "Głubczyce",
+    "region": "opolskie",
+    "powiat": "głubczycki",
+    "lat": 50.2009,
+    "lon": 17.8282,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "namyslow",
+    "name": "Namysłów",
+    "region": "opolskie",
+    "powiat": "namysłowski",
+    "lat": 51.0777,
+    "lon": 17.7226,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "olesno",
+    "name": "Olesno",
+    "region": "opolskie",
+    "powiat": "oleski",
+    "lat": 50.8769,
+    "lon": 18.4209,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "krapkowice",
+    "name": "Krapkowice",
+    "region": "opolskie",
+    "powiat": "krapkowicki",
+    "lat": 50.4752,
+    "lon": 17.9654,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "gogolin",
+    "name": "Gogolin",
+    "region": "opolskie",
+    "powiat": "krapkowicki",
+    "lat": 50.4922,
+    "lon": 18.0192,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "zawadzkie",
+    "name": "Zawadzkie",
+    "region": "opolskie",
+    "powiat": "strzelecki",
+    "lat": 50.6053,
+    "lon": 18.4848,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "grodkow",
+    "name": "Grodków",
+    "region": "opolskie",
+    "powiat": "brzeski",
+    "lat": 50.6982,
+    "lon": 17.3849,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "glogowek",
+    "name": "Głogówek",
+    "region": "opolskie",
+    "powiat": "prudnicki",
+    "lat": 50.3538,
+    "lon": 17.8642,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "niemodlin",
+    "name": "Niemodlin",
+    "region": "opolskie",
+    "powiat": "opolski",
+    "lat": 50.6422,
+    "lon": 17.6197,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "ozimek",
+    "name": "Ozimek",
+    "region": "opolskie",
+    "powiat": "opolski",
+    "lat": 50.6794,
+    "lon": 18.2137,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "otmuchow",
+    "name": "Otmuchów",
+    "region": "opolskie",
+    "powiat": "nyski",
+    "lat": 50.4667,
+    "lon": 17.1734,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "paczkow",
+    "name": "Paczków",
+    "region": "opolskie",
+    "powiat": "nyski",
+    "lat": 50.4631,
+    "lon": 17.0068,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "dobrodzien",
+    "name": "Dobrodzień",
+    "region": "opolskie",
+    "powiat": "oleski",
+    "lat": 50.7285,
+    "lon": 18.4453,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "wolczyn",
+    "name": "Wołczyn",
+    "region": "opolskie",
+    "powiat": "kluczborski",
+    "lat": 51.0185,
+    "lon": 18.0491,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "byczyna",
+    "name": "Byczyna",
+    "region": "opolskie",
+    "powiat": "kluczborski",
+    "lat": 51.1138,
+    "lon": 18.2148,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "kietrz",
+    "name": "Kietrz",
+    "region": "opolskie",
+    "powiat": "głubczycki",
+    "lat": 50.0805,
+    "lon": 18.0048,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "baborow",
+    "name": "Baborów",
+    "region": "opolskie",
+    "powiat": "głubczycki",
+    "lat": 50.1578,
+    "lon": 17.9853,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "biala",
+    "name": "Biała",
+    "region": "opolskie",
+    "powiat": "prudnicki",
+    "lat": 50.3854,
+    "lon": 17.6604,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "korfantow",
+    "name": "Korfantów",
+    "region": "opolskie",
+    "powiat": "nyski",
+    "lat": 50.4882,
+    "lon": 17.5985,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "lesnica",
+    "name": "Leśnica",
+    "region": "opolskie",
+    "powiat": "strzelecki",
+    "lat": 50.4308,
+    "lon": 18.1863,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "lew-in-brzeski",
+    "name": "Lewin Brzeski",
+    "region": "opolskie",
+    "powiat": "brzeski",
+    "lat": 50.7487,
+    "lon": 17.6161,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "praszka",
+    "name": "Praszka",
+    "region": "opolskie",
+    "powiat": "oleski",
+    "lat": 51.0539,
+    "lon": 18.4532,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "proszkow",
+    "name": "Prószków",
+    "region": "opolskie",
+    "powiat": "opolski",
+    "lat": 50.5768,
+    "lon": 17.8718,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "strzeleczki",
+    "name": "Strzeleczki",
+    "region": "opolskie",
+    "powiat": "krapkowicki",
+    "lat": 50.4621,
+    "lon": 17.8561,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "tulowice",
+    "name": "Tułowice",
+    "region": "opolskie",
+    "powiat": "opolski",
+    "lat": 50.5957,
+    "lon": 17.6538,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "ujazd",
+    "name": "Ujazd",
+    "region": "opolskie",
+    "powiat": "strzelecki",
+    "lat": 50.3892,
+    "lon": 18.3506,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "zdzieszowice",
+    "name": "Zdzieszowice",
+    "region": "opolskie",
+    "powiat": "krapkowicki",
+    "lat": 50.4248,
+    "lon": 18.1231,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "kolonowskie",
+    "name": "Kolonowskie",
+    "region": "opolskie",
+    "powiat": "strzelecki",
+    "lat": 50.6531,
+    "lon": 18.3846,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "branice",
+    "name": "Branice",
+    "region": "opolskie",
+    "powiat": "głubczycki",
+    "lat": 50.0521,
+    "lon": 17.7932,
+    "type": "small_town",
+    "features": []
+  }
+]
