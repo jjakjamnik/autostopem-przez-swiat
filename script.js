@@ -274,7 +274,7 @@ function buyItem(id){
  if(!item||!allowed.includes(id))return toast("Tego produktu nie ma w tym punkcie.");
  if(id==="smartphone"&&state.hasPhone)return toast("Masz już telefon.");
  if(state.cash<item.price)return toast("Nie masz wystarczającej ilości pieniędzy.");
- if(id!=="smartphone"&&!!!bagFind(id)&&bagUsedSlots()>=10)return toast("Plecak jest pełny. Wykorzystano 10 z 10 slotów.");
+ if(id!=="smartphone"&&!bagFind(id)&&bagUsedSlots()>=10)return toast("Plecak jest pełny. Wykorzystano 10 z 10 slotów.");
  if(id!=="smartphone"&&!bagAdd(id,1))return toast("Nie udało się dodać przedmiotu do plecaka.");
  state.cash-=item.price;
  if(id==="smartphone"){state.hasPhone=true;updatePhoneAccess();addLog("Zakup telefonu","Kupiono telefon. Od teraz możesz korzystać z rozkładów i aplikacji mobilnych.");toast("Telefon kupiony! Dostęp do rozkładów jest już aktywny.");}
