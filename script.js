@@ -6,8 +6,11 @@ let loadingProgress=0;const loadingPulse=setInterval(()=>{loadingProgress=Math.m
 
 Promise.all([
  fetch("data/world-index.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("Indeks świata: HTTP "+r.status);return r.json()}),
- fetch("data/items.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("Katalog produktów: HTTP "+r.status);return r.json()})
-]).then(async([worldIndex,itemCatalog])=>{
+ fetch("data/items.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("Katalog produktów: HTTP "+r.status);return r.json()}),
+ fetch("data/countries/pl/timetables/bus.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("Rozkład autobusów: HTTP "+r.status);return r.json()}),
+ fetch("data/countries/pl/timetables/rail.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("Rozkład pociągów: HTTP "+r.status);return r.json()})
+]).then(async([worldIndex,itemCatalog,busTimetable,railTimetable])=>{
+ const timetableRoutes={bus:busTimetable.routes||[],train:railTimetable.routes||[]};
  const defaultCountry=worldIndex.defaultCountry||"pl";
  const defaultRegion=worldIndex.countries.find(c=>c.id===defaultCountry)?.regions.find(r=>r.id===worldIndex.defaultRegion);
  if(!defaultRegion?.dataPath)throw new Error("Brak domyślnej bazy regionu");
@@ -382,7 +385,7 @@ document.addEventListener("click",event=>{const facility=event.target.closest("[
 
 $("timetable-mode")?.addEventListener("change",()=>{timetableAccessMode=state.hasPhone?"phone":"station";renderBusTimetable();});
 $("timetable-search")?.addEventListener("input",renderBusTimetable);
-document.addEventListener("click",event=>{const book=event.target.closest("[data-book-bus]");if(book){bookBusDeparture(book.dataset.bookBus,book.dataset.departure,book.dataset.mode||"bus");return}if(event.target.closest("[data-cancel-bus-ticket]"))cancelBusTicket();});
+document.addEventListener("click",event=>{const book=event.target.closest("[data-schedule-ticket]");if(book){bookScheduledDeparture(book.dataset.scheduleTicket);return}if(event.target.closest("[data-cancel-bus-ticket]"))cancelBusTicket();});
 
 function availableModes(from,to){
  const key=[from,to].sort().join("|");
@@ -651,15 +654,95 @@ function renderTravelSteps(){
 
 let busBookingInProgress=false,timetableAccessMode="phone";
 function timetableMode(){return $("timetable-mode")?.value==="train"?"train":"bus"}
-function serviceFrequency(cityId,mode="bus"){const type=cities[cityId]?.type||"small_town";return mode==="train"?(type==="metropolis"?240:type==="regional_city"?360:480):(type==="metropolis"||type==="regional_city"?60:type==="medium_town"?120:180)}
-function busServiceFrequency(id){return serviceFrequency(id,"bus")}
-function transportRouteDestinations(from,mode="bus"){return Object.entries(transportLinks).flatMap(([key,modes])=>{if(!modes.includes(mode))return [];const [a,b]=key.split("|"),to=a===from?b:b===from?a:null;if(!to||!cities[to])return [];if(mode==="train"&&(km(cities[from],cities[to])<120||!cities[from].features?.includes("rail_station")||!cities[to].features?.includes("rail_station")))return [];return [to]}).sort((a,b)=>cities[a].name.localeCompare(cities[b].name,"pl"))}
-function busRouteDestinations(from){return transportRouteDestinations(from,"bus")}
-function nextTransportDepartures(from,to,count=2,mode="bus"){const frequency=serviceFrequency(from,mode),hash=[...String(from+"|"+to+"|"+mode)].reduce((n,ch)=>n+ch.charCodeAt(0),0),offset=mode==="train"?(hash%4)*15:(hash%3)*10,first=mode==="train"?300:360,last=mode==="train"?1380:1320,out=[];for(let day=0;day<8&&out.length<count;day++){const base=new Date(state.date);base.setDate(base.getDate()+day);base.setHours(0,0,0,0);for(let minute=first+offset;minute<=last;minute+=frequency){const dep=new Date(base.getTime()+minute*60000);if(dep>state.date)out.push(dep);if(out.length>=count)break}}return out}
-function nextBusDepartures(from,to,count=2){return nextTransportDepartures(from,to,count,"bus")}
+let scheduledTicketCache=new Map();
+function timetableMode(){return $("timetable-mode")?.value==="train"?"train":"bus"}
+function serviceRoutes(mode="bus"){return timetableRoutes[mode]||[]}
+function transportRouteDestinations(from,mode="bus"){
+ const ids=new Set();
+ serviceRoutes(mode).forEach(route=>{const index=route.stops.findIndex(stop=>stop.cityId===from);if(index<0)return;route.stops.slice(index+1).forEach(stop=>{if(cities[stop.cityId])ids.add(stop.cityId)})});
+ return [...ids].sort((a,b)=>cities[a].name.localeCompare(cities[b].name,"pl"));
+}
+function scheduledTripsFrom(from,mode="bus",daysAhead=14){
+ const routes=serviceRoutes(mode),trips=[],dayNames=["sun","mon","tue","wed","thu","fri","sat"];
+ const firstDay=new Date(state.date);firstDay.setHours(0,0,0,0);
+ for(let offset=0;offset<=daysAhead;offset++){
+  const serviceDate=new Date(firstDay.getTime()+offset*86400000),dayName=dayNames[serviceDate.getDay()];
+  routes.forEach(route=>{
+   if(!route.days.includes(dayName))return;
+   const boardIndex=route.stops.findIndex(stop=>stop.cityId===from);
+   if(boardIndex<0||boardIndex>=route.stops.length-1)return;
+   route.departures.forEach(clock=>{
+    const [hour,minute]=clock.split(":").map(Number),originDeparture=new Date(serviceDate);
+    originDeparture.setHours(hour,minute,0,0);
+    const boardStop=route.stops[boardIndex],departureAt=new Date(originDeparture.getTime()+boardStop.departureMinute*60000);
+    if(departureAt<=state.date)return;
+    for(let destinationIndex=boardIndex+1;destinationIndex<route.stops.length;destinationIndex++){
+     const destinationStop=route.stops[destinationIndex];
+     if(!cities[destinationStop.cityId])continue;
+     const arrivalAt=new Date(originDeparture.getTime()+destinationStop.arrivalMinute*60000);
+     const durationMinutes=Math.max(1,Math.round((arrivalAt-departureAt)/60000));
+     let distance=0;
+     for(let i=boardIndex;i<destinationIndex;i++){
+      const a=cities[route.stops[i].cityId],b=cities[route.stops[i+1].cityId];
+      if(a&&b)distance+=km(a,b);
+     }
+     const segmentStops=route.stops.slice(boardIndex,destinationIndex+1).map(stop=>({cityId:stop.cityId,arrivalMinute:stop.arrivalMinute,departureMinute:stop.departureMinute}));
+     const token=[route.id,serviceDate.toISOString().slice(0,10),clock,boardIndex,destinationIndex].join("|");
+     trips.push({token,routeId:route.id,lineName:route.name,from,to:destinationStop.cityId,mode,departureAt,arrivalAt,durationMinutes,distance,stops:segmentStops});
+    }
+   });
+  });
+ }
+ return trips.sort((a,b)=>a.departureAt-b.departureAt||a.arrivalAt-b.arrivalAt);
+}
 function transportFare(distance,mode="bus"){return Math.max(mode==="train"?18:8,Math.round(distance*(mode==="train"?.72:.42)*100)/100)}
 function busFare(distance){return transportFare(distance,"bus")}
-function renderBusTimetable(){const board=$("bus-timetable-list");if(!board)return;const mode=timetableMode(),train=mode==="train",noun=train?"pociągów":"autobusów";if(!state.hasPhone&&timetableAccessMode!=="station"){board.innerHTML='<div class="timetable-empty"><b>📵 Nie masz telefonu</b><p>Skorzystaj z dworca lub przystanku w aktualnej miejscowości. Telefon pozwala sprawdzać rozkłady z dowolnego miejsca.</p></div>';return}const search=($("timetable-search")?.value||"").trim().toLocaleLowerCase("pl");if(state.pendingBusTicket){const t=state.pendingBusTicket,dep=new Date(t.departureAt),mins=Math.max(0,Math.ceil((dep-state.date)/60000)),name=t.mode==="train"?"pociąg":"autobus";board.innerHTML='<div class="bus-ticket-wait"><b>🎫 Masz kupiony bilet · '+name.toUpperCase()+'</b><strong>'+escapeHtml(cities[t.from]?.name||t.from)+' → '+escapeHtml(cities[t.id]?.name||t.id)+'</strong><span>Odjazd: '+dep.toLocaleDateString("pl-PL",{day:"2-digit",month:"2-digit"})+' · '+dep.toLocaleTimeString("pl-PL",{hour:"2-digit",minute:"2-digit"})+'</span><span>Do odjazdu: '+formatGameDuration(mins/60)+'</span><small>Możesz korzystać z usług i sklepów w '+escapeHtml(cities[t.from]?.name||"tej miejscowości")+' aż do odjazdu.</small><button class="secondary-small" data-cancel-bus-ticket>ANULUJ BILET</button></div>';return}if(state.trip){board.innerHTML='<div class="timetable-empty"><b>Jesteś w podróży</b><p>Rozkład '+noun+' będzie dostępny po dotarciu do '+escapeHtml(cities[state.trip.id]?.name||"celu")+'.</p></div>';return}const destinations=transportRouteDestinations(state.city,mode).filter(id=>!search||cities[id].name.toLocaleLowerCase("pl").includes(search));if(!destinations.length){board.innerHTML='<div class="timetable-empty"><b>Brak '+noun+' z tej miejscowości</b><p>'+(train?"Pociągi obsługują tu przede wszystkim dalekobieżne połączenia między większymi węzłami.":"W bazie nie ma jeszcze bezpośredniego połączenia autobusowego.")+'</p></div>';return}const cards=[];destinations.forEach(id=>{const distance=routeCache[state.city+"-"+id]?.distance||routeCache[id+"-"+state.city]?.distance||km(cities[state.city],cities[id]);nextTransportDepartures(state.city,id,2,mode).forEach(dep=>{const hours=distance/speeds[mode],arr=new Date(dep.getTime()+hours*3600000),cost=transportFare(distance,mode);cards.push({id,dep,arr,distance,hours,cost})})});cards.sort((x,y)=>x.dep-y.dep);const icon=train?"🚆":"🚌",heading=train?"ODJAZDY POCIĄGÓW DALEKOBIEŻNYCH":"ODJAZDY AUTOBUSÓW";board.innerHTML='<div class="timetable-heading">'+icon+' '+heading+'</div>'+cards.map(x=>'<article class="bus-departure"><div class="bus-time"><b>'+x.dep.toLocaleTimeString("pl-PL",{hour:"2-digit",minute:"2-digit"})+'</b><small>'+x.dep.toLocaleDateString("pl-PL",{day:"2-digit",month:"2-digit"})+'</small></div><div class="bus-route"><strong>'+escapeHtml(cities[state.city].name)+' → '+escapeHtml(cities[x.id].name)+'</strong><small>Przyjazd '+x.arr.toLocaleTimeString("pl-PL",{hour:"2-digit",minute:"2-digit"})+' · '+formatGameDuration(x.hours)+' · '+x.distance.toFixed(1).replace(".",",")+' km</small></div><div class="bus-price"><b>'+x.cost.toFixed(2).replace(".",",")+' zł</b><button data-book-bus="'+x.id+'" data-mode="'+mode+'" data-departure="'+x.dep.toISOString()+'" '+(state.cash<x.cost?'disabled':'')+'>KUP BILET</button></div></article>').join("")}
+function renderBusTimetable(){
+ const board=$("bus-timetable-list");if(!board)return;
+ const mode=timetableMode(),train=mode==="train",noun=train?"pociągów":"autobusów";
+ if(!state.hasPhone&&timetableAccessMode!=="station"){
+  board.innerHTML='<div class="timetable-empty"><b>📵 Nie masz telefonu</b><p>Skorzystaj z dworca lub przystanku w aktualnej miejscowości. Telefon pozwala sprawdzać rozkłady z dowolnego miejsca.</p></div>';return;
+ }
+ const search=($("timetable-search")?.value||"").trim().toLocaleLowerCase("pl");
+ if(state.pendingBusTicket){
+  const t=state.pendingBusTicket,dep=new Date(t.departureAt),mins=Math.max(0,Math.ceil((dep-state.date)/60000)),name=t.mode==="train"?"pociąg":"autobus";
+  const arrival=t.arrivalAt?new Date(t.arrivalAt):new Date(dep.getTime()+(Number(t.hours)||0)*3600000);
+  board.innerHTML='<div class="bus-ticket-wait"><b>🎫 Masz kupiony bilet · '+name.toUpperCase()+'</b><strong>'+escapeHtml(cities[t.from]?.name||t.from)+' → '+escapeHtml(cities[t.id]?.name||t.id)+'</strong>'+(t.lineName?'<span>'+escapeHtml(t.lineName)+'</span>':'')+'<span>Odjazd: '+dep.toLocaleDateString("pl-PL",{day:"2-digit",month:"2-digit"})+' · '+dep.toLocaleTimeString("pl-PL",{hour:"2-digit",minute:"2-digit"})+'</span><span>Przyjazd: '+arrival.toLocaleDateString("pl-PL",{day:"2-digit",month:"2-digit"})+' · '+arrival.toLocaleTimeString("pl-PL",{hour:"2-digit",minute:"2-digit"})+'</span><span>Do odjazdu: '+formatGameDuration(mins/60)+'</span><small>Możesz korzystać z usług i sklepów w '+escapeHtml(cities[t.from]?.name||"tej miejscowości")+' aż do odjazdu.</small><button class="secondary-small" data-cancel-bus-ticket>ANULUJ BILET</button></div>';return;
+ }
+ if(state.trip){board.innerHTML='<div class="timetable-empty"><b>Jesteś w podróży</b><p>Rozkład '+noun+' będzie dostępny po dotarciu do '+escapeHtml(cities[state.trip.id]?.name||"celu")+'.</p></div>';return}
+ const destinations=transportRouteDestinations(state.city,mode);
+ const trips=scheduledTripsFrom(state.city,mode).filter(trip=>!search||cities[trip.to]?.name.toLocaleLowerCase("pl").includes(search));
+ if(!destinations.length||!trips.length){
+  board.innerHTML='<div class="timetable-empty"><b>Brak '+noun+' z tej miejscowości</b><p>'+(train?"W bazie nie ma jeszcze zaplanowanych kursów kolejowych z tej stacji.":"W bazie nie ma jeszcze zaplanowanych kursów autobusowych z tego przystanku.")+'</p></div>';return;
+ }
+ scheduledTicketCache=new Map();
+ const visible=trips.slice(0,32),cards=visible.map((trip,index)=>{
+  const token="schedule-"+index;scheduledTicketCache.set(token,trip);
+  const dep=trip.departureAt,arr=trip.arrivalAt,cost=transportFare(trip.distance,mode);
+  const via=trip.stops.slice(1,-1).map(stop=>cities[stop.cityId]?.name||stop.cityId);
+  const dateLabel=dep.toLocaleDateString("pl-PL",{day:"2-digit",month:"2-digit"});
+  return '<article class="bus-departure"><div class="bus-time"><b>'+dep.toLocaleTimeString("pl-PL",{hour:"2-digit",minute:"2-digit"})+'</b><small>'+dateLabel+'</small></div><div class="bus-route"><strong>'+escapeHtml(cities[trip.to].name)+'</strong><small>Przyjazd '+arr.toLocaleTimeString("pl-PL",{hour:"2-digit",minute:"2-digit"})+' · '+formatGameDuration(trip.durationMinutes/60)+' · '+trip.distance.toFixed(1).replace(".",",")+' km</small><small>'+escapeHtml(trip.lineName)+(via.length?' · przez '+escapeHtml(via.join(", ")):"")+'</small></div><div class="bus-price"><b>'+cost.toFixed(2).replace(".",",")+' zł</b><button data-schedule-ticket="'+token+'" '+(state.cash<cost?'disabled':'')+'>KUP BILET</button></div></article>';
+ }).join("");
+ const icon=train?"🚆":"🚌",heading=train?"ODJAZDY POCIĄGÓW":"ODJAZDY AUTOBUSÓW";
+ board.innerHTML='<div class="timetable-heading">'+icon+' '+heading+'</div>'+cards;
+}
+async function bookScheduledDeparture(token){
+ const trip=scheduledTicketCache.get(token);
+ if(!trip)return toast("Odśwież tablicę odjazdów i wybierz kurs ponownie.");
+ if(state.trip||state.pendingBusTicket)return;
+ if(state.city!==trip.from)return toast("Nie jesteś już na tej stacji.");
+ if(!(trip.departureAt>state.date))return toast("Ten kurs już odjechał.");
+ busBookingInProgress=true;
+ const from=state.city,route=await fetchRoadRoute(from,trip.to);
+ busBookingInProgress=false;
+ if(state.city!==from||trip.departureAt<=state.date)return toast("Kurs odjechał, zanim udało się kupić bilet.");
+ const distance=trip.distance,hours=trip.durationMinutes/60,cost=transportFare(distance,trip.mode);
+ if(state.cash<cost)return toast("Nie masz wystarczającej ilości pieniędzy na bilet.");
+ state.cash-=cost;
+ state.pendingBusTicket={from,id:trip.to,mode:trip.mode,departureAt:trip.departureAt.toISOString(),arrivalAt:trip.arrivalAt.toISOString(),distance,hours,cost,geometry:route?.geometry||null,routeStops:buildRouteStops(from,trip.to,route?.geometry||null,distance),routeSource:route?"OSM":"estimate",lineId:trip.routeId,lineName:trip.lineName,scheduledStops:trip.stops};
+ addLog("Kupiono bilet "+(trip.mode==="train"?"kolejowy":"autobusowy"),"Linia: "+trip.lineName+". Trasa: "+cities[from].name+" → "+cities[trip.to].name+". Odjazd: "+trip.departureAt.toLocaleString("pl-PL",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"})+". Przyjazd: "+trip.arrivalAt.toLocaleString("pl-PL",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"})+". Cena: "+cost.toFixed(2)+" zł.");
+ renderBusTimetable();hud();saveGame(true);toast("Bilet kupiony. Kurs odjedzie zgodnie z rozkładem!");
+}
 async function bookBusDeparture(to,departureAt,mode="bus"){if(state.trip||state.pendingBusTicket)return;if(!transportRouteDestinations(state.city,mode).includes(to))return toast("Brak takiego połączenia.");const departure=new Date(departureAt);if(!(departure>state.date))return toast("Ten kurs już odjechał.");busBookingInProgress=true;const from=state.city,route=await fetchRoadRoute(from,to);busBookingInProgress=false;if(departure<=state.date)return toast("Kurs odjechał, zanim udało się kupić bilet.");const distance=route?.distance||km(cities[from],cities[to]),hours=distance/speeds[mode],cost=transportFare(distance,mode);if(state.cash<cost)return toast("Nie masz wystarczającej ilości pieniędzy na bilet.");state.cash-=cost;state.pendingBusTicket={from,id:to,mode,departureAt:departure.toISOString(),distance,hours,cost,geometry:route?.geometry||null,routeStops:buildRouteStops(from,to,route?.geometry||null,distance),routeSource:route?"OSM":"estimate"};const plannedArrival=new Date(departure.getTime()+hours*3600000);addLog("Kupiono bilet "+(mode==="train"?"kolejowy":"autobusowy"),"Trasa: "+cities[from].name+" → "+cities[to].name+". Odjazd: "+departure.toLocaleString("pl-PL",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"})+". Planowany przyjazd: "+plannedArrival.toLocaleString("pl-PL",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"})+". Cena: "+cost.toFixed(2)+" zł.");renderBusTimetable();hud();saveGame(true);toast("Bilet kupiony. Pamiętaj o godzinie odjazdu!")}
 function cancelBusTicket(){if(!state.pendingBusTicket)return;const ticket=state.pendingBusTicket;state.cash+=ticket.cost;state.pendingBusTicket=null;addLog("Anulowano bilet "+(ticket.mode==="train"?"kolejowy":"autobusowy"),"Anulowano bilet do "+cities[ticket.id].name+". Zwrócono pełną kwotę.");renderBusTimetable();hud();saveGame(true);toast("Bilet anulowany, pieniądze zwrócone.")}
 function departOnBus(){const ticket=state.pendingBusTicket;if(!ticket||state.trip)return;state.pendingBusTicket=null;const mode=ticket.mode||"bus",name=mode==="train"?"Pociąg":"Autobus";state.trip={...ticket,mode,start:Date.now(),duration:ticket.hours*180000,from:ticket.from,departureDate:ticket.departureAt,startedAt:ticket.departureAt};$("start-shop-modal")?.classList.add("hidden");activeShopType=null;refreshAvatarMarkers();$("trip-progress").classList.remove("hidden");$("trip-title").textContent=name+" do: "+cities[ticket.id].name;$("start-travel").disabled=true;addLog("Odjazd "+(mode==="train"?"pociągu":"autobusu"),name+" rusza z "+cities[ticket.from].name+" do "+cities[ticket.id].name+".");renderBusTimetable();hud();preview();saveGame(true);updateTrip()}
