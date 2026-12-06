@@ -909,6 +909,18 @@
     "type": "consumable"
   },
   {
+    "id": "smartphone",
+    "name": "Telefon komórkowy",
+    "icon": "📱",
+    "group": "electronics",
+    "price": 180,
+    "effect": "Odblokowuje rozkłady jazdy, bilety i aplikacje podróżne",
+    "shopTypes": [
+      "electronics_store"
+    ],
+    "type": "unique"
+  },
+  {
     "id": "charger",
     "name": "Ładowarka sieciowa",
     "icon": "🔌",
