@@ -653,6 +653,184 @@ function updateTrip(){
 $("cancel-travel").addEventListener("click",()=>{
  if(!state.trip)return;const t=state.trip,elapsed=Date.now()-t.start;
  if(elapsed>0)addLog("Przerwanie podróży","Przerwano trasę do "+cities[t.id].name+". Czas podróży upłynął, ale nie dotarłeś do celu.");
+ state.trip=null;stopTripAnimation();clearActiveTrail();clearActiveTripRoute();refreshAvatarMarkers();$("trip-progress").classList.add("hidden");$("start-travel").disabled=false;renderHitchhikePanel();preview();hud();saveGame(true);toast("Podróż została przerwana.");
+});
+// Pogoda z Open-Meteo: aktualne warunki dla bieżącej lokalizacji (bez klucza API).
+const weatherCodes={0:"Bezchmurnie",1:"Pogodnie",2:"Częściowe zachmurzenie",3:"Pochmurno",45:"Mgła",48:"Mgła osadzająca szadź",51:"Lekka mżawka",53:"Mżawka",55:"Silna mżawka",61:"Lekki deszcz",63:"Deszcz",65:"Silny deszcz",71:"Lekki śnieg",73:"Śnieg",75:"Silny śnieg",80:"Przelotny deszcz",81:"Przelotne opady",82:"Ulewa",95:"Burza",96:"Burza z gradem",99:"Silna burza"};
+let currentWeatherCode=null;
+async function fetchWeather(){const c=cities[state.city];if(!c)return;try{const url="https://api.open-meteo.com/v1/forecast?latitude="+c.lat+"&longitude="+c.lon+"&current=temperature_2m,weather_code&timezone=auto";const res=await fetch(url);if(!res.ok)throw new Error("weather");const data=await res.json();currentWeatherCode=data.current.weather_code;$("hud-weather").textContent=weatherCodes[data.current.weather_code]||"Warunki zmienne";$("hud-temperature").textContent=Math.round(data.current.temperature_2m)+" °C"}catch{$("hud-weather").textContent="Brak danych";$("hud-temperature").textContent="— °C"}}
+
+const WORK_ACTIVITIES=[
+ {id:"bottles",icon:"♻️",name:"Zbieranie i oddawanie butelek",description:"Obejdź okolicę i zanieś zebrane butelki do punktu skupu.",hours:.5,min:2,max:8,energy:1.2},
+ {id:"flyers",icon:"📄",name:"Rozdawanie ulotek",description:"Pomóż lokalnemu punktowi dotrzeć do mieszkańców.",hours:2,min:18,max:30,energy:2.1},
+ {id:"carrying",icon:"📦",name:"Pomoc przy rozładunku",description:"Przenieś dostawę i uporządkuj towar.",hours:1.5,min:20,max:34,energy:3},
+ {id:"cleaning",icon:"🧹",name:"Drobne prace porządkowe",description:"Pomóż posprzątać podwórko lub teren wokół budynku.",hours:2,min:22,max:38,energy:2.6},
+ {id:"bubbles",icon:"🫧",name:"Puszczanie baniek na rynku",description:"Zabawiaj przechodniów. Zarobek zależy od hojności ludzi.",hours:1,min:5,max:22,energy:1}
+];
+function workBusyReason(){
+ if(state.trip)return "Podczas podróży nie możesz podejmować pracy.";
+ if(state.pendingBusTicket)return "Najpierw poczekaj na autobus albo anuluj bilet.";
+ if(state.hitchhike?.active||state.hitchhike?.offer)return "Zakończ najpierw łapanie autostopu.";
+ if(state.gameOver)return "Wyprawa została zakończona.";
+ return "";
+}
+function renderWorkActivities(){
+ const root=$("work-activities");if(!root)return;
+ const busy=workBusyReason();
+ if(state.activity){
+  const a=state.activity,job=WORK_ACTIVITIES.find(x=>x.id===a.id);
+  if(!job){state.activity=null;return renderWorkActivities()}
+  const progress=Math.max(0,Math.min(100,(1-a.remainingHours/a.totalHours)*100));
+  root.innerHTML='<div class="work-active"><div class="work-active-top"><span>'+job.icon+'</span><div><b>'+job.name+'</b><small>W TRAKCIE · '+Math.max(0,a.reward).toFixed(0)+' zł po zakończeniu</small></div></div><div class="work-progress"><i style="width:'+progress+'%"></i></div><small id="work-remaining">Pozostało około '+formatGameDuration(a.remainingHours)+' · nie przerywaj, aby odebrać wynagrodzenie</small></div>';
+  return;
+ }
+ root.innerHTML=WORK_ACTIVITIES.map(job=>'<article class="work-option"><span class="activity-icon">'+job.icon+'</span><div class="work-option-copy"><b>'+job.name+'</b><small>'+job.description+'</small><small class="work-meta">'+formatGameDuration(job.hours)+' · '+job.min+'–'+job.max+' zł</small></div><button type="button" class="work-start" data-work="'+job.id+'" '+(busy?'disabled':'')+'>PRACUJ</button></article>').join("")+(busy?'<p class="work-notice">'+escapeHtml(busy)+'</p>':'<p class="work-notice">Wynagrodzenie otrzymasz po zakończeniu. W czasie pracy upływa czas, spadają potrzeby i zużywa się energia.</p>');
+}
+function startWorkActivity(id){
+ const job=WORK_ACTIVITIES.find(x=>x.id===id);if(!job)return;
+ const busy=workBusyReason();if(busy){toast(busy);return}
+ if(state.activity){toast("Najpierw zakończ rozpoczętą pracę.");return}
+ const type=cities[state.city]?.type||"small_town";
+ const cityBonus={metropolis:1.18,regional_city:1.12,medium_town:1.06,small_town:1,village_center:.92,small_village:.85}[type]||1;
+ const reward=Math.round((job.min+Math.random()*(job.max-job.min))*cityBonus);
+ state.activity={id:job.id,totalHours:job.hours,remainingHours:job.hours,reward,energyRate:job.energy,startedAt:state.date.toISOString()};
+ addLog("Podjęto pracę: "+job.name,"Poświęcasz około "+formatGameDuration(job.hours)+". Przewidywane wynagrodzenie: "+reward+" zł.");
+ renderWorkActivities();toast("Zaczynasz: "+job.name+".");saveGame(true);
+}
+function advanceWorkActivity(gameHours){
+ const a=state.activity;if(!a||gameHours<=0)return;
+ a.remainingHours=Math.max(0,a.remainingHours-gameHours);
+ if(a.remainingHours<=0){
+  const job=WORK_ACTIVITIES.find(x=>x.id===a.id),reward=Math.max(0,Number(a.reward)||0);
+  state.activity=null;state.cash+=reward;
+  addLog("Otrzymano wynagrodzenie", "Zakończono: "+(job?.name||"praca dorywcza")+". Zarabiasz "+reward.toFixed(2).replace(".",",")+" zł.");
+  toast("Praca zakończona! Otrzymujesz "+reward+" zł.");
+  renderWorkActivities();hud();saveGame(true);
+ }else{const root=$("work-activities");const fill=root?.querySelector(".work-progress i"),remaining=root?.querySelector("#work-remaining");if(fill)fill.style.width=Math.max(0,Math.min(100,(1-a.remainingHours/a.totalHours)*100))+"%";if(remaining)remaining.textContent="Pozostało około "+formatGameDuration(a.remainingHours)+" · nie przerywaj, aby odebrać wynagrodzenie";}
+}
+
+// 1 sekunda rzeczywista = 20 sekund w świecie gry; 1 godzina gry trwa 3 minuty rzeczywiste.
+function updateNeedsForGameTime(gameHours){
+ if(gameHours<=0||state.gameOver)return;
+ const mode=state.trip?.mode||"free";
+ const energyRate={free:-1,walk:-3,hitchhike:-0.5,bus:1,train:2,plane:3,ferry:3,ship:3}[mode]??-1;
+ const hungerRate={free:-4,walk:-5,hitchhike:-4,bus:-4,train:-4,plane:-4,ferry:-4,ship:-4}[mode]??-4;
+ const thirstRate={free:-5,walk:-6,hitchhike:-5,bus:-5,train:-5,plane:-6,ferry:-5,ship:-5}[mode]??-5;
+ const hygieneRate={free:-2,walk:-2,hitchhike:-2,bus:-2,train:-2,plane:-2,ferry:-2,ship:-2}[mode]??-2;
+ state.needs.energy=Math.max(0,Math.min(100,state.needs.energy+energyRate*gameHours-(state.activity?(Number(state.activity.energyRate)||2)*gameHours:0)));
+ state.needs.hunger=Math.max(0,Math.min(100,state.needs.hunger+hungerRate*gameHours));
+ state.needs.thirst=Math.max(0,Math.min(100,state.needs.thirst+thirstRate*gameHours));
+ state.needs.hygiene=Math.max(0,Math.min(100,state.needs.hygiene+hygieneRate*gameHours));
+ if([51,53,55,56,57,61,63,65,66,67,80,81,82,95,96,99].includes(currentWeatherCode)&&state.equipment.outerwear==="rain_jacket")state.needs.morale=Math.min(100,state.needs.morale+0.5*gameHours);
+ // Długie oczekiwanie na poboczu stopniowo obniża morale.
+ if(state.hitchhike?.active)state.needs.morale=Math.max(0,state.needs.morale-1.5*gameHours);
+ recalculateHealth();
+}
+// Czas gry liczony jest na podstawie rzeczywistego czasu działania aktywnej sesji.
+let autosaveTicks=0;
+let lastTickAt=Date.now();
+function advanceGameClock(now=Date.now()){
+ if($("game-shell").classList.contains("hidden")){lastTickAt=now;return;}
+ const elapsed=Math.max(0,now-lastTickAt);
+ if(!elapsed)return;
+ lastTickAt=now;
+ // 1 sekunda rzeczywista = 20 sekund w świecie gry.
+ state.date=new Date(state.date.getTime()+elapsed*20);
+ updateNeedsForGameTime(elapsed*20/3600000);
+ advanceHitchhikeWait(elapsed*20/3600000);
+ advanceWorkActivity(elapsed*20/3600000);
+ advanceBusDeparture();
+ if(state.pendingBusTicket)renderBusTimetable();
+ hud();
+ updateTrip();
+ autosaveTicks+=elapsed;
+ if(autosaveTicks>=10000){saveGame(true);autosaveTicks=0;}
+}
+setInterval(()=>advanceGameClock(),1000);
+// Po powrocie z tła rozlicz cały czas, w którym Android wstrzymał timery.
+document.addEventListener("visibilitychange",()=>{
+ if(!document.hidden){advanceGameClock();if(state.trip)updateTrip();}
+ else saveGame(true);
+});
+window.addEventListener("pagehide",()=>saveGame(true));
+window.addEventListener("beforeunload",()=>saveGame(true));
+populateTransportOptions();updatePhoneAccess();hud();preview();renderInventory();renderJournal();renderWorkActivities();renderBusTimetable();updateSaveMenu();clearInterval(loadingPulse);finishLoadingScreen();if(state.trip){$("trip-progress").classList.remove("hidden");$("trip-title").textContent="Podróż do: "+cities[state.trip.id].name;updateTrip();}
+}).catch(error=>{
+ clearInterval(loadingPulse);finishLoadingScreen(error);
+ console.error("Nie udało się uruchomić danych świata:",error);
+ const content=document.querySelector(".loading-content");
+ if(content){
+  const progress=content.querySelector(".loading-progress");if(progress)progress.remove();
+  const card=document.createElement("section");card.className="startup-error";card.setAttribute("role","alert");
+  const heading=document.createElement("h2");heading.textContent="Nie udało się uruchomić gry";
+  const message=document.createElement("p");message.textContent=error?.message||String(error)||"Nieznany błąd";
+  const hint=document.createElement("small");hint.textContent="Zrób zrzut ekranu tego komunikatu, jeśli błąd będzie się powtarzał.";
+  const retry=document.createElement("button");retry.type="button";retry.textContent="ODŚWIEŻ GRĘ";retry.addEventListener("click",()=>location.reload());
+  card.append(heading,message,hint,retry);content.appendChild(card);
+ }
+});
+})();const activeTrailLayers={},activeTripRouteLayers={};
+function clearActiveTrail(){Object.entries(activeTrailLayers).forEach(([id,line])=>{if(maps[id]?.hasLayer(line))maps[id].removeLayer(line);delete activeTrailLayers[id]});}
+function clearActiveTripRoute(){Object.entries(activeTripRouteLayers).forEach(([id,line])=>{if(maps[id]?.hasLayer(line))maps[id].removeLayer(line);delete activeTripRouteLayers[id]});}
+function drawActiveTripRoute(trip){
+ if(!window.L||!trip)return;
+ const coords=trip.geometry?.length?trip.geometry:[[cities[trip.from].lat,cities[trip.from].lon],[cities[trip.id].lat,cities[trip.id].lon]];
+ Object.keys(maps).forEach(id=>{const map=maps[id];if(!map)return;if(!activeTripRouteLayers[id])activeTripRouteLayers[id]=L.polyline(coords,{color:"#e5a84f",weight:5,opacity:.96,lineCap:"round",lineJoin:"round",dashArray:"10 7",interactive:false}).addTo(map);else activeTripRouteLayers[id].setLatLngs(coords);});
+}
+function updatePlayerMarker(trip,pct){
+ const coords=trip.geometry||[[cities[trip.from].lat,cities[trip.from].lon],[cities[trip.id].lat,cities[trip.id].lon]];
+ drawActiveTripRoute(trip);
+ const point=pointAlongRoute(coords,pct),trail=routePrefix(coords,pct);if(point)revealAtPoint(point);
+ Object.keys(maps).forEach(id=>{if(point)placePlayerMarker(id,point);if(!activeTrailLayers[id])activeTrailLayers[id]=L.polyline(trail,{color:"#20bd59",weight:4,opacity:.96,lineCap:"round",lineJoin:"round",interactive:false}).addTo(maps[id]);else activeTrailLayers[id].setLatLngs(trail);});
+}
+function tripProgress(trip,now=Date.now()){
+ const duration=Math.max(1,Number(trip.duration)||1),elapsed=Math.max(0,now-trip.start);
+ return {elapsed,left:Math.max(0,duration-elapsed),ratio:Math.max(0,Math.min(1,elapsed/duration))};
+}
+function preview(){
+ const t=selectedTrip();$("start-travel").disabled=!t||!!state.trip||routePending;
+ if(!t){$("route-preview").textContent=state.trip?"Podróż trwa. Możesz śledzić jej postęp poniżej.":"Wybierz miasto na mapie lub z listy, aby zobaczyć orientacyjny dystans, czas i koszt.";return}
+ const source=t.routeSource==="OSM"?"Trasa drogowa OpenStreetMap":"Wstępny szacunek (linia między miastami)";
+ $("route-preview").innerHTML="<b>"+cities[state.city].name+" → "+cities[t.id].name+"</b><br>Dystans: "+t.distance.toFixed(1)+" km<br>Czas podróży: "+formatGameDuration(t.hours)+" · około "+Math.ceil(t.hours*3)+" min przy komputerze<br>Środek transportu: "+modeNames[t.mode]+"<br>Szacowany koszt: "+t.cost.toFixed(2)+" zł<br><small>"+source+"</small>";
+}
+$("travel-destination").addEventListener("change",()=>{populateTransportOptions();preview();const t=selectedTrip();if(t)drawRoute(t.id);else{activeRoute=null;Object.keys(maps).forEach(id=>{if(routeLayers[id]){maps[id].removeLayer(routeLayers[id]);routeLayers[id]=null}})}});
+$("travel-mode").addEventListener("change",()=>{preview();const t=selectedTrip();if(t)drawRoute(t.id)});
+$("start-travel").addEventListener("click",()=>{
+ const t=selectedTrip();if(!t||state.trip||routePending||state.pendingBusTicket)return;if(t.mode==="bus"||t.mode==="train"){if(!state.hasPhone){toast("Aby kupić bilet, odwiedź dworzec autobusowy lub kolejowy w tej miejscowości albo skorzystaj z telefonu.");return;}timetableAccessMode="phone";$("timetable-mode").value=t.mode;setScreen("phone");renderBusTimetable();toast("Wybierz konkretną godzinę odjazdu w rozkładzie jazdy.");return}if(t.cost>state.cash){toast("Nie masz wystarczającej ilości pieniędzy.");return}
+ state.cash-=t.cost;state.trip={...t,start:Date.now(),duration:t.hours*180000,from:state.city,departureDate:state.date.toISOString()};$("start-shop-modal")?.classList.add("hidden");activeShopType=null;refreshAvatarMarkers();
+ $("trip-progress").classList.remove("hidden");$("trip-title").textContent="Podróż do: "+cities[t.id].name;$("start-travel").disabled=true;renderHitchhikePanel();
+ addLog("Rozpoczęcie podróży","Wyruszasz z "+cities[state.city].name+" do "+cities[t.id].name+" "+modeNames[t.mode]+".");hud();preview();saveGame(true);updateTrip();
+});
+function finishTrip(){
+ const t=state.trip;if(!t)return;state.city=t.id;state.visited.add(t.id);recordTravelSteps(t);addExperience(t.distance,"pokonany dystans: "+t.distance.toFixed(1)+" km");revealAround(t.id);
+ clearActiveTrail();clearActiveTripRoute();drawCompletedRoute(t.from,t.id,t.geometry);addLog("Przyjazd do "+cities[t.id].name,"Dotarłeś na miejsce. Pokonany dystans: "+t.distance.toFixed(1)+" km. Odkryto okolicę w promieniu 25 km.");
+ state.trip=null;stopTripAnimation();clearActiveTrail();clearActiveTripRoute();refreshAvatarMarkers();$("trip-progress").classList.add("hidden");$("travel-destination").value="";populateTransportOptions();$("trip-progress-fill").style.width="100%";Object.keys(maps).forEach(id=>placePlayerMarker(id,[cities[state.city].lat,cities[state.city].lon]));
+ Object.values(maps).forEach(m=>m.setView([cities[state.city].lat,cities[state.city].lon],9));
+ refreshMapMarkers();hud();preview();renderHitchhikePanel();renderBusTimetable();fetchWeather();toast("Dotarłeś do "+cities[state.city].name+"! Okolica została odkryta.");
+}
+let tripAnimationFrame=null;
+function animateTripMarker(){
+ if(!state.trip){tripAnimationFrame=null;return}
+ const t=state.trip,progress=tripProgress(t),pct=progress.ratio*100;
+ updatePlayerMarker(t,progress.ratio);
+ tripAnimationFrame=requestAnimationFrame(animateTripMarker);
+}
+function startTripAnimation(){
+ if(tripAnimationFrame===null&&state.trip)tripAnimationFrame=requestAnimationFrame(animateTripMarker);
+}
+function stopTripAnimation(){
+ if(tripAnimationFrame!==null)cancelAnimationFrame(tripAnimationFrame);
+ tripAnimationFrame=null;
+}
+function updateTrip(){
+ if(!state.trip)return;const t=state.trip,progress=tripProgress(t),left=progress.left,pct=progress.ratio*100;
+ $("trip-progress-fill").style.width=pct+"%";$("trip-remaining").textContent="Pozostało: "+formatGameDuration(left/180000)+" w grze · ok. "+Math.ceil(left/60000)+" min rzeczywistych";const panelFill=$("location-trip-progress-fill"),panelRemaining=$("location-trip-remaining");if(panelFill)panelFill.style.width=pct+"%";if(panelRemaining)panelRemaining.textContent="Pozostało: "+formatGameDuration(left/180000)+" w grze · ok. "+Math.ceil(left/60000)+" min rzeczywistych";
+ updatePlayerMarker(t,progress.ratio);startTripAnimation();
+ if(left<=0){stopTripAnimation();finishTrip()}
+}
+$("cancel-travel").addEventListener("click",()=>{
+ if(!state.trip)return;const t=state.trip,elapsed=Date.now()-t.start;
+ if(elapsed>0)addLog("Przerwanie podróży","Przerwano trasę do "+cities[t.id].name+". Czas podróży upłynął, ale nie dotarłeś do celu.");
  state.trip=null;stopTripAnimation();clearActiveTrail();refreshAvatarMarkers();$("trip-progress").classList.add("hidden");$("start-travel").disabled=false;renderHitchhikePanel();preview();hud();saveGame(true);toast("Podróż została przerwana.");
 });
 // Pogoda z Open-Meteo: aktualne warunki dla bieżącej lokalizacji (bez klucza API).
