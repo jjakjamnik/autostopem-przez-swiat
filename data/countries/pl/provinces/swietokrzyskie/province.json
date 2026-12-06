@@ -13,11 +13,11 @@
     "village_center",
     "small_village"
   ],
-  "villageCount": 83,
-  "settlementCount": 134,
+  "villageCount": 81,
+  "settlementCount": 132,
   "villageDataVersion": 1,
-  "facilityLocationCount": 134,
+  "facilityLocationCount": 132,
   "facilityDataVersion": 1,
-  "roadCorridorCount": 16,
+  "roadCorridorCount": 11,
   "roadDataVersion": 1
 }

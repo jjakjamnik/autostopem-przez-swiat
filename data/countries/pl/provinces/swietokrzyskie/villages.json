@@ -122,7 +122,7 @@
   },
   {
     "id": "samsonow",
-    "name": "S in Samsonów",
+    "name": "Samsonów",
     "region": "swietokrzyskie",
     "powiat": "kielecki",
     "lat": 50.99,
@@ -264,17 +264,6 @@
     "coordinateSource": "approximate-map-centre"
   },
   {
-    "id": "ksiaz-wielki",
-    "name": "Książ Wielki",
-    "region": "swietokrzyskie",
-    "powiat": "jędrzejowski",
-    "lat": 50.44,
-    "lon": 20.14,
-    "type": "village_center",
-    "features": [],
-    "coordinateSource": "approximate-map-centre"
-  },
-  {
     "id": "piotrkowice",
     "name": "Piotrkowice",
     "region": "swietokrzyskie",
@@ -308,7 +297,7 @@
     "coordinateSource": "approximate-map-centre"
   },
   {
-    "id": "wegliniec-buski",
+    "id": "welnin",
     "name": "Wełnin",
     "region": "swietokrzyskie",
     "powiat": "buski",
@@ -397,7 +386,7 @@
   },
   {
     "id": "kotuszow",
-    "name": "Kotu szów",
+    "name": "Kotuszów",
     "region": "swietokrzyskie",
     "powiat": "staszowski",
     "lat": 50.6,
@@ -413,28 +402,6 @@
     "powiat": "kielecki",
     "lat": 50.68,
     "lon": 21.05,
-    "type": "village_center",
-    "features": [],
-    "coordinateSource": "approximate-map-centre"
-  },
-  {
-    "id": "szydlow-okolice",
-    "name": "Kotuszów",
-    "region": "swietokrzyskie",
-    "powiat": "staszowski",
-    "lat": 50.61,
-    "lon": 21,
-    "type": "village_center",
-    "features": [],
-    "coordinateSource": "approximate-map-centre"
-  },
-  {
-    "id": "kurozweki-palace",
-    "name": "Kurozwęki",
-    "region": "swietokrzyskie",
-    "powiat": "staszowski",
-    "lat": 50.59,
-    "lon": 21.1,
     "type": "village_center",
     "features": [],
     "coordinateSource": "approximate-map-centre"
@@ -484,7 +451,7 @@
     "coordinateSource": "approximate-map-centre"
   },
   {
-    "id": "uroczysko-ziemowit",
+    "id": "ujazd",
     "name": "Ujazd",
     "region": "swietokrzyskie",
     "powiat": "opatowski",
@@ -495,18 +462,7 @@
     "coordinateSource": "approximate-map-centre"
   },
   {
-    "id": "ujazd-krzyztopor",
-    "name": "Ujazd",
-    "region": "swietokrzyskie",
-    "powiat": "opatowski",
-    "lat": 50.7,
-    "lon": 21.31,
-    "type": "village_center",
-    "features": [],
-    "coordinateSource": "approximate-map-centre"
-  },
-  {
-    "id": "bal-tow",
+    "id": "baltow",
     "name": "Bałtów",
     "region": "swietokrzyskie",
     "powiat": "ostrowiecki",
@@ -573,7 +529,7 @@
   },
   {
     "id": "parszow",
-    "name": "Pars zów",
+    "name": "Parszów",
     "region": "swietokrzyskie",
     "powiat": "starachowicki",
     "lat": 51.1,
@@ -677,17 +633,6 @@
     "powiat": "kielecki",
     "lat": 50.84,
     "lon": 20.55,
-    "type": "village_center",
-    "features": [],
-    "coordinateSource": "approximate-map-centre"
-  },
-  {
-    "id": "chelmce-kieleckie",
-    "name": "Chełmce",
-    "region": "swietokrzyskie",
-    "powiat": "kielecki",
-    "lat": 50.91,
-    "lon": 20.49,
     "type": "village_center",
     "features": [],
     "coordinateSource": "approximate-map-centre"
@@ -847,7 +792,7 @@
     "coordinateSource": "approximate-map-centre"
   },
   {
-    "id": "niek-l-an",
+    "id": "nieklan-wielki",
     "name": "Niekłań Wielki",
     "region": "swietokrzyskie",
     "powiat": "konecki",
@@ -858,7 +803,7 @@
     "coordinateSource": "approximate-map-centre"
   },
   {
-    "id": "ruda-mal-eniecka",
+    "id": "ruda-maleniecka",
     "name": "Ruda Maleniecka",
     "region": "swietokrzyskie",
     "powiat": "konecki",
@@ -908,6 +853,39 @@
     "powiat": "włoszczowski",
     "lat": 50.77,
     "lon": 19.84,
+    "type": "village_center",
+    "features": [],
+    "coordinateSource": "approximate-map-centre"
+  },
+  {
+    "id": "sielpia-wielka",
+    "name": "Sielpia Wielka",
+    "region": "swietokrzyskie",
+    "powiat": "konecki",
+    "lat": 51.12,
+    "lon": 20.34,
+    "type": "village_center",
+    "features": [],
+    "coordinateSource": "approximate-map-centre"
+  },
+  {
+    "id": "blizyn",
+    "name": "Bliżyn",
+    "region": "swietokrzyskie",
+    "powiat": "skarżyski",
+    "lat": 51.1,
+    "lon": 20.76,
+    "type": "village_center",
+    "features": [],
+    "coordinateSource": "approximate-map-centre"
+  },
+  {
+    "id": "kakonin-wies",
+    "name": "Kakonin (okolice Łysicy)",
+    "region": "swietokrzyskie",
+    "powiat": "kielecki",
+    "lat": 50.88,
+    "lon": 20.94,
     "type": "village_center",
     "features": [],
     "coordinateSource": "approximate-map-centre"

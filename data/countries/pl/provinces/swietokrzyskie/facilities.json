@@ -726,12 +726,6 @@
     ]
   },
   {
-    "settlementId": "ksiaz-wielki",
-    "features": [
-      "grocery_store"
-    ]
-  },
-  {
     "settlementId": "piotrkowice",
     "features": [
       "grocery_store"
@@ -754,7 +748,7 @@
     ]
   },
   {
-    "settlementId": "wegliniec-buski",
+    "settlementId": "welnin",
     "features": [
       "grocery_store"
     ]
@@ -817,21 +811,6 @@
     ]
   },
   {
-    "settlementId": "szydlow-okolice",
-    "features": [
-      "grocery_store"
-    ]
-  },
-  {
-    "settlementId": "kurozweki-palace",
-    "features": [
-      "grocery_store",
-      "restaurant",
-      "hotel",
-      "hostel"
-    ]
-  },
-  {
     "settlementId": "rytwiany",
     "features": [
       "grocery_store",
@@ -859,19 +838,13 @@
     ]
   },
   {
-    "settlementId": "uroczysko-ziemowit",
+    "settlementId": "ujazd",
     "features": [
       "grocery_store"
     ]
   },
   {
-    "settlementId": "ujazd-krzyztopor",
-    "features": [
-      "grocery_store"
-    ]
-  },
-  {
-    "settlementId": "bal-tow",
+    "settlementId": "baltow",
     "features": [
       "grocery_store"
     ]
@@ -975,12 +948,6 @@
     ]
   },
   {
-    "settlementId": "chelmce-kieleckie",
-    "features": [
-      "grocery_store"
-    ]
-  },
-  {
     "settlementId": "dobra",
     "features": [
       "grocery_store"
@@ -1066,13 +1033,13 @@
     ]
   },
   {
-    "settlementId": "niek-l-an",
+    "settlementId": "nieklan-wielki",
     "features": [
       "grocery_store"
     ]
   },
   {
-    "settlementId": "ruda-mal-eniecka",
+    "settlementId": "ruda-maleniecka",
     "features": [
       "grocery_store"
     ]
@@ -1097,6 +1064,24 @@
   },
   {
     "settlementId": "secemin",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "sielpia-wielka",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "blizyn",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "kakonin-wies",
     "features": [
       "grocery_store"
     ]

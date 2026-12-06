@@ -100,17 +100,6 @@
       "notes": "Wschód–zachód przez centralną i wschodnią część województwa."
     },
     {
-      "id": "dk wi?",
-      "name": "Droga krajowa 78",
-      "class": "national_road",
-      "status": "major_corridor",
-      "settlementIds": [
-        "jedrzejow",
-        "sedziszow"
-      ],
-      "notes": "Połączenie Jędrzejowa z zachodnią częścią regionu."
-    },
-    {
       "id": "dk79",
       "name": "Droga krajowa 79",
       "class": "national_road",
@@ -134,59 +123,15 @@
       "notes": "Łącznik w rejonie Sandomierza i Wisły."
     },
     {
-      "id": "dk73-poludnie",
-      "name": "Droga krajowa 73 – południowy odcinek",
+      "id": "dk78",
+      "name": "Droga krajowa 78",
       "class": "national_road",
       "status": "major_corridor",
       "settlementIds": [
-        "busko-zdroj",
-        "nowy-korczyn"
+        "jedrzejow",
+        "sedziszow"
       ],
-      "notes": "Południowy korytarz w kierunku Małopolski."
-    },
-    {
-      "id": "dk74-zachod",
-      "name": "Droga krajowa 74 – zachodni odcinek",
-      "class": "national_road",
-      "status": "major_corridor",
-      "settlementIds": [
-        "wloszczowa",
-        "kielce"
-      ],
-      "notes": "Łączy zachodnią część regionu z Kielcami."
-    },
-    {
-      "id": "dk42-polnoc",
-      "name": "Droga krajowa 42 – odcinek konecki",
-      "class": "national_road",
-      "status": "major_corridor",
-      "settlementIds": [
-        "konskie",
-        "staporkow"
-      ],
-      "notes": "Lokalny korytarz północno-zachodni."
-    },
-    {
-      "id": "dk78-zachod",
-      "name": "Droga krajowa 78 – odcinek zachodni",
-      "class": "national_road",
-      "status": "major_corridor",
-      "settlementIds": [
-        "wloszczowa",
-        "jedrzejow"
-      ],
-      "notes": "Połączenie Włoszczowy z Jędrzejowem."
-    },
-    {
-      "id": "dk79-wschod",
-      "name": "Droga krajowa 79 – odcinek wschodni",
-      "class": "national_road",
-      "status": "major_corridor",
-      "settlementIds": [
-        "sandomierz",
-        "zawichost"
-      ],
-      "notes": "Połączenia wzdłuż wschodniej granicy województwa."
+      "notes": "Korytarz zachodniej części województwa, łączący Jędrzejów z Sędziszowem."
     }
   ]
 }
