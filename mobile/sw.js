@@ -1,4 +1,4 @@
-const CACHE="autostopem-mobile-v12-world-screen-cleanup";
+const CACHE="autostopem-mobile-v13-fix-map-init";
 const SHELL=["./","../index.html","../style.css","./mobile.css","../script.js","../data/world-index.json","../data/countries/pl/provinces/zachodniopomorskie/cities.json","../data/countries/pl/provinces/zachodniopomorskie/villages.json","../data/countries/pl/provinces/zachodniopomorskie/facilities.json","../data/countries/pl/provinces/zachodniopomorskie/roads.json","./manifest.webmanifest","./icon.svg"];
 self.addEventListener("install",event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL)).then(()=>self.skipWaiting())));
 self.addEventListener("activate",event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
