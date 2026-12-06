@@ -192,3 +192,19 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid #d6b77c;outline-
 .startup-error button{border-radius:8px}
 @media(max-width:1250px){.screen-heading{align-items:flex-start}.world-layout,.journey-planner{min-width:0}.panel-card{min-width:0}}
 @media(prefers-reduced-motion:reduce){.content-screen{animation:none}button,.nav-item{transition:none}}
+
+/* === Porządek głównego interfejsu === */
+.city-overview{display:grid;grid-template-columns:minmax(190px,.7fr) minmax(0,2fr);gap:22px;align-items:center;margin:14px 28px 0;padding:15px 19px;border:1px solid #c9ae7b55;border-left:3px solid #c9ae7b;border-radius:11px;background:linear-gradient(110deg,#2b4431,#1d3024);box-shadow:0 10px 28px #08130b35}
+.city-overview-title small,.city-overview-facilities>small{display:block;color:#b9a477;font-size:8px;font-weight:700;letter-spacing:1.6px}
+.city-overview-title h2{margin:5px 0 0;color:#f0e5cf;font:600 25px var(--serif)}
+.city-facility-list{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.city-facility-chip{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border:1px solid #c8b48735;border-radius:7px;background:#17291f;color:#e3d7bf;font-size:10px}
+.city-facility-chip b{font-size:14px}
+.facility-empty{color:#aaa38e;font-size:10px;line-height:1.5}
+.combined-journey-block{margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.combined-journey-block .journey-planner{margin-top:0}
+.top-actions .utility-link{min-height:42px;padding:0 16px;border:1px solid #c9ae7b8a;border-radius:9px;background:linear-gradient(145deg,#344d38,#253a2b);color:#f0dfb8;font-weight:800;font-size:11px;letter-spacing:1px;box-shadow:0 5px 16px #08130b55}
+.top-actions .backpack-link{border-color:#c9ae7b;background:linear-gradient(145deg,#665238,#3f3324);color:#fff0ce}
+.top-actions .phone-link{border-color:#79a6a0;background:linear-gradient(145deg,#315b57,#203d3a);color:#e0fff8}
+.top-actions .utility-link:hover{transform:translateY(-2px);filter:brightness(1.13)}
+@media(max-width:1250px){.city-overview{margin-left:18px;margin-right:18px}}
