@@ -348,3 +348,6 @@ body.mobile-app{font-size:14px;padding-bottom:env(safe-area-inset-bottom);backgr
  .mobile-app .sleep-screen-heading h2{font-size:23px}
  .mobile-app #screen-sleep .sleep-panel{padding:13px}
 }
+
+/* Delikatniejsze pinezki odkrytych miejscowości — intensywna zieleń odwiedzonych zostaje bez zmian. */
+.mobile-app .city-pin.discovered{background:#e8b66d}
