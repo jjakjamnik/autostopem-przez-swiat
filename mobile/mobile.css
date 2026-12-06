@@ -351,3 +351,12 @@ body.mobile-app{font-size:14px;padding-bottom:env(safe-area-inset-bottom);backgr
 
 /* Delikatniejsze pinezki odkrytych miejscowości — intensywna zieleń odwiedzonych zostaje bez zmian. */
 .mobile-app .city-pin.discovered{background:#e8b66d}
+
+/* Cztery główne panele świata — jeden pod drugim na wąskim ekranie */
+.mobile-app .world-dashboard{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-auto-rows:auto;gap:12px}
+.mobile-app .world-dashboard .world-layout,.mobile-app .world-dashboard .right-stack,.mobile-app .world-dashboard .world-support-grid{display:contents!important}
+.mobile-app .world-dashboard .map-card,.mobile-app .world-dashboard .hitchhike-panel,.mobile-app .world-dashboard .location-card,.mobile-app .world-dashboard .activity-card{width:100%;min-height:0;height:auto}
+.mobile-app .world-dashboard .map-card .real-map{min-height:260px}
+.mobile-app .save-slot-list{grid-template-columns:1fr}
+.mobile-app .save-slot-card{min-height:0;padding:13px}
+.mobile-app .save-slot-actions{flex-wrap:wrap}
