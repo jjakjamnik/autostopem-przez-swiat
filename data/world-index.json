@@ -74,7 +74,11 @@
         },
         {
           "id": "slaskie",
-          "name": "Woj. Śląskie"
+          "name": "Woj. Śląskie",
+          "dataPath": "data/countries/pl/provinces/slaskie/cities.json",
+          "facilitiesPath": "data/countries/pl/provinces/slaskie/facilities.json",
+          "villagesPath": "data/countries/pl/provinces/slaskie/villages.json",
+          "roadsPath": "data/countries/pl/provinces/slaskie/roads.json"
         },
         {
           "id": "swietokrzyskie",

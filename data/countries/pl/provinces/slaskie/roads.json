@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "scope": "Główne korytarze drogowe województwa śląskiego; geometria przejazdów jest pobierana dynamicznie z routingu drogowego.",
+  "source": "Układ głównych dróg krajowych i ekspresowych; współrzędne centrów miejscowości są przybliżone i służą mapie prototypowej.",
+  "routes": [
+    {
+      "id": "a1",
+      "name": "Autostrada A1",
+      "class": "motorway",
+      "status": "major_corridor",
+      "settlementIds": [
+        "czestochowa",
+        "gliwice",
+        "knurow",
+        "rybnik"
+      ],
+      "notes": "Główny korytarz drogowy regionu, łączący ważne ośrodki i zapewniający połączenia międzyregionalne."
+    },
+    {
+      "id": "a4",
+      "name": "Autostrada A4",
+      "class": "motorway",
+      "status": "major_corridor",
+      "settlementIds": [
+        "gliwice",
+        "zabrze",
+        "ruda-slaska",
+        "katowice",
+        "myslowice"
+      ],
+      "notes": "Główny korytarz drogowy regionu, łączący ważne ośrodki i zapewniający połączenia międzyregionalne."
+    },
+    {
+      "id": "s1",
+      "name": "Droga ekspresowa S1",
+      "class": "expressway",
+      "status": "major_corridor",
+      "settlementIds": [
+        "dabrowa-gornicza",
+        "sosnowiec",
+        "myslowice",
+        "tychy",
+        "bielsko-biala",
+        "zywiec"
+      ],
+      "notes": "Główny korytarz drogowy regionu, łączący ważne ośrodki i zapewniający połączenia międzyregionalne."
+    },
+    {
+      "id": "s52",
+      "name": "Droga ekspresowa S52",
+      "class": "expressway",
+      "status": "major_corridor",
+      "settlementIds": [
+        "bielsko-biala",
+        "czechowice-dziedzice",
+        "cieszyn"
+      ],
+      "notes": "Główny korytarz drogowy regionu, łączący ważne ośrodki i zapewniający połączenia międzyregionalne."
+    },
+    {
+      "id": "s11",
+      "name": "Droga ekspresowa S11",
+      "class": "expressway",
+      "status": "major_corridor",
+      "settlementIds": [
+        "tarnowskie-gory",
+        "piekary-slaskie"
+      ],
+      "notes": "Główny korytarz drogowy regionu, łączący ważne ośrodki i zapewniający połączenia międzyregionalne."
+    },
+    {
+      "id": "dk1",
+      "name": "Droga krajowa 1",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "czestochowa",
+        "dabrowa-gornicza",
+        "tychy",
+        "bielsko-biala"
+      ],
+      "notes": "Główny korytarz drogowy regionu, łączący ważne ośrodki i zapewniający połączenia międzyregionalne."
+    },
+    {
+      "id": "dk11",
+      "name": "Droga krajowa 11",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "lubliniec",
+        "wozniki"
+      ],
+      "notes": "Główny korytarz drogowy regionu, łączący ważne ośrodki i zapewniający połączenia międzyregionalne."
+    },
+    {
+      "id": "dk78",
+      "name": "Droga krajowa 78",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "gliwice",
+        "tarnowskie-gory",
+        "zawiercie"
+      ],
+      "notes": "Główny korytarz drogowy regionu, łączący ważne ośrodki i zapewniający połączenia międzyregionalne."
+    },
+    {
+      "id": "dk81",
+      "name": "Droga krajowa 81",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "katowice",
+        "mikolow",
+        "orzesze",
+        "skoczow",
+        "wisla"
+      ],
+      "notes": "Główny korytarz drogowy regionu, łączący ważne ośrodki i zapewniający połączenia międzyregionalne."
+    },
+    {
+      "id": "dk86",
+      "name": "Droga krajowa 86",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "katowice",
+        "sosnowiec",
+        "bedzin"
+      ],
+      "notes": "Główny korytarz drogowy regionu, łączący ważne ośrodki i zapewniający połączenia międzyregionalne."
+    },
+    {
+      "id": "dk88",
+      "name": "Droga krajowa 88",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "gliwice",
+        "zabrze",
+        "bytom"
+      ],
+      "notes": "Główny korytarz drogowy regionu, łączący ważne ośrodki i zapewniający połączenia międzyregionalne."
+    },
+    {
+      "id": "dk94",
+      "name": "Droga krajowa 94",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "bytom",
+        "piekary-slaskie",
+        "bedzin",
+        "sosnowiec"
+      ],
+      "notes": "Główny korytarz drogowy regionu, łączący ważne ośrodki i zapewniający połączenia międzyregionalne."
+    },
+    {
+      "id": "dk45",
+      "name": "Droga krajowa 45",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "raciborz",
+        "kuznia-raciborska"
+      ],
+      "notes": "Główny korytarz drogowy regionu, łączący ważne ośrodki i zapewniający połączenia międzyregionalne."
+    },
+    {
+      "id": "dk46",
+      "name": "Droga krajowa 46",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "czestochowa",
+        "olsztyn-slaskie"
+      ],
+      "notes": "Główny korytarz drogowy regionu, łączący ważne ośrodki i zapewniający połączenia międzyregionalne."
+    },
+    {
+      "id": "dk43",
+      "name": "Droga krajowa 43",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "czestochowa",
+        "klobuck"
+      ],
+      "notes": "Główny korytarz drogowy regionu, łączący ważne ośrodki i zapewniający połączenia międzyregionalne."
+    },
+    {
+      "id": "dk52",
+      "name": "Droga krajowa 52",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "bielsko-biala",
+        "czechowice-dziedzice"
+      ],
+      "notes": "Główny korytarz drogowy regionu, łączący ważne ośrodki i zapewniający połączenia międzyregionalne."
+    }
+  ]
+}

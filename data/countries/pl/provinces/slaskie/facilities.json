@@ -1,0 +1,1138 @@
+[
+  {
+    "settlementId": "bedzin",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "pharmacy",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "bielsko-biala",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant",
+      "hotel",
+      "pharmacy",
+      "bus_station",
+      "rail_station",
+      "electronics_store"
+    ]
+  },
+  {
+    "settlementId": "bierun",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "blachownia",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "bytom",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant",
+      "hotel",
+      "pharmacy",
+      "bus_station",
+      "rail_station",
+      "electronics_store"
+    ]
+  },
+  {
+    "settlementId": "chorzow",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant",
+      "hotel",
+      "pharmacy",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "cieszyn",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "pharmacy",
+      "bus_station",
+      "rail_station"
+    ]
+  },
+  {
+    "settlementId": "czechowice-dziedzice",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "pharmacy",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "czeladz",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "czerwionka-leszczyny",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "pharmacy",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "czestochowa",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant",
+      "hotel",
+      "pharmacy",
+      "bus_station",
+      "rail_station",
+      "electronics_store"
+    ]
+  },
+  {
+    "settlementId": "dabrowa-gornicza",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant",
+      "hotel",
+      "pharmacy",
+      "bus_station",
+      "rail_station",
+      "electronics_store"
+    ]
+  },
+  {
+    "settlementId": "gliwice",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant",
+      "hotel",
+      "pharmacy",
+      "bus_station",
+      "rail_station",
+      "electronics_store"
+    ]
+  },
+  {
+    "settlementId": "imielin",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "janow",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "jastrzebie-zdroj",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant",
+      "hotel",
+      "pharmacy",
+      "bus_station",
+      "rail_station"
+    ]
+  },
+  {
+    "settlementId": "jaworzno",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant",
+      "hotel",
+      "pharmacy",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "kalety",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "katowice",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant",
+      "hotel",
+      "pharmacy",
+      "bus_station",
+      "rail_station",
+      "electronics_store"
+    ]
+  },
+  {
+    "settlementId": "klobuck",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "pharmacy",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "knurow",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "pharmacy",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "koniecpol",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "kozieglowy",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "krzanowice",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "krzepice",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "kuznia-raciborska",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "ledziny",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "lubliniec",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "pharmacy",
+      "bus_station",
+      "rail_station"
+    ]
+  },
+  {
+    "settlementId": "laziska-gorne",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "lazy",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "miasteczko-slaskie",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "mikolow",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "pharmacy",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "myslowice",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant",
+      "hotel",
+      "pharmacy",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "myszkow",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "pharmacy",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "ogrodzieniec",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "olsztyn-slaskie",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "orzesze",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "piekary-slaskie",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant",
+      "hotel",
+      "pharmacy",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "pilica",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "poreba",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "przyrow",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "pszczyna",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "pharmacy",
+      "bus_station",
+      "rail_station"
+    ]
+  },
+  {
+    "settlementId": "pszow",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "pyskowice",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "raciborz",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant",
+      "hotel",
+      "pharmacy",
+      "bus_station",
+      "rail_station"
+    ]
+  },
+  {
+    "settlementId": "radlin",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "radzionkow",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "ruda-slaska",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant",
+      "hotel",
+      "pharmacy",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "rybnik",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant",
+      "hotel",
+      "pharmacy",
+      "bus_station",
+      "rail_station",
+      "electronics_store"
+    ]
+  },
+  {
+    "settlementId": "rydultowy",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "siemianowice-slaskie",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant",
+      "hotel",
+      "pharmacy",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "siewierz",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "skoczow",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "slawkow",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "sosnowiec",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant",
+      "hotel",
+      "pharmacy",
+      "bus_station",
+      "rail_station",
+      "electronics_store"
+    ]
+  },
+  {
+    "settlementId": "sosnicowice",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "strumien",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "szczekociny",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "szczyrk",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "swietochlowice",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant",
+      "hotel",
+      "pharmacy",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "tarnowskie-gory",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant",
+      "hotel",
+      "pharmacy",
+      "bus_station",
+      "rail_station"
+    ]
+  },
+  {
+    "settlementId": "toszek",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "tychy",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant",
+      "hotel",
+      "pharmacy",
+      "bus_station",
+      "rail_station",
+      "electronics_store"
+    ]
+  },
+  {
+    "settlementId": "ustron",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "wilamowice",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "wisla",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "wlodowice",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "wodzislaw-slaski",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant",
+      "hotel",
+      "pharmacy",
+      "bus_station",
+      "rail_station"
+    ]
+  },
+  {
+    "settlementId": "wojkowice",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "wozniki",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "zabrze",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant",
+      "hotel",
+      "pharmacy",
+      "bus_station",
+      "rail_station",
+      "electronics_store"
+    ]
+  },
+  {
+    "settlementId": "zawiercie",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "pharmacy",
+      "bus_station",
+      "rail_station"
+    ]
+  },
+  {
+    "settlementId": "zarki",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "zory",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant",
+      "hotel",
+      "pharmacy",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "zywiec",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "pharmacy",
+      "bus_station",
+      "rail_station"
+    ]
+  },
+  {
+    "settlementId": "pewel-wielka-slaskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "korbielow-slaskie",
+    "features": [
+      "grocery_store",
+      "restaurant",
+      "hotel"
+    ]
+  },
+  {
+    "settlementId": "sopotnia-wielka-slaskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "zlatna-slaskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "rajcza-slaskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "rycerka-gorna-slaskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "koniakow-slaskie",
+    "features": [
+      "grocery_store",
+      "restaurant",
+      "hotel"
+    ]
+  },
+  {
+    "settlementId": "istebna-slaskie",
+    "features": [
+      "grocery_store",
+      "restaurant",
+      "hotel"
+    ]
+  },
+  {
+    "settlementId": "jaworzynka-slaskie",
+    "features": [
+      "grocery_store",
+      "restaurant",
+      "hotel"
+    ]
+  },
+  {
+    "settlementId": "brenna-slaskie",
+    "features": [
+      "grocery_store",
+      "restaurant",
+      "hotel"
+    ]
+  },
+  {
+    "settlementId": "gorki-wielkie-slaskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "zarzecze-slaskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "tresna-slaskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "miedzybrodzie-bialskie-slaskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "miedzybrodzie-zywieckie-slaskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "bystra-slaskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "wilkowice-slaskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "goczalkowice-zdroj-slaskie",
+    "features": [
+      "grocery_store",
+      "restaurant",
+      "hotel"
+    ]
+  },
+  {
+    "settlementId": "plawniowice-slaskie",
+    "features": [
+      "grocery_store",
+      "restaurant",
+      "hotel"
+    ]
+  },
+  {
+    "settlementId": "niewiesze-slaskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "rudy-slaskie",
+    "features": [
+      "grocery_store",
+      "restaurant",
+      "hotel"
+    ]
+  },
+  {
+    "settlementId": "nedza-slaskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "lubowice-slaskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "pietrowice-wielkie-slaskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "tworkow-slaskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "chalupki-slaskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "palowice-slaskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "belk-slaskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "jankowice-slaskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "golkowice-slaskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "godow-slaskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "rogow-slaskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "olza-slaskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "gora-swietej-anny-slaskie",
+    "features": [
+      "grocery_store",
+      "restaurant",
+      "hotel"
+    ]
+  },
+  {
+    "settlementId": "podzamcze-slaskie",
+    "features": [
+      "grocery_store",
+      "restaurant",
+      "hotel"
+    ]
+  },
+  {
+    "settlementId": "smolen-slaskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "rzedkowice-slaskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "podlesice-slaskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "morsko-slaskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "zarki-letnisko-slaskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "poraj-slaskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "zloty-potok-slaskie",
+    "features": [
+      "grocery_store",
+      "restaurant",
+      "hotel"
+    ]
+  },
+  {
+    "settlementId": "mstow-slaskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "klomnice-slaskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "panki-slaskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "koszecin-slaskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "boronow-slaskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "herby-slaskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "swierklaniec-slaskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "naklo-slaskie-slaskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "wilcza-slaskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "pilchowice-slaskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "sierakowice-slaskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "gieraltowice-slaskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "chudow-slaskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "wyry-slaskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "gostyn-slaskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "bojszowy-slaskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "chelm-slaski-slaskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "kobior-slaskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "studzionka-slaskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "laka-slaskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "dziegielow-slaskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "bazanowice-slaskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "cisownica-slaskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "zaborze-slaskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "mnich-slaskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "zamarski-slaskie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "bakow-slaskie",
+    "features": [
+      "grocery_store"
+    ]
+  }
+]
