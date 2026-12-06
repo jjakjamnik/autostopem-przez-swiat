@@ -127,7 +127,7 @@ const transportLinks={
 let maps={},tileLayers={},cityLayers={},discoveryLayers={},routeLayers={},completedRouteLayers={},routeCache={},playerLayers={},activeRoute=null,routePending=false;
 initProfileEditor();
 const km=(a,b)=>{const R=6371,p=Math.PI/180,d1=(b.lat-a.lat)*p,d2=(b.lon-a.lon)*p,x=Math.sin(d1/2)**2+Math.cos(a.lat*p)*Math.cos(b.lat*p)*Math.sin(d2/2)**2;return R*2*Math.atan2(Math.sqrt(x),Math.sqrt(1-x))*1.22};
-const fmtDate=d=>d.toLocaleDateString("pl-PL",{day:"2-digit",month:"2-digit",year:"numeric"})+" · "+d.toLocaleTimeString("pl-PL",{hour:"2-digit",minute:"2-digit"});
+const fmtDate=d=>d.toLocaleDateString("pl-PL",{weekday:"long",day:"2-digit",month:"2-digit",year:"numeric"})+" · "+d.toLocaleTimeString("pl-PL",{hour:"2-digit",minute:"2-digit"});
 function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2400)}
 function recalculateHealth(){const parts=["energy","hunger","thirst","hygiene","morale"];state.needs.health=parts.reduce((sum,key)=>sum+Math.max(0,Math.min(100,Number(state.needs[key])||0)),0)/parts.length;return state.needs.health}
 function hud(){
