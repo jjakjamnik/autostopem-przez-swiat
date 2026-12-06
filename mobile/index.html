@@ -5,6 +5,8 @@
   <base href="../">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#17251d">
+  <meta name="application-name" content="Autostopem">
+  <meta name="mobile-web-app-capable" content="yes">
   <link rel="manifest" href="mobile/manifest.webmanifest">
   <link rel="icon" href="mobile/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="mobile/icon.svg">
@@ -49,6 +51,7 @@
         <div class="menu-actions">
           <button class="menu-button primary" id="new-game"><span class="button-icon">↗</span><span><b>NOWA PODRÓŻ</b><small>Rozpocznij swoją historię</small></span><strong>→</strong></button>
           <button class="menu-button" id="continue-game" disabled><span class="button-icon">◷</span><span><b>KONTYNUUJ</b><small id="continue-caption">Brak zapisanego postępu</small></span><strong>→</strong></button>
+          <button class="menu-button install-app-button" id="install-app" type="button" hidden><span class="button-icon">⬇</span><span><b>ZAINSTALUJ APLIKACJĘ</b><small>Dodaj grę do ekranu głównego</small></span><strong>↗</strong></button>
           <button class="menu-button" data-open-modal="settings-modal"><span class="button-icon">⚙</span><span><b>USTAWIENIA</b><small>Dostosuj rozgrywkę</small></span><strong>→</strong></button>
           <button class="menu-button" data-open-modal="about-modal"><span class="button-icon">✦</span><span><b>O PROJEKCIE</b><small>Informacje i założenia</small></span><strong>→</strong></button>
           <button class="menu-button exit-button" data-open-modal="exit-modal"><span class="button-icon">↩</span><span><b>WYJŚCIE</b><small>Zamknij lub wróć później</small></span><strong>→</strong></button>
@@ -169,7 +172,29 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="script.js?v=bag-v1-clean-20261206"></script>
 <script>
-if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("mobile/sw.js?v=no-backpack-20261206-1").catch(() => {})); }
+let deferredInstallPrompt=null;
+const installAppButton=document.getElementById("install-app");
+window.addEventListener("beforeinstallprompt",event=>{
+  event.preventDefault();
+  deferredInstallPrompt=event;
+  if(installAppButton)installAppButton.hidden=false;
+});
+if(installAppButton)installAppButton.addEventListener("click",async()=>{
+  if(!deferredInstallPrompt)return;
+  deferredInstallPrompt.prompt();
+  await deferredInstallPrompt.userChoice;
+  deferredInstallPrompt=null;
+  installAppButton.hidden=true;
+});
+window.addEventListener("appinstalled",()=>{
+  deferredInstallPrompt=null;
+  if(installAppButton)installAppButton.hidden=true;
+});
+if("serviceWorker" in navigator){
+  window.addEventListener("load",()=>{
+    navigator.serviceWorker.register("mobile/sw.js?v=pwa-install-20261206-1").catch(error=>console.warn("Nie udało się uruchomić trybu aplikacji:",error));
+  });
+}
 </script>
 </body>
 </html>

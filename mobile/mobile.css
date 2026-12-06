@@ -360,3 +360,7 @@ body.mobile-app{font-size:14px;padding-bottom:env(safe-area-inset-bottom);backgr
 .mobile-app .save-slot-list{grid-template-columns:1fr}
 .mobile-app .save-slot-card{min-height:0;padding:13px}
 .mobile-app .save-slot-actions{flex-wrap:wrap}
+
+/* Instalacja mobilnej wersji jako aplikacji PWA */
+.mobile-app .install-app-button{border-color:rgba(143,190,126,.65);background:linear-gradient(120deg,#294b35,#1b3225)}
+.mobile-app .install-app-button[hidden]{display:none!important}
