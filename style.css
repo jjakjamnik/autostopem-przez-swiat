@@ -366,3 +366,8 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid #d6b77c;outline-
 .world-support-grid>.location-card,.world-support-grid>.activity-card{min-width:0;margin:0}
 @media(max-width:1250px){.world-layout{grid-template-columns:minmax(420px,1.05fr) minmax(330px,.95fr)}}
 @media(max-width:900px){.world-layout{grid-template-columns:1fr}.world-support-grid{grid-template-columns:1fr}}
+
+/* Skrót do mapy obok plecaka oraz bezpieczna diagnostyka zapisu. */
+.top-actions .map-link{border-color:#86a9a0;background:linear-gradient(145deg,#315b57,#203d3a);color:#e0fff8}
+.inventory-diagnostics{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.inventory-diagnostics pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:10px 0 0;padding:12px;background:#142219;border:1px solid var(--line);color:#c9c2ad;font:10px/1.65 var(--sans);min-height:42px}

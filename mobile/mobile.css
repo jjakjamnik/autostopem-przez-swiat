@@ -290,3 +290,6 @@ body.mobile-app{font-size:14px;padding-bottom:env(safe-area-inset-bottom);backgr
 .mobile-app .right-stack{display:block!important}
 .mobile-app .right-stack>.hitchhike-panel{margin:0!important}
 .mobile-app .world-support-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:12px}
+
+.mobile-app .top-actions .map-link{border-color:#86a9a0;background:linear-gradient(145deg,#315b57,#203d3a);color:#e0fff8}
+.mobile-app .inventory-diagnostics pre{font-size:9px}
