@@ -263,7 +263,8 @@
   {
     "settlementId": "witnica",
     "features": [
-      "grocery_store"
+      "grocery_store",
+      "bus_stop"
     ]
   },
   {
@@ -276,13 +277,15 @@
       "hotel",
       "pharmacy",
       "rail_station",
-      "bus_station"
+      "bus_station",
+      "bus_stop"
     ]
   },
   {
     "settlementId": "nowogrod-bobrzanski",
     "features": [
-      "grocery_store"
+      "grocery_store",
+      "bus_stop"
     ]
   },
   {
@@ -307,7 +310,8 @@
   {
     "settlementId": "jasien",
     "features": [
-      "grocery_store"
+      "grocery_store",
+      "bus_stop"
     ]
   },
   {
@@ -343,7 +347,8 @@
       "bar",
       "restaurant",
       "hotel",
-      "pharmacy"
+      "pharmacy",
+      "bus_stop"
     ]
   },
   {
@@ -373,7 +378,8 @@
   {
     "settlementId": "dobiegniew",
     "features": [
-      "grocery_store"
+      "grocery_store",
+      "bus_stop"
     ]
   },
   {
