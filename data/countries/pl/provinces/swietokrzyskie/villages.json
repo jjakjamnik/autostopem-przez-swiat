@@ -880,12 +880,12 @@
     "coordinateSource": "approximate-map-centre"
   },
   {
-    "id": "kakonin-wies",
-    "name": "Kakonin (okolice Łysicy)",
+    "id": "zachelmie",
+    "name": "Zachełmie",
     "region": "swietokrzyskie",
     "powiat": "kielecki",
-    "lat": 50.88,
-    "lon": 20.94,
+    "lat": 50.98,
+    "lon": 20.72,
     "type": "village_center",
     "features": [],
     "coordinateSource": "approximate-map-centre"
