@@ -128,6 +128,7 @@ const transportLinks={
  "swinoujscie|ystad":["ferry"]
 };
 let maps={},tileLayers={},cityLayers={},discoveryLayers={},routeLayers={},completedRouteLayers={},routeCache={},playerLayers={},activeRoute=null,routePending=false;
+const hitchhikeOfferLayers={};let activeHitchhikeOfferKey=null;
 initProfileEditor();
 const km=(a,b)=>{const R=6371,p=Math.PI/180,d1=(b.lat-a.lat)*p,d2=(b.lon-a.lon)*p,x=Math.sin(d1/2)**2+Math.cos(a.lat*p)*Math.cos(b.lat*p)*Math.sin(d2/2)**2;return R*2*Math.atan2(Math.sqrt(x),Math.sqrt(1-x))*1.22};
 const fmtDate=d=>d.toLocaleDateString("pl-PL",{weekday:"long",day:"2-digit",month:"2-digit",year:"numeric"})+" · "+d.toLocaleTimeString("pl-PL",{hour:"2-digit",minute:"2-digit"});
@@ -241,6 +242,7 @@ function renderHitchhikePanel(){
  button.disabled=!!state.trip||!!h.searching||!!h.offer;
  button.textContent=h.active?"PRZESTAŃ CZEKAĆ NA STOPA":"ŁAP AUTOSTOP";
  if(h.offer){
+  drawHitchhikeOfferRoute(h.offer);
   const offer=h.offer,stops=(offer.routeStops||[]).filter(stop=>stop.id!==offer.from);
   const routeNames=[offer.from,...stops.map(stop=>stop.id)].map(id=>cities[id]?.name||id).join(" → ");
   status.textContent="Zatrzymał się kierowca! Możesz wybrać dowolną miejscowość na jego trasie.";
@@ -248,6 +250,7 @@ function renderHitchhikePanel(){
   return;
  }
  offerEl.innerHTML="";
+ clearHitchhikeOfferRoute();
  if(h.searching){status.textContent="Kierowca się zatrzymał. Sprawdzamy jego trasę…";return}
  if(h.active){const left=Math.max(0,h.nextAt-h.waitedHours);status.textContent="Łapiesz stopa… Czekasz już "+formatGameDuration(h.waitedHours)+" · kolejna okazja może pojawić się w każdej chwili (orientacyjnie do "+formatGameDuration(left)+").";}
  else{status.textContent="Nie czekasz teraz na kierowcę. Zasięg ofert zależy od doświadczenia: do "+hitchhikeMaxDistance()+" km na obecnym poziomie."}
@@ -438,6 +441,24 @@ async function fetchRoadRoute(from,to){
   const route={distance:data.routes[0].distance/1000,duration:data.routes[0].duration/3600,geometry:data.routes[0].geometry.coordinates.map(p=>[p[1],p[0]])};
   routeCache[key]=route;routeCache[to+"-"+from]={...route,geometry:[...route.geometry].reverse()};return route;
  }catch(error){console.warn("Nie udało się pobrać trasy drogowej:",error);return null}
+}
+function clearHitchhikeOfferRoute(){
+ Object.entries(hitchhikeOfferLayers).forEach(([id,line])=>{if(maps[id]?.hasLayer(line))maps[id].removeLayer(line);delete hitchhikeOfferLayers[id]});
+ activeHitchhikeOfferKey=null;
+}
+function drawHitchhikeOfferRoute(offer){
+ if(!window.L||!offer?.geometry?.length)return;
+ const coords=offer.geometry,key=offer.from+"-"+offer.destinationId+"-"+coords.length+"-"+coords[0].join(",")+"-"+coords[coords.length-1].join(",");
+ Object.keys(maps).forEach(id=>{
+  const map=maps[id];if(!map)return;
+  if(!hitchhikeOfferLayers[id])hitchhikeOfferLayers[id]=L.polyline(coords,{color:"#e5a84f",weight:5,opacity:.96,lineCap:"round",lineJoin:"round",dashArray:"10 7",interactive:false}).addTo(map);
+  else hitchhikeOfferLayers[id].setLatLngs(coords);
+ });
+ if(activeHitchhikeOfferKey!==key){
+  const map=maps["world-map"]||Object.values(maps)[0];
+  if(map){const bounds=L.latLngBounds(coords);map.fitBounds(bounds,{padding:[42,42],maxZoom:10});}
+  activeHitchhikeOfferKey=key;
+ }
 }
 function paintRoute(mapId,coords,style){
  const map=maps[mapId];if(!map)return;
