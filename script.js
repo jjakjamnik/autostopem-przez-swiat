@@ -246,7 +246,9 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-buy]");if(
 $("finish-start-shopping")?.addEventListener("click",()=>{$("start-shop-modal")?.classList.add("hidden");activeShopType="starter";renderInventory();saveGame(true)});
 document.addEventListener("click",event=>{const facility=event.target.closest("[data-facility-shop]");if(facility)openFacilityShop(facility.dataset.facilityShop)});
 
-$("timetable-mode")?.addEventListener("change",renderBusTimetable);\n$("timetable-search")?.addEventListener("input",renderBusTimetable);\ndocument.addEventListener("click",event=>{const book=event.target.closest("[data-book-bus]");if(book){bookBusDeparture(book.dataset.bookBus,book.dataset.departure);return}if(event.target.closest("[data-cancel-bus-ticket]"))cancelBusTicket();});
+$("timetable-mode")?.addEventListener("change",renderBusTimetable);
+$("timetable-search")?.addEventListener("input",renderBusTimetable);
+document.addEventListener("click",event=>{const book=event.target.closest("[data-book-bus]");if(book){bookBusDeparture(book.dataset.bookBus,book.dataset.departure);return}if(event.target.closest("[data-cancel-bus-ticket]"))cancelBusTicket();});
 
 function availableModes(from,to){
  const key=[from,to].sort().join("|");
@@ -464,7 +466,8 @@ function renderTravelSteps(){
  list.innerHTML=state.travelSteps.map((step,i)=>'<div class="route-history-step"><span class="route-history-number">'+(i+1)+'</span><div><b>'+escapeHtml(cities[step.from]?.name||step.from)+' – '+escapeHtml(cities[step.to]?.name||step.to)+'</b><small>'+(modeNames[step.mode]||"podróż")+' · '+(Number(step.distance)||0).toFixed(1).replace(".",",")+' km</small></div></div>').join("");
 }
 
-let busBookingInProgress=false;\nfunction busServiceFrequency(cityId){
+let busBookingInProgress=false;
+function busServiceFrequency(cityId){
  const type=cities[cityId]?.type||"small_town";
  return type==="metropolis"||type==="regional_city"?60:type==="medium_town"?120:180;
 }
@@ -515,7 +518,9 @@ async function bookBusDeparture(to,departureAt){
  if(state.trip||state.pendingBusTicket)return;
  if(!busRouteDestinations(state.city).includes(to))return toast("Brak takiego połączenia autobusowego.");
  const departure=new Date(departureAt);if(!(departure>state.date))return toast("Ten autobus już odjechał.");
- busBookingInProgress=true;\n const from=state.city,route=await fetchRoadRoute(from,to);busBookingInProgress=false;if(departure<=state.date)return toast("Autobus odjechał, zanim udało się kupić bilet.");\n const distance=route?.distance||km(cities[from],cities[to]),hours=distance/speeds.bus,cost=busFare(distance);
+ busBookingInProgress=true;
+ const from=state.city,route=await fetchRoadRoute(from,to);busBookingInProgress=false;if(departure<=state.date)return toast("Autobus odjechał, zanim udało się kupić bilet.");
+ const distance=route?.distance||km(cities[from],cities[to]),hours=distance/speeds.bus,cost=busFare(distance);
  if(state.cash<cost)return toast("Nie masz wystarczającej ilości pieniędzy na bilet.");
  state.cash-=cost;
  state.pendingBusTicket={from,id:to,departureAt:departure.toISOString(),distance,hours,cost,geometry:route?.geometry||null,routeStops:buildRouteStops(from,to,route?.geometry||null,distance),routeSource:route?"OSM":"estimate"};
@@ -716,7 +721,9 @@ function advanceGameClock(now=Date.now()){
  // 1 sekunda rzeczywista = 20 sekund w świecie gry.
  state.date=new Date(state.date.getTime()+elapsed*20);
  updateNeedsForGameTime(elapsed*20/3600000);
- advanceHitchhikeWait(elapsed*20/3600000);\n advanceBusDeparture();\n if(state.pendingBusTicket)renderBusTimetable();
+ advanceHitchhikeWait(elapsed*20/3600000);
+ advanceBusDeparture();
+ if(state.pendingBusTicket)renderBusTimetable();
  hud();
  updateTrip();
  autosaveTicks+=elapsed;
