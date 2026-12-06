@@ -96,7 +96,6 @@
   {
     "settlementId": "darlowo",
     "features": [
-      "seaport",
       "grocery_store",
       "supermarket",
       "bar",
@@ -146,7 +145,6 @@
   {
     "settlementId": "dziwnow",
     "features": [
-      "seaport",
       "grocery_store",
       "bar",
       "restaurant",
@@ -218,7 +216,6 @@
   {
     "settlementId": "kamien-pomorski",
     "features": [
-      "seaport",
       "grocery_store",
       "supermarket",
       "bar",
@@ -237,7 +234,6 @@
   {
     "settlementId": "kolobrzeg",
     "features": [
-      "seaport",
       "grocery_store",
       "supermarket",
       "electronics_store",
@@ -285,7 +281,6 @@
   {
     "settlementId": "mielno",
     "features": [
-      "marina",
       "grocery_store",
       "bar",
       "restaurant",
@@ -303,7 +298,6 @@
   {
     "settlementId": "miedzyzdroje",
     "features": [
-      "marina",
       "grocery_store",
       "bar",
       "restaurant",
@@ -337,7 +331,6 @@
   {
     "settlementId": "nowe-warpno",
     "features": [
-      "seaport",
       "grocery_store",
       "bar",
       "restaurant",
@@ -377,7 +370,6 @@
   {
     "settlementId": "police",
     "features": [
-      "seaport",
       "grocery_store",
       "supermarket",
       "electronics_store",
@@ -451,7 +443,6 @@
   {
     "settlementId": "stepnica",
     "features": [
-      "seaport",
       "grocery_store",
       "bar",
       "restaurant",
@@ -469,7 +460,6 @@
   {
     "settlementId": "szczecin",
     "features": [
-      "seaport",
       "grocery_store",
       "supermarket",
       "electronics_store",
@@ -506,7 +496,6 @@
   {
     "settlementId": "swinoujscie",
     "features": [
-      "seaport",
       "ferry_terminal",
       "grocery_store",
       "supermarket",
@@ -568,7 +557,6 @@
   {
     "settlementId": "wolin",
     "features": [
-      "seaport",
       "grocery_store",
       "bar",
       "restaurant",
@@ -589,7 +577,6 @@
   {
     "settlementId": "ustronie-morskie",
     "features": [
-      "marina",
       "grocery_store",
       "bar",
       "restaurant",
@@ -636,7 +623,6 @@
   {
     "settlementId": "rewal",
     "features": [
-      "marina",
       "grocery_store",
       "bar",
       "restaurant",
@@ -649,7 +635,6 @@
   {
     "settlementId": "niechorze",
     "features": [
-      "marina",
       "grocery_store",
       "bar",
       "restaurant",
@@ -682,7 +667,6 @@
   {
     "settlementId": "mrzezyno",
     "features": [
-      "seaport",
       "grocery_store",
       "bar",
       "restaurant",
@@ -695,7 +679,6 @@
   {
     "settlementId": "dzwirzyno",
     "features": [
-      "seaport",
       "grocery_store",
       "bar",
       "restaurant",
@@ -718,7 +701,6 @@
   {
     "settlementId": "dabki",
     "features": [
-      "marina",
       "grocery_store",
       "bar",
       "restaurant",
@@ -731,7 +713,6 @@
   {
     "settlementId": "jaroslawiec",
     "features": [
-      "marina",
       "grocery_store",
       "bar",
       "restaurant",
@@ -744,7 +725,6 @@
   {
     "settlementId": "chlopy",
     "features": [
-      "marina",
       "grocery_store",
       "bar",
       "restaurant",
@@ -933,7 +913,6 @@
   {
     "settlementId": "lubin",
     "features": [
-      "seaport",
       "grocery_store",
       "bar",
       "restaurant",
@@ -946,7 +925,6 @@
   {
     "settlementId": "trzebiez",
     "features": [
-      "seaport",
       "grocery_store"
     ],
     "notes": "Mały port morski w Trzebieży.",
@@ -955,7 +933,6 @@
   {
     "settlementId": "wapnica",
     "features": [
-      "seaport",
       "grocery_store",
       "bar",
       "restaurant",
