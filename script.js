@@ -309,7 +309,7 @@ async function generateDriverOffer(){
  const results=await Promise.all(candidates.map(async city=>{const route=await fetchRoadRoute(from,city.id);return route&&route.distance>=5&&route.distance<=maxDistance?{city,route}:null}));
  const options=results.filter(Boolean);
  if(!options.length){
-  state.hitchhike={active:true,searching:false,waitedHours:0,nextAt:hitchhikeWaitTime(),offer:null};state.hitchhikeWaitingHours=0;
+  state.hitchhike={active:true,searching:false,waitedHours:0,totalWaitedHours:state.hitchhike.totalWaitedHours||0,nextAt:hitchhikeWaitTime(),offer:null};state.hitchhikeWaitingHours=state.hitchhike.totalWaitedHours;
   addLog("Brak okazji","Tym razem nikt nie zatrzymał się na Twojej trasie. Czekasz dalej.");toast("Nikt się nie zatrzymał. Próbujesz dalej.");
   renderHitchhikePanel();saveGame(true);return;
  }
