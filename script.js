@@ -579,12 +579,25 @@ function routePrefix(coords,pct){
  }
  return result;
 }
-const activeTrailLayers={};
+const activeTrailLayers={},activeTripRouteLayers={};
 function clearActiveTrail(){
  Object.entries(activeTrailLayers).forEach(([id,line])=>{if(maps[id]?.hasLayer(line))maps[id].removeLayer(line);delete activeTrailLayers[id]});
 }
+function clearActiveTripRoute(){
+ Object.entries(activeTripRouteLayers).forEach(([id,line])=>{if(maps[id]?.hasLayer(line))maps[id].removeLayer(line);delete activeTripRouteLayers[id]});
+}
+function drawActiveTripRoute(trip){
+ if(!window.L||!trip)return;
+ const coords=trip.geometry?.length?trip.geometry:[[cities[trip.from].lat,cities[trip.from].lon],[cities[trip.id].lat,cities[trip.id].lon]];
+ Object.keys(maps).forEach(id=>{
+  const map=maps[id];if(!map)return;
+  if(!activeTripRouteLayers[id])activeTripRouteLayers[id]=L.polyline(coords,{color:"#e5a84f",weight:5,opacity:.96,lineCap:"round",lineJoin:"round",dashArray:"10 7",interactive:false}).addTo(map);
+  else activeTripRouteLayers[id].setLatLngs(coords);
+ });
+}
 function updatePlayerMarker(trip,pct){
  const coords=trip.geometry||[[cities[trip.from].lat,cities[trip.from].lon],[cities[trip.id].lat,cities[trip.id].lon]];
+ drawActiveTripRoute(trip);
  const point=pointAlongRoute(coords,pct),trail=routePrefix(coords,pct);if(point)revealAtPoint(point);
  Object.keys(maps).forEach(id=>{
   if(point)placePlayerMarker(id,point);
@@ -612,8 +625,8 @@ $("start-travel").addEventListener("click",()=>{
 });
 function finishTrip(){
  const t=state.trip;if(!t)return;state.city=t.id;state.visited.add(t.id);recordTravelSteps(t);addExperience(t.distance,"pokonany dystans: "+t.distance.toFixed(1)+" km");revealAround(t.id);
- clearActiveTrail();drawCompletedRoute(t.from,t.id,t.geometry);addLog("Przyjazd do "+cities[t.id].name,"Dotarłeś na miejsce. Pokonany dystans: "+t.distance.toFixed(1)+" km. Odkryto okolicę w promieniu 25 km.");
- state.trip=null;stopTripAnimation();clearActiveTrail();refreshAvatarMarkers();$("trip-progress").classList.add("hidden");$("travel-destination").value="";populateTransportOptions();$("trip-progress-fill").style.width="100%";Object.keys(maps).forEach(id=>placePlayerMarker(id,[cities[state.city].lat,cities[state.city].lon]));
+ clearActiveTrail();clearActiveTripRoute();drawCompletedRoute(t.from,t.id,t.geometry);addLog("Przyjazd do "+cities[t.id].name,"Dotarłeś na miejsce. Pokonany dystans: "+t.distance.toFixed(1)+" km. Odkryto okolicę w promieniu 25 km.");
+ state.trip=null;stopTripAnimation();clearActiveTrail();clearActiveTripRoute();refreshAvatarMarkers();$("trip-progress").classList.add("hidden");$("travel-destination").value="";populateTransportOptions();$("trip-progress-fill").style.width="100%";Object.keys(maps).forEach(id=>placePlayerMarker(id,[cities[state.city].lat,cities[state.city].lon]));
  Object.values(maps).forEach(m=>m.setView([cities[state.city].lat,cities[state.city].lon],9));
  refreshMapMarkers();hud();preview();renderHitchhikePanel();renderBusTimetable();fetchWeather();toast("Dotarłeś do "+cities[state.city].name+"! Okolica została odkryta.");
 }
