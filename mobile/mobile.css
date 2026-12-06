@@ -282,3 +282,11 @@ body.mobile-app{font-size:14px;padding-bottom:env(safe-area-inset-bottom);backgr
 
 /* Panel autostopu obok mapy również w układzie mobilnym. */
 .right-stack>.hitchhike-panel{margin:0}
+
+
+/* Mobilny układ: mapa bezpośrednio nad panelem autostopu; praca w osobnej sekcji */
+.mobile-app .world-layout{display:flex!important;flex-direction:column!important;gap:12px}
+.mobile-app .world-layout>.map-card,.mobile-app .world-layout>.right-stack{width:100%;min-width:0}
+.mobile-app .right-stack{display:block!important}
+.mobile-app .right-stack>.hitchhike-panel{margin:0!important}
+.mobile-app .world-support-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:12px}
