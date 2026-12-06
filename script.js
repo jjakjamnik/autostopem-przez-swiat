@@ -289,7 +289,8 @@ function registerCityMarkers(){
  });
 }
 function initMap(id){
- const map=L.map(id,{zoomControl:true,scrollWheelZoom:true}).setView([53.7,15.7],7);
+ const container=document.getElementById(id);if(!container)return null;
+ const map=L.map(container,{zoomControl:true,scrollWheelZoom:true}).setView([53.7,15.7],7);
  const tiles=L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,opacity:.43,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
  tileLayers[id]=tiles;cityLayers[id]={};discoveryLayers[id]={};routeLayers[id]=null;map._mapId=id;
  Object.entries(cities).forEach(([key,c])=>{
@@ -299,7 +300,7 @@ function initMap(id){
  maps[id]=map;if(state.city)placePlayerMarker(id,[cities[state.city].lat,cities[state.city].lon]);return map;
 }
 if(window.L){
- initMap("world-map");initMap("journey-map");
+ initMap("world-map");
  if(state.city)revealAround(state.city);refreshMapMarkers();
  $("map-zoom-in").onclick=()=>maps["world-map"].zoomIn();$("map-zoom-out").onclick=()=>maps["world-map"].zoomOut();
  $("map-home").onclick=()=>{if(state.city&&cities[state.city])maps["world-map"].setView([cities[state.city].lat,cities[state.city].lon],9);else maps["world-map"].setView([53.7,15.7],7)};
