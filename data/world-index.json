@@ -42,7 +42,11 @@
         },
         {
           "id": "lodzkie",
-          "name": "Woj. Łódzkie"
+          "name": "Woj. Łódzkie",
+          "dataPath": "data/countries/pl/provinces/lodzkie/cities.json",
+          "facilitiesPath": "data/countries/pl/provinces/lodzkie/facilities.json",
+          "villagesPath": "data/countries/pl/provinces/lodzkie/villages.json",
+          "roadsPath": "data/countries/pl/provinces/lodzkie/roads.json"
         },
         {
           "id": "malopolskie",

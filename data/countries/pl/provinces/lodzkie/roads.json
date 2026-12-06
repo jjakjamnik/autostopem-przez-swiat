@@ -1,0 +1,245 @@
+{
+  "version": 1,
+  "scope": "Główne korytarze drogowe województwa łódzkiego; geometria przejazdów jest pobierana dynamicznie z routingu drogowego.",
+  "source": "GUS/TERYT dla wykazu miejscowości; GDDKiA i Regionalny Plan Transportowy Województwa Łódzkiego dla głównych korytarzy. Współrzędne centrów miejscowości są przybliżone i służą mapie prototypowej.",
+  "routes": [
+    {
+      "id": "a1",
+      "name": "Autostrada A1",
+      "class": "motorway",
+      "status": "major_corridor",
+      "settlementIds": [
+        "kutno",
+        "piatek",
+        "strykow",
+        "lodz",
+        "tuszyn",
+        "piotrkow-trybunalski",
+        "kamiensk",
+        "radomsko"
+      ],
+      "notes": "Główny korytarz północ–południe przez centrum regionu."
+    },
+    {
+      "id": "a2",
+      "name": "Autostrada A2",
+      "class": "motorway",
+      "status": "major_corridor",
+      "settlementIds": [
+        "lowicz",
+        "skierniewice",
+        "strykow"
+      ],
+      "notes": "Korytarz wschód–zachód na północy województwa."
+    },
+    {
+      "id": "s8",
+      "name": "Droga ekspresowa S8",
+      "class": "expressway",
+      "status": "major_corridor",
+      "settlementIds": [
+        "wieruszow",
+        "wielun",
+        "zloczew",
+        "sieradz",
+        "zdunska-wola",
+        "lask",
+        "rzgow"
+      ],
+      "notes": "Korytarz południowo-zachodni i zachodnio-wschodni."
+    },
+    {
+      "id": "s14",
+      "name": "Droga ekspresowa S14",
+      "class": "expressway",
+      "status": "major_corridor",
+      "settlementIds": [
+        "pabianice",
+        "lodz",
+        "zgierz"
+      ],
+      "notes": "Zachodnia obwodnica aglomeracji łódzkiej."
+    },
+    {
+      "id": "s12",
+      "name": "Droga ekspresowa S12",
+      "class": "expressway",
+      "status": "major_corridor",
+      "settlementIds": [
+        "piotrkow-trybunalski",
+        "sulejow",
+        "opoczno"
+      ],
+      "notes": "Korytarz południowo-wschodni; uwzględniony jako planowany/rozwijany odcinek."
+    },
+    {
+      "id": "dk1",
+      "name": "Droga krajowa 1",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "kutno",
+        "lodz",
+        "piotrkow-trybunalski",
+        "radomsko"
+      ],
+      "notes": "Historyczny przebieg głównej osi północ–południe, obecnie w dużej części zastąpiony przez A1."
+    },
+    {
+      "id": "dk12",
+      "name": "Droga krajowa 12",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "sieradz",
+        "zdunska-wola",
+        "piotrkow-trybunalski",
+        "sulejow",
+        "opoczno"
+      ],
+      "notes": "Trasa zachód–wschód przez południową część regionu."
+    },
+    {
+      "id": "dk14",
+      "name": "Droga krajowa 14",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "lowicz",
+        "glowno",
+        "zgierz",
+        "lodz",
+        "pabianice"
+      ],
+      "notes": "Korytarz Łowicz–Łódź–Pabianice."
+    },
+    {
+      "id": "dk42",
+      "name": "Droga krajowa 42",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "wielun",
+        "dzialoszyn",
+        "radomsko"
+      ],
+      "notes": "Połączenie zachodniej i południowej części województwa."
+    },
+    {
+      "id": "dk45",
+      "name": "Droga krajowa 45",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "wielun"
+      ],
+      "notes": "Korytarz Wieluń–Opole."
+    },
+    {
+      "id": "dk48",
+      "name": "Droga krajowa 48",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "tomaszow-mazowiecki",
+        "drzewica"
+      ],
+      "notes": "Połączenie Tomaszowa z południowo-wschodnią częścią kraju."
+    },
+    {
+      "id": "dk60",
+      "name": "Droga krajowa 60",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "kutno",
+        "lowicz",
+        "rawa-mazowiecka"
+      ],
+      "notes": "Korytarz północny i północno-wschodni."
+    },
+    {
+      "id": "dk70",
+      "name": "Droga krajowa 70",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "lowicz",
+        "skierniewice"
+      ],
+      "notes": "Połączenie Łowicza ze Skierniewicami."
+    },
+    {
+      "id": "dk71",
+      "name": "Droga krajowa 71",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "zgierz",
+        "strykow"
+      ],
+      "notes": "Łącznik w aglomeracji łódzkiej."
+    },
+    {
+      "id": "dk72",
+      "name": "Droga krajowa 72",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "uniejow",
+        "poddebice",
+        "lodz",
+        "brzeziny",
+        "rawa-mazowiecka"
+      ],
+      "notes": "Korytarz Uniejów–Łódź–Rawa Mazowiecka."
+    },
+    {
+      "id": "dk74",
+      "name": "Droga krajowa 74",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "wielun",
+        "piotrkow-trybunalski"
+      ],
+      "notes": "Połączenie zachodniej i centralno-południowej części regionu."
+    },
+    {
+      "id": "dk83",
+      "name": "Droga krajowa 83",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "sieradz",
+        "warta"
+      ],
+      "notes": "Trasa Sieradz–Turek."
+    },
+    {
+      "id": "dk91",
+      "name": "Droga krajowa 91",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "kutno",
+        "lodz",
+        "piotrkow-trybunalski",
+        "radomsko"
+      ],
+      "notes": "Alternatywny korytarz północ–południe."
+    },
+    {
+      "id": "dk92",
+      "name": "Droga krajowa 92",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "kutno",
+        "lowicz",
+        "skierniewice"
+      ],
+      "notes": "Alternatywa dla A2 na północy regionu."
+    }
+  ]
+}
