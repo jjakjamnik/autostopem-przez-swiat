@@ -14,8 +14,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=plain-pins-06">
-  <link rel="stylesheet" href="mobile/mobile.css?v=plain-pins-06">
+  <link rel="stylesheet" href="style.css?v=interface-clean-01">
+  <link rel="stylesheet" href="mobile/mobile.css?v=interface-clean-01">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 </head>
 <body class="mobile-app">
@@ -35,7 +35,19 @@
       <div class="loading-progress"><div class="loading-progress-label"><span id="loading-status">PRZYGOTOWUJEMY ŚWIAT</span><b id="loading-percent">0%</b></div><i><em id="loading-progress-fill"></em></i></div>
       <div class="loading-foot"><span>MAPY · LUDZIE · HISTORIE</span><span>WERSJA 0.3</span></div>
     </div>
-  </section>
+  
+<div class="combined-journey-block">
+          <div class="journey-planner">
+            <div class="panel-card planner-card"><span class="section-index">PLANOWANIE TRASY</span><h2>Dokąd ruszamy?</h2>
+              <div class="planner-fields"><label>CEL PODRÓŻY<select id="travel-destination"><option value="">Wczytywanie miast…</option></select></label><label>ŚRODEK TRANSPORTU<select id="travel-mode" disabled><option value="">Najpierw wybierz cel podróży</option></select></label></div>
+              <div id="route-preview" class="route-preview">Wybierz cel, aby zobaczyć orientacyjny dystans, czas i koszt.</div>
+              <button id="start-travel" class="primary-small" disabled>ROZPOCZNIJ PODRÓŻ</button>
+              <div id="trip-progress" class="trip-progress hidden"><b id="trip-title">Podróż w toku</b><span id="trip-remaining"></span><i><em id="trip-progress-fill"></em></i><button id="cancel-travel" class="secondary-small">ZAKOŃCZ PODRÓŻ</button></div>
+            </div>
+            <div class="panel-card planner-card"><span class="section-index">PRZEBIEG WYPRAWY</span><h2>Mapa i dziennik</h2><div id="journey-map" class="real-map journey-map"></div><div id="journey-log" class="journey-log"><div class="timeline-entry"><time>08:00</time><i></i><div><b>Początek wyprawy</b><p>Jesteś w Goleniowie. Wybierz cel podróży.</p></div></div></div></div>
+          </div>
+        </div>
+</section>
   <section id="main-menu" class="main-menu">
     <div class="menu-top"><div class="brand"><span class="brand-symbol">✳</span><span><b>AUTOSTOPEM</b><small>PRZEZ ŚWIAT</small></span></div><div class="menu-edition">EDYCJA PODRÓŻNIKA <i></i> PROJEKT 01</div></div>
     <div class="menu-layout">
@@ -68,11 +80,11 @@
   <section id="game-shell" class="game-shell hidden">
     <header class="game-topbar">
       <div class="game-brand"><span class="brand-symbol">✳</span><span><b>AUTOSTOPEM</b><small>PRZEZ ŚWIAT</small></span></div>
-      <div class="top-actions"><button class="quick-link" data-screen="inventory">▣ PLECAK</button><button class="quick-link" data-screen="phone">▯ TELEFON</button><button class="save-button" id="save-game">ZAPISZ GRĘ</button><button class="square-button" title="Ustawienia" data-open-modal="settings-modal">⚙</button><button class="square-button" title="Menu główne" id="back-to-menu">⌂</button></div>
+      <div class="top-actions"><button class="quick-link utility-link backpack-link" data-screen="inventory">▣ PLECAK</button><button class="quick-link utility-link phone-link" data-screen="phone">▯ TELEFON</button><button class="save-button" id="save-game">ZAPISZ GRĘ</button><button class="square-button" title="Ustawienia" data-open-modal="settings-modal">⚙</button><button class="square-button" title="Menu główne" id="back-to-menu">⌂</button></div>
     </header>
 <section class="player-statusbar" aria-label="Stałe statystyki podróżnika">
-      <div class="status-cell"><small>DATA I CZAS</small><b id="hud-date">01.07.2026 · 08:00</b></div>
-      <div class="status-cell"><small>LOKALIZACJA</small><b id="hud-location">Goleniów</b></div>
+      <div class="status-cell"><small>DATA I CZAS</small><b id="hud-date">01.07.2026 · 08:00</b></div><div class="status-cell weather-hud"><small>POGODA · TERAZ</small><b id="hud-weather">Sprawdzam…</b><span id="hud-temperature">— °C</span></div>
+      
       <div class="status-cell money-cell"><small>GOTÓWKA</small><b id="hud-money">500,00 zł</b></div>
       <div class="status-cell need-hud need-health"><small>❤️ ZDROWIE</small><b id="hud-health">100%</b><i><em style="width:100%"></em></i></div>
       <div class="status-cell need-hud need-energy"><small>⚡ ENERGIA</small><b id="hud-energy">100%</b><i><em style="width:100%"></em></i></div>
@@ -80,15 +92,16 @@
       <div class="status-cell need-hud need-thirst"><small>💧 NAWODNIENIE</small><b id="hud-thirst">100%</b><i><em style="width:100%"></em></i></div>
       <div class="status-cell need-hud need-hygiene"><small>🧼 HIGIENA</small><b id="hud-hygiene">100%</b><i><em style="width:100%"></em></i></div>
       <div class="status-cell need-hud need-morale"><small>🙂 MORALE</small><b id="hud-morale">100%</b><i><em style="width:100%"></em></i></div>
-      <div class="status-cell weather-hud"><small>POGODA · TERAZ</small><b id="hud-weather">Sprawdzam…</b><span id="hud-temperature">— °C</span></div>
+      
       <div class="status-cell xp-hud"><small>POZIOM <b id="hud-level">1</b></small><b><span id="hud-xp">0</span> / <span id="hud-xp-next">100</span> XP</b><i><em id="hud-xp-bar" style="width:0%"></em></i></div>
     </section>
+<section class="city-overview" aria-label="Informacje o aktualnej miejscowości"><div class="city-overview-title"><small>JESTEŚ W MIEJSCOWOŚCI</small><h2 id="hud-location">Goleniów</h2></div><div class="city-overview-facilities"><small>DOSTĘPNE OBIEKTY I INFRASTRUKTURA</small><div id="hud-facilities" class="city-facility-list"><span class="facility-empty">Wczytywanie informacji o okolicy…</span></div></div></section>
         <div class="game-body">
       <aside class="side-nav">
         <div class="nav-caption">WYPRAWA</div>
-        <button class="nav-item active" data-screen="world"><span>⌖</span> Świat</button>
-        <button class="nav-item" data-screen="journey"><span>⇢</span> Podróż</button>
-        <button class="nav-item" data-screen="character"><span>♙</span> Postać</button>
+        <button class="nav-item active" data-screen="world"><span>⌖</span> Świat i podróż</button>
+        
+        
                 <button class="nav-item" data-screen="journal"><span>▤</span> Dziennik</button>
         <button class="nav-item" data-screen="statistics"><span>◷</span> Statystyki</button>
         <div class="nav-separator"></div><div class="nav-caption">SYSTEM</div>
@@ -112,22 +125,12 @@
           </div>
           <div class="bottom-grid">
             <div class="panel-card journal-card"><div class="card-heading"><div><span class="section-index">04 / KRONIKA</span><h2>Dziennik podróży</h2></div><button class="text-link" data-screen="journal">OTWÓRZ DZIENNIK ↗</button></div><div class="timeline-entry"><time>08:00</time><i></i><div><b>Początek wyprawy</b><p>Wyruszasz z Goleniowa. Przed Tobą nieznana droga.</p></div></div><div class="timeline-entry muted-entry"><time>— —</time><i></i><div><b>Na kolejne wspomnienia jest jeszcze czas</b><p>Odwiedzone miejsca i wydarzenia pojawią się tutaj.</p></div></div></div>
-            <div class="panel-card needs-card"><div class="card-heading"><div><span class="section-index">05 / PODRÓŻNIK</span><h2>Twoje samopoczucie</h2></div><button class="text-link" data-screen="character">SZCZEGÓŁY ↗</button></div><div class="need-line"><span>Zdrowie</span><div><i id="summary-health-bar" style="width:100%"></i></div><b id="summary-health">100%</b></div><div class="need-line"><span>Głód</span><div><i id="summary-hunger-bar" style="width:100%"></i></div><b id="summary-hunger">100%</b></div><div class="need-line"><span>Nawodnienie</span><div><i id="summary-thirst-bar" style="width:100%"></i></div><b id="summary-thirst">100%</b></div><div class="need-line"><span>Energia</span><div><i id="summary-energy-bar" style="width:100%"></i></div><b id="summary-energy">100%</b></div></div>
+            <div class="panel-card needs-card"><div class="card-heading"><div><span class="section-index">05 / PODRÓŻNIK</span><h2>Twoje samopoczucie</h2></div><button class="text-link" data-screen="statistics">STATYSTYKI ↗</button></div><div class="need-line"><span>Zdrowie</span><div><i id="summary-health-bar" style="width:100%"></i></div><b id="summary-health">100%</b></div><div class="need-line"><span>Głód</span><div><i id="summary-hunger-bar" style="width:100%"></i></div><b id="summary-hunger">100%</b></div><div class="need-line"><span>Nawodnienie</span><div><i id="summary-thirst-bar" style="width:100%"></i></div><b id="summary-thirst">100%</b></div><div class="need-line"><span>Energia</span><div><i id="summary-energy-bar" style="width:100%"></i></div><b id="summary-energy">100%</b></div></div>
           </div>
         </section>
 
-        <section class="content-screen active" id="screen-journey">
-          <div class="journey-planner">
-            <div class="panel-card planner-card"><span class="section-index">PLANOWANIE TRASY</span><h2>Dokąd ruszamy?</h2>
-              <div class="planner-fields"><label>CEL PODRÓŻY<select id="travel-destination"><option value="">Wczytywanie miast…</option></select></label><label>ŚRODEK TRANSPORTU<select id="travel-mode" disabled><option value="">Najpierw wybierz cel podróży</option></select></label></div>
-              <div id="route-preview" class="route-preview">Wybierz cel, aby zobaczyć orientacyjny dystans, czas i koszt.</div>
-              <button id="start-travel" class="primary-small" disabled>ROZPOCZNIJ PODRÓŻ</button>
-              <div id="trip-progress" class="trip-progress hidden"><b id="trip-title">Podróż w toku</b><span id="trip-remaining"></span><i><em id="trip-progress-fill"></em></i><button id="cancel-travel" class="secondary-small">ZAKOŃCZ PODRÓŻ</button></div>
-            </div>
-            <div class="panel-card planner-card"><span class="section-index">PRZEBIEG WYPRAWY</span><h2>Mapa i dziennik</h2><div id="journey-map" class="real-map journey-map"></div><div id="journey-log" class="journey-log"><div class="timeline-entry"><time>08:00</time><i></i><div><b>Początek wyprawy</b><p>Jesteś w Goleniowie. Wybierz cel podróży.</p></div></div></div></div>
-          </div>
-        </section>
-        <section class="content-screen" id="screen-character"><div class="panel-card wide-placeholder"><span class="section-index">KARTA POSTACI</span><h2>Podróżnik</h2><p>Stan zdrowia, potrzeby, poziom doświadczenia, umiejętności, kondycja i historia postaci.</p><div class="placeholder-columns"><div>♡ <b>Potrzeby</b><small>Zdrowie, głód, pragnienie, energia, higiena, morale</small></div><div>✦ <b>Rozwój</b><small>XP, poziom i umiejętności</small></div><div>⌁ <b>Warunki</b><small>Pogoda, temperatura i zmęczenie</small></div></div></div></section>
+        
+        
         <section class="content-screen" id="screen-inventory"><div class="panel-card wide-placeholder"><span class="section-index">WYPOSAŻENIE</span><h2>Plecak podróżnika</h2><p>Przedmioty można kupować, znajdować, otrzymywać lub zdobywać podczas aktywności i zadań na postoju.</p><div class="placeholder-columns"><div>🥪 <b>Jedzenie i napoje</b><small>Zużycie i trwałość</small></div><div>⛺ <b>Nocleg i wyposażenie</b><small>Waga, miejsce, zastosowanie</small></div><div>🧰 <b>Narzędzia i dokumenty</b><small>Przedmioty specjalne</small></div></div><div class="future-note">ZACHOWANO PRZYGOTOWANE IKONY 50 PRZEDMIOTÓW</div></div></section>
         <section class="content-screen" id="screen-phone"><div class="phone-layout"><div class="phone-device"><div class="phone-notch"></div><div class="phone-screen"><div class="phone-status"><span>08:00</span><span>▮▮▮ 76%</span></div><div class="phone-brand">WĘDROWIEC OS</div><h2>Twój telefon</h2><div class="battery-large"><span>▰▰▰▰▰▰▰<i>▱▱▱</i></span><b>76%</b></div><div class="phone-app-grid"><div>🗺️<small>Mapa</small></div><div>🚆<small>Rozkłady</small></div><div>☁️<small>Pogoda</small></div><div>☎️<small>Kontakty</small></div><div>🏪<small>Sklep</small></div><div>📷<small>Aparat</small></div></div><div class="phone-hint">Telefon działa tylko wtedy, gdy ma energię.</div></div></div><div class="panel-card phone-info"><span class="section-index">URZĄDZENIE OSOBISTE</span><h2>Telefon i zasilanie</h2><p>Telefon pozwala sprawdzać rozkłady i planować podróż także w miejscowościach bez dworca. Dostęp do informacji nie wymaga fizycznej obecności na stacji.</p><ul><li>Po rozładowaniu tracisz dostęp do funkcji telefonu.</li><li>Powerbank pozwala uzupełnić energię w trasie.</li><li>Ładowanie zależy od środka transportu: pociąg i samolot mogą udostępniać gniazdka, podstawowy autobus nie musi ich mieć.</li><li>Ładowarka i kabel mogą być osobnymi przedmiotami ekwipunku.</li></ul><div class="future-note">INTERFEJS TELEFONU JEST MAKietĄ FUNKCJI DO WDROŻENIA</div></div></div></section>
         <section class="content-screen" id="screen-journal"><div class="panel-card wide-placeholder"><span class="section-index">KRONIKA WYPRAWY</span><h2>Dziennik podróżnika</h2><p>Chronologiczna historia podróży: godziny, postoje, mijane miasta, spotkania, zdobyte przedmioty i ważne wydarzenia.</p><div class="timeline-entry"><time>01.07 · 08:00</time><i></i><div><b>Początek wyprawy – Goleniów</b><p>Nowa podróż właśnie się zaczyna.</p></div></div></div></section>
@@ -166,9 +169,9 @@
   <div class="modal-backdrop hidden" id="exit-modal" role="dialog" aria-modal="true"><div class="modal-window compact-window"><div class="modal-header"><div><span class="section-index">ZAKOŃCZ</span><h2>Kończymy na dziś?</h2></div><button class="modal-close" data-close-modal>×</button></div><p>Gra działa w przeglądarce. Możesz zamknąć kartę — czas w świecie gry nie będzie wtedy płynął.</p><div class="modal-footer"><button class="secondary-small" data-close-modal>ZOSTAŃ</button><button class="primary-small" id="leave-game">WRÓĆ DO MENU</button></div></div></div>
   <div class="toast" id="toast" role="status"></div>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script src="script.js?v=plain-pins-06"></script>
+  <script src="script.js?v=interface-clean-01"></script>
 <script>
-if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("mobile/sw.js?v=plain-pins-06").catch(() => {})); }
+if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("mobile/sw.js?v=interface-clean-01").catch(() => {})); }
 </script>
 </body>
 </html>
