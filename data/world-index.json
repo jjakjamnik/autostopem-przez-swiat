@@ -10,7 +10,11 @@
       "regions": [
         {
           "id": "dolnoslaskie",
-          "name": "Woj. Dolnośląskie"
+          "name": "Woj. Dolnośląskie",
+          "dataPath": "data/countries/pl/provinces/dolnoslaskie/cities.json",
+          "facilitiesPath": "data/countries/pl/provinces/dolnoslaskie/facilities.json",
+          "villagesPath": "data/countries/pl/provinces/dolnoslaskie/villages.json",
+          "roadsPath": "data/countries/pl/provinces/dolnoslaskie/roads.json"
         },
         {
           "id": "kujawsko-pomorskie",

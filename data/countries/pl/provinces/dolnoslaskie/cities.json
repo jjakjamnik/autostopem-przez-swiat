@@ -1,0 +1,932 @@
+[
+  {
+    "id": "wroclaw",
+    "name": "Wrocław",
+    "region": "dolnoslaskie",
+    "powiat": "Wrocław",
+    "lat": 51.1079,
+    "lon": 17.0385,
+    "type": "metropolis",
+    "features": []
+  },
+  {
+    "id": "walbrzych",
+    "name": "Wałbrzych",
+    "region": "dolnoslaskie",
+    "powiat": "Wałbrzych",
+    "lat": 50.7714,
+    "lon": 16.2843,
+    "type": "regional_city",
+    "features": []
+  },
+  {
+    "id": "legnica",
+    "name": "Legnica",
+    "region": "dolnoslaskie",
+    "powiat": "Legnica",
+    "lat": 51.207,
+    "lon": 16.1553,
+    "type": "regional_city",
+    "features": []
+  },
+  {
+    "id": "jelenia-gora",
+    "name": "Jelenia Góra",
+    "region": "dolnoslaskie",
+    "powiat": "Jelenia Góra",
+    "lat": 50.9044,
+    "lon": 15.7194,
+    "type": "regional_city",
+    "features": []
+  },
+  {
+    "id": "lubin",
+    "name": "Lubin",
+    "region": "dolnoslaskie",
+    "powiat": "lubiński",
+    "lat": 51.3977,
+    "lon": 16.2096,
+    "type": "regional_city",
+    "features": []
+  },
+  {
+    "id": "glogow",
+    "name": "Głogów",
+    "region": "dolnoslaskie",
+    "powiat": "głogowski",
+    "lat": 51.6636,
+    "lon": 16.0845,
+    "type": "regional_city",
+    "features": []
+  },
+  {
+    "id": "swidnica",
+    "name": "Świdnica",
+    "region": "dolnoslaskie",
+    "powiat": "świdnicki",
+    "lat": 50.8438,
+    "lon": 16.488,
+    "type": "regional_city",
+    "features": []
+  },
+  {
+    "id": "boleslawiec",
+    "name": "Bolesławiec",
+    "region": "dolnoslaskie",
+    "powiat": "bolesławiecki",
+    "lat": 51.2642,
+    "lon": 15.5697,
+    "type": "regional_city",
+    "features": []
+  },
+  {
+    "id": "dzierzoniow",
+    "name": "Dzierżoniów",
+    "region": "dolnoslaskie",
+    "powiat": "dzierżoniowski",
+    "lat": 50.7289,
+    "lon": 16.6514,
+    "type": "regional_city",
+    "features": []
+  },
+  {
+    "id": "olesnica",
+    "name": "Oleśnica",
+    "region": "dolnoslaskie",
+    "powiat": "oleśnicki",
+    "lat": 51.2134,
+    "lon": 17.3899,
+    "type": "regional_city",
+    "features": []
+  },
+  {
+    "id": "klodzko",
+    "name": "Kłodzko",
+    "region": "dolnoslaskie",
+    "powiat": "kłodzki",
+    "lat": 50.4349,
+    "lon": 16.6615,
+    "type": "regional_city",
+    "features": []
+  },
+  {
+    "id": "zgorzelec",
+    "name": "Zgorzelec",
+    "region": "dolnoslaskie",
+    "powiat": "zgorzelecki",
+    "lat": 51.1494,
+    "lon": 15.0084,
+    "type": "regional_city",
+    "features": []
+  },
+  {
+    "id": "bielawa",
+    "name": "Bielawa",
+    "region": "dolnoslaskie",
+    "powiat": "dzierżoniowski",
+    "lat": 50.6908,
+    "lon": 16.623,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "boguszow-gorce",
+    "name": "Boguszów-Gorce",
+    "region": "dolnoslaskie",
+    "powiat": "wałbrzyski",
+    "lat": 50.7554,
+    "lon": 16.2048,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "bogatynia",
+    "name": "Bogatynia",
+    "region": "dolnoslaskie",
+    "powiat": "zgorzelecki",
+    "lat": 50.9077,
+    "lon": 14.9569,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "nowa-ruda",
+    "name": "Nowa Ruda",
+    "region": "dolnoslaskie",
+    "powiat": "kłodzki",
+    "lat": 50.5801,
+    "lon": 16.5017,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "swiebodzice",
+    "name": "Świebodzice",
+    "region": "dolnoslaskie",
+    "powiat": "świdnicki",
+    "lat": 50.8596,
+    "lon": 16.3197,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "polkowice",
+    "name": "Polkowice",
+    "region": "dolnoslaskie",
+    "powiat": "polkowicki",
+    "lat": 51.5039,
+    "lon": 16.0726,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "jawor",
+    "name": "Jawor",
+    "region": "dolnoslaskie",
+    "powiat": "jaworski",
+    "lat": 51.0511,
+    "lon": 16.1935,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "zlotoryja",
+    "name": "Złotoryja",
+    "region": "dolnoslaskie",
+    "powiat": "złotoryjski",
+    "lat": 51.1264,
+    "lon": 15.9197,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "luban",
+    "name": "Lubań",
+    "region": "dolnoslaskie",
+    "powiat": "lubański",
+    "lat": 51.1201,
+    "lon": 15.2877,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "kamienna-gora",
+    "name": "Kamienna Góra",
+    "region": "dolnoslaskie",
+    "powiat": "kamiennogórski",
+    "lat": 50.7831,
+    "lon": 16.0305,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "gryfow-slaski",
+    "name": "Gryfów Śląski",
+    "region": "dolnoslaskie",
+    "powiat": "lwówecki",
+    "lat": 51.0308,
+    "lon": 15.4203,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "lwowek-slaski",
+    "name": "Lwówek Śląski",
+    "region": "dolnoslaskie",
+    "powiat": "lwówecki",
+    "lat": 51.1108,
+    "lon": 15.5856,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "zabkowice-slaskie",
+    "name": "Ząbkowice Śląskie",
+    "region": "dolnoslaskie",
+    "powiat": "ząbkowicki",
+    "lat": 50.5897,
+    "lon": 16.8124,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "strzegom",
+    "name": "Strzegom",
+    "region": "dolnoslaskie",
+    "powiat": "świdnicki",
+    "lat": 50.9621,
+    "lon": 16.35,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "trzebnica",
+    "name": "Trzebnica",
+    "region": "dolnoslaskie",
+    "powiat": "trzebnicki",
+    "lat": 51.3105,
+    "lon": 17.0633,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "olawa",
+    "name": "Oława",
+    "region": "dolnoslaskie",
+    "powiat": "oławski",
+    "lat": 50.9466,
+    "lon": 17.2926,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "jelcz-laskowice",
+    "name": "Jelcz-Laskowice",
+    "region": "dolnoslaskie",
+    "powiat": "oławski",
+    "lat": 51.0393,
+    "lon": 17.3326,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "katy-wroclawskie",
+    "name": "Kąty Wrocławskie",
+    "region": "dolnoslaskie",
+    "powiat": "wrocławski",
+    "lat": 51.0309,
+    "lon": 16.7677,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "siechnice",
+    "name": "Siechnice",
+    "region": "dolnoslaskie",
+    "powiat": "wrocławski",
+    "lat": 51.0338,
+    "lon": 17.1474,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "sroda-slaska",
+    "name": "Środa Śląska",
+    "region": "dolnoslaskie",
+    "powiat": "średzki",
+    "lat": 51.1641,
+    "lon": 16.5951,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "brzeg-dolny",
+    "name": "Brzeg Dolny",
+    "region": "dolnoslaskie",
+    "powiat": "wołowski",
+    "lat": 51.2729,
+    "lon": 16.7086,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "wolow",
+    "name": "Wołów",
+    "region": "dolnoslaskie",
+    "powiat": "wołowski",
+    "lat": 51.3366,
+    "lon": 16.6443,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "zmigrod",
+    "name": "Żmigród",
+    "region": "dolnoslaskie",
+    "powiat": "trzebnicki",
+    "lat": 51.4667,
+    "lon": 17.4667,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "milicz",
+    "name": "Milicz",
+    "region": "dolnoslaskie",
+    "powiat": "milicki",
+    "lat": 51.5277,
+    "lon": 17.2714,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "sycow",
+    "name": "Syców",
+    "region": "dolnoslaskie",
+    "powiat": "oleśnicki",
+    "lat": 51.3082,
+    "lon": 17.719,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "twardogora",
+    "name": "Twardogóra",
+    "region": "dolnoslaskie",
+    "powiat": "oleśnicki",
+    "lat": 51.3649,
+    "lon": 17.4688,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "bierutow",
+    "name": "Bierutów",
+    "region": "dolnoslaskie",
+    "powiat": "oleśnicki",
+    "lat": 51.1247,
+    "lon": 17.5461,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "miedzyborz",
+    "name": "Międzybórz",
+    "region": "dolnoslaskie",
+    "powiat": "oleśnicki",
+    "lat": 51.396,
+    "lon": 17.666,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "chojnow",
+    "name": "Chojnów",
+    "region": "dolnoslaskie",
+    "powiat": "legnicki",
+    "lat": 51.273,
+    "lon": 15.936,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "prochowice",
+    "name": "Prochowice",
+    "region": "dolnoslaskie",
+    "powiat": "legnicki",
+    "lat": 51.273,
+    "lon": 16.365,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "scinawa",
+    "name": "Ścinawa",
+    "region": "dolnoslaskie",
+    "powiat": "lubiński",
+    "lat": 51.4167,
+    "lon": 16.425,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "chocianow",
+    "name": "Chocianów",
+    "region": "dolnoslaskie",
+    "powiat": "polkowicki",
+    "lat": 51.418,
+    "lon": 15.9,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "przemkow",
+    "name": "Przemków",
+    "region": "dolnoslaskie",
+    "powiat": "polkowicki",
+    "lat": 51.526,
+    "lon": 15.794,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "gora",
+    "name": "Góra",
+    "region": "dolnoslaskie",
+    "powiat": "górowski",
+    "lat": 51.6667,
+    "lon": 16.5333,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "wasosz",
+    "name": "Wąsosz",
+    "region": "dolnoslaskie",
+    "powiat": "górowski",
+    "lat": 51.562,
+    "lon": 16.69,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "bolkow",
+    "name": "Bolków",
+    "region": "dolnoslaskie",
+    "powiat": "jaworski",
+    "lat": 50.922,
+    "lon": 16.101,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "jaworzyna-slaska",
+    "name": "Jaworzyna Śląska",
+    "region": "dolnoslaskie",
+    "powiat": "świdnicki",
+    "lat": 50.913,
+    "lon": 16.432,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "zarow",
+    "name": "Żarów",
+    "region": "dolnoslaskie",
+    "powiat": "świdnicki",
+    "lat": 50.941,
+    "lon": 16.495,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "strzelin",
+    "name": "Strzelin",
+    "region": "dolnoslaskie",
+    "powiat": "strzeliński",
+    "lat": 50.781,
+    "lon": 17.064,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "wiazow",
+    "name": "Wiązów",
+    "region": "dolnoslaskie",
+    "powiat": "strzeliński",
+    "lat": 50.814,
+    "lon": 17.202,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "sobotka",
+    "name": "Sobótka",
+    "region": "dolnoslaskie",
+    "powiat": "wrocławski",
+    "lat": 50.899,
+    "lon": 16.744,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "oborniki-slaskie",
+    "name": "Oborniki Śląskie",
+    "region": "dolnoslaskie",
+    "powiat": "trzebnicki",
+    "lat": 51.301,
+    "lon": 16.914,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "prusice",
+    "name": "Prusice",
+    "region": "dolnoslaskie",
+    "powiat": "trzebnicki",
+    "lat": 51.371,
+    "lon": 16.961,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "miekinia",
+    "name": "Miękinia",
+    "region": "dolnoslaskie",
+    "powiat": "średzki",
+    "lat": 51.188,
+    "lon": 16.735,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "kudowa-zdroj",
+    "name": "Kudowa-Zdrój",
+    "region": "dolnoslaskie",
+    "powiat": "kłodzki",
+    "lat": 50.442,
+    "lon": 16.243,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "polanica-zdroj",
+    "name": "Polanica-Zdrój",
+    "region": "dolnoslaskie",
+    "powiat": "kłodzki",
+    "lat": 50.405,
+    "lon": 16.512,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "duszniki-zdroj",
+    "name": "Duszniki-Zdrój",
+    "region": "dolnoslaskie",
+    "powiat": "kłodzki",
+    "lat": 50.404,
+    "lon": 16.39,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "szczytna",
+    "name": "Szczytna",
+    "region": "dolnoslaskie",
+    "powiat": "kłodzki",
+    "lat": 50.414,
+    "lon": 16.447,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "bystrzyca-klodzka",
+    "name": "Bystrzyca Kłodzka",
+    "region": "dolnoslaskie",
+    "powiat": "kłodzki",
+    "lat": 50.301,
+    "lon": 16.65,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "ladek-zdroj",
+    "name": "Lądek-Zdrój",
+    "region": "dolnoslaskie",
+    "powiat": "kłodzki",
+    "lat": 50.344,
+    "lon": 16.879,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "stronie-slaskie",
+    "name": "Stronie Śląskie",
+    "region": "dolnoslaskie",
+    "powiat": "kłodzki",
+    "lat": 50.296,
+    "lon": 16.874,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "miedzylesie",
+    "name": "Międzylesie",
+    "region": "dolnoslaskie",
+    "powiat": "kłodzki",
+    "lat": 50.147,
+    "lon": 16.667,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "radkow",
+    "name": "Radków",
+    "region": "dolnoslaskie",
+    "powiat": "kłodzki",
+    "lat": 50.504,
+    "lon": 16.401,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "ziebice",
+    "name": "Ziębice",
+    "region": "dolnoslaskie",
+    "powiat": "ząbkowicki",
+    "lat": 50.601,
+    "lon": 17.041,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "zloty-stok",
+    "name": "Złoty Stok",
+    "region": "dolnoslaskie",
+    "powiat": "ząbkowicki",
+    "lat": 50.445,
+    "lon": 16.875,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "kamieniec-zabkowicki",
+    "name": "Kamieniec Ząbkowicki",
+    "region": "dolnoslaskie",
+    "powiat": "ząbkowicki",
+    "lat": 50.526,
+    "lon": 16.879,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "niemcza",
+    "name": "Niemcza",
+    "region": "dolnoslaskie",
+    "powiat": "dzierżoniowski",
+    "lat": 50.721,
+    "lon": 16.835,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "pieszyce",
+    "name": "Pieszyce",
+    "region": "dolnoslaskie",
+    "powiat": "dzierżoniowski",
+    "lat": 50.712,
+    "lon": 16.582,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "pilawa-gorna",
+    "name": "Piława Górna",
+    "region": "dolnoslaskie",
+    "powiat": "dzierżoniowski",
+    "lat": 50.683,
+    "lon": 16.743,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "gluszyca",
+    "name": "Głuszyca",
+    "region": "dolnoslaskie",
+    "powiat": "wałbrzyski",
+    "lat": 50.687,
+    "lon": 16.371,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "jedlina-zdroj",
+    "name": "Jedlina-Zdrój",
+    "region": "dolnoslaskie",
+    "powiat": "wałbrzyski",
+    "lat": 50.721,
+    "lon": 16.346,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "szczawno-zdroj",
+    "name": "Szczawno-Zdrój",
+    "region": "dolnoslaskie",
+    "powiat": "wałbrzyski",
+    "lat": 50.803,
+    "lon": 16.257,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "mieroszow",
+    "name": "Mieroszów",
+    "region": "dolnoslaskie",
+    "powiat": "wałbrzyski",
+    "lat": 50.665,
+    "lon": 16.188,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "kowary",
+    "name": "Kowary",
+    "region": "dolnoslaskie",
+    "powiat": "karkonoski",
+    "lat": 50.793,
+    "lon": 15.835,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "karpacz",
+    "name": "Karpacz",
+    "region": "dolnoslaskie",
+    "powiat": "karkonoski",
+    "lat": 50.776,
+    "lon": 15.755,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "szklarska-poreba",
+    "name": "Szklarska Poręba",
+    "region": "dolnoslaskie",
+    "powiat": "karkonoski",
+    "lat": 50.826,
+    "lon": 15.522,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "piechowice",
+    "name": "Piechowice",
+    "region": "dolnoslaskie",
+    "powiat": "karkonoski",
+    "lat": 50.85,
+    "lon": 15.598,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "wojcieszow",
+    "name": "Wojcieszów",
+    "region": "dolnoslaskie",
+    "powiat": "złotoryjski",
+    "lat": 50.951,
+    "lon": 15.922,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "swierzawa",
+    "name": "Świerzawa",
+    "region": "dolnoslaskie",
+    "powiat": "złotoryjski",
+    "lat": 51.014,
+    "lon": 15.895,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "lubomierz",
+    "name": "Lubomierz",
+    "region": "dolnoslaskie",
+    "powiat": "lwówecki",
+    "lat": 51.012,
+    "lon": 15.51,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "mirsk",
+    "name": "Mirsk",
+    "region": "dolnoslaskie",
+    "powiat": "lwówecki",
+    "lat": 50.97,
+    "lon": 15.386,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "lesna",
+    "name": "Leśna",
+    "region": "dolnoslaskie",
+    "powiat": "lubański",
+    "lat": 51.024,
+    "lon": 15.264,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "olszyna",
+    "name": "Olszyna",
+    "region": "dolnoslaskie",
+    "powiat": "lubański",
+    "lat": 51.068,
+    "lon": 15.372,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "wegliniec",
+    "name": "Węgliniec",
+    "region": "dolnoslaskie",
+    "powiat": "zgorzelecki",
+    "lat": 51.287,
+    "lon": 15.228,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "piensk",
+    "name": "Pieńsk",
+    "region": "dolnoslaskie",
+    "powiat": "zgorzelecki",
+    "lat": 51.249,
+    "lon": 15.047,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "zawidow",
+    "name": "Zawidów",
+    "region": "dolnoslaskie",
+    "powiat": "zgorzelecki",
+    "lat": 51.025,
+    "lon": 15.063,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "nowogrodziec",
+    "name": "Nowogrodziec",
+    "region": "dolnoslaskie",
+    "powiat": "bolesławiecki",
+    "lat": 51.196,
+    "lon": 15.398,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "wlen",
+    "name": "Wleń",
+    "region": "dolnoslaskie",
+    "powiat": "lwówecki",
+    "lat": 51.017,
+    "lon": 15.674,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "lubawka",
+    "name": "Lubawka",
+    "region": "dolnoslaskie",
+    "powiat": "kamiennogórski",
+    "lat": 50.704,
+    "lon": 16.001,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "bardo",
+    "name": "Bardo",
+    "region": "dolnoslaskie",
+    "powiat": "ząbkowicki",
+    "lat": 50.506,
+    "lon": 16.739,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "swieradow-zdroj",
+    "name": "Świeradów-Zdrój",
+    "region": "dolnoslaskie",
+    "powiat": "lubański",
+    "lat": 50.909,
+    "lon": 15.343,
+    "type": "small_town",
+    "features": []
+  }
+]

@@ -1,0 +1,161 @@
+{
+  "version": 1,
+  "scope": "Główne korytarze drogowe województwa dolnośląskiego; geometria przejazdów jest pobierana dynamicznie z routingu drogowego.",
+  "source": "Układ głównych dróg ekspresowych, autostrad i dróg krajowych; współrzędne centrów miejscowości są orientacyjne.",
+  "routes": [
+    {
+      "id": "a4",
+      "name": "Autostrada A4",
+      "class": "motorway",
+      "status": "major_corridor",
+      "settlementIds": [
+        "zgorzelec",
+        "boleslawiec",
+        "legnica",
+        "wroclaw",
+        "olawa"
+      ],
+      "notes": "Główny korytarz zachód–wschód przez region."
+    },
+    {
+      "id": "a8",
+      "name": "Autostradowa Obwodnica Wrocławia A8",
+      "class": "motorway",
+      "status": "major_corridor",
+      "settlementIds": [
+        "wroclaw",
+        "siechnice",
+        "katy-wroclawskie"
+      ],
+      "notes": "Obwodnica aglomeracji wrocławskiej."
+    },
+    {
+      "id": "s3",
+      "name": "Droga ekspresowa S3",
+      "class": "expressway",
+      "status": "major_corridor",
+      "settlementIds": [
+        "lubin",
+        "polkowice",
+        "legnica",
+        "jawor"
+      ],
+      "notes": "Korytarz północ–południe przez zachodnią część województwa."
+    },
+    {
+      "id": "s5",
+      "name": "Droga ekspresowa S5",
+      "class": "expressway",
+      "status": "major_corridor",
+      "settlementIds": [
+        "wroclaw",
+        "trzebnica",
+        "zmigrod"
+      ],
+      "notes": "Połączenie Wrocławia z północą regionu."
+    },
+    {
+      "id": "s8",
+      "name": "Droga ekspresowa S8",
+      "class": "expressway",
+      "status": "major_corridor",
+      "settlementIds": [
+        "wroclaw",
+        "olesnica",
+        "sycow"
+      ],
+      "notes": "Korytarz w kierunku Łodzi i Warszawy."
+    },
+    {
+      "id": "dk3",
+      "name": "Droga krajowa 3",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "boleslawiec",
+        "legnica",
+        "jawor",
+        "jelenia-gora"
+      ],
+      "notes": "Połączenie Zagłębia Miedziowego z Kotliną Jeleniogórską."
+    },
+    {
+      "id": "dk5",
+      "name": "Droga krajowa 5",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "wroclaw",
+        "strzegom",
+        "bolkow",
+        "kamienna-gora"
+      ],
+      "notes": "Korytarz południowo-zachodni."
+    },
+    {
+      "id": "dk8",
+      "name": "Droga krajowa 8",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "wroclaw",
+        "klodzko",
+        "bystrzyca-klodzka",
+        "miedzylesie"
+      ],
+      "notes": "Główna trasa z Wrocławia do Kotliny Kłodzkiej."
+    },
+    {
+      "id": "dk35",
+      "name": "Droga krajowa 35",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "wroclaw",
+        "swidnica",
+        "walbrzych",
+        "mieroszow"
+      ],
+      "notes": "Połączenie Wrocławia ze Świdnicą i Wałbrzychem."
+    },
+    {
+      "id": "dk94",
+      "name": "Droga krajowa 94",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "zgorzelec",
+        "boleslawiec",
+        "legnica",
+        "wroclaw",
+        "olawa"
+      ],
+      "notes": "Alternatywny korytarz równoległy do A4."
+    },
+    {
+      "id": "dk30",
+      "name": "Droga krajowa 30",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "zgorzelec",
+        "luban",
+        "gryfow-slaski",
+        "jelenia-gora"
+      ],
+      "notes": "Trasa przez Pogórze Izerskie do Jeleniej Góry."
+    },
+    {
+      "id": "dk46",
+      "name": "Droga krajowa 46",
+      "class": "national_road",
+      "status": "major_corridor",
+      "settlementIds": [
+        "klodzko",
+        "zabkowice-slaskie",
+        "ziebice"
+      ],
+      "notes": "Połączenie Kotliny Kłodzkiej z rejonem Ząbkowic i Ziębic."
+    }
+  ]
+}
