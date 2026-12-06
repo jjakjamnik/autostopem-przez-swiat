@@ -533,7 +533,7 @@ function renderTravelSteps(){
  const list=$("statistics-route-list"),count=$("statistics-step-count"),total=$("statistics-route-distance"),visited=$("statistics-visited-count");if(!list)return;
  const history=state.travelHistory||[],legacy=state.travelSteps||[],source=history.length?history:legacy;
  const modes=["hitchhike","bus","walk","train","plane","ship"],modeDistance=Object.fromEntries(modes.map(mode=>[mode,0]));let totalDistance=0,totalHours=0;
- source.forEach(t=>{const distance=Number(t.distance)||0,mode=(t.mode==="ferry"||t.mode==="ship")?"ship":t.mode;totalDistance+=distance;if(modeDistance[mode]!==undefined)modeDistance[mode]+=distance;if(Number.isFinite(Number(t.hours)))totalHours+=Number(t.hours)});
+ source.forEach(t=>{const distance=Number(t.distance)||0,mode=(t.mode==="ferry"||t.mode==="ship")?"ship":t.mode;totalDistance+=distance;if(modeDistance[mode]!==undefined)modeDistance[mode]+=distance;const duration=Number(t.hours)||((speeds[t.mode]&&distance>0)?distance/speeds[t.mode]:0);totalHours+=duration});
  if(visited)visited.textContent=state.visited.size;if(count)count.textContent=source.length;if(total)total.textContent=totalDistance.toFixed(1).replace(".",",")+" km";
  const timeEl=$("statistics-total-time");if(timeEl)timeEl.textContent=formatGameDuration(totalHours);modes.forEach(mode=>{const el=$("statistics-mode-"+mode);if(el)el.textContent=modeDistance[mode].toFixed(1).replace(".",",")+" km"});
  if(!source.length){list.innerHTML='<div class="route-history-empty">Twoje podróże pojawią się tutaj po dotarciu do pierwszego celu.</div>';return}
@@ -603,7 +603,7 @@ async function drawRoute(id){
 }
 function renderFullRouteOverlay(){
  Object.keys(maps).forEach(mapId=>{const map=maps[mapId];if(!map)return;(completedRouteLayers[mapId]||[]).forEach(line=>{if(map.hasLayer(line))map.removeLayer(line)});completedRouteLayers[mapId]=[];if(!showFullRoute)return;
-  (state.travelHistory||[]).forEach(t=>{if(!cities[t.from]||!cities[t.to])return;const coords=t.geometry?.length>1?t.geometry:[[cities[t.from].lat,cities[t.from].lon],[cities[t.to].lat,cities[t.to].lon]];const line=L.polyline(coords,{color:"#20bd59",weight:4,opacity:.9,lineCap:"round",lineJoin:"round",interactive:false}).addTo(map);completedRouteLayers[mapId].push(line)});
+  const routeRecords=state.travelHistory?.length?state.travelHistory:(state.travelSteps||[]);routeRecords.forEach(t=>{if(!cities[t.from]||!cities[t.to])return;const coords=t.geometry?.length>1?t.geometry:[[cities[t.from].lat,cities[t.from].lon],[cities[t.to].lat,cities[t.to].lon]];const line=L.polyline(coords,{color:"#20bd59",weight:4,opacity:.9,lineCap:"round",lineJoin:"round",interactive:false}).addTo(map);completedRouteLayers[mapId].push(line)});
  });
 }
 function drawCompletedRoute(){renderFullRouteOverlay()}
