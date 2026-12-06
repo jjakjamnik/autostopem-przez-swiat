@@ -431,3 +431,16 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid #d6b77c;outline-
 .faq-item{padding:13px 15px;border-bottom:1px solid var(--line)}
 .faq-item h3{margin:0 0 6px;color:#e4d7bc;font:600 16px var(--serif)}
 .faq-item p{margin:0;color:#b4ad98;font-size:11px;line-height:1.75}
+
+/* Łóżko podróżnika w zakładce Plecak */
+.sleep-panel{margin-top:20px;padding:18px 20px;border:1px solid rgba(201,174,123,.38);border-radius:12px;background:linear-gradient(145deg,#263a2d,#17271e);box-shadow:0 12px 28px rgba(0,0,0,.14)}
+.sleep-bed-illustration{display:flex;align-items:center;gap:14px;padding-bottom:14px;border-bottom:1px solid rgba(201,174,123,.2)}
+.sleep-bed-illustration>span:first-child{display:grid;place-items:center;width:58px;height:58px;border-radius:10px;background:rgba(222,207,169,.1);font-size:34px}
+.sleep-bed-illustration>div{display:flex;flex:1;flex-direction:column;gap:5px}
+.sleep-bed-illustration b{color:#d8c49b;font-size:10px;letter-spacing:1.5px}
+.sleep-bed-illustration small{color:#aaa58f;font-size:10px}
+.sleep-panel h3{margin:14px 0 5px;color:#e8dfcc;font:600 19px var(--serif)}
+.sleep-panel p{max-width:620px}
+.sleep-panel select{max-width:360px;display:block}
+.sleep-panel .primary-small{display:block;min-width:150px}
+@media(min-width:901px){#screen-inventory .sleep-panel{max-width:720px}}
