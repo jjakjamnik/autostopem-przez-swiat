@@ -62,7 +62,11 @@
         },
         {
           "id": "podkarpackie",
-          "name": "Woj. Podkarpackie"
+          "name": "Woj. Podkarpackie",
+          "dataPath": "data/countries/pl/provinces/podkarpackie/cities.json",
+          "facilitiesPath": "data/countries/pl/provinces/podkarpackie/facilities.json",
+          "villagesPath": "data/countries/pl/provinces/podkarpackie/villages.json",
+          "roadsPath": "data/countries/pl/provinces/podkarpackie/roads.json"
         },
         {
           "id": "podlaskie",

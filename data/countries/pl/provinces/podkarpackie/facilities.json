@@ -1,0 +1,1172 @@
+[
+  {
+    "settlementId": "baranow-sandomierski",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "blazowa",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "boguchwala",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "brzostek",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "brzozow",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "pharmacy",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "bircza",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "cieszanow",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "debica",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant",
+      "hotel",
+      "pharmacy",
+      "bus_station",
+      "rail_station",
+      "electronics_store"
+    ]
+  },
+  {
+    "settlementId": "dukla",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "dubiecko",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "dynow",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "glogow-malopolski",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "iwonicz-zdroj",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "jaroslaw",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant",
+      "hotel",
+      "pharmacy",
+      "bus_station",
+      "rail_station",
+      "electronics_store"
+    ]
+  },
+  {
+    "settlementId": "jaslo",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant",
+      "hotel",
+      "pharmacy",
+      "bus_station",
+      "rail_station",
+      "electronics_store"
+    ]
+  },
+  {
+    "settlementId": "jedlicze",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "jawornik-polski",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "kanczuga",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "kolbuszowa",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "pharmacy",
+      "bus_station",
+      "rail_station"
+    ]
+  },
+  {
+    "settlementId": "kolaczyce",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "krosno",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant",
+      "hotel",
+      "pharmacy",
+      "bus_station",
+      "rail_station",
+      "electronics_store"
+    ]
+  },
+  {
+    "settlementId": "lesko",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "pharmacy",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "lezajsk",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "pharmacy",
+      "bus_station",
+      "rail_station"
+    ]
+  },
+  {
+    "settlementId": "lubaczow",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "pharmacy",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "lancut",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "pharmacy",
+      "bus_station",
+      "rail_station",
+      "electronics_store"
+    ]
+  },
+  {
+    "settlementId": "mielec",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant",
+      "hotel",
+      "pharmacy",
+      "bus_station",
+      "rail_station",
+      "electronics_store"
+    ]
+  },
+  {
+    "settlementId": "narol",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "nisko",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "pharmacy",
+      "bus_station",
+      "rail_station"
+    ]
+  },
+  {
+    "settlementId": "nowa-deba",
+    "features": [
+      "grocery_store",
+      "bus_station",
+      "rail_station"
+    ]
+  },
+  {
+    "settlementId": "nowa-sarzyna",
+    "features": [
+      "grocery_store",
+      "bus_station",
+      "rail_station"
+    ]
+  },
+  {
+    "settlementId": "oleszyce",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "pilzno",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "przemysl",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant",
+      "hotel",
+      "pharmacy",
+      "bus_station",
+      "rail_station",
+      "electronics_store"
+    ]
+  },
+  {
+    "settlementId": "przeworsk",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "pharmacy",
+      "bus_station",
+      "rail_station"
+    ]
+  },
+  {
+    "settlementId": "radomysl-wielki",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "radymno",
+    "features": [
+      "grocery_store",
+      "bus_station",
+      "rail_station"
+    ]
+  },
+  {
+    "settlementId": "ropczyce",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "pharmacy",
+      "bus_station",
+      "rail_station"
+    ]
+  },
+  {
+    "settlementId": "rudnik-nad-sanem",
+    "features": [
+      "grocery_store",
+      "bus_station",
+      "rail_station"
+    ]
+  },
+  {
+    "settlementId": "rymanow",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "rzeszow",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant",
+      "hotel",
+      "pharmacy",
+      "bus_station",
+      "rail_station",
+      "electronics_store"
+    ]
+  },
+  {
+    "settlementId": "sanok",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant",
+      "hotel",
+      "pharmacy",
+      "bus_station",
+      "rail_station",
+      "electronics_store"
+    ]
+  },
+  {
+    "settlementId": "sedziszow-malopolski",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "sieniawa",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "sokolow-malopolski",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "stalowa-wola",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant",
+      "hotel",
+      "pharmacy",
+      "bus_station",
+      "rail_station",
+      "electronics_store"
+    ]
+  },
+  {
+    "settlementId": "strzyzow",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "tarnobrzeg",
+    "features": [
+      "grocery_store",
+      "supermarket",
+      "bar",
+      "restaurant",
+      "hotel",
+      "pharmacy",
+      "bus_station",
+      "rail_station"
+    ]
+  },
+  {
+    "settlementId": "tyczyn",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "ulanow",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "ustrzyki-dolne",
+    "features": [
+      "grocery_store",
+      "bar",
+      "restaurant",
+      "pharmacy",
+      "bus_station",
+      "rail_station"
+    ]
+  },
+  {
+    "settlementId": "zaklikow",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "nowy-zmigrod",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "przeclaw",
+    "features": [
+      "grocery_store",
+      "bus_station"
+    ]
+  },
+  {
+    "settlementId": "solina-podkarpackie",
+    "features": [
+      "grocery_store",
+      "restaurant",
+      "hotel"
+    ]
+  },
+  {
+    "settlementId": "polanczyk-podkarpackie",
+    "features": [
+      "grocery_store",
+      "restaurant",
+      "hotel"
+    ]
+  },
+  {
+    "settlementId": "wolkowyja-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "cisna-podkarpackie",
+    "features": [
+      "grocery_store",
+      "restaurant",
+      "hotel"
+    ]
+  },
+  {
+    "settlementId": "wetlina-podkarpackie",
+    "features": [
+      "grocery_store",
+      "restaurant",
+      "hotel"
+    ]
+  },
+  {
+    "settlementId": "ustrzyki-gorne-podkarpackie",
+    "features": [
+      "grocery_store",
+      "restaurant",
+      "hotel"
+    ]
+  },
+  {
+    "settlementId": "lutowiska-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "muczne-podkarpackie",
+    "features": [
+      "grocery_store",
+      "restaurant",
+      "hotel"
+    ]
+  },
+  {
+    "settlementId": "dwernik-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "smolnik-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "zatwarnica-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "chmiel-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "berezka-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "myczkow-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "myczkowce-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "bobrka-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "baligrod-podkarpackie",
+    "features": [
+      "grocery_store",
+      "restaurant",
+      "hotel"
+    ]
+  },
+  {
+    "settlementId": "zagorz-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "komancza-podkarpackie",
+    "features": [
+      "grocery_store",
+      "restaurant",
+      "hotel"
+    ]
+  },
+  {
+    "settlementId": "rzepedz-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "wislok-wielki-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "jasliska-podkarpackie",
+    "features": [
+      "grocery_store",
+      "restaurant",
+      "hotel"
+    ]
+  },
+  {
+    "settlementId": "krempna-podkarpackie",
+    "features": [
+      "grocery_store",
+      "restaurant",
+      "hotel"
+    ]
+  },
+  {
+    "settlementId": "polany-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "swiatkowa-wielka-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "ozenna-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "wysowa-zdroj-podkarpackie",
+    "features": [
+      "grocery_store",
+      "restaurant",
+      "hotel"
+    ]
+  },
+  {
+    "settlementId": "horyniec-zdroj-podkarpackie",
+    "features": [
+      "grocery_store",
+      "restaurant",
+      "hotel"
+    ]
+  },
+  {
+    "settlementId": "radruz-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "nowe-brusno-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "lukawiec-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "wielkie-oczy-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "chotylub-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "gorajec-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "narol-wies-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "wolka-krowicka-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "krasiczyn-podkarpackie",
+    "features": [
+      "grocery_store",
+      "restaurant",
+      "hotel"
+    ]
+  },
+  {
+    "settlementId": "kalwaria-paclawska-podkarpackie",
+    "features": [
+      "grocery_store",
+      "restaurant",
+      "hotel"
+    ]
+  },
+  {
+    "settlementId": "arlamow-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "bircza-stara-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "dubiecko-wybrzeze-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "krasne-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "jasionka-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "trzebownisko-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "laka-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "swilcza-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "rudna-wielka-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "bialka-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "hyzne-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "harta-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "dylagowka-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "hludno-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "nozdrzec-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "haczow-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "blizne-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "stara-wies-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "dydnia-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "jablonka-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "kroscienko-wyzne-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "korczyna-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "odrzykon-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "chorkowka-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "miejsce-piastowe-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "iwla-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "tylawa-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "katy-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "skolyszyn-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "biezdziedza-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "osiek-jasielski-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "brzyska-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "tarnowiec-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "frysztak-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "wisniowa-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "czudec-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "niebylec-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "wielopole-skrzynskie-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "gora-ropczycka-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "ostrow-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "zyrakow-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "zawada-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "globikowa-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "jodlowa-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "brzeznica-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "czermin-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "tuszow-narodowy-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "przeclaw-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "wadowice-gorne-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "padew-narodowa-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "baranow-sandomierski-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "sarnow-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "grebow-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "rozwadow-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "pysznica-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "zaleszany-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "radomysl-nad-sanem-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "zaklikow-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "krzeszow-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "jezowe-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "ulanow-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "rudnik-nad-sanem-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "kurylowka-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "grodzisko-dolne-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "sieniawa-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "kanczuga-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "zarzecze-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "jawornik-polski-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "markowa-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "zolynia-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "rakszawa-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  },
+  {
+    "settlementId": "bialobrzegi-podkarpackie",
+    "features": [
+      "grocery_store"
+    ]
+  }
+]
