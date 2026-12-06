@@ -474,3 +474,14 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid #d6b77c;outline-
 .sleep-unavailable{margin:10px 0 0;padding:9px 11px;border:1px solid #a87c4b66;border-radius:6px;background:#a87c4b18;color:#e3c18f;font-size:10px;line-height:1.5}
 .sleep-panel .primary-small:disabled{opacity:.42;cursor:not-allowed;filter:grayscale(.7)}
 @media(max-width:900px){#hud-facilities.city-facility-list{grid-template-columns:1fr}#hud-facilities .facility-group-rest{grid-column:auto}#hud-facilities .facility-group-rest .city-facility-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* Osobna zakładka snu w menu bocznym */
+.sleep-screen-heading{margin:0 0 18px;padding:8px 0 17px;border-bottom:1px solid var(--line)}
+.sleep-screen-heading h2{margin:9px 0 6px;color:#e8dfcc;font:600 30px var(--serif)}
+.sleep-screen-heading p{margin:0;color:#aaa58f;font-size:12px;line-height:1.7}
+#screen-sleep .sleep-panel{max-width:760px;margin-top:0;padding:22px 24px}
+#screen-sleep .sleep-panel select{width:100%;max-width:420px}
+#screen-sleep .sleep-bed-illustration>span:first-child{width:68px;height:68px;font-size:40px}
+#screen-sleep .sleep-panel h3{font-size:22px}
+#screen-sleep .sleep-panel p{font-size:12px}
