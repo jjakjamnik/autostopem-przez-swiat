@@ -106,7 +106,11 @@
         },
         {
           "id": "swietokrzyskie",
-          "name": "Woj. Świętokrzyskie"
+          "name": "Woj. Świętokrzyskie",
+          "dataPath": "data/countries/pl/provinces/swietokrzyskie/cities.json",
+          "facilitiesPath": "data/countries/pl/provinces/swietokrzyskie/facilities.json",
+          "villagesPath": "data/countries/pl/provinces/swietokrzyskie/villages.json",
+          "roadsPath": "data/countries/pl/provinces/swietokrzyskie/roads.json"
         },
         {
           "id": "warminsko-mazurskie",
