@@ -229,8 +229,8 @@ function refreshMapMarkers(){
  Object.values(maps).forEach(map=>{
   Object.entries(cities).forEach(([key,c])=>{
    const marker=cityLayers[map._mapId]?.[key];if(!marker)return;
-   const status=markerStatus(key),icons=status==="unknown"?"":featureIcons(c);
-   const pinSize=cityPinSize(c);marker.setIcon(L.divIcon({className:"city-pin-wrap",html:'<span class="city-pin '+status+" "+cityPinTier(c)+((c.type==="village_center"||c.type==="small_village")?" village":"")+'"></span>'+icons,iconSize:[Math.max(pinSize+4,18+(c.features||[]).length*12),pinSize+4],iconAnchor:[(pinSize+4)/2,(pinSize+4)/2]}));
+   const status=markerStatus(key);
+   const pinSize=cityPinSize(c);marker.setIcon(L.divIcon({className:"city-pin-wrap",html:'<span class="city-pin '+status+" "+cityPinTier(c)+'"></span>',iconSize:[Math.max(pinSize+4,18+(c.features||[]).length*12),pinSize+4],iconAnchor:[(pinSize+4)/2,(pinSize+4)/2]}));
    marker.setTooltipContent(status==="unknown"?"Nieodkryte miejsce":c.name+(status==="visited"?" · odwiedzone":" · odkryte")+featureTooltip(c));
   });
  });
@@ -283,7 +283,7 @@ function registerCityMarkers(){
  Object.entries(cities).forEach(([key,c])=>{
   Object.entries(maps).forEach(([mapId,map])=>{
    if(cityLayers[mapId]?.[key])return;
-   const pinSize=cityPinSize(c);const marker=L.marker([c.lat,c.lon],{icon:L.divIcon({className:"city-pin-wrap",html:'<span class="city-pin unknown '+cityPinTier(c)+((c.type==="village_center"||c.type==="small_village")?" village":"")+'"></span>',iconSize:[pinSize+4,pinSize+4],iconAnchor:[(pinSize+4)/2,(pinSize+4)/2]})}).addTo(map);
+   const pinSize=cityPinSize(c);const marker=L.marker([c.lat,c.lon],{icon:L.divIcon({className:"city-pin-wrap",html:'<span class="city-pin unknown '+cityPinTier(c)+'"></span>',iconSize:[pinSize+4,pinSize+4],iconAnchor:[(pinSize+4)/2,(pinSize+4)/2]})}).addTo(map);
    marker.bindTooltip("Nieodkryte miejsce",{direction:"top",offset:[0,-7]});marker.on("click",()=>chooseCity(key));cityLayers[mapId][key]=marker;
   });
  });
