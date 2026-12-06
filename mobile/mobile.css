@@ -294,3 +294,16 @@ body.mobile-app{font-size:14px;padding-bottom:env(safe-area-inset-bottom);backgr
 
 
 /* Plecak V3: wspólny układ z desktopem, dopasowany do szerokości telefonu. */
+
+
+/* Mobilne statystyki i przełącznik pełnej trasy. */
+.mobile-app .travel-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:14px 0 10px}
+.mobile-app .travel-summary-grid>div{padding:11px;gap:6px}
+.mobile-app .travel-summary-grid span{font-size:20px}
+.mobile-app .travel-summary-grid b,.mobile-app .travel-mode-grid b{font-size:10px;line-height:1.35}
+.mobile-app .travel-mode-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:10px 0 18px}
+.mobile-app .travel-mode-grid>div{padding:10px;grid-template-columns:24px 1fr;column-gap:7px}
+.mobile-app .travel-mode-grid>div>span{font-size:19px}
+.mobile-app .travel-mode-grid strong{font-size:13px}
+.mobile-app .map-toolbar{flex-wrap:wrap;gap:7px}
+.mobile-app .route-toggle{font-size:8px;padding:7px 8px}

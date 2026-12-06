@@ -389,3 +389,17 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid #d6b77c;outline-
 
 /* Plecak: ukryj wspólny nagłówek ekranu, bo ma własny nagłówek wewnątrz. */
 .game-main:has(#screen-inventory.active) > .screen-heading{display:none!important}
+
+
+/* Dziennik i statystyki podróży. */
+.travel-summary-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:22px 0 14px}
+.travel-summary-grid>div,.travel-mode-grid>div{display:flex;flex-direction:column;gap:7px;min-width:0;padding:16px;border:1px solid var(--line);border-radius:10px;background:#1a2a20}
+.travel-summary-grid span{font-family:'Playfair Display',serif;font-size:25px;color:#e5c994;overflow-wrap:anywhere}
+.travel-summary-grid b,.travel-mode-grid b{font-size:11px;color:#d9d2bf;letter-spacing:.4px}
+.travel-mode-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0 24px}
+.travel-mode-grid>div{display:grid;grid-template-columns:28px 1fr;align-items:center;column-gap:9px;padding:13px}
+.travel-mode-grid>div>span{grid-row:span 2;font-size:22px}
+.travel-mode-grid strong{font-size:16px;color:#e5c994}
+.route-toggle{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border:1px solid #bca77a55;border-radius:7px;color:#e5d7b8;font-size:9px;letter-spacing:.7px;white-space:nowrap;cursor:pointer;background:#17271e}
+.route-toggle input{accent-color:#20bd59;width:15px;height:15px;margin:0}
+@media(max-width:900px){.travel-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.travel-mode-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
