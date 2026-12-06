@@ -389,3 +389,23 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid #d6b77c;outline-
 .city-map-popup button{width:100%;padding:8px 10px;border:1px solid #536a45;border-radius:5px;background:#344d38;color:#fff0ce;font-size:9px;font-weight:800;letter-spacing:.4px}
 .city-popup-current{display:block;padding:7px;text-align:center;border-radius:5px;background:#e4e9d8;color:#405a37;font-size:9px;font-weight:800}
 @media(max-width:700px){.inventory-grid{grid-template-columns:1fr!important}.inventory-diagnostics{padding:12px}.city-map-popup{max-width:230px}}
+
+/* Nowy, samodzielny interfejs plecaka */
+.backpack-capacity{display:flex;justify-content:space-between;align-items:center;margin:18px 0 10px;padding:11px 14px;background:#1b3023;border:1px solid #536447;color:#c9bd9e;font-size:9px;letter-spacing:1px}
+.backpack-capacity b{color:#e6d3a8;font-size:10px}
+.inventory-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0 18px}
+.inventory-slot{position:relative;display:flex;align-items:center;gap:11px;min-width:0;min-height:84px;padding:12px;background:linear-gradient(145deg,#1d3325,#14251b);border:1px solid #536447;border-radius:8px;box-shadow:inset 0 1px #ffffff08}
+.inventory-slot.empty{justify-content:center;flex-direction:column;gap:4px;background:#17271d;border:1px dashed #596b50;color:#829078;box-shadow:none}
+.inventory-slot.empty .slot-number{position:absolute;top:7px;left:9px;font-size:9px;color:#77836d}
+.inventory-slot.empty b{font-size:23px;font-weight:400;color:#8e9a80}
+.inventory-slot.empty small{font-size:8px;letter-spacing:1px}
+.inventory-slot .item-icon{flex:0 0 38px;width:38px;text-align:center;font-size:29px}
+.inventory-item-info{flex:1;min-width:0}
+.inventory-item-info>b{display:block;color:#eee2c5;font-size:11px;line-height:1.35}
+.inventory-item-info>small{display:block;margin-top:5px;color:#b5ad91;font-size:9px;line-height:1.4}
+.inventory-slot button{flex:0 0 auto;padding:8px 9px;border-radius:5px;background:#526b43;border:1px solid #91a16f;color:#fff0d0;font-size:8px;font-weight:800;letter-spacing:.5px}
+.equipped-tag{display:inline-block;margin-left:4px;color:#d6bd7f;font-size:8px;font-style:normal;letter-spacing:.5px}
+.equipment-note{margin-top:12px;padding:13px 15px;border:1px solid #536447;border-radius:7px;background:#26392a;color:#d7cba9;font-size:10px;line-height:1.5}
+.backpack-footnote{margin:8px 0 0;color:#9e9a83;font-size:9px;line-height:1.5}
+.inventory-diagnostics{display:none!important}
+@media(max-width:700px){.inventory-grid{grid-template-columns:1fr;gap:8px}.inventory-slot{min-height:78px;padding:10px}.inventory-slot button{padding:9px 10px}}
