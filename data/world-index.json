@@ -54,7 +54,11 @@
         },
         {
           "id": "mazowieckie",
-          "name": "Woj. Mazowieckie"
+          "name": "Woj. Mazowieckie",
+          "dataPath": "data/countries/pl/provinces/mazowieckie/cities.json",
+          "facilitiesPath": "data/countries/pl/provinces/mazowieckie/facilities.json",
+          "villagesPath": "data/countries/pl/provinces/mazowieckie/villages.json",
+          "roadsPath": "data/countries/pl/provinces/mazowieckie/roads.json"
         },
         {
           "id": "opolskie",
