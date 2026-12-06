@@ -310,3 +310,41 @@ body.mobile-app{font-size:14px;padding-bottom:env(safe-area-inset-bottom);backgr
 
 /* Bez pustego pasa nad zawartością ekranów Plecak, Dziennik i Statystyki. */
 .mobile-app .game-main:has(#screen-inventory.active),.mobile-app .game-main:has(#screen-journal.active),.mobile-app .game-main:has(#screen-statistics.active){padding-top:6px!important}
+
+
+/* === 2026-12-06: pionowy układ mobilny i osobna zakładka Sen === */
+/* Pokazujemy wyłącznie aktywny ekran — nigdy kilka ekranów jeden pod drugim. */
+.mobile-app .content-screen{display:none!important}
+.mobile-app .content-screen.active{display:block!important}
+.mobile-app .game-shell{width:100%;max-width:100%;overflow-x:clip}
+.mobile-app .game-body{width:100%;min-width:0}
+.mobile-app .side-nav{grid-template-columns:repeat(3,minmax(0,1fr));}
+.mobile-app .game-main{min-height:55svh;padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+.mobile-app #screen-sleep{display:none}
+.mobile-app #screen-sleep.active{display:block}
+.mobile-app .sleep-screen-heading{padding:4px 2px 14px;margin-bottom:14px;border-bottom:1px solid var(--line)}
+.mobile-app .sleep-screen-heading h2{margin:7px 0;font-family:var(--display-font,Georgia,serif);font-size:clamp(23px,6vw,30px);line-height:1.2;color:var(--text)}
+.mobile-app .sleep-screen-heading p{margin:0;color:var(--muted);font-size:12px;line-height:1.6}
+.mobile-app #screen-sleep .sleep-panel{display:block!important;width:100%;box-sizing:border-box;margin:0;padding:16px;border:1px solid var(--line);border-radius:13px;background:linear-gradient(145deg,#263b2c,#1b2b20);color:#f2e7d0;box-shadow:0 12px 28px #0003}
+.mobile-app #screen-sleep .sleep-panel.hidden{display:block!important}
+.mobile-app .sleep-bed-illustration{display:flex;align-items:center;gap:12px;padding:12px;margin-bottom:15px;border-radius:10px;background:#ffffff0b}
+.mobile-app .sleep-bed-illustration>span:first-child{font-size:34px}
+.mobile-app .sleep-bed-illustration>div{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}
+.mobile-app .sleep-bed-illustration b{font-size:10px;letter-spacing:1px}
+.mobile-app .sleep-bed-illustration small{font-size:10px;color:#c5c0ae}
+.mobile-app .sleep-status-dot{color:#b5c99c}
+.mobile-app #screen-sleep .sleep-panel h3{margin:8px 0;font-size:19px}
+.mobile-app #screen-sleep .sleep-panel p{font-size:12px;line-height:1.6;color:#d4d0c0}
+.mobile-app #screen-sleep .sleep-panel label{display:block;margin:16px 0 7px;font-size:9px;letter-spacing:1.3px}
+.mobile-app #screen-sleep #sleep-duration{width:100%;min-height:46px;padding:0 12px;border-radius:8px;font-size:16px!important}
+.mobile-app #screen-sleep .sleep-panel button{width:100%;min-height:46px;margin-top:12px}
+.mobile-app .sleep-progress-copy{display:flex;justify-content:space-between;gap:12px;margin:16px 0 8px;font-size:10px}
+.mobile-app .sleep-progress{display:block;height:9px;border-radius:20px;overflow:hidden;background:#ffffff20}
+.mobile-app .sleep-progress em{display:block;height:100%;border-radius:20px;background:#d3bc83}
+.mobile-app #screen-sleep .sleep-unavailable{padding:9px 10px;border-radius:8px;background:#ffffff0d;color:#e8d5a9;font-size:11px}
+@media(max-width:390px){
+ .mobile-app .side-nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .mobile-app .nav-item{min-height:42px}
+ .mobile-app .sleep-screen-heading h2{font-size:23px}
+ .mobile-app #screen-sleep .sleep-panel{padding:13px}
+}
