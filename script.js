@@ -185,9 +185,42 @@ const km=(a,b)=>{const R=6371,p=Math.PI/180,d1=(b.lat-a.lat)*p,d2=(b.lon-a.lon)*
 const fmtDate=d=>d.toLocaleDateString("pl-PL",{weekday:"long",day:"2-digit",month:"2-digit",year:"numeric"})+" · "+d.toLocaleTimeString("pl-PL",{hour:"2-digit",minute:"2-digit"});
 function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2400)}
 function recalculateHealth(){const parts=["energy","hunger","thirst","hygiene","morale"];state.needs.health=parts.reduce((sum,key)=>sum+Math.max(0,Math.min(100,Number(state.needs[key])||0)),0)/parts.length;return state.needs.health}
+function renderCityFacilities(items){
+ if(!items.length)return '<span class="facility-empty">Brak zarejestrowanych obiektów w tej miejscowości.</span>';
+ const groups=[
+  {id:"supplies",title:"ZAOPATRZENIE",description:"Jedzenie, napoje i codzienne zakupy",types:["grocery_store","supermarket"]},
+  {id:"food",title:"JEDZENIE I NAPOJE",description:"Gotowe posiłki i coś do picia na miejscu",types:["restaurant","bar"]},
+  {id:"health",title:"ZDROWIE I PIERWSZA POMOC",description:"Apteczka, leki i pomoc medyczna",types:["pharmacy","clinic","hospital"]},
+  {id:"rest",title:"NOCLEG I ODPOCZYNEK",description:"Miejsca, w których można przenocować",types:["hotel","motel","hostel"]},
+  {id:"transport",title:"TRANSPORT",description:"Połączenia autobusowe, kolejowe, lotnicze i promowe",types:["bus_station","bus_stop","rail_station","airport","ferry_terminal"]},
+  {id:"gear",title:"SPRZĘT I INNE MIEJSCA",description:"Wyposażenie podróżne, nauka i przyroda",types:["electronics_store","university","national_park"]}
+ ];
+ const shopTypes=["grocery_store","supermarket","electronics_store","bar","restaurant","pharmacy"];
+ const transportTypes=["bus_station","bus_stop","rail_station"];
+ const chip=key=>transportTypes.includes(key)?'<button type="button" class="city-facility-chip facility-shop-button facility-transport-button" data-transport-facility="'+key+'"><b>'+facilitySymbols[key][0]+'</b>'+facilitySymbols[key][1]+'<span>↗</span></button>':shopTypes.includes(key)?'<button type="button" class="city-facility-chip facility-shop-button" data-facility-shop="'+key+'"><b>'+facilitySymbols[key][0]+'</b>'+facilitySymbols[key][1]+'<span>↗</span></button>':'<span class="city-facility-chip"><b>'+facilitySymbols[key][0]+'</b>'+facilitySymbols[key][1]+'</span>';
+ return groups.map(group=>{const found=group.types.filter(type=>items.includes(type));return found.length?'<section class="facility-group facility-group-'+group.id+'"><div class="facility-group-heading"><b>'+group.title+'</b><small>'+group.description+'</small></div><div class="city-facility-list">'+found.map(chip).join("")+'</div></section>':""}).join("");
+}
+function shopBenefitGroup(item){
+ const byCategory={
+  food:["hunger","GŁÓD · JEDZENIE","Posiłki i przekąski uzupełniające głód"],
+  drinks:["thirst","NAWODNIENIE","Woda, napoje i elektrolity"],
+  hygiene:["hygiene","HIGIENA","Środki do utrzymania czystości"],
+  sleep:["sleep","SEN I NOCLEG","Namioty, śpiwory i akcesoria do spania"],
+  pharmacy:["firstaid","APTECZKA I PROFILAKTYKA","Pierwsza pomoc i środki ochronne"],
+  electronics:["electronics","ELEKTRONIKA","Telefon i akcesoria elektroniczne"],
+  clothing:["protection","ODZIEŻ I OCHRONA","Ubrania i ochrona przed warunkami"],
+  other:["gear","POZOSTAŁE WYPOSAŻENIE","Przydatne rzeczy na trasę"]
+ };
+ const selected=byCategory[item.group];
+ if(selected)return {id:selected[0],title:selected[1],description:selected[2]};
+ const effects=item.effects||{},best=Object.entries(effects).filter(([,v])=>Number(v)>0).sort((a,b)=>Number(b[1])-Number(a[1]))[0];
+ const labels={hunger:["hunger","GŁÓD · JEDZENIE","Produkty uzupełniające głód"],thirst:["thirst","NAWODNIENIE","Produkty uzupełniające płyny"],energy:["energy","ENERGIA","Produkty wspierające energię"],hygiene:["hygiene","HIGIENA","Produkty poprawiające higienę"],morale:["morale","MORALE","Produkty poprawiające samopoczucie"],health:["health","ZDROWIE","Produkty wspierające zdrowie"]};
+ const x=best&&labels[best[0]];
+ return x?{id:x[0],title:x[1],description:x[2]}:{id:"gear",title:"POZOSTAŁE WYPOSAŻENIE",description:"Przydatne rzeczy na trasę"};
+}
 function hud(){
  recalculateHealth();
- const c=cities[state.city],travel=state.trip;$("hud-date").textContent=fmtDate(state.date);$("hud-location").textContent=travel?"W PODRÓŻY":(c?.name||"Nie wybrano");const facilityList=$("hud-facilities");if(facilityList){if(travel){facilityList.innerHTML="<span class=\"facility-empty\">W drodze: "+escapeHtml(cities[travel.from]?.name||"—")+" → "+escapeHtml(cities[travel.id]?.name||"—")+". Sklepy i lokalne obiekty będą dostępne po dotarciu.</span>"}else{const items=(c?.features||[]).filter(key=>facilitySymbols[key]);const shopTypes=["grocery_store","supermarket","electronics_store","bar","restaurant","pharmacy"];const transportTypes=["bus_station","bus_stop","rail_station"];facilityList.innerHTML=items.length?items.map(key=>transportTypes.includes(key)?'<button type="button" class="city-facility-chip facility-shop-button facility-transport-button" data-transport-facility="'+key+'"><b>'+facilitySymbols[key][0]+'</b>'+facilitySymbols[key][1]+'<span>↗</span></button>':shopTypes.includes(key)?'<button type="button" class="city-facility-chip facility-shop-button" data-facility-shop="'+key+'"><b>'+facilitySymbols[key][0]+'</b>'+facilitySymbols[key][1]+'<span>↗</span></button>':'<span class="city-facility-chip"><b>'+facilitySymbols[key][0]+'</b>'+facilitySymbols[key][1]+'</span>').join(""):'<span class="facility-empty">Brak zarejestrowanych obiektów w tej miejscowości.</span>';}}
+ const c=cities[state.city],travel=state.trip;$("hud-date").textContent=fmtDate(state.date);$("hud-location").textContent=travel?"W PODRÓŻY":(c?.name||"Nie wybrano");const facilityList=$("hud-facilities");if(facilityList){if(travel){facilityList.innerHTML="<span class=\"facility-empty\">W drodze: "+escapeHtml(cities[travel.from]?.name||"—")+" → "+escapeHtml(cities[travel.id]?.name||"—")+". Sklepy i lokalne obiekty będą dostępne po dotarciu.</span>"}else{const items=(c?.features||[]).filter(key=>facilitySymbols[key]);facilityList.innerHTML=renderCityFacilities(items);}}
  $("hud-level").textContent=state.level;$("hud-xp").textContent=Number(state.xp||0).toFixed(1);$("hud-xp-next").textContent=state.xpNext;$("hud-xp-bar").style.width=Math.min(100,state.xp/state.xpNext*100)+"%";
  $("hud-money").textContent=state.cash.toFixed(2).replace(".",",")+" zł";
  for(const k of Object.keys(state.needs)){const value=$("hud-"+k);if(value){value.textContent=Math.round(state.needs[k])+"%";value.nextElementSibling.querySelector("em").style.width=state.needs[k]+"%"}}
@@ -307,7 +340,17 @@ function renderBag(){const root=$("bag-root"),grid=$("bag-slots"),count=$("bag-c
 function useBagItem(id){const x=bagFind(id),item=ITEM_CATALOG.find(d=>d.id===id);if(!x||!item)return;if(item.equipment){const worn=bagIsWorn(item);if(worn)delete state.bag.worn[item.equipment];else state.bag.worn[item.equipment]=id;persistBag();addLog(worn?"Zdjęto wyposażenie":"Założono wyposażenie",item.name);renderBag();saveGame(true);return}if(!item.effects){toast(item.name+": "+(item.effect||"Nie można użyć tego przedmiotu."));return}Object.entries(item.effects).forEach(([k,v])=>{if(state.needs[k]!==undefined)state.needs[k]=Math.max(0,Math.min(100,state.needs[k]+Number(v||0)))});bagRemove(id,1);recalculateHealth();addLog("Użyto: "+item.name,item.effect||"");hud();renderBag();saveGame(true)}
 function openFacilityShop(type){if(state.trip){toast("Zakupy będą dostępne dopiero po dotarciu do miasta.");return}const allowed=SHOP_ITEM_ACCESS[type];if(!allowed)return toast("W tej miejscowości nie ma takiego punktu sprzedaży.");activeShopType=type;shopCategory="all";document.querySelectorAll("[data-shop-category]").forEach(button=>button.classList.toggle("active",button.dataset.shopCategory==="all"));$("shop-kind-label").textContent=SHOP_NAMES[type]||"Sklep";$("shop-title").textContent=type==="restaurant"?"Zamów coś do jedzenia":type==="bar"?"Oferta baru":"Wybierz produkty";$("shop-description").textContent=type==="restaurant"||type==="bar"?"Kupujesz gotowe jedzenie i napoje dostępne na miejscu.":"Asortyment zależy od rodzaju sklepu i miejscowości.";showModal("start-shop-modal");renderShop()}
 function openAvailableShop(){if(state.trip){toast("Podczas podróży nie możesz robić zakupów.");return}const features=cities[state.city]?.features||[];const type=["supermarket","grocery_store","electronics_store","pharmacy","restaurant","bar"].find(key=>features.includes(key));if(!type){toast("W tej miejscowości nie ma dostępnego sklepu ani lokalu gastronomicznego.");return}openFacilityShop(type)}
-function renderShop(){const el=$("shop-items");if(!el)return;$("shop-cash").textContent=state.cash.toFixed(2).replace(".",",")+" zł";$("shop-slots").textContent="Plecak: "+bagUsedSlots()+" / 10";const allowed=activeShopType==="starter"?ITEM_CATALOG.filter(item=>item.id!=="smartphone").map(item=>item.id):(SHOP_ITEM_ACCESS[activeShopType]||[]);const products=ITEM_CATALOG.filter(item=>allowed.includes(item.id)&&!(item.id==="smartphone"&&state.hasPhone)&&(shopCategory==="all"||item.group===shopCategory));el.innerHTML=products.length?products.map(x=>'<article class="shop-item"><span>'+x.icon+'</span><div><b>'+x.name+'</b><small>'+x.effect+'</small></div><strong>'+x.price+' zł</strong><button data-buy="'+x.id+'" '+(state.cash<x.price?'disabled':'')+'>KUP</button></article>').join(""):'<div class="shop-empty">Ten punkt nie prowadzi sprzedaży produktów z tej kategorii.</div>'}
+function renderShop(){
+ const el=$("shop-items");if(!el)return;
+ $("shop-cash").textContent=state.cash.toFixed(2).replace(".",",")+" zł";
+ $("shop-slots").textContent="Plecak: "+bagUsedSlots()+" / 10";
+ const allowed=activeShopType==="starter"?ITEM_CATALOG.filter(item=>item.id!=="smartphone").map(item=>item.id):(SHOP_ITEM_ACCESS[activeShopType]||[]);
+ const products=ITEM_CATALOG.filter(item=>allowed.includes(item.id)&&!(item.id==="smartphone"&&state.hasPhone)&&(shopCategory==="all"||item.group===shopCategory));
+ if(!products.length){el.innerHTML='<div class="shop-empty">Ten punkt nie prowadzi sprzedaży produktów z tej kategorii.</div>';return;}
+ const groups=new Map();
+ products.forEach(item=>{const benefit=shopBenefitGroup(item);if(!groups.has(benefit.id))groups.set(benefit.id,{...benefit,items:[]});groups.get(benefit.id).items.push(item);});
+ el.innerHTML=[...groups.values()].map(group=>'<section class="shop-benefit-group"><header><b>'+group.title+'</b><small>'+group.description+'</small></header><div class="shop-benefit-items">'+group.items.map(x=>'<article class="shop-item"><span>'+x.icon+'</span><div><b>'+escapeHtml(x.name)+'</b><small>'+escapeHtml(x.effect||"Przedmiot podróżny")+'</small></div><strong>'+x.price+' zł</strong><button data-buy="'+escapeHtml(x.id)+'" '+(state.cash<x.price?'disabled':'')+'>KUP</button></article>').join("")+'</div></section>').join("");
+}
 function buyItem(id){
  if(state.trip){toast("Podczas podróży zakupy są zablokowane.");return}
  const item=ITEM_CATALOG.find(entry=>entry.id===id);

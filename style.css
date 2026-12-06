@@ -444,3 +444,16 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid #d6b77c;outline-
 .sleep-panel select{max-width:360px;display:block}
 .sleep-panel .primary-small{display:block;min-width:150px}
 @media(min-width:901px){#screen-inventory .sleep-panel{max-width:720px}}
+
+/* Czytelne grupowanie infrastruktury według funkcji */
+.facility-group{margin-top:13px;padding-top:10px;border-top:1px solid var(--line)}
+.facility-group:first-child{margin-top:0;padding-top:0;border-top:0}
+.facility-group-heading{display:flex;flex-direction:column;gap:3px}
+.facility-group-heading b,.shop-benefit-group>header b{color:#cdb98d;font-size:8px;font-weight:800;letter-spacing:1.35px}
+.facility-group-heading small,.shop-benefit-group>header small{color:var(--muted,#aaa38e);font-size:9px;line-height:1.4}
+.facility-group .city-facility-list{margin-top:7px}
+.shop-items{display:block}
+.shop-benefit-group{margin:0 0 16px}
+.shop-benefit-group>header{display:flex;flex-direction:column;gap:4px;padding:0 0 8px;border-bottom:1px solid #c8b48735}
+.shop-benefit-items{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+@media(max-width:900px){.shop-benefit-items{grid-template-columns:1fr}}
