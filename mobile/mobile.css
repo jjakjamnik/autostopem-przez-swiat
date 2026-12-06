@@ -276,3 +276,6 @@ body.mobile-app{font-size:14px;padding-bottom:env(safe-area-inset-bottom);backgr
 .mobile-app .player-statusbar{gap:6px}
 .mobile-app .top-actions .utility-link{min-height:36px;padding:0 10px;font-size:9px;border-radius:8px}
 .mobile-app .combined-journey-block{margin-top:14px;padding-top:14px}
+
+.mobile-app .location-facilities{margin-top:13px;padding-top:11px}
+.mobile-app .location-facilities>small{font-size:7px}
