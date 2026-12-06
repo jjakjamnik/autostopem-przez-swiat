@@ -56,7 +56,7 @@ function initProfileEditor(){
 }
 
 function saveGame(silent=false){try{const payload={city:state.city,date:state.date.toISOString(),cash:state.cash,needs:state.needs,xp:state.xp,level:state.level,xpNext:state.xpNext,discovered:[...state.discovered],visited:[...state.visited],trip:state.trip?{...state.trip,elapsed:Date.now()-state.trip.start,start:undefined}:null,travelSteps:state.travelSteps,inventory:state.inventory,equipment:state.equipment,journal:state.journal,hitchhikeWaitingHours:state.hitchhikeWaitingHours,hitchhike:state.hitchhike,gameOver:state.gameOver,savedAt:new Date().toISOString()};localStorage.setItem(SAVE_KEY,JSON.stringify(payload));$("continue-game").disabled=false;$("continue-caption").textContent="Zapisano: "+new Date(payload.savedAt).toLocaleString("pl-PL",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});if(!silent)toast("Gra została zapisana na tym urządzeniu.");return true}catch(e){console.warn("Nie udało się zapisać gry",e);if(!silent)toast("Nie udało się zapisać gry w tej przeglądarce.");return false}}
-function loadGame(){try{const raw=localStorage.getItem(SAVE_KEY);if(!raw)return false;const p=JSON.parse(raw);if(!p||!cities[p.city])return false;state.city=p.city;state.date=new Date(p.date);state.cash=Number(p.cash)||0;state.needs={...state.needs,...p.needs};Object.keys(state.needs).forEach(key=>{state.needs[key]=Math.max(0,Math.min(100,Number(state.needs[key])||0))});recalculateHealth();state.hitchhikeWaitingHours=Number(p.hitchhikeWaitingHours)||0;state.hitchhike=p.hitchhike?{active:!!p.hitchhike.active,searching:false,waitedHours:Number(p.hitchhike.waitedHours)||0,nextAt:Number(p.hitchhike.nextAt)||0,offer:p.hitchhike.offer||null}:{active:false,searching:false,waitedHours:0,nextAt:0,offer:null};state.gameOver=!!p.gameOver;state.xp=Math.round((Number(p.xp)||0)*10)/10;state.level=Number(p.level)||1;state.xpNext=Number(p.xpNext)||100;state.discovered=new Set(p.discovered||[p.city]);state.visited=new Set(p.visited||[p.city]);state.trip=p.trip?{...p.trip,start:Date.now()-(Number(p.trip.elapsed)||0)}:null;state.travelSteps=Array.isArray(p.travelSteps)?p.travelSteps:[];state.inventory=p.inventory||[];state.equipment=p.equipment||{sleep:null,headphones:false};state.journal=p.journal||[];renderInventory();renderJournal();return true}catch(e){console.warn("Zapis jest uszkodzony",e);return false}}
+function loadGame(){try{const raw=localStorage.getItem(SAVE_KEY);if(!raw)return false;const p=JSON.parse(raw);if(!p||!cities[p.city])return false;state.city=p.city;state.date=new Date(p.date);state.cash=Number(p.cash)||0;state.needs={...state.needs,...p.needs};Object.keys(state.needs).forEach(key=>{state.needs[key]=Math.max(0,Math.min(100,Number(state.needs[key])||0))});recalculateHealth();state.hitchhikeWaitingHours=Number(p.hitchhikeWaitingHours)||0;state.hitchhike=p.hitchhike?{active:!!p.hitchhike.active,searching:false,waitedHours:Number(p.hitchhike.waitedHours)||0,nextAt:Number(p.hitchhike.nextAt)||0,offer:p.hitchhike.offer||null,offerTimeLeftHours:Number.isFinite(Number(p.hitchhike.offerTimeLeftHours))?Number(p.hitchhike.offerTimeLeftHours):(p.hitchhike.offer?1/6:0)}:{active:false,searching:false,waitedHours:0,nextAt:0,offer:null};state.gameOver=!!p.gameOver;state.xp=Math.round((Number(p.xp)||0)*10)/10;state.level=Number(p.level)||1;state.xpNext=Number(p.xpNext)||100;state.discovered=new Set(p.discovered||[p.city]);state.visited=new Set(p.visited||[p.city]);state.trip=p.trip?{...p.trip,start:Date.now()-(Number(p.trip.elapsed)||0)}:null;state.travelSteps=Array.isArray(p.travelSteps)?p.travelSteps:[];state.inventory=p.inventory||[];state.equipment=p.equipment||{sleep:null,headphones:false};state.journal=p.journal||[];renderInventory();renderJournal();return true}catch(e){console.warn("Zapis jest uszkodzony",e);return false}}
 function updateSaveMenu(){const saved=!!localStorage.getItem(SAVE_KEY);$("continue-game").disabled=!saved;if(saved){try{const p=JSON.parse(localStorage.getItem(SAVE_KEY));$("continue-caption").textContent="Ostatni zapis: "+new Date(p.savedAt).toLocaleString("pl-PL",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}catch{ $("continue-caption").textContent="Dostępny zapis gry" }}}
 loadGame();
 function populateDestinationSelector(){
@@ -281,7 +281,7 @@ function renderHitchhikePanel(){
   drawHitchhikeOfferRoute(h.offer);
   const offer=h.offer,stops=(offer.routeStops||[]).filter(stop=>stop.id!==offer.from);
   const routeNames=[offer.from,...stops.map(stop=>stop.id)].map(id=>cities[id]?.name||id).join(" → ");
-  status.textContent="Zatrzymał się kierowca! Możesz wybrać dowolną miejscowość na jego trasie.";
+  status.textContent="Zatrzymał się kierowca! Masz jeszcze "+formatGameDuration(h.offerTimeLeftHours??(1/6))+" na decyzję. Potem odjedzie.";
   offerEl.innerHTML='<div class="hitchhike-offer-card"><div class="hitchhike-driver-title"><span>🚗</span><div><b>Kierowca jedzie do '+escapeHtml(cities[offer.destinationId]?.name||offer.destinationId)+'</b><small>Trasa: '+escapeHtml(routeNames)+'</small></div></div><div class="hitchhike-offer-meta"><span>Cała trasa kierowcy: <b>'+Number(offer.distance).toFixed(1).replace(".",",")+' km</b></span><span>Twój maksymalny zasięg: <b>'+hitchhikeMaxDistance()+' km</b></span></div><p>Gdzie chcesz wysiąść?</p><div class="hitchhike-stop-options">'+stops.map(stop=>{const km=offer.distance*stop.progress;return '<button type="button" class="hitchhike-stop-button" data-hitchhike-stop="'+escapeHtml(stop.id)+'"><b>'+escapeHtml(cities[stop.id]?.name||stop.id)+'</b><small>'+km.toFixed(1).replace(".",",")+' km · '+formatGameDuration(km/speeds.hitchhike)+'</small><span>WYBIERAM ↗</span></button>'}).join("")+'</div><button type="button" class="hitchhike-reject" data-hitchhike-reject>ODRZUĆ OFERTĘ I CZEKAJ DALEJ</button></div>';
   return;
  }
@@ -314,19 +314,20 @@ async function generateDriverOffer(){
   renderHitchhikePanel();saveGame(true);return;
  }
  const chosen=options[Math.floor(Math.random()*options.length)],routeStops=buildRouteStops(from,chosen.city.id,chosen.route.geometry,chosen.route.distance);
- state.hitchhike={active:false,searching:false,waitedHours:0,nextAt:0,offer:{from,destinationId:chosen.city.id,distance:chosen.route.distance,geometry:chosen.route.geometry,routeStops,routeSource:"OSM"}};
+ state.hitchhike={active:false,searching:false,waitedHours:0,nextAt:0,offer:{from,destinationId:chosen.city.id,distance:chosen.route.distance,geometry:chosen.route.geometry,routeStops,routeSource:"OSM"},offerTimeLeftHours:1/6};
  addLog("Zatrzymał się kierowca","Kierowca jedzie do "+chosen.city.name+". Możesz wysiąść w dowolnej miejscowości na trasie.");
  renderHitchhikePanel();saveGame(true);
 }
 function advanceHitchhikeWait(gameHours){
- const h=state.hitchhike;if(!h?.active||state.trip||gameHours<=0)return;
+ const h=state.hitchhike;if(!h||state.trip||gameHours<=0)return;
+ if(h.offer){h.offerTimeLeftHours=Math.max(0,(Number(h.offerTimeLeftHours)||0)-gameHours);if(h.offerTimeLeftHours<=0){const departed=h.offer.destinationId;state.hitchhike={active:true,searching:false,waitedHours:0,nextAt:hitchhikeWaitTime(),offer:null,offerTimeLeftHours:0};state.hitchhikeWaitingHours=0;addLog("Kierowca odjechał","Nie zdążyłeś podjąć decyzji. Kierowca ruszył dalej bez Ciebie. Zaczynasz szukać kolejnej okazji.");toast("Kierowca odjechał — nie zdążyłeś zdecydować.");renderHitchhikePanel();saveGame(true);return;}renderHitchhikePanel();return;}
  h.waitedHours+=gameHours;state.hitchhikeWaitingHours=h.waitedHours;
  if(h.waitedHours>=h.nextAt&&!h.searching){h.active=false;h.searching=true;renderHitchhikePanel();generateDriverOffer().catch(error=>{console.warn("Nie udało się wygenerować kierowcy:",error);h.searching=false;h.active=true;h.waitedHours=0;h.nextAt=hitchhikeWaitTime();renderHitchhikePanel()});}
  else renderHitchhikePanel();
 }
 function rejectDriverOffer(){
  if(!state.hitchhike?.offer)return;
- state.hitchhike={active:true,searching:false,waitedHours:0,nextAt:hitchhikeWaitTime(),offer:null};state.hitchhikeWaitingHours=0;
+ state.hitchhike={active:true,searching:false,waitedHours:0,nextAt:hitchhikeWaitTime(),offer:null,offerTimeLeftHours:0};state.hitchhikeWaitingHours=0;
  addLog("Odrzucona oferta","Nie jedziesz z tym kierowcą. Czekasz na kolejną okazję.");renderHitchhikePanel();saveGame(true);
 }
 function acceptDriverOffer(stopId){
@@ -337,7 +338,7 @@ function acceptDriverOffer(stopId){
  const distance=offer.distance*stop.progress,hours=distance/speeds.hitchhike;
  const routeStops=selectedStops.map((item,index,arr)=>({...item,distance:Math.max(0,((arr[index+1]?.progress??item.progress)-item.progress)*offer.distance)}));
  const trip={id:stop.id,mode:"hitchhike",distance,hours,cost:0,geometry:routePrefix(offer.geometry,stop.progress),routeStops,routeSource:"OSM",driverDestination:offer.destinationId};
- state.hitchhike={active:false,searching:false,waitedHours:0,nextAt:0,offer:null};state.hitchhikeWaitingHours=0;
+ state.hitchhike={active:false,searching:false,waitedHours:0,nextAt:0,offer:null,offerTimeLeftHours:0};state.hitchhikeWaitingHours=0;
  state.trip={...trip,start:Date.now(),duration:hours*180000,from:state.city,departureDate:state.date.toISOString()};
  $("start-shop-modal")?.classList.add("hidden");activeShopType=null;refreshAvatarMarkers();
  $("trip-progress").classList.remove("hidden");$("trip-title").textContent="Autostop do: "+cities[stop.id].name;$("start-travel").disabled=true;
