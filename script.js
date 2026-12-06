@@ -606,8 +606,7 @@ function renderFullRouteOverlay(){
   (state.travelHistory||[]).forEach(t=>{if(!cities[t.from]||!cities[t.to])return;const coords=t.geometry?.length>1?t.geometry:[[cities[t.from].lat,cities[t.from].lon],[cities[t.to].lat,cities[t.to].lon]];const line=L.polyline(coords,{color:"#20bd59",weight:4,opacity:.9,lineCap:"round",lineJoin:"round",interactive:false}).addTo(map);completedRouteLayers[mapId].push(line)});
  });
 }
-function drawCompletedRoute(){renderFullRouteOverlay()});
-}
+function drawCompletedRoute(){renderFullRouteOverlay()}
 function formatGameDuration(hours){
  const total=Math.max(0,Math.round(hours*60)),days=Math.floor(total/1440),h=Math.floor((total%1440)/60),m=total%60;
  return (days?days+"d ":"")+h+"h "+String(m).padStart(2,"0")+"m";
