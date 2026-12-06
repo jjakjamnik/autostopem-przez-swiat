@@ -21,7 +21,7 @@ Promise.all([
  let loadedRegions=new Set([defaultRegion.id]);
 const SAVE_KEY="autostopemPrzezSwiat_save_v1";
 const ITEM_CATALOG=itemCatalog;let shopCategory="all",activeShopType="starter";
-const state={city:null,date:new Date("2026-07-01T08:00:00"),cash:500,inventory:[],equipment:{sleep:null,headphones:false},journal:[],needs:{health:100,energy:100,hunger:100,thirst:100,hygiene:100,morale:100},xp:0,level:1,xpNext:100,trip:null,travelSteps:[],discovered:new Set(),visited:new Set(),hitchhikeWaitingHours:0,hitchhike:{active:false,searching:false,waitedHours:0,nextAt:0,offer:null},gameOver:false};
+const state={city:null,date:new Date("2026-07-01T08:00:00"),cash:100,inventory:[],equipment:{sleep:null,headphones:false},journal:[],needs:{health:100,energy:100,hunger:100,thirst:100,hygiene:100,morale:100},xp:0,level:1,xpNext:100,trip:null,travelSteps:[],discovered:new Set(),visited:new Set(),hitchhikeWaitingHours:0,hitchhike:{active:false,searching:false,waitedHours:0,nextAt:0,offer:null},gameOver:false};
 const facilitySymbols={grocery_store:["🛒","Sklep spożywczy"],supermarket:["🏬","Market"],electronics_store:["📱","Sklep elektroniczny"],pharmacy:["💊","Apteka"],bar:["🍺","Bar"],restaurant:["🍽️","Restauracja"],hotel:["🏨","Hotel"],motel:["🛏️","Motel"],hostel:["🛌","Hostel"],airport:["✈","Lotnisko"],ferry_terminal:["⛴","Terminal promowy pasażerski"],rail_station:["🚆","Dworzec kolejowy"],bus_station:["🚌","Dworzec autobusowy"],hospital:["✚","Szpital"],clinic:["⚕","Przychodnia"],university:["🎓","Uniwersytet"],national_park:["🌲","Park narodowy"]};
 const SHOP_ITEM_ACCESS=Object.fromEntries(["grocery_store","supermarket","electronics_store","restaurant","bar","pharmacy"].map(type=>[type,ITEM_CATALOG.filter(item=>(item.shopTypes||[]).includes(type)).map(item=>item.id)]));
 const SHOP_NAMES={starter:"Sklep startowy",grocery_store:"Sklep spożywczy",supermarket:"Market",electronics_store:"Sklep elektroniczny",restaurant:"Restauracja",bar:"Bar",pharmacy:"Apteka"};
@@ -169,7 +169,7 @@ function openMenu(){$("game-shell").classList.add("hidden");$("main-menu").class
 function startNewGame(cityId){
  if(!cities[cityId]){toast("Najpierw wybierz miasto startowe.");return;}
  localStorage.removeItem(SAVE_KEY);
- state.city=cityId;activeShopType="starter";state.date=new Date("2026-07-01T08:00:00");state.cash=500;
+ state.city=cityId;activeShopType="starter";state.date=new Date("2026-07-01T08:00:00");state.cash=100;
  state.needs={health:100,energy:100,hunger:100,thirst:100,hygiene:100,morale:100};
  state.hitchhikeWaitingHours=0;state.hitchhike={active:false,searching:false,waitedHours:0,nextAt:0,offer:null};state.gameOver=false;state.xp=0;state.level=1;state.xpNext=100;
  state.trip=null;state.travelSteps=[];state.inventory=[];state.equipment={sleep:null,headphones:false};renderHitchhikePanel();
