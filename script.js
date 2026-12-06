@@ -213,14 +213,8 @@ function setScreen(n,allowStation=false){
  if(n==="phone"&&!state.hasPhone&&!allowStation){toast("Nie masz jeszcze telefonu. Skorzystaj z dworca lub przystanku, aby kupić bilet.");return;}
  document.querySelectorAll(".content-screen").forEach(x=>x.classList.toggle("active",x.id==="screen-"+n));
  document.querySelectorAll(".nav-item[data-screen]").forEach(x=>x.classList.toggle("active",x.dataset.screen===n));
- const activeScreen=document.getElementById("screen-"+n);
- const heading=activeScreen?.querySelector(".screen-heading");
- if(heading&&n==="world"){
-  const kicker=heading.querySelector(".screen-kicker"),title=heading.querySelector(".screen-title"),subtitle=heading.querySelector(".screen-subtitle");
-  if(kicker)kicker.textContent="ROZDZIAŁ 01 · POLSKA";
-  if(title)title.textContent="Twoja okolica";
-  if(subtitle)subtitle.textContent="Mapa, aktualna sytuacja i planowanie dalszej trasy.";
- }
+ const d={world:["ŚWIAT I PODRÓŻ","Twoja okolica","Mapa, aktualna sytuacja i planowanie dalszej trasy."],inventory:["WYPOSAŻENIE PODRÓŻNIKA","Plecak","Wszystkie przedmioty, które zabierasz ze sobą w podróż."],phone:["URZĄDZENIE OSOBISTE","Telefon","Informacje, mapy i rozkłady — dopóki starczy baterii."],journal:["KRONIKA WYPRAWY","Dziennik podróży","Miejsca, ludzie i historie zapisane po drodze."],statistics:["PODSUMOWANIE","Statystyki","Twoja bieżąca wyprawa i cała historia podróżnika."]}[n];
+ $("screen-kicker").textContent=d[0];$("screen-title").textContent=d[1];$("screen-subtitle").textContent=d[2];
  if(n==="journal")renderJournal();if(n==="statistics")renderTravelSteps();if(n==="inventory")renderBag();if(n==="phone")renderBusTimetable();if(n==="world")setTimeout(()=>Object.values(maps).forEach(m=>m.invalidateSize()),100);
 }
 document.querySelectorAll("[data-screen]").forEach(b=>b.addEventListener("click",()=>setScreen(b.dataset.screen)));
