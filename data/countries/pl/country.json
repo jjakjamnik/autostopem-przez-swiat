@@ -1,9 +1,0 @@
-{
-  "code": "PL",
-  "name": "Polska",
-  "currency": "PLN",
-  "regionCount": 16,
-  "cityCount": 160,
-  "package": "base",
-  "status": "available"
-}

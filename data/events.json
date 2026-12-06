@@ -1,9 +1,0 @@
-[
-  {"text":"Po drodze trafiasz na mały sklep. Zapach świeżego pieczywa poprawia Ci humor.","stat":"morale","change":7},
-  {"text":"Krótka rozmowa z mieszkańcem daje Ci kilka wskazówek dotyczących dalszej drogi.","stat":"morale","change":5},
-  {"text":"Słońce daje się we znaki. Potrzebujesz chwili w cieniu i wody.","stat":"energy","change":-5},
-  {"text":"Udało Ci się znaleźć spokojne miejsce na krótki odpoczynek.","stat":"energy","change":6},
-  {"text":"Deszcz i kurz dają się we znaki. Twoja higiena trochę ucierpiała.","stat":"hygiene","change":-7},
-  {"text":"Ktoś częstuje Cię kanapką. Mały gest, który ratuje dzień.","stat":"hunger","change":12},
-  {"text":"Miła rozmowa z innym podróżnikiem dodaje Ci otuchy.","stat":"morale","change":9}
-]

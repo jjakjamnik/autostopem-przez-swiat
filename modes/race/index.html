@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17271e">
+<title>Tryb wyścig — Autostopem przez świat</title>
+<link rel="stylesheet" href="race.css?v=race-skeleton-1">
+</head>
+<body>
+<header class="race-top"><a href="../../index.html" class="back-link">← MENU GŁÓWNE</a><div class="brand"><span>🏁</span><div><b>AUTOSTOPEM</b><small>TRYB WYŚCIG · OFFLINE</small></div></div><span class="top-note">LOKALNIE · 2–4 GRACZY</span></header>
+<main class="race-wrap">
+<section class="hero"><span class="eyebrow">NOWY SPOSÓB NA WSPÓLNĄ PODRÓŻ</span><h1>WYŚCIG<br><em>OFFLINE</em></h1><p>Jedno urządzenie, maksymalnie czterech podróżników i jedna meta. Każdy ma własną postać, ekwipunek i przebieg wyprawy.</p></section>
+<section id="setup" class="race-panel">
+<div class="panel-head"><div><span class="step">01 / PRZYGOTOWANIE</span><h2>Ustaw wyścig</h2></div><span class="pill">SZKIELET TRYBU</span></div>
+<div class="route-fields"><label>MIEJSCE STARTU<input id="race-start" value="Szczecin" maxlength="60" placeholder="np. Szczecin"></label><label>META<input id="race-finish" value="Zabrze" maxlength="60" placeholder="np. Zabrze"></label></div>
+<div class="players-head"><div><span class="step">02 / UCZESTNICY</span><h2>Twoja ekipa</h2></div><span id="player-count">2 / 4 graczy</span></div>
+<div id="players" class="players"></div>
+<div class="setup-actions"><button id="add-player" class="secondary">＋ DODAJ GRACZA</button><button id="start-race" class="primary">UTWÓRZ WYŚCIG <span>→</span></button></div>
+<p class="note">Na tym etapie konfiguracja i osobne profile wyścigu są odseparowane od zwykłej kampanii. Podłączenie właściwej mapy, transportu i ekwipunku będzie kolejnym etapem.</p>
+</section>
+<section id="lobby" class="race-panel hidden">
+<div class="panel-head"><div><span class="step">03 / LOBBY WYŚCIGU</span><h2 id="race-title">Szczecin → Zabrze</h2></div><span class="pill">GRA LOKALNA</span></div>
+<div id="lobby-players" class="lobby-players"></div>
+<div class="race-clock"><span>WSPÓLNY ZEGAR WYŚCIGU</span><b id="race-clock-value">Dzień 1 · 08:00</b><small>Jedna runda = 1 godzina świata gry</small></div>
+<div id="turn-panel" class="turn-panel"><span class="step">AKTUALNY GRACZ</span><h3 id="active-player-name">Gracz 1</h3><p>To jego kolej na decyzję. W pełnej wersji tutaj pojawi się planowanie podróży, mapa, transport i czynności podczas postoju.</p><div class="turn-meta" id="active-player-meta"></div><button id="end-turn" class="primary">ZAKOŃCZ DECYZJĘ <span>→</span></button></div>
+<div class="round-info" id="round-info">Runda 1 · decyzja 1 z 2</div>
+<button id="back-setup" class="secondary">WRÓĆ DO USTAWIEŃ</button>
+</section>
+</main>
+<script src="race.js?v=race-skeleton-1"></script>
+</body></html>
