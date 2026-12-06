@@ -294,7 +294,7 @@ function renderHitchhikePanel(){
 function startHitchhikeWaiting(){
  if(state.trip||state.hitchhike?.searching||state.hitchhike?.offer)return;
  if(state.hitchhike?.active){
-  state.hitchhike.active=false;state.hitchhike.waitedHours=0;state.hitchhike.nextAt=0;state.hitchhikeWaitingHours=0;
+  state.hitchhike.active=false;state.hitchhike.waitedHours=0;state.hitchhike.totalWaitedHours=0;state.hitchhike.nextAt=0;state.hitchhikeWaitingHours=0;
   addLog("Zakończenie łapania stopa","Kończysz oczekiwanie na kierowcę.");toast("Przestajesz łapać autostop.");
  }else{
   state.hitchhike={active:true,searching:false,waitedHours:0,totalWaitedHours:0,nextAt:hitchhikeWaitTime(),offer:null};state.hitchhikeWaitingHours=0;
@@ -314,7 +314,7 @@ async function generateDriverOffer(){
   renderHitchhikePanel();saveGame(true);return;
  }
  const chosen=options[Math.floor(Math.random()*options.length)],routeStops=buildRouteStops(from,chosen.city.id,chosen.route.geometry,chosen.route.distance);
- state.hitchhike={active:false,searching:false,waitedHours:0,nextAt:0,offer:{from,destinationId:chosen.city.id,distance:chosen.route.distance,geometry:chosen.route.geometry,routeStops,routeSource:"OSM"},offerTimeLeftHours:1/6};
+ state.hitchhike={active:false,searching:false,waitedHours:0,totalWaitedHours:state.hitchhike.totalWaitedHours||0,nextAt:0,offer:{from,destinationId:chosen.city.id,distance:chosen.route.distance,geometry:chosen.route.geometry,routeStops,routeSource:"OSM"},offerTimeLeftHours:1/6};
  addLog("Zatrzymał się kierowca","Kierowca jedzie do "+chosen.city.name+". Możesz wysiąść w dowolnej miejscowości na trasie.");
  renderHitchhikePanel();saveGame(true);
 }
