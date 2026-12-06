@@ -217,3 +217,26 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid #d6b77c;outline-
 
 /* Punkty sprzedaży w profilu miejscowości */
 .facility-shop-button{cursor:pointer;font:inherit;transition:background .15s,border-color .15s,transform .15s}.facility-shop-button:hover{background:#40583a;border-color:#c9ae7b;transform:translateY(-1px)}.facility-shop-button>span{font-size:10px;color:#c9ae7b}.shop-empty{grid-column:1/-1;padding:20px;text-align:center;color:#c5b27f;background:#17271d;border:1px dashed #ffffff25;font-size:11px}
+
+/* Losowy system kierowców i ofert autostopowych */
+.hitchhike-panel{padding:20px;margin-bottom:22px;border:1px solid rgba(151,177,135,.28);border-radius:16px;background:linear-gradient(135deg,rgba(40,67,48,.09),rgba(189,138,85,.08))}
+.hitchhike-panel-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.hitchhike-panel-heading h2,.other-transport-panel h2{margin:5px 0 8px}
+.hitchhike-panel>p{margin:0 0 14px;color:var(--muted,#777);font-size:.92rem;line-height:1.55}
+.hitchhike-status{padding:11px 13px;margin:12px 0;border-radius:10px;background:rgba(127,145,111,.12);font-size:.9rem;line-height:1.45}
+.hitchhike-panel>.primary-small{width:100%;margin-bottom:4px}
+.hitchhike-offer{margin-top:14px}
+.hitchhike-offer-card{padding:16px;border:1px solid rgba(189,138,85,.42);border-radius:13px;background:rgba(255,255,255,.62)}
+.hitchhike-driver-title{display:flex;align-items:center;gap:12px}
+.hitchhike-driver-title>span{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:rgba(189,138,85,.16);font-size:23px}
+.hitchhike-driver-title div{display:grid;gap:4px}
+.hitchhike-driver-title small,.hitchhike-stop-button small{color:var(--muted,#777);font-size:.78rem}
+.hitchhike-offer-meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 0;font-size:.82rem}
+.hitchhike-offer-card>p{margin:10px 0;font-weight:700}
+.hitchhike-stop-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.hitchhike-stop-button{display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding:12px;border:1px solid rgba(70,90,68,.22);border-radius:10px;background:rgba(255,255,255,.7);color:inherit;text-align:left;cursor:pointer}
+.hitchhike-stop-button:hover{border-color:#bd8a55;transform:translateY(-1px)}
+.hitchhike-stop-button>span{margin-top:4px;font-size:.68rem;font-weight:800;letter-spacing:.06em;color:#8b6842}
+.hitchhike-reject{margin-top:12px;padding:8px 0;border:0;background:transparent;color:var(--muted,#777);font-size:.75rem;font-weight:700;cursor:pointer}
+.other-transport-panel{padding-top:18px;border-top:1px solid rgba(120,130,110,.18)}
+@media(max-width:700px){.hitchhike-panel{padding:15px;margin-bottom:18px}.hitchhike-panel-heading{gap:6px}.hitchhike-panel-heading .tag{font-size:.58rem}.hitchhike-stop-options{grid-template-columns:1fr}.hitchhike-offer-card{padding:12px}}
