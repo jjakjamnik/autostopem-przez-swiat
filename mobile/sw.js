@@ -1,4 +1,4 @@
-const CACHE="autostopem-mobile-v7-plain-pins";
+const CACHE="autostopem-mobile-v8-interface-clean";
 const SHELL=["./","../index.html","../style.css","./mobile.css","../script.js","../data/world-index.json","../data/countries/pl/provinces/zachodniopomorskie/cities.json","../data/countries/pl/provinces/zachodniopomorskie/villages.json","../data/countries/pl/provinces/zachodniopomorskie/facilities.json","../data/countries/pl/provinces/zachodniopomorskie/roads.json","./manifest.webmanifest","./icon.svg"];
 self.addEventListener("install",event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL)).then(()=>self.skipWaiting())));
 self.addEventListener("activate",event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
