@@ -5,13 +5,15 @@
       "grocery_store",
       "supermarket",
       "bar",
-      "restaurant"
+      "restaurant",
+      "pharmacy"
     ]
   },
   {
     "settlementId": "barwice",
     "features": [
-      "grocery_store"
+      "grocery_store",
+      "pharmacy"
     ]
   },
   {
@@ -23,7 +25,8 @@
       "bar",
       "restaurant",
       "hotel",
-      "hostel"
+      "hostel",
+      "pharmacy"
     ]
   },
   {
@@ -35,7 +38,8 @@
   {
     "settlementId": "bobolice",
     "features": [
-      "grocery_store"
+      "grocery_store",
+      "pharmacy"
     ]
   },
   {
@@ -44,7 +48,8 @@
       "grocery_store",
       "bar",
       "restaurant",
-      "hotel"
+      "hotel",
+      "pharmacy"
     ]
   },
   {
@@ -65,7 +70,8 @@
       "grocery_store",
       "supermarket",
       "bar",
-      "restaurant"
+      "restaurant",
+      "pharmacy"
     ]
   },
   {
@@ -74,7 +80,8 @@
       "grocery_store",
       "supermarket",
       "bar",
-      "restaurant"
+      "restaurant",
+      "pharmacy"
     ]
   },
   {
@@ -84,7 +91,8 @@
       "supermarket",
       "bar",
       "restaurant",
-      "hotel"
+      "hotel",
+      "pharmacy"
     ]
   },
   {
@@ -100,10 +108,9 @@
       "supermarket",
       "bar",
       "restaurant",
-      "hotel"
-    ],
-    "notes": "Port morski Darłowo.",
-    "source": "Regionalny wykaz portów morskich."
+      "hotel",
+      "pharmacy"
+    ]
   },
   {
     "settlementId": "debno",
@@ -111,7 +118,8 @@
       "grocery_store",
       "supermarket",
       "bar",
-      "restaurant"
+      "restaurant",
+      "pharmacy"
     ]
   },
   {
@@ -139,7 +147,8 @@
       "supermarket",
       "bar",
       "restaurant",
-      "hotel"
+      "hotel",
+      "pharmacy"
     ]
   },
   {
@@ -148,10 +157,9 @@
       "grocery_store",
       "bar",
       "restaurant",
-      "hotel"
-    ],
-    "notes": "Mały port morski w Dziwnowie.",
-    "source": "Regionalny wykaz portów morskich."
+      "hotel",
+      "pharmacy"
+    ]
   },
   {
     "settlementId": "golczewo",
@@ -167,7 +175,8 @@
       "supermarket",
       "bar",
       "restaurant",
-      "hotel"
+      "hotel",
+      "pharmacy"
     ],
     "notes": "Port lotniczy Szczecin-Goleniów; jedyne lotnisko pasażerskie regionu ujęte w tej bazie.",
     "source": "Port lotniczy Szczecin-Goleniów — oficjalna infrastruktura lotniskowa."
@@ -185,7 +194,8 @@
       "supermarket",
       "bar",
       "restaurant",
-      "hotel"
+      "hotel",
+      "pharmacy"
     ]
   },
   {
@@ -195,7 +205,8 @@
       "supermarket",
       "bar",
       "restaurant",
-      "hotel"
+      "hotel",
+      "pharmacy"
     ]
   },
   {
@@ -220,15 +231,15 @@
       "supermarket",
       "bar",
       "restaurant",
-      "hotel"
-    ],
-    "notes": "Mały port morski w Kamieniu Pomorskim.",
-    "source": "Regionalny wykaz portów morskich."
+      "hotel",
+      "pharmacy"
+    ]
   },
   {
     "settlementId": "karlino",
     "features": [
-      "grocery_store"
+      "grocery_store",
+      "pharmacy"
     ]
   },
   {
@@ -240,10 +251,9 @@
       "bar",
       "restaurant",
       "hotel",
-      "hostel"
-    ],
-    "notes": "Port morski Kołobrzeg.",
-    "source": "Regionalny wykaz portów morskich."
+      "hostel",
+      "pharmacy"
+    ]
   },
   {
     "settlementId": "koszalin",
@@ -254,7 +264,8 @@
       "bar",
       "restaurant",
       "hotel",
-      "hostel"
+      "hostel",
+      "pharmacy"
     ]
   },
   {
@@ -269,7 +280,8 @@
       "grocery_store",
       "supermarket",
       "bar",
-      "restaurant"
+      "restaurant",
+      "pharmacy"
     ]
   },
   {
@@ -284,10 +296,9 @@
       "grocery_store",
       "bar",
       "restaurant",
-      "hotel"
-    ],
-    "notes": "Przystań morska w Unieściu, w obrębie Mielna.",
-    "source": "Regionalny wykaz przystani morskich."
+      "hotel",
+      "pharmacy"
+    ]
   },
   {
     "settlementId": "mieszkowice",
@@ -301,10 +312,9 @@
       "grocery_store",
       "bar",
       "restaurant",
-      "hotel"
-    ],
-    "notes": "Przystań morska w Międzyzdrojach.",
-    "source": "Regionalny wykaz przystani morskich."
+      "hotel",
+      "pharmacy"
+    ]
   },
   {
     "settlementId": "miroslawiec",
@@ -325,7 +335,8 @@
       "supermarket",
       "bar",
       "restaurant",
-      "hotel"
+      "hotel",
+      "pharmacy"
     ]
   },
   {
@@ -335,9 +346,7 @@
       "bar",
       "restaurant",
       "hotel"
-    ],
-    "notes": "Mały port morski w Nowym Warpnie.",
-    "source": "Regionalny wykaz portów morskich."
+    ]
   },
   {
     "settlementId": "nowogard",
@@ -346,7 +355,8 @@
       "supermarket",
       "bar",
       "restaurant",
-      "hotel"
+      "hotel",
+      "pharmacy"
     ]
   },
   {
@@ -364,7 +374,8 @@
   {
     "settlementId": "polanow",
     "features": [
-      "grocery_store"
+      "grocery_store",
+      "pharmacy"
     ]
   },
   {
@@ -376,10 +387,9 @@
       "bar",
       "restaurant",
       "hotel",
-      "hostel"
-    ],
-    "notes": "Port morski Police.",
-    "source": "Regionalny wykaz portów morskich."
+      "hostel",
+      "pharmacy"
+    ]
   },
   {
     "settlementId": "polczyn-zdroj",
@@ -388,7 +398,8 @@
       "supermarket",
       "bar",
       "restaurant",
-      "hotel"
+      "hotel",
+      "pharmacy"
     ]
   },
   {
@@ -397,7 +408,8 @@
       "grocery_store",
       "supermarket",
       "bar",
-      "restaurant"
+      "restaurant",
+      "pharmacy"
     ]
   },
   {
@@ -409,7 +421,8 @@
   {
     "settlementId": "resko",
     "features": [
-      "grocery_store"
+      "grocery_store",
+      "pharmacy"
     ]
   },
   {
@@ -425,7 +438,8 @@
       "supermarket",
       "bar",
       "restaurant",
-      "hotel"
+      "hotel",
+      "pharmacy"
     ]
   },
   {
@@ -437,7 +451,8 @@
       "bar",
       "restaurant",
       "hotel",
-      "hostel"
+      "hostel",
+      "pharmacy"
     ]
   },
   {
@@ -447,9 +462,7 @@
       "bar",
       "restaurant",
       "hotel"
-    ],
-    "notes": "Mały port morski w Stepnicy.",
-    "source": "Regionalny wykaz portów morskich."
+    ]
   },
   {
     "settlementId": "suchan",
@@ -467,10 +480,9 @@
       "restaurant",
       "hotel",
       "motel",
-      "hostel"
-    ],
-    "notes": "Port morski Szczecin — port o podstawowym znaczeniu dla gospodarki narodowej.",
-    "source": "Urząd Morski w Szczecinie; NIK."
+      "hostel",
+      "pharmacy"
+    ]
   },
   {
     "settlementId": "szczecinek",
@@ -481,7 +493,8 @@
       "bar",
       "restaurant",
       "hotel",
-      "hostel"
+      "hostel",
+      "pharmacy"
     ]
   },
   {
@@ -490,7 +503,8 @@
       "grocery_store",
       "supermarket",
       "bar",
-      "restaurant"
+      "restaurant",
+      "pharmacy"
     ]
   },
   {
@@ -503,10 +517,11 @@
       "bar",
       "restaurant",
       "hotel",
-      "hostel"
+      "hostel",
+      "pharmacy"
     ],
-    "notes": "Port morski o podstawowym znaczeniu dla gospodarki narodowej oraz terminale promowe.",
-    "source": "Urząd Morski w Szczecinie; NIK."
+    "notes": "Terminal pasażerski obsługujący regularne połączenia promowe.",
+    "source": "Rozkłady regularnych połączeń promowych ze Świnoujścia."
   },
   {
     "settlementId": "trzcinsko-zdroj",
@@ -521,7 +536,8 @@
       "supermarket",
       "bar",
       "restaurant",
-      "hotel"
+      "hotel",
+      "pharmacy"
     ]
   },
   {
@@ -545,7 +561,8 @@
       "bar",
       "restaurant",
       "hotel",
-      "hostel"
+      "hostel",
+      "pharmacy"
     ]
   },
   {
@@ -560,10 +577,9 @@
       "grocery_store",
       "bar",
       "restaurant",
-      "hotel"
-    ],
-    "notes": "Mały port morski w Wolinie.",
-    "source": "Regionalny wykaz portów morskich."
+      "hotel",
+      "pharmacy"
+    ]
   },
   {
     "settlementId": "zlocieniec",
@@ -571,7 +587,8 @@
       "grocery_store",
       "supermarket",
       "bar",
-      "restaurant"
+      "restaurant",
+      "pharmacy"
     ]
   },
   {
@@ -582,9 +599,7 @@
       "restaurant",
       "hotel",
       "hostel"
-    ],
-    "notes": "Przystań morska w Ustroniu Morskim.",
-    "source": "Regionalny wykaz przystani morskich."
+    ]
   },
   {
     "settlementId": "sianozety",
@@ -628,9 +643,7 @@
       "restaurant",
       "hotel",
       "hostel"
-    ],
-    "notes": "Przystań morska w Rewalu.",
-    "source": "Regionalny wykaz przystani morskich."
+    ]
   },
   {
     "settlementId": "niechorze",
@@ -640,9 +653,7 @@
       "restaurant",
       "hotel",
       "hostel"
-    ],
-    "notes": "Przystań morska w Niechorzu.",
-    "source": "Regionalny wykaz przystani morskich."
+    ]
   },
   {
     "settlementId": "pobierowo",
@@ -672,9 +683,7 @@
       "restaurant",
       "hotel",
       "hostel"
-    ],
-    "notes": "Mały port morski w Mrzeżynie.",
-    "source": "Regionalny wykaz portów morskich."
+    ]
   },
   {
     "settlementId": "dzwirzyno",
@@ -684,9 +693,7 @@
       "restaurant",
       "hotel",
       "hostel"
-    ],
-    "notes": "Mały port morski w Dźwirzynie.",
-    "source": "Regionalny wykaz portów morskich."
+    ]
   },
   {
     "settlementId": "grzybowo",
@@ -706,9 +713,7 @@
       "restaurant",
       "hotel",
       "hostel"
-    ],
-    "notes": "Przystań morska w Dąbkach.",
-    "source": "Regionalny wykaz przystani morskich."
+    ]
   },
   {
     "settlementId": "jaroslawiec",
@@ -718,9 +723,7 @@
       "restaurant",
       "hotel",
       "hostel"
-    ],
-    "notes": "Przystań morska w Jarosławcu.",
-    "source": "Regionalny wykaz przystani morskich."
+    ]
   },
   {
     "settlementId": "chlopy",
@@ -730,9 +733,7 @@
       "restaurant",
       "hotel",
       "hostel"
-    ],
-    "notes": "Przystań morska w Chłopach.",
-    "source": "Regionalny wykaz przystani morskich."
+    ]
   },
   {
     "settlementId": "sarbinowo",
@@ -918,17 +919,13 @@
       "restaurant",
       "hotel",
       "hostel"
-    ],
-    "notes": "Mały port morski w Lubinie na wyspie Wolin.",
-    "source": "Regionalny wykaz portów morskich."
+    ]
   },
   {
     "settlementId": "trzebiez",
     "features": [
       "grocery_store"
-    ],
-    "notes": "Mały port morski w Trzebieży.",
-    "source": "Regionalny wykaz portów morskich."
+    ]
   },
   {
     "settlementId": "wapnica",
@@ -938,8 +935,6 @@
       "restaurant",
       "hotel",
       "hostel"
-    ],
-    "notes": "Mały port morski w Wapnicy.",
-    "source": "Regionalny wykaz portów morskich."
+    ]
   }
 ]
