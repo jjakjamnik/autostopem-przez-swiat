@@ -58,7 +58,11 @@
         },
         {
           "id": "pomorskie",
-          "name": "Woj. Pomorskie"
+          "name": "Woj. Pomorskie",
+          "dataPath": "data/countries/pl/provinces/pomorskie/cities.json",
+          "facilitiesPath": "data/countries/pl/provinces/pomorskie/facilities.json",
+          "villagesPath": "data/countries/pl/provinces/pomorskie/villages.json",
+          "roadsPath": "data/countries/pl/provinces/pomorskie/roads.json"
         },
         {
           "id": "slaskie",
