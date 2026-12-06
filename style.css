@@ -385,3 +385,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid #d6b77c;outline-
 
 
 /* PLECAK — pojedynczy, odtworzony ekran magazynu przedmiotów */
+
+
+/* Plecak: ukryj wspólny nagłówek ekranu, bo ma własny nagłówek wewnątrz. */
+.game-main:has(#screen-inventory.active) > .screen-heading{display:none!important}
