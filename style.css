@@ -512,3 +512,8 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid #d6b77c;outline-
 @media(max-width:900px){#screen-journal .journal-full{padding:22px}#screen-journal .journal-entry{grid-template-columns:64px 10px minmax(0,1fr);gap:9px;padding:13px 11px}#screen-journal .journal-entry>div{padding-left:10px}#screen-journal .journal-entry>div>b{font-size:15px}}
 @media(prefers-reduced-motion:reduce){#screen-journal .journal-entry{transition:none}}
 
+/* Cel wyprawy — czerwony znacznik niezależny od odkrycia miejscowości */
+.city-pin.goal{background:#e5483b!important;border-color:#fff0df;box-shadow:0 0 0 4px #e5483b55,0 0 15px #e5483bcc,0 2px 7px #142016dd;transform:scale(1.28);z-index:5}
+.city-map-popup button+button{margin-top:7px}
+.city-map-popup button[data-city-popup-goal]{background:#a9342c;border-color:#7f2823;color:#fff4e8}
+.city-map-popup button[data-city-popup-clear-goal]{background:#5b4938;border-color:#88734e;color:#f5e6ca}
