@@ -303,3 +303,13 @@ body.mobile-app{font-size:14px;padding-bottom:env(safe-area-inset-bottom);backgr
 .mobile-app .quick-slot-icon,.mobile-app .quick-slot>b{font-size:21px}
 .mobile-app .quick-inventory-open{height:36px;padding:0 7px;font-size:7px}
 .mobile-app .game-main{padding-bottom:100px}
+
+/* Brązowe belki na górze także w układzie mobilnym */
+.mobile-app .game-topbar{background:linear-gradient(180deg,#60452f 0%,#493526 100%);border-bottom-color:#8a6949}
+.mobile-app .player-statusbar{background:linear-gradient(180deg,#654a32 0%,#513a29 100%);border-bottom-color:#8a6949}
+.mobile-app .player-statusbar .status-cell{border-color:rgba(226,194,151,.22)}
+.mobile-app .player-statusbar .status-cell small{color:#d1b894}
+.mobile-app .player-statusbar .status-cell b{color:#f0e2cd}
+.mobile-app .player-statusbar .need-hud i,.mobile-app .player-statusbar .xp-hud>i{background:#35271d}
+.mobile-app .player-statusbar .need-hud i em{background:#bca078}
+.mobile-app .player-statusbar .xp-hud>i em{background:#d4ad72}
