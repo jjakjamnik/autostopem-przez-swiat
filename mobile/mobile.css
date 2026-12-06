@@ -294,3 +294,6 @@ body.mobile-app{font-size:14px;padding-bottom:env(safe-area-inset-bottom);backgr
 .mobile-app .top-actions .map-link{border-color:#86a9a0;background:linear-gradient(145deg,#315b57,#203d3a);color:#e0fff8}
 .mobile-app .inventory-diagnostics pre{font-size:9px}
 
+
+/* Plecak V3: wspólny układ z desktopem, dopasowany do szerokości telefonu. */
+@media(max-width:700px){.mobile-app .bp-grid{grid-template-columns:1fr}.mobile-app .backpack-v3{padding:14px}}

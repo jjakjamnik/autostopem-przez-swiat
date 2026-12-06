@@ -252,67 +252,91 @@ $("continue-game").addEventListener("click",()=>{if(!loadGame()){toast("Nie znal
 $("save-game").addEventListener("click",()=>saveGame(false));
 function addLog(title,desc){const stamp=state.date.toISOString();state.journal.unshift({date:stamp,title:String(title),description:String(desc)});const e=document.createElement("div");e.className="timeline-entry";e.innerHTML='<time></time><i></i><div><b></b><p></p></div>';const d=new Date(stamp);e.querySelector("time").textContent=d.toLocaleDateString("pl-PL",{day:"2-digit",month:"2-digit"})+" · "+d.toLocaleTimeString("pl-PL",{hour:"2-digit",minute:"2-digit"});e.querySelector("b").textContent=title;e.querySelector("p").textContent=desc;$("journey-log").prepend(e);renderJournal();saveGame(true)}
 function renderJournal(){const el=$("journal-entries");if(!el)return;$("journal-count").textContent=state.journal.length+" wpisów";$("journal-current-date").textContent=state.date.toLocaleDateString("pl-PL");$("journal-current-location").textContent=state.trip?"W drodze":(cities[state.city]?.name||"—");el.innerHTML=state.journal.map(x=>{const d=new Date(x.date);return '<article class="journal-entry"><time><b>'+d.toLocaleTimeString("pl-PL",{hour:"2-digit",minute:"2-digit"})+'</b><small>'+d.toLocaleDateString("pl-PL")+'</small></time><i></i><div><b>'+escapeHtml(x.title)+'</b><p>'+escapeHtml(x.description)+'</p></div></article>'}).join("")||'<div class="journal-empty">Twoja historia zacznie się tutaj.</div>'}
+/* PLECAK V3 — jeden magazyn przedmiotów, wyposażenie pozostaje w slotach plecaka. */
+const BACKPACK_V3_KEY="autostopemPrzezSwiat_backpack_v3";
 function normalizeBackpack(items){
  if(!Array.isArray(items))return [];
  const merged=new Map();
- items.forEach(entry=>{if(!entry||typeof entry.id!=="string"||!entry.id)return;const qty=Math.max(1,Math.floor(Number(entry.qty)||1));const current=merged.get(entry.id)||0;merged.set(entry.id,current+qty)});
+ for(const entry of items){
+  if(!entry||typeof entry.id!=="string"||!entry.id)continue;
+  const qty=Math.max(1,Math.floor(Number(entry.qty)||1));
+  merged.set(entry.id,(merged.get(entry.id)||0)+qty);
+ }
  return [...merged.entries()].slice(0,10).map(([id,qty])=>({id,qty}));
 }
 function readBackpackSnapshot(){
- try{const data=JSON.parse(localStorage.getItem(BACKPACK_KEY)||"null");return{items:normalizeBackpack(data?.items),equipment:data?.equipment&&typeof data.equipment==="object"?data.equipment:null}}catch{return{items:[],equipment:null}}
+ for(const key of [BACKPACK_V3_KEY,BACKPACK_KEY]){
+  try{
+   const data=JSON.parse(localStorage.getItem(key)||"null");
+   if(data&&Array.isArray(data.items))return {items:normalizeBackpack(data.items),equipment:data.equipment&&typeof data.equipment==="object"?data.equipment:null};
+  }catch(error){console.warn("Nie udało się odczytać kopii plecaka",key,error)}
+ }
+ return {items:[],equipment:null};
 }
 function writeBackpackSnapshot(){
- try{localStorage.setItem(BACKPACK_KEY,JSON.stringify({version:2,items:normalizeBackpack(state.inventory),equipment:state.equipment||{sleep:null,headphones:false},updatedAt:new Date().toISOString()}));return true}catch(error){console.warn("Nie udało się zabezpieczyć plecaka",error);return false}
+ try{
+  const snapshot={version:3,items:normalizeBackpack(state.inventory),equipment:state.equipment||{sleep:null,headphones:false},updatedAt:new Date().toISOString()};
+  localStorage.setItem(BACKPACK_V3_KEY,JSON.stringify(snapshot));
+  localStorage.setItem(BACKPACK_KEY,JSON.stringify(snapshot));
+  return true;
+ }catch(error){console.warn("Nie udało się zabezpieczyć plecaka",error);return false}
 }
 function slots(){return normalizeBackpack(state.inventory).length}
 function addToBackpack(id,qty=1){
- const item=ITEM_CATALOG.find(entry=>entry.id===id);if(!item)return false;
+ if(!ITEM_CATALOG.some(item=>item.id===id))return false;
  state.inventory=normalizeBackpack(state.inventory);
+ const amount=Math.max(1,Math.floor(Number(qty)||1));
  const own=state.inventory.find(entry=>entry.id===id);
- if(own)own.qty+=Math.max(1,Math.floor(Number(qty)||1));
- else{if(state.inventory.length>=10)return false;state.inventory.push({id,qty:Math.max(1,Math.floor(Number(qty)||1))})}
+ if(own)own.qty+=amount;
+ else{if(state.inventory.length>=10)return false;state.inventory.push({id,qty:amount})}
  writeBackpackSnapshot();return true;
 }
 function removeFromBackpack(id,qty=1){
- const item=state.inventory.find(entry=>entry.id===id);if(!item)return false;
- item.qty-=Math.max(1,Math.floor(Number(qty)||1));if(item.qty<=0)state.inventory=state.inventory.filter(entry=>entry.id!==id);
+ const entry=state.inventory.find(item=>item.id===id);if(!entry)return false;
+ entry.qty-=Math.max(1,Math.floor(Number(qty)||1));
+ if(entry.qty<=0){
+  state.inventory=state.inventory.filter(item=>item.id!==id);
+  const def=ITEM_CATALOG.find(item=>item.id===id);
+  if(def?.equipment){
+   if(def.equipment==="headphones")state.equipment.headphones=false;
+   else if(state.equipment?.[def.equipment]===id)delete state.equipment[def.equipment];
+  }
+ }
  writeBackpackSnapshot();return true;
 }
 function isItemEquipped(item){
  if(!item?.equipment)return false;
- if(item.equipment==="headphones")return state.equipment?.headphones===true;
- return state.equipment?.[item.equipment]===item.id;
+ return item.equipment==="headphones"?state.equipment?.headphones===true:state.equipment?.[item.equipment]===item.id;
 }
 function renderInventory(){
- const el=$("inventory-grid");if(!el)return;
+ const root=$("backpack-root"),grid=$("backpack-slots"),count=$("backpack-count");
+ if(!root||!grid)return;
  state.inventory=normalizeBackpack(state.inventory);
- const used=$("inventory-used");if(used)used.textContent=state.inventory.length+" / 10";
- el.innerHTML=Array.from({length:10},(_,index)=>{
+ if(count)count.textContent=state.inventory.length+" / 10";
+ grid.innerHTML=Array.from({length:10},(_,index)=>{
   const entry=state.inventory[index];
-  if(!entry)return '<div class="inventory-slot empty"><span class="slot-number">'+(index+1)+'</span><b>＋</b><small>PUSTY SLOT</small></div>';
+  if(!entry)return '<div class="bp-slot bp-empty"><span class="bp-number">'+(index+1)+'</span><span class="bp-plus">＋</span><small>PUSTY SLOT</small></div>';
   const item=ITEM_CATALOG.find(def=>def.id===entry.id);
-  if(!item)return '<div class="inventory-slot filled"><span>📦</span><div><b>'+escapeHtml(entry.id)+'</b><small>'+entry.qty+' szt. · nieznany przedmiot</small></div></div>';
+  if(!item)return '<div class="bp-slot"><span class="bp-icon">📦</span><div class="bp-info"><b>'+escapeHtml(entry.id)+'</b><small>'+entry.qty+' szt. · nieznany przedmiot</small></div></div>';
   const equipped=isItemEquipped(item);
-  const action=item.effects?"UŻYJ":item.equipment?(equipped?"ZDEJMIJ":"ZAŁÓŻ"):"SZCZEGÓŁY";
-  return '<article class="inventory-slot filled"><span class="item-icon">'+item.icon+'</span><div class="inventory-item-info"><b>'+escapeHtml(item.name)+(equipped?' <i class="equipped-tag">ZAŁOŻONO</i>':'')+'</b><small>'+entry.qty+' szt. · '+escapeHtml(item.effect||"Przedmiot podróżny")+'</small></div><button type="button" data-use="'+escapeHtml(item.id)+'">'+action+'</button></article>';
+  const action=item.equipment?(equipped?"ZDEJMIJ":"ZAŁÓŻ"):(item.effects?"UŻYJ":"INFO");
+  return '<article class="bp-slot bp-filled"><span class="bp-icon">'+(item.icon||"📦")+'</span><div class="bp-info"><b>'+escapeHtml(item.name)+(equipped?'<i class="bp-equipped">ZAŁOŻONO</i>':"")+'</b><small>'+entry.qty+' szt. · '+escapeHtml(item.effect||"Przedmiot podróżny")+'</small></div><button type="button" class="bp-action" data-backpack-action="'+(item.equipment?"equip":item.effects?"use":"info")+'" data-item-id="'+escapeHtml(item.id)+'">'+action+'</button></article>';
  }).join("");
- const active=Object.entries(state.equipment||{}).filter(([slot,id])=>id&&slot!=="headphones").map(([slot,id])=>ITEM_CATALOG.find(item=>item.id===id)?.name).filter(Boolean);
- if(state.equipment?.headphones)active.push("Słuchawki");
- const summary=$("equipment-summary");if(summary)summary.textContent=active.length?"ZAŁOŻONE: "+active.join(" · "):"Nie masz aktualnie założonego wyposażenia.";
 }
 function useItem(id){
  const entry=state.inventory.find(item=>item.id===id),item=ITEM_CATALOG.find(def=>def.id===id);
  if(!entry||!item)return;
  if(item.equipment){
-  if(item.equipment==="headphones")state.equipment.headphones=!state.equipment.headphones;
-  else if(state.equipment[item.equipment]===id)delete state.equipment[item.equipment];
+  const wasEquipped=isItemEquipped(item);
+  if(item.equipment==="headphones")state.equipment.headphones=!wasEquipped;
+  else if(wasEquipped)delete state.equipment[item.equipment];
   else state.equipment[item.equipment]=id;
-  addLog(state.equipment[item.equipment]===id||item.equipment==="headphones"&&state.equipment.headphones?"Założono wyposażenie":"Zdjęto wyposażenie",item.name);
+  addLog(wasEquipped?"Zdjęto wyposażenie":"Założono wyposażenie",item.name);
   writeBackpackSnapshot();renderInventory();saveGame(true);return;
  }
- if(!item.effects){toast(item.name+": "+item.effect);return;}
+ if(!item.effects){toast(item.name+": "+(item.effect||"Nie można użyć tego przedmiotu."));return;}
  Object.entries(item.effects).forEach(([key,value])=>{if(state.needs[key]!==undefined)state.needs[key]=Math.min(100,Math.max(0,state.needs[key]+Number(value||0)))});
- removeFromBackpack(id,1);recalculateHealth();addLog("Użyto: "+item.name,item.effect);hud();renderInventory();saveGame(true);
+ removeFromBackpack(id,1);recalculateHealth();addLog("Użyto: "+item.name,item.effect||"");hud();renderInventory();saveGame(true);
 }
 function openFacilityShop(type){if(state.trip){toast("Zakupy będą dostępne dopiero po dotarciu do miasta.");return}const allowed=SHOP_ITEM_ACCESS[type];if(!allowed)return toast("W tej miejscowości nie ma takiego punktu sprzedaży.");activeShopType=type;shopCategory="all";document.querySelectorAll("[data-shop-category]").forEach(button=>button.classList.toggle("active",button.dataset.shopCategory==="all"));$("shop-kind-label").textContent=SHOP_NAMES[type]||"Sklep";$("shop-title").textContent=type==="restaurant"?"Zamów coś do jedzenia":type==="bar"?"Oferta baru":"Wybierz produkty";$("shop-description").textContent=type==="restaurant"||type==="bar"?"Kupujesz gotowe jedzenie i napoje dostępne na miejscu.":"Asortyment zależy od rodzaju sklepu i miejscowości.";showModal("start-shop-modal");renderShop()}
 function openAvailableShop(){if(state.trip){toast("Podczas podróży nie możesz robić zakupów.");return}const features=cities[state.city]?.features||[];const type=["supermarket","grocery_store","electronics_store","pharmacy","restaurant","bar"].find(key=>features.includes(key));if(!type){toast("W tej miejscowości nie ma dostępnego sklepu ani lokalu gastronomicznego.");return}openFacilityShop(type)}
@@ -331,7 +355,7 @@ function buyItem(id){
  else addLog("Zakup: "+item.name,"Kupiono "+item.name+" za "+item.price+" zł.");
  hud();renderShop();renderInventory();saveGame(true);
 }
-document.addEventListener("click",e=>{const work=e.target.closest("[data-work]");if(work){startWorkActivity(work.dataset.work);return}const b=e.target.closest("[data-buy]");if(b){buyItem(b.dataset.buy);return}const u=e.target.closest("[data-use]");if(u){useItem(u.dataset.use);return}const c=e.target.closest("[data-shop-category]");if(c){shopCategory=c.dataset.shopCategory;document.querySelectorAll("[data-shop-category]").forEach(z=>z.classList.toggle("active",z===c));renderShop();return}const a=e.target.closest("[data-phone-app]");if(a){const app=a.dataset.phoneApp;$("phone-app-title").textContent=({map:"Mapa",timetable:"Rozkład jazdy",weather:"Pogoda",contacts:"Kontakty",shop:"Sklep",music:"Muzyka"})[app]||"Aplikacja";$("phone-app-description").textContent=app==="shop"?"Sklep podróżnika. Przeglądaj dostępne przedmioty i kupuj wyposażenie, jedzenie oraz napoje.":app==="music"?"Odtwarzacz muzyki. Ta funkcja jako pierwsza zostanie wyłączona przy uszkodzeniu telefonu.":"Ta aplikacja zostanie połączona z mechanikami gry w kolejnym etapie.";document.querySelectorAll("[data-phone-app]").forEach(z=>z.classList.toggle("selected",z===a));if(app==="shop"){openAvailableShop();}if(app==="timetable"){setScreen("phone");renderBusTimetable();}}});
+document.addEventListener("click",e=>{const work=e.target.closest("[data-work]");if(work){startWorkActivity(work.dataset.work);return}const b=e.target.closest("[data-buy]");if(b){buyItem(b.dataset.buy);return}const u=e.target.closest("[data-backpack-action]");if(u){if(u.dataset.backpackAction==="info"){const item=ITEM_CATALOG.find(x=>x.id===u.dataset.itemId);if(item)toast(item.name+": "+(item.effect||"Przedmiot podróżny"));}else useItem(u.dataset.itemId);return}const c=e.target.closest("[data-shop-category]");if(c){shopCategory=c.dataset.shopCategory;document.querySelectorAll("[data-shop-category]").forEach(z=>z.classList.toggle("active",z===c));renderShop();return}const a=e.target.closest("[data-phone-app]");if(a){const app=a.dataset.phoneApp;$("phone-app-title").textContent=({map:"Mapa",timetable:"Rozkład jazdy",weather:"Pogoda",contacts:"Kontakty",shop:"Sklep",music:"Muzyka"})[app]||"Aplikacja";$("phone-app-description").textContent=app==="shop"?"Sklep podróżnika. Przeglądaj dostępne przedmioty i kupuj wyposażenie, jedzenie oraz napoje.":app==="music"?"Odtwarzacz muzyki. Ta funkcja jako pierwsza zostanie wyłączona przy uszkodzeniu telefonu.":"Ta aplikacja zostanie połączona z mechanikami gry w kolejnym etapie.";document.querySelectorAll("[data-phone-app]").forEach(z=>z.classList.toggle("selected",z===a));if(app==="shop"){openAvailableShop();}if(app==="timetable"){setScreen("phone");renderBusTimetable();}}});
 $("finish-start-shopping")?.addEventListener("click",()=>{$("start-shop-modal")?.classList.add("hidden");activeShopType="starter";renderInventory();saveGame(true)});
 document.addEventListener("click",event=>{const facility=event.target.closest("[data-facility-shop]");if(facility)openFacilityShop(facility.dataset.facilityShop);const transport=event.target.closest("[data-transport-facility]");if(transport){const type=transport.dataset.transportFacility,mode=type==="rail_station"?"train":"bus";timetableAccessMode="station";$("timetable-mode").value=mode;$("timetable-search").value="";setScreen("phone",true);renderBusTimetable();$("phone-app-title").textContent=type==="rail_station"?"Tablica odjazdów · dworzec kolejowy":"Tablica odjazdów · dworzec autobusowy";$("phone-app-description").textContent="Kup bilet na miejscu. Nie potrzebujesz telefonu.";}});
 

@@ -410,3 +410,29 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid #d6b77c;outline-
 .inventory-diagnostics{display:none!important}
 @media(max-width:700px){.inventory-grid{grid-template-columns:1fr;gap:8px}.inventory-slot{min-height:78px;padding:10px}.inventory-slot button{padding:9px 10px}}
 
+
+
+/* PLECAK V3 — całkowicie niezależny układ, bez starego panelu wyposażenia. */
+#screen-inventory>#backpack-root{display:block!important}
+#screen-inventory .inventory-panel,#screen-inventory .equipment-note,#screen-inventory .equipment-summary{display:none!important}
+.backpack-v3{width:100%;min-height:320px;padding:24px;background:linear-gradient(145deg,#263a2b,#203327);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px #0a130d25}
+.bp-heading{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:18px}
+.bp-heading h2{font:600 29px var(--serif);color:#e8dfc9;margin:8px 0}
+.bp-heading p{margin:0;color:#aaa38c;font-size:11px;line-height:1.5}
+.bp-heading> b{flex:0 0 auto;color:#e5d4aa;font-size:15px}
+.bp-capacity{display:flex;justify-content:space-between;align-items:center;padding:11px 14px;margin-bottom:12px;background:#1b3023;border:1px solid #536447;color:#c9bd9e;font-size:9px;letter-spacing:1px}
+.bp-capacity b{color:#e6d3a8;font-size:10px}
+.bp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.bp-slot{display:flex;align-items:center;gap:12px;min-width:0;min-height:88px;padding:12px;background:#17271d;border:1px solid #536447;border-radius:8px}
+.bp-slot.bp-empty{position:relative;justify-content:center;flex-direction:column;gap:4px;border-style:dashed;background:#1b2c21;color:#829078}
+.bp-number{position:absolute;top:7px;left:9px;font-size:9px;color:#77836d}
+.bp-plus{font-size:22px;color:#8e9a80}
+.bp-slot small{display:block;color:#a9a184;font-size:9px;line-height:1.4}
+.bp-icon{flex:0 0 38px;width:38px;text-align:center;font-size:29px}
+.bp-info{flex:1;min-width:0}
+.bp-info>b{display:block;color:#eee2c5;font-size:11px;line-height:1.4}
+.bp-info>small{margin-top:5px}
+.bp-equipped{display:inline-block;margin-left:6px;color:#d6bd7f;font-size:8px;font-style:normal;letter-spacing:.5px}
+.bp-action{flex:0 0 auto;padding:8px 10px;border-radius:5px;background:#526b43;border:1px solid #91a16f;color:#fff0d0;font-size:8px;font-weight:800;letter-spacing:.5px;cursor:pointer}
+.bp-action:hover{filter:brightness(1.12)}
+@media(max-width:700px){.backpack-v3{padding:14px}.bp-grid{grid-template-columns:1fr;gap:8px}.bp-slot{min-height:78px;padding:10px}.bp-action{padding:9px 10px}}
