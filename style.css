@@ -485,3 +485,30 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid #d6b77c;outline-
 #screen-sleep .sleep-bed-illustration>span:first-child{width:68px;height:68px;font-size:40px}
 #screen-sleep .sleep-panel h3{font-size:22px}
 #screen-sleep .sleep-panel p{font-size:12px}
+
+/* DZIENNIK PODRÓŻNIKA — kronika wyprawy */
+#screen-journal{max-width:1120px;margin:0 auto}
+#screen-journal .journal-full{position:relative;overflow:hidden;min-height:520px;padding:clamp(24px,3vw,42px);background:linear-gradient(145deg,rgba(232,220,191,.97),rgba(211,196,160,.97));border:1px solid #9c895f;color:#3b3527;box-shadow:0 18px 48px #08130b55,inset 0 0 0 7px rgba(255,255,255,.13)}
+#screen-journal .journal-full:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.18;background:repeating-linear-gradient(0deg,transparent 0 31px,#8f805f 32px,transparent 33px);mask-image:linear-gradient(to bottom,transparent,black 180px)}
+#screen-journal .journal-full:after{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,#42583d,#9c7547,#42583d)}
+#screen-journal .section-index{position:relative;color:#80643e;letter-spacing:2.5px}
+#screen-journal .journal-full h2{position:relative;margin:10px 0 7px;color:#332f24;font:600 clamp(30px,3vw,42px)/1.1 var(--serif)}
+#screen-journal .journal-full>p{position:relative;margin:0;color:#70664f;font-size:12px;line-height:1.7}
+#screen-journal .journal-date-line{position:relative;display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin:25px 0 24px;padding:13px 15px;background:#344a35;color:#e8dfc9;border:1px solid #68744e;box-shadow:0 5px 14px #25332422;font-size:10px;letter-spacing:.35px}
+#screen-journal .journal-date-line>b{color:#f0d7a5;font-size:12px}
+#screen-journal .journal-date-line small{margin-left:auto;padding:5px 9px;border:1px solid #a9a07866;border-radius:20px;color:#e3d6b7;font-size:9px;white-space:nowrap}
+#screen-journal .journal-entries{position:relative;display:grid;gap:10px;padding:2px 0 4px 5px}
+#screen-journal .journal-entry{position:relative;display:grid;grid-template-columns:78px 14px minmax(0,1fr);align-items:start;gap:14px;padding:16px 18px;background:rgba(255,252,239,.67);border:1px solid #b6a780;border-left:3px solid #728052;box-shadow:0 4px 12px #59482b12;transition:transform .18s ease,background .18s ease,box-shadow .18s ease}
+#screen-journal .journal-entry:hover{transform:translateX(3px);background:#fffaf0;box-shadow:0 7px 18px #59482b20}
+#screen-journal .journal-entry time{display:flex;flex-direction:column;gap:4px;padding-top:1px;color:#786746}
+#screen-journal .journal-entry time b{font:700 17px var(--sans);color:#42533a;letter-spacing:.3px}
+#screen-journal .journal-entry time small{font-size:9px;color:#877b60}
+#screen-journal .journal-entry>i{position:relative;width:9px;height:9px;margin:6px auto 0;border-radius:50%;background:#a87943;box-shadow:0 0 0 4px #a8794320}
+#screen-journal .journal-entry>div{min-width:0;padding-left:14px;border-left:1px solid #c8b994}
+#screen-journal .journal-entry>div>b{display:block;color:#3d4431;font:600 17px/1.35 var(--serif)}
+#screen-journal .journal-entry p{margin:5px 0 0;color:#70674f;font-size:11px;line-height:1.7;overflow-wrap:anywhere}
+#screen-journal .journal-empty{padding:42px 24px;text-align:center;background:rgba(255,252,239,.55);border:1px dashed #aa9870;color:#71674f;font:italic 17px var(--serif);line-height:1.8}
+#screen-journal .journal-empty:before{content:"✧";display:block;margin-bottom:12px;color:#9a7848;font:28px var(--serif)}
+@media(max-width:900px){#screen-journal .journal-full{padding:22px}#screen-journal .journal-entry{grid-template-columns:64px 10px minmax(0,1fr);gap:9px;padding:13px 11px}#screen-journal .journal-entry>div{padding-left:10px}#screen-journal .journal-entry>div>b{font-size:15px}}
+@media(prefers-reduced-motion:reduce){#screen-journal .journal-entry{transition:none}}
+
