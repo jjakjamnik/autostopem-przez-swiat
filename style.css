@@ -521,12 +521,12 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid #d6b77c;outline-
 /* ŚWIAT I PODRÓŻ — cztery równe panele w układzie 2 × 2 */
 .world-dashboard{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(330px,auto);gap:15px;align-items:stretch}
 .world-dashboard .world-layout,.world-dashboard .right-stack,.world-dashboard .world-support-grid{display:contents}
-.world-dashboard .map-card,.world-dashboard .hitchhike-panel,.world-dashboard .location-card,.world-dashboard .activity-card{width:100%;height:100%;min-width:0;min-height:330px;margin:0}
+.world-dashboard .map-card,.world-dashboard .hitchhike-panel,.world-dashboard .location-card,.world-dashboard .activity-card{width:100%;height:auto;aspect-ratio:1/1;min-width:0;min-height:430px;margin:0}
 .world-dashboard .hitchhike-panel{display:flex;flex-direction:column;justify-content:flex-start}
 .world-dashboard .hitchhike-panel .hitchhike-offer{margin-top:auto}
 .world-dashboard .map-card{display:flex;flex-direction:column}
-.world-dashboard .map-card .real-map{flex:1;min-height:280px}
-@media(max-width:900px){.world-dashboard{grid-template-columns:1fr;grid-auto-rows:auto}.world-dashboard .map-card,.world-dashboard .hitchhike-panel,.world-dashboard .location-card,.world-dashboard .activity-card{min-height:0}.world-dashboard .map-card .real-map{min-height:300px}}
+.world-dashboard .map-card .real-map{flex:1;min-height:340px}
+@media(max-width:900px){.world-dashboard{grid-template-columns:1fr;grid-auto-rows:auto}.world-dashboard .map-card,.world-dashboard .hitchhike-panel,.world-dashboard .location-card,.world-dashboard .activity-card{height:auto;aspect-ratio:auto;min-height:0}.world-dashboard .map-card .real-map{min-height:300px}}
 /* Wybór slotów zapisu */
 .save-slots-window{width:min(900px,96vw)}
 .save-slot-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:22px 0 8px}
