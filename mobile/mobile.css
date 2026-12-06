@@ -326,7 +326,6 @@ body.mobile-app{font-size:14px;padding-bottom:env(safe-area-inset-bottom);backgr
 .mobile-app .sleep-screen-heading h2{margin:7px 0;font-family:var(--display-font,Georgia,serif);font-size:clamp(23px,6vw,30px);line-height:1.2;color:var(--text)}
 .mobile-app .sleep-screen-heading p{margin:0;color:var(--muted);font-size:12px;line-height:1.6}
 .mobile-app #screen-sleep .sleep-panel{display:block!important;width:100%;box-sizing:border-box;margin:0;padding:16px;border:1px solid var(--line);border-radius:13px;background:linear-gradient(145deg,#263b2c,#1b2b20);color:#f2e7d0;box-shadow:0 12px 28px #0003}
-.mobile-app #screen-sleep .sleep-panel.hidden{display:block!important}
 .mobile-app .sleep-bed-illustration{display:flex;align-items:center;gap:12px;padding:12px;margin-bottom:15px;border-radius:10px;background:#ffffff0b}
 .mobile-app .sleep-bed-illustration>span:first-child{font-size:34px}
 .mobile-app .sleep-bed-illustration>div{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}
