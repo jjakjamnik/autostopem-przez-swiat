@@ -236,8 +236,9 @@ function hud(){
 function canStartSleep(){return !state.gameOver&&!state.trip&&!state.activity&&!state.pendingBusTicket&&!state.hitchhike?.active&&!state.hitchhike?.searching&&!state.hitchhike?.offer}
 function renderSleepPanel(){
  const panel=$("sleep-panel");if(!panel)return;
- const active=!!state.sleep;panel.classList.toggle("hidden",!active&&!canStartSleep());
+ const active=!!state.sleep,available=canStartSleep();panel.classList.remove("hidden");
  $("sleep-ready").classList.toggle("hidden",active);$("sleep-active").classList.toggle("hidden",!active);
+ const startButton=$("sleep-start"),unavailable=$("sleep-unavailable");if(startButton)startButton.disabled=!available&&!active;if(unavailable){unavailable.classList.toggle("hidden",available||active);unavailable.textContent=state.trip?"Podczas podróży nie możesz spać.":state.activity?"Najpierw zakończ pracę dorywczą.":state.pendingBusTicket?"Poczekaj na odjazd lub anuluj bilet.":state.hitchhike?.active||state.hitchhike?.searching||state.hitchhike?.offer?"Zakończ oczekiwanie na autostop, zanim położysz się spać.":"W tej chwili odpoczynek jest niedostępny.";}
  $("game-shell").classList.toggle("sleeping-mode",active);
  if(active){
   const remaining=Math.max(0,state.sleep.durationHours-state.sleep.elapsedHours),progress=Math.min(100,state.sleep.elapsedHours/state.sleep.durationHours*100);

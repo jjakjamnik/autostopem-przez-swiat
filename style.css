@@ -457,3 +457,20 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid #d6b77c;outline-
 .shop-benefit-group>header{display:flex;flex-direction:column;gap:4px;padding:0 0 8px;border-bottom:1px solid #c8b48735}
 .shop-benefit-items{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
 @media(max-width:900px){.shop-benefit-items{grid-template-columns:1fr}}
+
+
+/* Równe, czytelne grupy infrastruktury miejskiej */
+#hud-facilities.city-facility-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:12px;margin-top:12px}
+#hud-facilities>.facility-group{display:flex;flex-direction:column;min-width:0;padding:13px;border:1px solid #c8b48735;border-radius:9px;background:linear-gradient(145deg,#203629,#192b20)}
+.facility-group-heading{display:flex;flex-direction:column;gap:5px;min-height:43px;padding-bottom:9px;border-bottom:1px solid #c8b48725}
+.facility-group-heading>b{color:#d9c69e;font-size:9px;font-weight:800;letter-spacing:1.15px}
+.facility-group-heading>small{color:#9eaa92;font-size:9px;line-height:1.45}
+#hud-facilities .facility-group .city-facility-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:7px;margin-top:10px}
+#hud-facilities .city-facility-chip{justify-content:flex-start;min-width:0;min-height:38px;padding:7px 8px;line-height:1.25;white-space:normal}
+#hud-facilities .city-facility-chip b{flex:0 0 17px;text-align:center}
+#hud-facilities .city-facility-chip>span{margin-left:auto}
+#hud-facilities .facility-group-rest{grid-column:1/-1}
+#hud-facilities .facility-group-rest .city-facility-list{grid-template-columns:repeat(3,minmax(0,1fr))}
+.sleep-unavailable{margin:10px 0 0;padding:9px 11px;border:1px solid #a87c4b66;border-radius:6px;background:#a87c4b18;color:#e3c18f;font-size:10px;line-height:1.5}
+.sleep-panel .primary-small:disabled{opacity:.42;cursor:not-allowed;filter:grayscale(.7)}
+@media(max-width:900px){#hud-facilities.city-facility-list{grid-template-columns:1fr}#hud-facilities .facility-group-rest{grid-column:auto}#hud-facilities .facility-group-rest .city-facility-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
