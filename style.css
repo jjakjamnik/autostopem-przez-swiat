@@ -410,36 +410,3 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid #d6b77c;outline-
 .inventory-diagnostics{display:none!important}
 @media(max-width:700px){.inventory-grid{grid-template-columns:1fr;gap:8px}.inventory-slot{min-height:78px;padding:10px}.inventory-slot button{padding:9px 10px}}
 
-/* Dolny pasek szybkiego ekwipunku — zawsze widoczny podczas gry */
-.quick-inventory-bar{position:fixed;z-index:80;left:210px;right:0;bottom:0;min-height:88px;display:flex;align-items:center;justify-content:center;gap:15px;padding:9px 22px calc(9px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(31,48,36,.96),rgba(15,27,19,.99));border-top:1px solid #8a7952;box-shadow:0 -10px 28px rgba(0,0,0,.28);backdrop-filter:blur(12px)}
-.quick-inventory-label{display:flex;flex-direction:column;gap:5px;min-width:105px;color:#e3d3ad;font-size:10px;font-weight:800;letter-spacing:1.2px}
-.quick-inventory-label small{color:#96977e;font-size:7px;letter-spacing:.8px}
-.quick-inventory-slots{display:grid;grid-template-columns:repeat(10,minmax(45px,58px));gap:6px;max-width:690px;width:100%}
-.quick-slot{position:relative;min-width:0;height:62px;border:1px solid #56664a;border-radius:6px;background:linear-gradient(145deg,#293d2d,#17271d);color:#e8dfc9;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:border-color .15s,transform .15s,background .15s}
-.quick-slot:hover:not(:disabled){transform:translateY(-3px);border-color:#d5b474;background:linear-gradient(145deg,#40583a,#263b2b)}
-.quick-slot:disabled{cursor:default;opacity:.72}
-.quick-slot>small{position:absolute;top:3px;left:5px;color:#a9a184;font-size:8px}
-.quick-slot-icon,.quick-slot>b{font-size:25px;line-height:1;font-style:normal}
-.quick-slot>em{position:absolute;right:4px;bottom:3px;padding:1px 4px;border-radius:4px;background:#111c15;color:#f0d7a8;font-size:9px;font-style:normal;font-weight:800}
-.quick-slot.equipped{border-color:#e0bb70;box-shadow:inset 0 0 0 1px #e0bb7060}
-.quick-equipped-mark{position:absolute;right:4px;top:3px;color:#e8c77d;font-size:10px;font-style:normal}
-.quick-inventory-open{height:42px;padding:0 12px;border:1px solid #8c7650;border-radius:5px;background:#354b35;color:#f0dfbd;font-size:9px;font-weight:800;letter-spacing:.6px;white-space:nowrap;cursor:pointer}
-.game-main{padding-bottom:125px}
-@media(max-width:900px){.quick-inventory-bar{left:0;gap:8px;padding:7px 10px calc(7px + env(safe-area-inset-bottom));min-height:76px}.quick-inventory-label{min-width:65px;font-size:8px}.quick-inventory-label small{font-size:6px}.quick-inventory-slots{grid-template-columns:repeat(10,minmax(44px,1fr));gap:4px;overflow-x:auto;max-width:none;scrollbar-width:thin;padding:2px}.quick-slot{height:54px}.quick-slot-icon,.quick-slot>b{font-size:22px}.quick-inventory-open{height:38px;padding:0 8px;font-size:8px}.game-main{padding-bottom:105px}}
-
-/* Górne belki interfejsu w ciepłym brązie; obszar gry pozostaje zielony */
-.game-topbar{
- background:linear-gradient(180deg,#60452f 0%,#493526 100%);
- border-bottom:1px solid #8a6949;
-}
-.player-statusbar{
- background:linear-gradient(180deg,#654a32 0%,#513a29 100%);
- border-bottom:1px solid #8a6949;
- box-shadow:0 6px 18px rgba(8,12,8,.35);
-}
-.player-statusbar .status-cell{border-color:rgba(226,194,151,.22)}
-.player-statusbar .status-cell small{color:#d1b894}
-.player-statusbar .status-cell b{color:#f0e2cd}
-.player-statusbar .need-hud i,.player-statusbar .trip-progress>i,.player-statusbar .xp-hud>i{background:#35271d}
-.player-statusbar .need-hud i em{background:#bca078}
-.player-statusbar .xp-hud>i em{background:#d4ad72}
