@@ -368,5 +368,15 @@
     "lon": 17.7932,
     "type": "small_town",
     "features": []
+  },
+  {
+    "id": "gorzow-slaski",
+    "name": "Gorzów Śląski",
+    "region": "opolskie",
+    "powiat": "oleski",
+    "lat": 51.028,
+    "lon": 18.423,
+    "type": "small_town",
+    "features": []
   }
 ]

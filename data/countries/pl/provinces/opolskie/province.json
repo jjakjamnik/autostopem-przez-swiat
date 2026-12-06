@@ -2,7 +2,7 @@
   "id": "opolskie",
   "name": "Województwo opolskie",
   "country": "PL",
-  "cityCount": 37,
+  "cityCount": 38,
   "cityDataVersion": 1,
   "source": "Liczba miast: 38 według stanu na 1 stycznia 2026 r. (w tym Branice z prawami miejskimi od 1 stycznia 2026 r.). Współrzędne centrów miejscowości są przybliżone i służą mapie prototypowej. Wsie wybrane ze względu na turystykę, komunikację, walory krajobrazowe i znaczenie regionalne.",
   "settlementTypes": [
@@ -13,7 +13,7 @@
     "village_center",
     "small_village"
   ],
-  "villageCount": 49,
+  "villageCount": 48,
   "settlementCount": 86,
   "villageDataVersion": 1,
   "facilityLocationCount": 86,

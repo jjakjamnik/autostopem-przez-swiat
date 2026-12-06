@@ -398,7 +398,7 @@
     ]
   },
   {
-    "settlementId": "stawiska-op",
+    "settlementId": "stobrawa-op",
     "features": [
       "grocery_store",
       "bus_station"
@@ -465,7 +465,7 @@
     ]
   },
   {
-    "settlementId": "jarnołtowek-op",
+    "settlementId": "jarnoltowek-op",
     "features": [
       "grocery_store",
       "bus_station",
@@ -474,7 +474,7 @@
     ]
   },
   {
-    "settlementId": "konradów-op",
+    "settlementId": "konradow-op",
     "features": [
       "grocery_store",
       "bus_station"
@@ -488,7 +488,7 @@
     ]
   },
   {
-    "settlementId": "krapkowice-chorula-op",
+    "settlementId": "chorula-op",
     "features": [
       "grocery_store",
       "bus_station"
@@ -537,7 +537,7 @@
     ]
   },
   {
-    "settlementId": "murów-op",
+    "settlementId": "murow-op",
     "features": [
       "grocery_store",
       "bus_station"
@@ -558,7 +558,7 @@
     ]
   },
   {
-    "settlementId": "zielęcice-op",
+    "settlementId": "zielecice-op",
     "features": [
       "grocery_store",
       "bus_station"
@@ -600,7 +600,7 @@
     ]
   },
   {
-    "settlementId": "kolonowskie-spor-op",
+    "settlementId": "sporok-op",
     "features": [
       "grocery_store",
       "bus_station"
@@ -635,14 +635,14 @@
     ]
   },
   {
-    "settlementId": "reńska-wies-op",
+    "settlementId": "renska-wies-op",
     "features": [
       "grocery_store",
       "bus_station"
     ]
   },
   {
-    "settlementId": "ciska-op",
+    "settlementId": "cisek-op",
     "features": [
       "grocery_store",
       "bus_station"
@@ -663,35 +663,35 @@
     ]
   },
   {
-    "settlementId": "branice-wies-op",
+    "settlementId": "wlodzienin-op",
     "features": [
       "grocery_store",
       "bus_station"
     ]
   },
   {
-    "settlementId": "glubczyce-wies-op",
+    "settlementId": "pietrowice-op",
     "features": [
       "grocery_store",
       "bus_station"
     ]
   },
   {
-    "settlementId": "kietrz-wies-op",
+    "settlementId": "nowa-cerekwia-op",
     "features": [
       "grocery_store",
       "bus_station"
     ]
   },
   {
-    "settlementId": "glucholazy-wies-op",
+    "settlementId": "podlesie-op",
     "features": [
       "grocery_store",
       "bus_station"
     ]
   },
   {
-    "settlementId": "prudnik-wies-op",
+    "settlementId": "laka-prudnicka-op",
     "features": [
       "grocery_store",
       "bus_station"
