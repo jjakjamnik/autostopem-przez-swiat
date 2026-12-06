@@ -336,9 +336,11 @@ async function generateDriverOffer(){
 }
 function advanceHitchhikeWait(gameHours){
  const h=state.hitchhike;if(!h||state.trip||gameHours<=0)return;
+ // Po zatrzymaniu łapania stopa zegar nie może samoczynnie szukać kolejnych kierowców.
+ if(!h.active&&!h.searching&&!h.offer)return;
  if(h.offer){h.offerTimeLeftHours=Math.max(0,(Number(h.offerTimeLeftHours)||0)-gameHours);if(h.offerTimeLeftHours<=0){const departed=h.offer.destinationId;state.hitchhike={active:true,searching:false,waitedHours:0,totalWaitedHours:h.totalWaitedHours||0,nextAt:hitchhikeWaitTime(),offer:null,offerTimeLeftHours:0};state.hitchhikeWaitingHours=state.hitchhike.totalWaitedHours;addLog("Kierowca odjechał","Nie zdążyłeś podjąć decyzji. Kierowca ruszył dalej bez Ciebie. Zaczynasz szukać kolejnej okazji.");toast("Kierowca odjechał — nie zdążyłeś zdecydować.");renderHitchhikePanel();saveGame(true);return;}renderHitchhikePanel();return;}
  h.waitedHours+=gameHours;h.totalWaitedHours=(Number(h.totalWaitedHours)||0)+gameHours;state.hitchhikeWaitingHours=h.totalWaitedHours;
- if(h.waitedHours>=h.nextAt&&!h.searching){h.active=false;h.searching=true;renderHitchhikePanel();generateDriverOffer().catch(error=>{console.warn("Nie udało się wygenerować kierowcy:",error);h.searching=false;h.active=true;h.waitedHours=0;h.nextAt=hitchhikeWaitTime();renderHitchhikePanel()});}
+ if(h.waitedHours>=h.nextAt&&!h.searching){h.active=false;h.searching=true;renderHitchhikePanel();generateDriverOffer().catch(error=>{console.warn("Nie udało się wygenerować kierowcy:",error);if(state.hitchhike!==h||!state.hitchhike?.searching)return;state.hitchhike={...state.hitchhike,searching:false,active:true,waitedHours:0,nextAt:hitchhikeWaitTime()};renderHitchhikePanel();saveGame(true)});}
  else renderHitchhikePanel();
 }
 function rejectDriverOffer(){
