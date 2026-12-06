@@ -410,3 +410,24 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid #d6b77c;outline-
 
 /* PC: jawny układ dwóch kolumn pod paskiem statystyk podróżnika. */
 @media(min-width:901px){.game-body{display:grid;grid-template-columns:210px minmax(0,1fr);grid-template-areas:"navigation content";align-items:stretch;min-height:calc(100vh - 152px)}.side-nav{grid-area:navigation;min-width:0}.game-main{grid-area:content;align-self:start;min-width:0;width:100%;max-width:none;margin:0;padding:8px 38px 55px}.game-main>.content-screen{width:100%;min-width:0}}
+
+/* Sen podczas spokojnego postoju */
+#game-shell.sleeping-mode{filter:grayscale(1)}
+.sleep-panel{margin-top:16px;padding:15px 16px;border:1px solid rgba(201,174,123,.32);border-radius:10px;background:linear-gradient(145deg,#1d3024,#17271e)}
+.sleep-panel-heading{display:flex;align-items:center;justify-content:space-between}
+.sleep-status-dot{color:#d7c18e;font-size:10px}
+.sleep-panel h3{margin:8px 0 5px;color:#e8dfcc;font:600 19px var(--serif)}
+.sleep-panel p{margin:0 0 12px;color:#aaa58f;font-size:10px;line-height:1.6}
+.sleep-panel label,.sleep-progress-copy span{display:block;margin:10px 0 6px;color:#b8a77f;font-size:8px;font-weight:700;letter-spacing:1.2px}
+.sleep-panel select{width:100%;padding:10px;border:1px solid #6b7157;border-radius:6px;background:#17271e;color:#eee5d3;font:11px var(--sans)}
+.sleep-panel .primary-small{margin-top:11px}
+.sleep-progress-copy{display:flex;justify-content:space-between;align-items:center}
+.sleep-progress-copy b{font-size:12px;color:#e5d4ad}
+.sleep-progress{display:block;height:7px;overflow:hidden;border-radius:10px;background:#101b14}
+.sleep-progress em{display:block;width:0;height:100%;border-radius:10px;background:#c6a66f;transition:width .2s linear}
+#sleep-progress-label{display:block;margin-top:6px;color:#aaa58f;font-size:9px}
+.faq-window{width:min(760px,92vw);max-height:86vh;display:flex;flex-direction:column}
+.faq-content{overflow-y:auto;padding:4px 4px 12px}
+.faq-item{padding:13px 15px;border-bottom:1px solid var(--line)}
+.faq-item h3{margin:0 0 6px;color:#e4d7bc;font:600 16px var(--serif)}
+.faq-item p{margin:0;color:#b4ad98;font-size:11px;line-height:1.75}

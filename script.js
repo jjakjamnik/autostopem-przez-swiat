@@ -30,7 +30,7 @@ Promise.all([
 const SAVE_KEY="autostopemPrzezSwiat_save_v1";
 const BAG_STORAGE_KEY="autostopem_bag_v1";
 const ITEM_CATALOG=itemCatalog;let shopCategory="all",activeShopType="starter";
-const state={city:null,hasPhone:false,date:new Date("2026-07-01T08:00:00"),cash:100,bag:{version:1,slots:Array(10).fill(null),worn:{}},journal:[],needs:{health:100,energy:100,hunger:100,thirst:100,hygiene:100,morale:100},xp:0,level:1,xpNext:100,trip:null,pendingBusTicket:null,travelSteps:[],travelHistory:[],discovered:new Set(),visited:new Set(),hitchhikeWaitingHours:0,hitchhike:{active:false,searching:false,waitedHours:0,nextAt:0,offer:null},activity:null,gameOver:false};
+const state={city:null,hasPhone:false,date:new Date("2026-07-01T08:00:00"),cash:100,bag:{version:1,slots:Array(10).fill(null),worn:{}},journal:[],needs:{health:100,energy:100,hunger:100,thirst:100,hygiene:100,morale:100},xp:0,level:1,xpNext:100,trip:null,pendingBusTicket:null,travelSteps:[],travelHistory:[],discovered:new Set(),visited:new Set(),hitchhikeWaitingHours:0,hitchhike:{active:false,searching:false,waitedHours:0,nextAt:0,offer:null},activity:null,sleep:null,gameOver:false};
 const WORK_ACTIVITIES=[
  {id:"bottles",icon:"♻️",name:"Zbieranie i oddawanie butelek",description:"Obejdź okolicę i zanieś zebrane butelki do punktu skupu.",hours:.5,min:2,max:8,energy:1.2},
  {id:"flyers",icon:"📄",name:"Rozdawanie ulotek",description:"Pomóż lokalnemu punktowi dotrzeć do mieszkańców.",hours:2,min:18,max:30,energy:2.1},
@@ -65,8 +65,8 @@ function initProfileEditor(){
  applyAvatarPreview();
 }
 
-function saveGame(silent=false){try{persistBag();const payload={city:state.city,date:state.date.toISOString(),cash:state.cash,needs:state.needs,xp:state.xp,level:state.level,xpNext:state.xpNext,discovered:[...state.discovered],visited:[...state.visited],trip:state.trip?{...state.trip,elapsed:Date.now()-state.trip.start,start:undefined}:null,hasPhone:state.hasPhone,pendingBusTicket:state.pendingBusTicket,activity:state.activity,travelSteps:state.travelSteps,travelHistory:state.travelHistory,bag:state.bag,journal:state.journal,hitchhikeWaitingHours:state.hitchhikeWaitingHours,hitchhike:state.hitchhike,gameOver:state.gameOver,savedAt:new Date().toISOString()};localStorage.setItem(SAVE_KEY,JSON.stringify(payload));$("continue-game").disabled=false;$("continue-caption").textContent="Zapisano: "+new Date(payload.savedAt).toLocaleString("pl-PL",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});if(!silent)toast("Gra została zapisana na tym urządzeniu.");return true}catch(e){console.warn("Nie udało się zapisać gry",e);if(!silent)toast("Nie udało się zapisać gry w tej przeglądarce.");return false}}
-function loadGame(){try{const raw=localStorage.getItem(SAVE_KEY);if(!raw)return false;const p=JSON.parse(raw);if(!p||!cities[p.city])return false;state.city=p.city;state.date=new Date(p.date);state.cash=Number(p.cash)||0;state.needs={...state.needs,...p.needs};Object.keys(state.needs).forEach(key=>{state.needs[key]=Math.max(0,Math.min(100,Number(state.needs[key])||0))});recalculateHealth();state.hitchhikeWaitingHours=Number(p.hitchhikeWaitingHours)||0;state.hitchhike=p.hitchhike?{active:!!p.hitchhike.active,searching:false,waitedHours:Number(p.hitchhike.waitedHours)||0,nextAt:Number(p.hitchhike.nextAt)||0,offer:p.hitchhike.offer||null,totalWaitedHours:Number(p.hitchhike.totalWaitedHours)||Number(p.hitchhike.waitedHours)||0,offerTimeLeftHours:Number.isFinite(Number(p.hitchhike.offerTimeLeftHours))?Number(p.hitchhike.offerTimeLeftHours):(p.hitchhike.offer?1/6:0)}:{active:false,searching:false,waitedHours:0,nextAt:0,offer:null};state.gameOver=!!p.gameOver;state.xp=Math.round((Number(p.xp)||0)*10)/10;state.level=Number(p.level)||1;state.xpNext=Number(p.xpNext)||100;state.discovered=new Set(p.discovered||[p.city]);state.visited=new Set(p.visited||[p.city]);state.trip=p.trip?{...p.trip,start:Date.now()-(Number(p.trip.elapsed)||0)}:null;state.pendingBusTicket=p.pendingBusTicket||null;state.activity=p.activity&&Number(p.activity.remainingHours)>0?p.activity:null;state.hasPhone=!!p.hasPhone||!!(state.pendingBusTicket&&!state.pendingBusTicket.mode);state.travelSteps=Array.isArray(p.travelSteps)?p.travelSteps:[];state.travelHistory=Array.isArray(p.travelHistory)?p.travelHistory:[];state.bag=normalizeBag(p.bag||legacyBagImport(p.inventory,p.equipment));persistBag();state.journal=Array.isArray(p.journal)?p.journal.filter(x=>/^Kupiono bilet/i.test(String(x.title))):[];renderBag();renderJournal();renderWorkActivities();return true}catch(e){console.warn("Zapis jest uszkodzony",e);return false}}
+function saveGame(silent=false){try{persistBag();const payload={city:state.city,date:state.date.toISOString(),cash:state.cash,needs:state.needs,xp:state.xp,level:state.level,xpNext:state.xpNext,discovered:[...state.discovered],visited:[...state.visited],trip:state.trip?{...state.trip,elapsed:Date.now()-state.trip.start,start:undefined}:null,hasPhone:state.hasPhone,pendingBusTicket:state.pendingBusTicket,activity:state.activity,travelSteps:state.travelSteps,travelHistory:state.travelHistory,bag:state.bag,journal:state.journal,hitchhikeWaitingHours:state.hitchhikeWaitingHours,hitchhike:state.hitchhike,sleep:state.sleep?{...state.sleep}:null,gameOver:state.gameOver,savedAt:new Date().toISOString()};localStorage.setItem(SAVE_KEY,JSON.stringify(payload));$("continue-game").disabled=false;$("continue-caption").textContent="Zapisano: "+new Date(payload.savedAt).toLocaleString("pl-PL",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});if(!silent)toast("Gra została zapisana na tym urządzeniu.");return true}catch(e){console.warn("Nie udało się zapisać gry",e);if(!silent)toast("Nie udało się zapisać gry w tej przeglądarce.");return false}}
+function loadGame(){try{const raw=localStorage.getItem(SAVE_KEY);if(!raw)return false;const p=JSON.parse(raw);if(!p||!cities[p.city])return false;state.city=p.city;state.date=new Date(p.date);state.cash=Number(p.cash)||0;state.needs={...state.needs,...p.needs};Object.keys(state.needs).forEach(key=>{state.needs[key]=Math.max(0,Math.min(100,Number(state.needs[key])||0))});recalculateHealth();state.hitchhikeWaitingHours=Number(p.hitchhikeWaitingHours)||0;state.hitchhike=p.hitchhike?{active:!!p.hitchhike.active,searching:false,waitedHours:Number(p.hitchhike.waitedHours)||0,nextAt:Number(p.hitchhike.nextAt)||0,offer:p.hitchhike.offer||null,totalWaitedHours:Number(p.hitchhike.totalWaitedHours)||Number(p.hitchhike.waitedHours)||0,offerTimeLeftHours:Number.isFinite(Number(p.hitchhike.offerTimeLeftHours))?Number(p.hitchhike.offerTimeLeftHours):(p.hitchhike.offer?1/6:0)}:{active:false,searching:false,waitedHours:0,nextAt:0,offer:null};state.gameOver=!!p.gameOver;state.xp=Math.round((Number(p.xp)||0)*10)/10;state.level=Number(p.level)||1;state.xpNext=Number(p.xpNext)||100;state.discovered=new Set(p.discovered||[p.city]);state.visited=new Set(p.visited||[p.city]);state.trip=p.trip?{...p.trip,start:Date.now()-(Number(p.trip.elapsed)||0)}:null;state.pendingBusTicket=p.pendingBusTicket||null;state.activity=p.activity&&Number(p.activity.remainingHours)>0?p.activity:null;state.sleep=p.sleep&&Number(p.sleep.durationHours)>0?{durationHours:Number(p.sleep.durationHours),elapsedHours:Math.max(0,Number(p.sleep.elapsedHours)||0),targetEnergyGain:Number(p.sleep.targetEnergyGain)||0}:null;if(state.trip||state.activity||state.hitchhike?.active||state.hitchhike?.offer)state.sleep=null;state.hasPhone=!!p.hasPhone||!!(state.pendingBusTicket&&!state.pendingBusTicket.mode);state.travelSteps=Array.isArray(p.travelSteps)?p.travelSteps:[];state.travelHistory=Array.isArray(p.travelHistory)?p.travelHistory:[];state.bag=normalizeBag(p.bag||legacyBagImport(p.inventory,p.equipment));persistBag();state.journal=Array.isArray(p.journal)?p.journal.filter(x=>/^Kupiono bilet/i.test(String(x.title))):[];renderBag();renderJournal();renderWorkActivities();return true}catch(e){console.warn("Zapis jest uszkodzony",e);return false}}
 function updateSaveMenu(){const saved=!!localStorage.getItem(SAVE_KEY);$("continue-game").disabled=!saved;if(saved){try{const p=JSON.parse(localStorage.getItem(SAVE_KEY));$("continue-caption").textContent="Ostatni zapis: "+new Date(p.savedAt).toLocaleString("pl-PL",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}catch{ $("continue-caption").textContent="Dostępny zapis gry" }}}
 loadGame();
 function populateDestinationSelector(){
@@ -193,12 +193,40 @@ function hud(){
  for(const k of Object.keys(state.needs)){const value=$("hud-"+k);if(value){value.textContent=Math.round(state.needs[k])+"%";value.nextElementSibling.querySelector("em").style.width=state.needs[k]+"%"}}
  for(const k of ["health","energy","hunger","thirst"]){const value=$("summary-"+k),bar=$("summary-"+k+"-bar");if(value)value.textContent=Math.round(state.needs[k])+"%";if(bar)bar.style.width=state.needs[k]+"%"}
   renderTravelSteps();
+ renderSleepPanel();
  const heading=document.querySelector(".location-card h2");if(heading)heading.textContent=travel?"W PODRÓŻY":(c?.name||"Brak lokalizacji");
  const loc=document.querySelector(".location-card p");if(loc)loc.textContent=travel?"Trasa: "+(cities[travel.from]?.name||"—")+" → "+(cities[travel.id]?.name||"—")+". W trakcie podróży nie możesz korzystać ze sklepów ani usług w mijanych miejscowościach.":!c?"Rozpocznij nową wyprawę i wybierz miasto startowe.":state.visited.has(state.city)?"To miejsce jest już częścią Twojej historii. Możesz ruszyć dalej i odkrywać kolejne okolice.":"Dotarłeś do nowego miasta. Rozejrzyj się — okolica została właśnie odkryta.";
  const meta=document.querySelector(".location-card .location-meta");if(meta)meta.innerHTML=travel?"<span>🚶 W drodze do: "+escapeHtml(cities[travel.id]?.name||"—")+"</span>":"<span>⌖ "+escapeHtml(c?.regionName||"Zachodniopomorskie")+"</span>";
  const mapRegionLabel=$("map-region-label");if(mapRegionLabel)mapRegionLabel.textContent="POLSKA · "+(c?.regionName||"");
  const tripPanel=$("location-trip-status");if(tripPanel){tripPanel.classList.toggle("hidden",!travel);if(travel){const progress=tripProgress(travel),departure=travel.departureDate?new Date(travel.departureDate):new Date(state.date.getTime()-progress.elapsed*20),arrival=new Date(departure.getTime()+Number(travel.hours||0)*3600000);$("location-trip-start").textContent="START: "+departure.toLocaleString("pl-PL",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});$("location-trip-arrival").textContent="DOTARCIE: "+arrival.toLocaleString("pl-PL",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});$("location-trip-remaining").textContent="Pozostało: "+formatGameDuration(progress.left/180000)+" w grze · ok. "+Math.ceil(progress.left/60000)+" min rzeczywistych";$("location-trip-progress-fill").style.width=(progress.ratio*100)+"%";}}
 }
+function canStartSleep(){return !state.gameOver&&!state.trip&&!state.activity&&!state.pendingBusTicket&&!state.hitchhike?.active&&!state.hitchhike?.searching&&!state.hitchhike?.offer}
+function renderSleepPanel(){
+ const panel=$("sleep-panel");if(!panel)return;
+ const active=!!state.sleep;panel.classList.toggle("hidden",!active&&!canStartSleep());
+ $("sleep-ready").classList.toggle("hidden",active);$("sleep-active").classList.toggle("hidden",!active);
+ $("game-shell").classList.toggle("sleeping-mode",active);
+ if(active){
+  const remaining=Math.max(0,state.sleep.durationHours-state.sleep.elapsedHours),progress=Math.min(100,state.sleep.elapsedHours/state.sleep.durationHours*100);
+  $("sleep-time-left").textContent=formatGameDuration(remaining);
+  $("sleep-progress-fill").style.width=progress+"%";
+  $("sleep-progress-label").textContent=Math.floor(progress)+"% · "+formatGameDuration(state.sleep.elapsedHours)+" / "+formatGameDuration(state.sleep.durationHours);
+ }
+}
+function startSleep(){
+ if(!canStartSleep()){toast("Możesz spać tylko podczas spokojnego postoju.");return;}
+ const duration=Number($("sleep-duration").value),gains={2:25,4:50,8:75,12:100};
+ if(!gains[duration])return;
+ state.sleep={durationHours:duration,elapsedHours:0,targetEnergyGain:gains[duration]};
+ $("game-shell").classList.add("sleeping-mode");renderSleepPanel();saveGame(true);toast("Zasypiasz. Możesz obudzić się w dowolnym momencie.");
+}
+function wakeUpSleep(completed=false){
+ if(!state.sleep)return;
+ state.sleep=null;$("game-shell").classList.remove("sleeping-mode");renderSleepPanel();hud();saveGame(true);
+ toast(completed?"Sen zakończony. Odpoczynek dobiegł końca.":"Obudziłeś się wcześniej. Zachowujesz odzyskaną energię.");
+}
+$("sleep-start").addEventListener("click",startSleep);
+$("sleep-wake").addEventListener("click",()=>wakeUpSleep(false));
 function showModal(id){const e=$(id);if(e)e.classList.remove("hidden")}
 function closeModal(el){el.closest(".modal-backdrop")?.classList.add("hidden")}
 document.querySelectorAll("[data-open-modal]").forEach(b=>b.addEventListener("click",()=>showModal(b.dataset.openModal)));
@@ -226,7 +254,7 @@ function startNewGame(cityId){
  state.city=cityId;state.hasPhone=false;updatePhoneAccess();activeShopType="starter";state.date=new Date("2026-07-01T08:00:00");state.cash=100;
  state.needs={health:100,energy:100,hunger:100,thirst:100,hygiene:100,morale:100};
  state.hitchhikeWaitingHours=0;state.hitchhike={active:false,searching:false,waitedHours:0,totalWaitedHours:0,nextAt:0,offer:null};state.gameOver=false;state.xp=0;state.level=1;state.xpNext=100;
- state.trip=null;state.pendingBusTicket=null;state.activity=null;state.travelSteps=[];state.travelHistory=[];state.bag=createEmptyBag();persistBag();renderBag();renderHitchhikePanel();renderWorkActivities();
+ state.trip=null;state.pendingBusTicket=null;state.activity=null;state.sleep=null;state.travelSteps=[];state.travelHistory=[];state.bag=createEmptyBag();persistBag();renderBag();renderHitchhikePanel();renderWorkActivities();
  state.journal=[];state.discovered=new Set([cityId]);state.visited=new Set([cityId]);
  // Pokaż ekran gry przed aktualizacją mapy. Błąd mapy nie może zostawić gracza w menu.
  openGame();
@@ -778,7 +806,14 @@ function updateNeedsForGameTime(gameHours){
  const hungerRate={free:-4,walk:-5,hitchhike:-4,bus:-4,train:-4,plane:-4,ferry:-4,ship:-4}[mode]??-4;
  const thirstRate={free:-5,walk:-6,hitchhike:-5,bus:-5,train:-5,plane:-6,ferry:-5,ship:-5}[mode]??-5;
  const hygieneRate={free:-2,walk:-2,hitchhike:-2,bus:-2,train:-2,plane:-2,ferry:-2,ship:-2}[mode]??-2;
- state.needs.energy=Math.max(0,Math.min(100,state.needs.energy+energyRate*gameHours-(state.activity?(Number(state.activity.energyRate)||2)*gameHours:0)));
+ let energyChange=energyRate*gameHours-(state.activity?(Number(state.activity.energyRate)||2)*gameHours:0);
+ if(state.sleep){
+  const remaining=Math.max(0,state.sleep.durationHours-state.sleep.elapsedHours),sleepHours=Math.min(gameHours,remaining),awakeHours=Math.max(0,gameHours-sleepHours);
+  energyChange=(state.sleep.targetEnergyGain/state.sleep.durationHours)*sleepHours-awakeHours;
+  state.sleep.elapsedHours+=sleepHours;
+  if(state.sleep.elapsedHours>=state.sleep.durationHours-0.000001){state.sleep=null;$("game-shell").classList.remove("sleeping-mode");}
+ }
+ state.needs.energy=Math.max(0,Math.min(100,state.needs.energy+energyChange));
  state.needs.hunger=Math.max(0,Math.min(100,state.needs.hunger+hungerRate*gameHours));
  state.needs.thirst=Math.max(0,Math.min(100,state.needs.thirst+thirstRate*gameHours));
  state.needs.hygiene=Math.max(0,Math.min(100,state.needs.hygiene+hygieneRate*gameHours));
@@ -798,9 +833,11 @@ function advanceGameClock(now=Date.now()){
  // 1 sekunda rzeczywista = 20 sekund w świecie gry.
  state.date=new Date(state.date.getTime()+elapsed*20);
  updateNeedsForGameTime(elapsed*20/3600000);
- advanceHitchhikeWait(elapsed*20/3600000);
- advanceWorkActivity(elapsed*20/3600000);
- advanceBusDeparture();
+ if(!state.sleep){
+  advanceHitchhikeWait(elapsed*20/3600000);
+  advanceWorkActivity(elapsed*20/3600000);
+  advanceBusDeparture();
+ }
  if(state.pendingBusTicket)renderBusTimetable();
  hud();
  updateTrip();
