@@ -18,7 +18,11 @@
         },
         {
           "id": "kujawsko-pomorskie",
-          "name": "Woj. Kujawsko-pomorskie"
+          "name": "Woj. Kujawsko-pomorskie",
+          "dataPath": "data/countries/pl/provinces/kujawsko-pomorskie/cities.json",
+          "facilitiesPath": "data/countries/pl/provinces/kujawsko-pomorskie/facilities.json",
+          "villagesPath": "data/countries/pl/provinces/kujawsko-pomorskie/villages.json",
+          "roadsPath": "data/countries/pl/provinces/kujawsko-pomorskie/roads.json"
         },
         {
           "id": "lubelskie",

@@ -1,0 +1,562 @@
+[
+  {
+    "id": "bydgoszcz",
+    "name": "Bydgoszcz",
+    "region": "kujawsko-pomorskie",
+    "powiat": "Bydgoszcz",
+    "lat": 53.1235,
+    "lon": 18.0084,
+    "type": "metropolis",
+    "features": []
+  },
+  {
+    "id": "torun",
+    "name": "Toruń",
+    "region": "kujawsko-pomorskie",
+    "powiat": "Toruń",
+    "lat": 53.0138,
+    "lon": 18.5984,
+    "type": "metropolis",
+    "features": []
+  },
+  {
+    "id": "wloclawek",
+    "name": "Włocławek",
+    "region": "kujawsko-pomorskie",
+    "powiat": "Włocławek",
+    "lat": 52.6483,
+    "lon": 19.0677,
+    "type": "regional_city",
+    "features": []
+  },
+  {
+    "id": "grudziadz",
+    "name": "Grudziądz",
+    "region": "kujawsko-pomorskie",
+    "powiat": "Grudziądz",
+    "lat": 53.4837,
+    "lon": 18.7536,
+    "type": "regional_city",
+    "features": []
+  },
+  {
+    "id": "inowroclaw",
+    "name": "Inowrocław",
+    "region": "kujawsko-pomorskie",
+    "powiat": "inowrocławski",
+    "lat": 52.798,
+    "lon": 18.263,
+    "type": "regional_city",
+    "features": []
+  },
+  {
+    "id": "brodnica",
+    "name": "Brodnica",
+    "region": "kujawsko-pomorskie",
+    "powiat": "brodnicki",
+    "lat": 53.259,
+    "lon": 19.396,
+    "type": "regional_city",
+    "features": []
+  },
+  {
+    "id": "swiecie",
+    "name": "Świecie",
+    "region": "kujawsko-pomorskie",
+    "powiat": "świecki",
+    "lat": 53.409,
+    "lon": 18.447,
+    "type": "regional_city",
+    "features": []
+  },
+  {
+    "id": "lipno",
+    "name": "Lipno",
+    "region": "kujawsko-pomorskie",
+    "powiat": "lipnowski",
+    "lat": 52.844,
+    "lon": 19.178,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "ciechocinek",
+    "name": "Ciechocinek",
+    "region": "kujawsko-pomorskie",
+    "powiat": "aleksandrowski",
+    "lat": 52.879,
+    "lon": 18.795,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "solec-kujawski",
+    "name": "Solec Kujawski",
+    "region": "kujawsko-pomorskie",
+    "powiat": "bydgoski",
+    "lat": 53.083,
+    "lon": 18.225,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "tuchola",
+    "name": "Tuchola",
+    "region": "kujawsko-pomorskie",
+    "powiat": "tucholski",
+    "lat": 53.587,
+    "lon": 17.859,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "aleksandrow-kujawski",
+    "name": "Aleksandrów Kujawski",
+    "region": "kujawsko-pomorskie",
+    "powiat": "aleksandrowski",
+    "lat": 52.876,
+    "lon": 18.694,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "znin",
+    "name": "Żnin",
+    "region": "kujawsko-pomorskie",
+    "powiat": "żniński",
+    "lat": 52.849,
+    "lon": 17.719,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "rypin",
+    "name": "Rypin",
+    "region": "kujawsko-pomorskie",
+    "powiat": "rypiński",
+    "lat": 53.067,
+    "lon": 19.409,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "koronowo",
+    "name": "Koronowo",
+    "region": "kujawsko-pomorskie",
+    "powiat": "bydgoski",
+    "lat": 53.313,
+    "lon": 17.936,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "naklo-nad-notecia",
+    "name": "Nakło nad Notecią",
+    "region": "kujawsko-pomorskie",
+    "powiat": "nakielski",
+    "lat": 53.142,
+    "lon": 17.601,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "chelmno",
+    "name": "Chełmno",
+    "region": "kujawsko-pomorskie",
+    "powiat": "chełmiński",
+    "lat": 53.349,
+    "lon": 18.426,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "wabrzezno",
+    "name": "Wąbrzeźno",
+    "region": "kujawsko-pomorskie",
+    "powiat": "wąbrzeski",
+    "lat": 53.28,
+    "lon": 18.947,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "mogilno",
+    "name": "Mogilno",
+    "region": "kujawsko-pomorskie",
+    "powiat": "mogileński",
+    "lat": 52.658,
+    "lon": 17.955,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "sepolno-krajenskie",
+    "name": "Sępólno Krajeńskie",
+    "region": "kujawsko-pomorskie",
+    "powiat": "sępoleński",
+    "lat": 53.451,
+    "lon": 17.531,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "chelmza",
+    "name": "Chełmża",
+    "region": "kujawsko-pomorskie",
+    "powiat": "toruński",
+    "lat": 53.185,
+    "lon": 18.604,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "szubin",
+    "name": "Szubin",
+    "region": "kujawsko-pomorskie",
+    "powiat": "nakielski",
+    "lat": 53.009,
+    "lon": 17.74,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "golub-dobrzyn",
+    "name": "Golub-Dobrzyń",
+    "region": "kujawsko-pomorskie",
+    "powiat": "golubsko-dobrzyński",
+    "lat": 53.11,
+    "lon": 19.053,
+    "type": "medium_town",
+    "features": []
+  },
+  {
+    "id": "radziejow",
+    "name": "Radziejów",
+    "region": "kujawsko-pomorskie",
+    "powiat": "radziejowski",
+    "lat": 52.625,
+    "lon": 18.527,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "skepe",
+    "name": "Skępe",
+    "region": "kujawsko-pomorskie",
+    "powiat": "lipnowski",
+    "lat": 52.868,
+    "lon": 19.356,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "kruszwica",
+    "name": "Kruszwica",
+    "region": "kujawsko-pomorskie",
+    "powiat": "inowrocławski",
+    "lat": 52.676,
+    "lon": 18.331,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "piotrkow-kujawski",
+    "name": "Piotrków Kujawski",
+    "region": "kujawsko-pomorskie",
+    "powiat": "radziejowski",
+    "lat": 52.551,
+    "lon": 18.499,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "brzesc-kujawski",
+    "name": "Brześć Kujawski",
+    "region": "kujawsko-pomorskie",
+    "powiat": "włocławski",
+    "lat": 52.605,
+    "lon": 18.901,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "kowal",
+    "name": "Kowal",
+    "region": "kujawsko-pomorskie",
+    "powiat": "włocławski",
+    "lat": 52.531,
+    "lon": 19.148,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "gniewkowo",
+    "name": "Gniewkowo",
+    "region": "kujawsko-pomorskie",
+    "powiat": "inowrocławski",
+    "lat": 52.895,
+    "lon": 18.408,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "wiecbork",
+    "name": "Więcbork",
+    "region": "kujawsko-pomorskie",
+    "powiat": "sępoleński",
+    "lat": 53.354,
+    "lon": 17.49,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "strzelno",
+    "name": "Strzelno",
+    "region": "kujawsko-pomorskie",
+    "powiat": "mogileński",
+    "lat": 52.628,
+    "lon": 18.173,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "pruszcz",
+    "name": "Pruszcz",
+    "region": "kujawsko-pomorskie",
+    "powiat": "świecki",
+    "lat": 53.331,
+    "lon": 18.198,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "pakosc",
+    "name": "Pakość",
+    "region": "kujawsko-pomorskie",
+    "powiat": "inowrocławski",
+    "lat": 52.802,
+    "lon": 18.086,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "janowiec-wielkopolski",
+    "name": "Janowiec Wielkopolski",
+    "region": "kujawsko-pomorskie",
+    "powiat": "żniński",
+    "lat": 52.755,
+    "lon": 17.49,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "kcynia",
+    "name": "Kcynia",
+    "region": "kujawsko-pomorskie",
+    "powiat": "nakielski",
+    "lat": 52.991,
+    "lon": 17.488,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "mrocza",
+    "name": "Mrocza",
+    "region": "kujawsko-pomorskie",
+    "powiat": "nakielski",
+    "lat": 53.244,
+    "lon": 17.604,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "nowe",
+    "name": "Nowe",
+    "region": "kujawsko-pomorskie",
+    "powiat": "świecki",
+    "lat": 53.649,
+    "lon": 18.728,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "labiszyn",
+    "name": "Łabiszyn",
+    "region": "kujawsko-pomorskie",
+    "powiat": "żniński",
+    "lat": 52.953,
+    "lon": 17.919,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "janikowo",
+    "name": "Janikowo",
+    "region": "kujawsko-pomorskie",
+    "powiat": "inowrocławski",
+    "lat": 52.754,
+    "lon": 18.114,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "kowalewo-pomorskie",
+    "name": "Kowalewo Pomorskie",
+    "region": "kujawsko-pomorskie",
+    "powiat": "golubsko-dobrzyński",
+    "lat": 53.155,
+    "lon": 18.898,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "barcin",
+    "name": "Barcin",
+    "region": "kujawsko-pomorskie",
+    "powiat": "żniński",
+    "lat": 52.866,
+    "lon": 17.947,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "izbica-kujawska",
+    "name": "Izbica Kujawska",
+    "region": "kujawsko-pomorskie",
+    "powiat": "włocławski",
+    "lat": 52.421,
+    "lon": 18.762,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "jablonowo-pomorskie",
+    "name": "Jabłonowo Pomorskie",
+    "region": "kujawsko-pomorskie",
+    "powiat": "brodnicki",
+    "lat": 53.392,
+    "lon": 19.155,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "lubraniec",
+    "name": "Lubraniec",
+    "region": "kujawsko-pomorskie",
+    "powiat": "włocławski",
+    "lat": 52.541,
+    "lon": 18.832,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "chodecz",
+    "name": "Chodecz",
+    "region": "kujawsko-pomorskie",
+    "powiat": "włocławski",
+    "lat": 52.405,
+    "lon": 19.028,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "kikol",
+    "name": "Kikół",
+    "region": "kujawsko-pomorskie",
+    "powiat": "lipnowski",
+    "lat": 52.91,
+    "lon": 19.118,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "lasin",
+    "name": "Łasin",
+    "region": "kujawsko-pomorskie",
+    "powiat": "grudziądzki",
+    "lat": 53.517,
+    "lon": 19.088,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "dobrzyn-nad-wisla",
+    "name": "Dobrzyń nad Wisłą",
+    "region": "kujawsko-pomorskie",
+    "powiat": "lipnowski",
+    "lat": 52.638,
+    "lon": 19.319,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "nieszawa",
+    "name": "Nieszawa",
+    "region": "kujawsko-pomorskie",
+    "powiat": "aleksandrowski",
+    "lat": 52.834,
+    "lon": 18.9,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "kamien-krajenski",
+    "name": "Kamień Krajeński",
+    "region": "kujawsko-pomorskie",
+    "powiat": "sępoleński",
+    "lat": 53.534,
+    "lon": 17.52,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "lubien-kujawski",
+    "name": "Lubień Kujawski",
+    "region": "kujawsko-pomorskie",
+    "powiat": "włocławski",
+    "lat": 52.406,
+    "lon": 19.165,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "gorzno",
+    "name": "Górzno",
+    "region": "kujawsko-pomorskie",
+    "powiat": "brodnicki",
+    "lat": 53.198,
+    "lon": 19.644,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "gasawa",
+    "name": "Gąsawa",
+    "region": "kujawsko-pomorskie",
+    "powiat": "żniński",
+    "lat": 52.768,
+    "lon": 17.755,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "bobrowniki",
+    "name": "Bobrowniki",
+    "region": "kujawsko-pomorskie",
+    "powiat": "lipnowski",
+    "lat": 52.78,
+    "lon": 18.96,
+    "type": "small_town",
+    "features": []
+  },
+  {
+    "id": "radzyn-chelminski",
+    "name": "Radzyń Chełmiński",
+    "region": "kujawsko-pomorskie",
+    "powiat": "grudziądzki",
+    "lat": 53.386,
+    "lon": 18.938,
+    "type": "small_town",
+    "features": []
+  }
+]
