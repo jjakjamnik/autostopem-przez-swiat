@@ -509,7 +509,7 @@ function bindCityMarker(marker,key,city){
 function setRouteCityHighlight(cityId,active){
  const marker=cityLayers["world-map"]?.[cityId],city=cities[cityId];if(!marker||!city||!window.L)return;
  const status=markerStatus(cityId),pinSize=cityPinSize(city);
- marker.setIcon(L.divIcon({className:"city-pin-wrap",html:'<span class="city-pin '+status+" "+cityPinTier(city)+(active?' route-hover':'')+'"></span>',iconSize:[pinSize+4,pinSize+4],iconAnchor:[(pinSize+4)/2,(pinSize+4)/2]}));
+ marker.setIcon(L.divIcon({className:"city-pin-wrap",html:'<span class="city-pin '+status+(state.goalCity===cityId?" goal":"")+" "+cityPinTier(city)+(active?' route-hover':'')+'"></span>',iconSize:[pinSize+4,pinSize+4],iconAnchor:[(pinSize+4)/2,(pinSize+4)/2]}));
  marker.setZIndexOffset(active?1800:0);
 }
 function refreshMapMarkers(){
@@ -517,7 +517,7 @@ function refreshMapMarkers(){
   Object.entries(cities).forEach(([key,c])=>{
    const marker=cityLayers[map._mapId]?.[key];if(!marker)return;
    const status=markerStatus(key);
-   const pinSize=cityPinSize(c);marker.setIcon(L.divIcon({className:"city-pin-wrap",html:'<span class="city-pin '+status+" "+cityPinTier(c)+'"></span>',iconSize:[pinSize+4,pinSize+4],iconAnchor:[(pinSize+4)/2,(pinSize+4)/2]}));
+   const pinSize=cityPinSize(c);marker.setIcon(L.divIcon({className:"city-pin-wrap",html:'<span class="city-pin '+status+(state.goalCity===key?" goal":"")+" "+cityPinTier(c)+'"></span>',iconSize:[pinSize+4,pinSize+4],iconAnchor:[(pinSize+4)/2,(pinSize+4)/2]}));
    marker.setZIndexOffset(0);
    marker.setTooltipContent(c.name+" · "+(status==="unknown"?"nieodkryte":status==="visited"?"odwiedzone":"odkryte")+(status==="unknown"?"":featureTooltip(c)));if(marker.getPopup())marker.setPopupContent(cityPopupHtml(key));
   });
