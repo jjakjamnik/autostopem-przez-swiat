@@ -10,8 +10,8 @@
       "hotel",
       "hostel",
       "pharmacy",
-      "rail_station",
       "bus_station",
+      "rail_station",
       "airport"
     ]
   },
@@ -26,8 +26,8 @@
       "hotel",
       "hostel",
       "pharmacy",
-      "rail_station",
       "bus_station",
+      "rail_station",
       "ferry_terminal"
     ]
   },
@@ -36,13 +36,14 @@
     "features": [
       "grocery_store",
       "supermarket",
+      "electronics_store",
       "bar",
       "restaurant",
       "hotel",
       "hostel",
       "pharmacy",
-      "rail_station",
-      "bus_station"
+      "bus_station",
+      "rail_station"
     ]
   },
   {
@@ -50,13 +51,14 @@
     "features": [
       "grocery_store",
       "supermarket",
+      "electronics_store",
       "bar",
       "restaurant",
       "hotel",
       "hostel",
       "pharmacy",
-      "rail_station",
-      "bus_station"
+      "bus_station",
+      "rail_station"
     ]
   },
   {
@@ -64,13 +66,14 @@
     "features": [
       "grocery_store",
       "supermarket",
+      "electronics_store",
       "bar",
       "restaurant",
       "hotel",
       "hostel",
       "pharmacy",
-      "rail_station",
-      "bus_station"
+      "bus_station",
+      "rail_station"
     ]
   },
   {
@@ -81,10 +84,9 @@
       "bar",
       "restaurant",
       "hotel",
-      "hostel",
       "pharmacy",
-      "rail_station",
-      "bus_station"
+      "bus_station",
+      "rail_station"
     ]
   },
   {
@@ -92,13 +94,14 @@
     "features": [
       "grocery_store",
       "supermarket",
+      "electronics_store",
       "bar",
       "restaurant",
       "hotel",
       "hostel",
       "pharmacy",
-      "rail_station",
-      "bus_station"
+      "bus_station",
+      "rail_station"
     ]
   },
   {
@@ -106,13 +109,14 @@
     "features": [
       "grocery_store",
       "supermarket",
+      "electronics_store",
       "bar",
       "restaurant",
       "hotel",
       "hostel",
       "pharmacy",
-      "rail_station",
-      "bus_station"
+      "bus_station",
+      "rail_station"
     ]
   },
   {
@@ -120,13 +124,14 @@
     "features": [
       "grocery_store",
       "supermarket",
+      "electronics_store",
       "bar",
       "restaurant",
       "hotel",
       "hostel",
       "pharmacy",
-      "rail_station",
-      "bus_station"
+      "bus_station",
+      "rail_station"
     ]
   },
   {
@@ -134,13 +139,14 @@
     "features": [
       "grocery_store",
       "supermarket",
+      "electronics_store",
       "bar",
       "restaurant",
       "hotel",
       "hostel",
       "pharmacy",
-      "rail_station",
-      "bus_station"
+      "bus_station",
+      "rail_station"
     ]
   },
   {
@@ -148,13 +154,14 @@
     "features": [
       "grocery_store",
       "supermarket",
+      "electronics_store",
       "bar",
       "restaurant",
       "hotel",
       "hostel",
       "pharmacy",
-      "rail_station",
-      "bus_station"
+      "bus_station",
+      "rail_station"
     ]
   },
   {
@@ -162,13 +169,14 @@
     "features": [
       "grocery_store",
       "supermarket",
+      "electronics_store",
       "bar",
       "restaurant",
       "hotel",
       "hostel",
       "pharmacy",
-      "rail_station",
-      "bus_station"
+      "bus_station",
+      "rail_station"
     ]
   },
   {
@@ -176,13 +184,14 @@
     "features": [
       "grocery_store",
       "supermarket",
+      "electronics_store",
       "bar",
       "restaurant",
       "hotel",
       "hostel",
       "pharmacy",
-      "rail_station",
-      "bus_station"
+      "bus_station",
+      "rail_station"
     ]
   },
   {
@@ -192,8 +201,8 @@
       "bar",
       "restaurant",
       "pharmacy",
-      "rail_station",
-      "bus_station"
+      "bus_station",
+      "rail_station"
     ]
   },
   {
@@ -203,8 +212,8 @@
       "bar",
       "restaurant",
       "pharmacy",
-      "rail_station",
-      "bus_station"
+      "bus_station",
+      "rail_station"
     ]
   },
   {
@@ -214,8 +223,8 @@
       "bar",
       "restaurant",
       "pharmacy",
-      "rail_station",
-      "bus_station"
+      "bus_station",
+      "rail_station"
     ]
   },
   {
@@ -225,8 +234,8 @@
       "bar",
       "restaurant",
       "pharmacy",
-      "rail_station",
-      "bus_station"
+      "bus_station",
+      "rail_station"
     ]
   },
   {
@@ -236,8 +245,8 @@
       "bar",
       "restaurant",
       "pharmacy",
-      "rail_station",
       "bus_station",
+      "rail_station",
       "hotel",
       "hostel"
     ]
@@ -249,8 +258,8 @@
       "bar",
       "restaurant",
       "pharmacy",
-      "rail_station",
-      "bus_station"
+      "bus_station",
+      "rail_station"
     ]
   },
   {
@@ -260,8 +269,10 @@
       "bar",
       "restaurant",
       "pharmacy",
+      "bus_station",
       "rail_station",
-      "bus_station"
+      "hotel",
+      "hostel"
     ]
   },
   {
@@ -271,8 +282,8 @@
       "bar",
       "restaurant",
       "pharmacy",
-      "rail_station",
-      "bus_station"
+      "bus_station",
+      "rail_station"
     ]
   },
   {
@@ -282,7 +293,6 @@
       "bar",
       "restaurant",
       "pharmacy",
-      "rail_station",
       "bus_station"
     ]
   },
@@ -293,8 +303,8 @@
       "bar",
       "restaurant",
       "pharmacy",
-      "rail_station",
-      "bus_station"
+      "bus_station",
+      "rail_station"
     ]
   },
   {
@@ -304,8 +314,8 @@
       "bar",
       "restaurant",
       "pharmacy",
-      "rail_station",
       "bus_station",
+      "rail_station",
       "hotel",
       "hostel"
     ]
@@ -317,22 +327,24 @@
       "bar",
       "restaurant",
       "pharmacy",
-      "rail_station",
-      "bus_station"
+      "bus_station",
+      "rail_station"
     ]
   },
   {
     "settlementId": "prabuty",
     "features": [
       "grocery_store",
-      "bus_station"
+      "bus_station",
+      "rail_station"
     ]
   },
   {
     "settlementId": "pelplin",
     "features": [
       "grocery_store",
-      "bus_station"
+      "bus_station",
+      "rail_station"
     ]
   },
   {
@@ -342,8 +354,8 @@
       "bar",
       "restaurant",
       "pharmacy",
-      "rail_station",
-      "bus_station"
+      "bus_station",
+      "rail_station"
     ]
   },
   {
@@ -378,7 +390,8 @@
     "settlementId": "brusy",
     "features": [
       "grocery_store",
-      "bus_station"
+      "bus_station",
+      "rail_station"
     ]
   },
   {
@@ -413,7 +426,8 @@
     "settlementId": "kepice",
     "features": [
       "grocery_store",
-      "bus_station"
+      "bus_station",
+      "rail_station"
     ]
   },
   {
@@ -421,6 +435,7 @@
     "features": [
       "grocery_store",
       "bus_station",
+      "rail_station",
       "hotel",
       "hostel",
       "restaurant"
@@ -431,6 +446,7 @@
     "features": [
       "grocery_store",
       "bus_station",
+      "rail_station",
       "hotel",
       "hostel",
       "restaurant",
@@ -449,6 +465,7 @@
     "features": [
       "grocery_store",
       "bus_station",
+      "rail_station",
       "hotel",
       "hostel",
       "restaurant"
@@ -533,19 +550,22 @@
   {
     "settlementId": "bialogora",
     "features": [
-      "grocery_store"
+      "grocery_store",
+      "bus_stop"
     ]
   },
   {
     "settlementId": "debki",
     "features": [
-      "grocery_store"
+      "grocery_store",
+      "bus_stop"
     ]
   },
   {
     "settlementId": "karwia",
     "features": [
-      "grocery_store"
+      "grocery_store",
+      "bus_stop"
     ]
   },
   {
@@ -558,7 +578,8 @@
   {
     "settlementId": "chalupy",
     "features": [
-      "grocery_store"
+      "grocery_store",
+      "bus_stop"
     ]
   },
   {
@@ -597,7 +618,8 @@
   {
     "settlementId": "wdzydze-kiszewskie",
     "features": [
-      "grocery_store"
+      "grocery_store",
+      "bus_stop"
     ]
   },
   {
@@ -623,7 +645,8 @@
   {
     "settlementId": "ostrzyce",
     "features": [
-      "grocery_store"
+      "grocery_store",
+      "bus_stop"
     ]
   },
   {
@@ -649,8 +672,7 @@
   {
     "settlementId": "karsin",
     "features": [
-      "grocery_store",
-      "bus_stop"
+      "grocery_store"
     ]
   },
   {
@@ -689,7 +711,8 @@
   {
     "settlementId": "katy-rybackie",
     "features": [
-      "grocery_store"
+      "grocery_store",
+      "bus_stop"
     ]
   },
   {
@@ -701,7 +724,8 @@
   {
     "settlementId": "mikoszewo",
     "features": [
-      "grocery_store"
+      "grocery_store",
+      "bus_stop"
     ]
   },
   {
@@ -768,8 +792,7 @@
   {
     "settlementId": "bobowo",
     "features": [
-      "grocery_store",
-      "bus_stop"
+      "grocery_store"
     ]
   },
   {
@@ -808,8 +831,7 @@
   {
     "settlementId": "lichnowy",
     "features": [
-      "grocery_store",
-      "bus_stop"
+      "grocery_store"
     ]
   },
   {

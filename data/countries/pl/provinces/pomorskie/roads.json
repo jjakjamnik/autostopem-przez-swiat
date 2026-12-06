@@ -12,8 +12,7 @@
         "gdansk",
         "pruszcz-gdanski",
         "tczew",
-        "malbork",
-        "kwidzyn"
+        "malbork"
       ],
       "notes": "Główny korytarz północ–południe przez wschodnią część województwa."
     },
@@ -108,6 +107,8 @@
       "class": "national_road",
       "status": "major_corridor",
       "settlementIds": [
+        "chojnice",
+        "czersk",
         "czarna-woda",
         "starogard-gdanski",
         "tczew",
@@ -147,15 +148,14 @@
       "settlementIds": [
         "gdansk",
         "pruszcz-gdanski",
-        "tczew",
-        "kwidzyn"
+        "tczew"
       ],
       "notes": "Alternatywny korytarz równoległy do A1."
     },
     {
       "id": "dk214",
-      "name": "Droga wojewódzka i krajowy korytarz turystyczny 214",
-      "class": "national_road",
+      "name": "Droga wojewódzka 214",
+      "class": "regional_road",
       "status": "major_corridor",
       "settlementIds": [
         "lebork",
