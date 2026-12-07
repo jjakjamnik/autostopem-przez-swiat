@@ -552,3 +552,10 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid #d6b77c;outline-
  .hitchhike-stop-button small{font-size:10px}
  .hitchhike-stop-button>span{margin-top:2px;font-size:8px;letter-spacing:.7px}
 }
+
+/* Data i godzina rozpoczęcia nowej wyprawy */
+.start-city-field input{width:100%;padding:13px 15px;background:#1a2a20;border:1px solid #687354;color:#eee2c5;font:500 14px "DM Sans",sans-serif;outline:none;color-scheme:dark}
+.start-city-field input:focus{border-color:#c49b60;box-shadow:0 0 0 2px #c49b6030}
+#start-date-summary{font-variant-numeric:tabular-nums}
+#screen-journal .journal-day-heading{position:relative;margin:25px 0 7px;padding:12px 8px;text-align:center;color:#45543a;font:700 15px/1.2 var(--sans);letter-spacing:2px;border-top:1px solid #a99770;border-bottom:1px solid #a99770}
+#screen-journal .journal-day-heading:first-child{margin-top:5px}
