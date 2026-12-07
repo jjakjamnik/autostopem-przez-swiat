@@ -228,6 +228,7 @@ function shopBenefitGroup(item){
 }
 function hud(){
  recalculateHealth();
+ updateWeatherDisplay();
  const c=cities[state.city],travel=state.trip;$("hud-date").textContent=fmtDate(state.date);$("hud-location").textContent=travel?"W PODRÓŻY":(c?.name||"Nie wybrano");const facilityList=$("hud-facilities");if(facilityList){if(travel){facilityList.innerHTML="<span class=\"facility-empty\">W drodze: "+escapeHtml(cities[travel.from]?.name||"—")+" → "+escapeHtml(cities[travel.id]?.name||"—")+". Sklepy i lokalne obiekty będą dostępne po dotarciu.</span>"}else{const items=(c?.features||[]).filter(key=>facilitySymbols[key]);facilityList.innerHTML=renderCityFacilities(items);}}
  $("hud-level").textContent=state.level;$("hud-xp").textContent=Number(state.xp||0).toFixed(1);$("hud-xp-next").textContent=state.xpNext;$("hud-xp-bar").style.width=Math.min(100,state.xp/state.xpNext*100)+"%";
  $("hud-money").textContent=state.cash.toFixed(2).replace(".",",")+" zł";
@@ -932,10 +933,50 @@ $("cancel-travel").addEventListener("click",()=>{
  if(elapsed>0)addLog("Przerwanie podróży","Przerwano trasę do "+cities[t.id].name+". Czas podróży upłynął, ale nie dotarłeś do celu.");
  state.trip=null;stopTripAnimation();clearActiveTrail();clearActiveTripRoute();refreshAvatarMarkers();$("trip-progress").classList.add("hidden");$("start-travel").disabled=false;renderHitchhikePanel();preview();hud();saveGame(true);toast("Podróż została przerwana.");
 });
-// Pogoda z Open-Meteo: aktualne warunki dla bieżącej lokalizacji (bez klucza API).
-const weatherCodes={0:"Bezchmurnie",1:"Pogodnie",2:"Częściowe zachmurzenie",3:"Pochmurno",45:"Mgła",48:"Mgła osadzająca szadź",51:"Lekka mżawka",53:"Mżawka",55:"Silna mżawka",61:"Lekki deszcz",63:"Deszcz",65:"Silny deszcz",71:"Lekki śnieg",73:"Śnieg",75:"Silny śnieg",80:"Przelotny deszcz",81:"Przelotne opady",82:"Ulewa",95:"Burza",96:"Burza z gradem",99:"Silna burza"};
+// Pogoda symulowana według daty świata gry. Każdy dzień i miejscowość mają
+// stały, deterministyczny zestaw warunków — odświeżenie strony go nie losuje ponownie.
+const weatherCodes={0:"Bezchmurnie",1:"Słonecznie",2:"Częściowe zachmurzenie",3:"Pochmurno",45:"Mgła",48:"Mgła osadzająca szadź",51:"Lekka mżawka",53:"Mżawka",55:"Silna mżawka",61:"Lekki deszcz",63:"Deszcz",65:"Ulewa",66:"Marznący deszcz",71:"Lekki śnieg",73:"Śnieg",75:"Intensywny śnieg",80:"Przelotny deszcz",81:"Przelotne opady",82:"Ulewa",95:"Burza",96:"Burza z gradem",99:"Silna burza"};
+const rainyWeatherCodes=[51,53,55,61,63,65,66,80,81,82,95,96,99];
 let currentWeatherCode=null;
-async function fetchWeather(){const c=cities[state.city];if(!c)return;try{const url="https://api.open-meteo.com/v1/forecast?latitude="+c.lat+"&longitude="+c.lon+"&current=temperature_2m,weather_code&timezone=auto";const res=await fetch(url);if(!res.ok)throw new Error("weather");const data=await res.json();currentWeatherCode=data.current.weather_code;$("hud-weather").textContent=weatherCodes[data.current.weather_code]||"Warunki zmienne";$("hud-temperature").textContent=Math.round(data.current.temperature_2m)+" °C"}catch{$("hud-weather").textContent="Brak danych";$("hud-temperature").textContent="— °C"}}
+function weatherRandom(seed){
+ let hash=2166136261;
+ for(let i=0;i<seed.length;i++){hash^=seed.charCodeAt(i);hash=Math.imul(hash,16777619)}
+ return ()=>{hash+=0x6D2B79F5;let t=hash;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return ((t^(t>>>14))>>>0)/4294967296};
+}
+function getDailyWeather(){
+ const date=state.date,city=cities[state.city];if(!city)return null;
+ const month=date.getMonth()+1,dayKey=date.getFullYear()+"-"+String(month).padStart(2,"0")+"-"+String(date.getDate()).padStart(2,"0");
+ const random=weatherRandom(dayKey+"|"+state.city);
+ let season,minTemp,maxTemp,weights;
+ if(month>=3&&month<=5){season="spring";minTemp=6;maxTemp=21;weights=[[0,18],[1,24],[2,20],[3,15],[45,3],[51,5],[53,5],[61,5],[63,2],[71,2],[95,1]]}
+ else if(month>=6&&month<=8){season="summer";if(random()<.85){minTemp=18;maxTemp=34}else{minTemp=10;maxTemp=17}weights=[[0,30],[1,25],[2,20],[3,9],[51,3],[53,3],[61,5],[63,4],[80,4],[81,3],[82,3],[95,6],[96,2]]}
+ else if(month>=9&&month<=11){season="autumn";minTemp=5;maxTemp=20;weights=[[0,10],[1,15],[2,20],[3,22],[45,5],[51,7],[53,7],[61,8],[63,3],[71,1],[73,1],[80,1]]}
+ else{season="winter";minTemp=-22;maxTemp=7;weights=[[0,14],[1,12],[2,18],[3,18],[45,5],[48,3],[51,2],[61,5],[63,3],[66,3],[71,8],[73,8],[75,4],[80,2],[81,1],[95,1]]}
+ const high=Math.round(minTemp+random()*(maxTemp-minTemp));
+ const low=Math.max(minTemp,Math.round(high-(3+random()*6)));
+ const total=weights.reduce((sum,item)=>sum+item[1],0);let pick=random()*total,code=weights[0][0];
+ for(const item of weights){pick-=item[1];if(pick<0){code=item[0];break}}
+ // Śnieg poza zimą jest możliwy tylko podczas naprawdę chłodnego dnia.
+ if([71,73,75].includes(code)&&season!=="winter"&&high>8)code=63;
+ if([95,96].includes(code)&&season==="winter")code=low<=0?71:63;
+ if([61,63,80,81].includes(code)&&season==="winter"&&high<=1)code=71;
+ return {dayKey,season,low,high,code};
+}
+function getCurrentWeather(){
+ const daily=getDailyWeather();if(!daily)return null;
+ const hour=state.date.getHours()+state.date.getMinutes()/60;
+ // Najchłodniej jest nad ranem, najcieplej około 15:00.
+ const daylight=(Math.sin((hour-9)*Math.PI/12)+1)/2;
+ return {...daily,temperature:Math.round(daily.low+(daily.high-daily.low)*daylight)};
+}
+function updateWeatherDisplay(){
+ const weather=getCurrentWeather();if(!weather)return;
+ currentWeatherCode=weather.code;
+ const label=$("hud-weather"),temperature=$("hud-temperature");
+ if(label)label.textContent=weatherCodes[weather.code]||"Warunki zmienne";
+ if(temperature)temperature.textContent=weather.temperature+" °C";
+}
+function fetchWeather(){updateWeatherDisplay();}
 
 
 function workTimeReason(job=null){const now=state.date.getHours()+state.date.getMinutes()/60;if(now<10)return "Praca jest dostępna dopiero od 10:00.";if(now>=18)return "Praca jest dostępna tylko do 18:00.";if(job&&now+job.hours>18)return "Ta praca nie zakończy się przed 18:00.";return ""}
@@ -1000,7 +1041,16 @@ function updateNeedsForGameTime(gameHours){
  state.needs.hunger=Math.max(0,Math.min(100,state.needs.hunger+hungerRate*gameHours));
  state.needs.thirst=Math.max(0,Math.min(100,state.needs.thirst+thirstRate*gameHours));
  state.needs.hygiene=Math.max(0,Math.min(100,state.needs.hygiene+hygieneRate*gameHours));
- if([51,53,55,56,57,61,63,65,66,67,80,81,82,95,96,99].includes(currentWeatherCode)&&state.bag.worn.outerwear==="rain_jacket")state.needs.morale=Math.min(100,state.needs.morale+0.5*gameHours);
+ // Pogoda wpływa na samopoczucie wyłącznie podczas postoju, nie w podróży.
+ if(!state.trip){
+  const weather=getCurrentWeather(),code=weather?.code,temp=weather?.temperature??18;
+  const moodByWeather={0:.16,1:.14,2:.08,3:-.05,45:-.12,48:-.2,51:-.12,53:-.16,55:-.24,61:-.18,63:-.23,65:-.32,66:-.28,71:.02,73:-.12,75:-.2,80:-.18,81:-.22,82:-.34,95:-.48,96:-.55,99:-.55};
+  let moraleRate=moodByWeather[code]??0;
+  if(temp<0)moraleRate-=.18;else if(temp<6)moraleRate-=.1;else if(temp<12)moraleRate-=.04;
+  else if(temp>31)moraleRate-=.12;else if(temp>28)moraleRate-=.05;else if(temp>=18&&temp<=27)moraleRate+=.05;
+  if(rainyWeatherCodes.includes(code)&&state.bag.worn.outerwear==="rain_jacket")moraleRate+=.5;
+  state.needs.morale=Math.max(0,Math.min(100,state.needs.morale+moraleRate*gameHours));
+ }
  // Długie oczekiwanie na poboczu stopniowo obniża morale.
  if(state.hitchhike?.active)state.needs.morale=Math.max(0,state.needs.morale-1.5*gameHours);
  recalculateHealth();
