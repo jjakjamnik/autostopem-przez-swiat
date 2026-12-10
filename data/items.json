@@ -654,7 +654,7 @@
   {
     "id": "wipes",
     "name": "Chusteczki nawilżane",
-    "icon": "🧻",
+    "icon": "🧼",
     "group": "hygiene",
     "price": 6,
     "effect": "Higiena +8%",
