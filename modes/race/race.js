@@ -62,7 +62,7 @@ function renderRace(){
  const p=activePlayer();bridge().setRacePlayers(race.players.map(pl=>({city:pl.snapshot?.city,avatar:pl.avatar,name:pl.name,color:pl.color,active:pl===p})));const s=bridge().getStatus();
  $("turn-player").textContent=p?.name||"—";
  $("turn-location").textContent=cityName(s.city);
- $("raceboard").innerHTML=race.players.map((pl,i)=>{const st=statusOf(pl);const tag=pl.finished?"META · "+formatHours(pl.finishAtHours):pl.eliminated?"WYELIMINOWANY":i===race.turn?"AKTYWNY":"W GRZE";return '<article class="race-player '+(i===race.turn?"active ":"")+(pl.finished?"done":"")+'"><strong>'+tag+'</strong><b>'+esc(pl.avatar+" "+pl.name)+'</b><small>'+esc(cityName(st.city))+" · "+formatHours(pl.personalHours||0)+" własnego czasu"+'</small></article>'}).join("");
+ $("raceboard").innerHTML=race.players.map((pl,i)=>{const st=statusOf(pl);const tag=pl.finished?"META · "+formatHours(pl.finishAtHours):pl.eliminated?"WYELIMINOWANY":i===race.turn?"AKTYWNY":"W GRZE";return '<article class="race-player '+(i===race.turn?"active ":"")+(pl.finished?"done":"")+'"><strong>'+tag+'</strong><b><span class="race-board-avatar" style="--player-color:'+pl.color+'">'+personSvg(pl.avatarIndex??i)+'</span>'+esc(pl.name)+'</b><small>'+esc(cityName(st.city))+" · "+formatHours(pl.personalHours||0)+" własnego czasu"+'</small></article>'}).join("");
  $("save-race").disabled=false;$("end-turn").disabled=!!s.trip;
  const hitch=s.hitchhike||{};
  $("commit-turn").disabled=!(hitch.offer&&s.selectedStopId);
