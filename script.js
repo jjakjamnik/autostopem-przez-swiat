@@ -509,7 +509,7 @@ document.addEventListener("pointerout",event=>{const stop=event.target.closest("
 document.addEventListener("focusin",event=>{const stop=event.target.closest("[data-hitchhike-stop]");if(stop)setRouteCityHighlight(stop.dataset.hitchhikeStop,true)});
 document.addEventListener("focusout",event=>{const stop=event.target.closest("[data-hitchhike-stop]");if(stop)setRouteCityHighlight(stop.dataset.hitchhikeStop,false)});
 let raceSelectedHitchhikeStop=null;
-document.addEventListener("click",event=>{const stop=event.target.closest("[data-hitchhike-stop]");if(stop){if(RACE_MODE){raceSelectedHitchhikeStop=stop.dataset.hitchhikeStop;renderHitchhikePanel();return}acceptDriverOffer(stop.dataset.hitchhikeStop);return}if(event.target.closest("[data-hitchhike-reject]")){raceSelectedHitchhikeStop=null;rejectDriverOffer()}});
+document.addEventListener("click",event=>{const stop=event.target.closest("[data-hitchhike-stop]");if(stop){if(RACE_MODE){raceSelectedHitchhikeStop=stop.dataset.hitchhikeStop;renderHitchhikePanel();if(window.parent!==window)window.parent.postMessage({type:"autostop-race-selection",stopId:raceSelectedHitchhikeStop},location.origin);return}acceptDriverOffer(stop.dataset.hitchhikeStop);return}if(event.target.closest("[data-hitchhike-reject]")){raceSelectedHitchhikeStop=null;rejectDriverOffer()}});
 renderHitchhikePanel();
 
 function discoveryRadius(){return 25}

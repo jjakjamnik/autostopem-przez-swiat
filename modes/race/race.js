@@ -59,7 +59,7 @@ function renderRace(){
  $("race-route-title").textContent=cityName(race.start)+" → "+cityName(race.finish);
  $("world-clock").textContent=formatClock(race.worldDate);
  $("world-elapsed").textContent=formatHours(race.worldHours)+" od startu";
- const p=activePlayer(),s=statusOf(p);
+ const p=activePlayer(),s=bridge().getStatus();
  $("turn-player").textContent=p?.name||"—";
  $("turn-location").textContent=cityName(s.city);
  $("raceboard").innerHTML=race.players.map((pl,i)=>{const st=statusOf(pl);const tag=pl.finished?"META · "+formatHours(pl.finishAtHours):pl.eliminated?"WYELIMINOWANY":i===race.turn?"AKTYWNY":"W GRZE";return '<article class="race-player '+(i===race.turn?"active ":"")+(pl.finished?"done":"")+'"><strong>'+tag+'</strong><b>'+esc(pl.avatar+" "+pl.name)+'</b><small>'+esc(cityName(st.city))+' · '+Math.round(st.cash||0)+' zł · energia '+Math.round(st.needs?.energy??100)+'% · głód '+Math.round(st.needs?.hunger??100)+'%</small></article>'}).join("");
@@ -114,7 +114,9 @@ $("resume-race").addEventListener("click",async()=>{
  if(!ready)return;try{race=JSON.parse(localStorage.getItem(KEY)||"null");if(!race||race.version!==3)throw new Error("Brak zgodnego zapisu wyścigu.");$("setup").classList.add("hidden");$("race-game").classList.remove("hidden");await activateTurn()}catch(e){alert(e.message||"Nie udało się wznowić wyścigu.")}
 });
 window.addEventListener("message",e=>{
- if(e.origin!==location.origin||e.source!==frame.contentWindow||e.data?.type!=="autostop-race-ready")return;
+ if(e.origin!==location.origin||e.source!==frame.contentWindow)return;
+ if(e.data?.type==="autostop-race-selection"){renderRace();return}
+ if(e.data?.type!=="autostop-race-ready")return;
  ready=true;cityList=bridge().getCities();fillCities();
  try{const saved=JSON.parse(localStorage.getItem(KEY)||"null");if(saved?.version===3)$("resume-race").classList.remove("hidden")}catch{}
 });
