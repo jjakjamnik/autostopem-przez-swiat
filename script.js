@@ -1146,7 +1146,7 @@ if(RACE_MODE){
    if(!snapshot||!snapshot.city||!cities[snapshot.city])throw new Error("Nieprawidłowy zapis zawodnika.");
    saveSlots=[{data:raceClone(snapshot),mode:"race",updatedAt:snapshot.savedAt||new Date().toISOString()},null,null];
    activeSaveSlot=0;localStorage.setItem(SLOTS_KEY,JSON.stringify(saveSlots));raceSelectedHitchhikeStop=null;
-   if(!loadGame(0))throw new Error("Nie udało się wczytać stanu zawodnika.");
+   if(!loadGame(0))throw new Error("Nie udało się wczytać stanu zawodnika.");renderHitchhikePanel();
    openGame();lastTickAt=Date.now();return raceStatus();
   },
   advanceHours:async hours=>{
