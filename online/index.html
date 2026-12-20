@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#17251d"><title>Multiplayer online · Autostopem przez świat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=online-lobby-20261220">
+</head>
+<body>
+<header class="top"><a href="../" class="brand"><span>✳</span><b>AUTOSTOPEM<br><small>PRZEZ ŚWIAT</small></b></a><a href="../" class="back">← MENU GRY</a></header>
+<main class="wrap">
+<section class="intro"><span class="eyebrow">PODRÓŻUJ RAZEM · Z DOWOLNEGO MIEJSCA</span><h1>Droga łączy<br><em>ludzi.</em></h1><p>Załóż konto, zaproś znajomych kodem lobby i rozmawiajcie podczas wspólnej wyprawy.</p></section>
+<section id="auth-card" class="panel auth-panel">
+<div class="panel-head"><div><span class="eyebrow">KONTO PODRÓŻNIKA</span><h2>Dołącz do ekipy</h2></div><span class="seal">✳</span></div>
+<div class="tabs"><button class="tab active" id="tab-login">LOGOWANIE</button><button class="tab" id="tab-register">REJESTRACJA</button></div>
+<form id="auth-form">
+<label id="name-wrap" class="field hidden">TWÓJ NICK<input id="display-name" maxlength="24" autocomplete="nickname" placeholder="np. Jakub"></label>
+<label class="field">ADRES E-MAIL<input id="email" type="email" autocomplete="email" required placeholder="twoj@email.pl"></label>
+<label class="field">HASŁO<input id="password" type="password" minlength="6" autocomplete="current-password" required placeholder="Minimum 6 znaków"></label>
+<button class="primary" id="auth-submit" type="submit">ZALOGUJ SIĘ →</button>
+</form>
+<button class="text-button" id="forgot">Nie pamiętasz hasła?</button>
+<p class="notice" id="auth-note" role="status">Konto pozwoli zachować nick i dołączać do lobby z różnych urządzeń.</p>
+</section>
+<section id="account-card" class="panel hidden">
+<div class="account-row"><div><span class="eyebrow">ZALOGOWANO</span><h2 id="account-name">Podróżnik</h2><small id="account-email"></small></div><button class="secondary" id="logout">WYLOGUJ</button></div>
+<div class="lobby-create">
+<div><span class="eyebrow">NOWA EKIPA</span><h3>Stwórz własne lobby</h3><p>Otrzymasz kod, który możesz wysłać znajomym. Maksymalnie 4 osoby.</p></div>
+<button class="primary" id="create-lobby">＋ UTWÓRZ LOBBY</button>
+</div>
+<div class="join-row"><label class="field">KOD ZAPROSZENIA<input id="join-code" maxlength="6" placeholder="AB12CD" autocomplete="off"></label><button class="secondary" id="join-lobby">DOŁĄCZ →</button></div>
+</section>
+<section id="lobby-card" class="panel hidden">
+<div class="lobby-heading"><div><span class="eyebrow">WSPÓLNA EKIPA</span><h2>Twoje lobby</h2><p id="lobby-status">Oczekiwanie na graczy</p></div><button class="secondary" id="leave-lobby">OPUŚĆ LOBBY</button></div>
+<div class="invite"><div><small>KOD DO ZAPROSZENIA</small><b id="invite-code">------</b></div><button class="secondary" id="copy-code">KOPIUJ KOD</button></div>
+<div class="members-wrap"><div class="subhead"><h3>Podróżnicy</h3><span id="member-count">0 / 4</span></div><div id="members" class="members"></div></div>
+<div class="chat-wrap"><div class="subhead"><h3>💬 Czat ekipy</h3><span id="chat-connection">Łączenie…</span></div><div id="chat-messages" class="messages" aria-live="polite"></div><form id="chat-form" class="chat-form"><input id="chat-input" maxlength="1000" placeholder="Napisz wiadomość…" autocomplete="off" required><button class="primary" type="submit">WYŚLIJ</button></form></div>
+<p class="notice">Lobby i czat działają online. Synchronizacja właściwej rozgrywki WYŚCIGU (wspólna mapa, ruchy i tury) to kolejny etap — nie uruchamiamy jeszcze pozornej gry sieciowej.</p>
+</section>
+<p id="global-status" class="global-status" role="status"></p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="app.js?v=online-auth-lobby-20261220"></script>
+</body></html>
