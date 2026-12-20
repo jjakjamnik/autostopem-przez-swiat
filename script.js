@@ -414,7 +414,7 @@ function populateTransportOptions(){
  select.disabled=false;select.value=modes.includes(previous)?previous:modes[0];
 }
 
-function hitchhikeMaxDistance(){return Math.max(100,Number(state.level||1)*100)}
+function hitchhikeMaxDistance(){return RACE_MODE?120:Math.max(100,Number(state.level||1)*100)}
 function hitchhikeWaitTime(){
  const city=cities[state.city],type=city?.type||"small_town";
  const traffic={metropolis:.55,regional_city:.72,medium_town:1,small_town:1.3,village_center:1.55,small_village:1.8}[type]||1;
@@ -503,7 +503,7 @@ function acceptDriverOffer(stopId){
  addLog("Podróż autostopem","Kierowca jedzie do "+cities[offer.destinationId].name+". Wysiądziesz w "+cities[stop.id].name+" po przejechaniu "+distance.toFixed(1)+" km.");
  renderHitchhikePanel();hud();preview();saveGame(true);updateTrip();
 }
-$("hitchhike-wait-button")?.addEventListener("click",()=>{startHitchhikeWaiting();if(RACE_MODE&&window.parent!==window)window.parent.postMessage({type:"autostop-race-state"},location.origin)});
+$("hitchhike-wait-button")?.addEventListener("click",()=>{startHitchhikeWaiting();if(RACE_MODE){const city=cities[state.city],map=maps["world-map"]||Object.values(maps)[0];if(city&&map)map.setView([city.lat,city.lon],Math.max(9,map.getZoom()),{animate:true});if(window.parent!==window)window.parent.postMessage({type:"autostop-race-state"},location.origin)}});
 document.addEventListener("pointerover",event=>{const stop=event.target.closest("[data-hitchhike-stop]");if(stop)setRouteCityHighlight(stop.dataset.hitchhikeStop,true)});
 document.addEventListener("pointerout",event=>{const stop=event.target.closest("[data-hitchhike-stop]");if(stop&&!stop.contains(event.relatedTarget))setRouteCityHighlight(stop.dataset.hitchhikeStop,false)});
 document.addEventListener("focusin",event=>{const stop=event.target.closest("[data-hitchhike-stop]");if(stop)setRouteCityHighlight(stop.dataset.hitchhikeStop,true)});
