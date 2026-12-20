@@ -27,7 +27,7 @@ function fillCities(){
 }
 function findCity(name){const n=String(name||"").trim().toLocaleLowerCase("pl");return cityList.find(c=>c.name.toLocaleLowerCase("pl")===n||c.id===n)}
 function getPlayerName(i){return String(setupPlayers[i].name||"").trim()||"Gracz "+(i+1)}
-function startRace(){
+async function startRace(){
  if(!ready||working)return;
  const from=findCity($("race-start").value),to=findCity($("race-finish").value);
  if(!from||!to){alert("Wybierz start i metę z podpowiedzi listy miejscowości.");return}
