@@ -34,9 +34,10 @@ function startRace(){
  if(from.id===to.id){alert("Start i meta muszą być różne.");return}
  working=true;$("start-race").disabled=true;
  try{
-  const snapshot=bridge().start(from.id,"2026-07-01T08:00:00");
+  const snapshot=bridge().start(from.id,"2026-07-01T08:00:00",to.id);
   if(!snapshot)throw new Error("Nie udało się rozpocząć kampanii zawodnika.");
-  race={version:2,start:from.id,finish:to.id,worldHours:0,worldDate:snapshot.date,turn:0,players:setupPlayers.map((p,i)=>({name:getPlayerName(i),avatar:p.avatar,color:colors[i],snapshot:JSON.parse(JSON.stringify(snapshot)),finished:false,finishAtHours:null,eliminated:false})),log:[]};
+  const routeInfo=await bridge().configureRaceRoute(from.id,to.id);
+  race={version:3,start:from.id,finish:to.id,routeDistance:routeInfo.distance||0,worldHours:0,worldDate:snapshot.date,turn:0,players:setupPlayers.map((p,i)=>({name:getPlayerName(i),avatar:p.avatar,color:colors[i],snapshot:JSON.parse(JSON.stringify(snapshot)),finished:false,finishAtHours:null,eliminated:false})),log:[]};
   addLog("Start wyścigu: "+from.name+" → "+to.name+".");
   $("setup").classList.add("hidden");$("race-game").classList.remove("hidden");
   activateTurn();
@@ -110,12 +111,12 @@ $("wait-hour").addEventListener("click",()=>commitTurn(true));
 $("save-race").addEventListener("click",()=>{saveCurrentSnapshot();saveRace();$("turn-hint").textContent="Wyścig zapisany. Możesz wrócić do niego po odświeżeniu strony."});
 $("back-to-setup").addEventListener("click",()=>{if(!confirm("Zakończyć bieżący wyścig i wrócić do ustawień?"))return;race=null;localStorage.removeItem(KEY);$("race-game").classList.add("hidden");$("setup").classList.remove("hidden");$("race-result").classList.add("hidden")});
 $("resume-race").addEventListener("click",async()=>{
- if(!ready)return;try{race=JSON.parse(localStorage.getItem(KEY)||"null");if(!race||race.version!==2)throw new Error("Brak zgodnego zapisu wyścigu.");$("setup").classList.add("hidden");$("race-game").classList.remove("hidden");await activateTurn()}catch(e){alert(e.message||"Nie udało się wznowić wyścigu.")}
+ if(!ready)return;try{race=JSON.parse(localStorage.getItem(KEY)||"null");if(!race||race.version!==3)throw new Error("Brak zgodnego zapisu wyścigu.");$("setup").classList.add("hidden");$("race-game").classList.remove("hidden");await activateTurn()}catch(e){alert(e.message||"Nie udało się wznowić wyścigu.")}
 });
 window.addEventListener("message",e=>{
  if(e.origin!==location.origin||e.source!==frame.contentWindow||e.data?.type!=="autostop-race-ready")return;
  ready=true;cityList=bridge().getCities();fillCities();
- try{const saved=JSON.parse(localStorage.getItem(KEY)||"null");if(saved?.version===2)$("resume-race").classList.remove("hidden")}catch{}
+ try{const saved=JSON.parse(localStorage.getItem(KEY)||"null");if(saved?.version===3)$("resume-race").classList.remove("hidden")}catch{}
 });
 frame.src="../../index.html?race=1";
 renderSetupPlayers();

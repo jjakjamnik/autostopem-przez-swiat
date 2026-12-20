@@ -1109,12 +1109,32 @@ if(RACE_MODE){
   getCities:()=>Object.values(cities).map(city=>({id:city.id,name:city.name,lat:city.lat,lon:city.lon,type:city.type||""})),
   getStatus:raceStatus,
   exportState:raceSnapshot,
-  start:(cityId,dateIso)=>{
+  start:(cityId,dateIso,finishCityId)=>{
    saveSlots=[null,null,null];activeSaveSlot=0;localStorage.removeItem(SLOTS_KEY);
    const date=dateIso?new Date(dateIso):new Date("2026-07-01T08:00:00");
    startNewGame(cityId,date);
-   lastTickAt=Date.now();
+   state.goalCity=finishCityId&&cities[finishCityId]?finishCityId:null;
+   lastTickAt=Date.now();hud();refreshMapMarkers();
    return raceSnapshot();
+  },
+  configureRaceRoute:async(startCityId,finishCityId)=>{
+   if(!cities[startCityId]||!cities[finishCityId])throw new Error("Nieprawidłowy start lub meta.");
+   Object.keys(maps).forEach(mapId=>{
+    const map=maps[mapId];if(!map)return;
+    if(window.__raceRouteLayers?.[mapId])map.removeLayer(window.__raceRouteLayers[mapId]);
+    if(window.__raceEndpointLayers?.[mapId])window.__raceEndpointLayers[mapId].forEach(layer=>map.removeLayer(layer));
+   });
+   const route=await fetchRoadRoute(startCityId,finishCityId);
+   const a=cities[startCityId],b=cities[finishCityId];
+   const coords=route?.geometry?.length>1?route.geometry:[[a.lat,a.lon],[b.lat,b.lon]];
+   window.__raceRouteLayers=window.__raceRouteLayers||{};window.__raceEndpointLayers=window.__raceEndpointLayers||{};
+   Object.keys(maps).forEach(mapId=>{
+    const map=maps[mapId];if(!map||!window.L)return;
+    window.__raceRouteLayers[mapId]=L.polyline(coords,{color:"#e6b85c",weight:6,opacity:.95,lineCap:"round",lineJoin:"round",dashArray:"12 7",interactive:false}).addTo(map);
+    window.__raceEndpointLayers[mapId]=[[a,"START","start"],[b,"META","finish"]].map(([city,label,kind])=>L.marker([city.lat,city.lon],{icon:L.divIcon({className:"race-endpoint-wrap",html:'<span class="race-endpoint race-endpoint-'+kind+'"><b>'+label+'</b><small>'+city.name.replace(/[&<>"]/g,"")+'</small></span>',iconSize:[120,42],iconAnchor:[60,21]}),interactive:false,zIndexOffset:3000}).addTo(map));
+   });
+   const map=maps["world-map"]||Object.values(maps)[0];if(map)map.fitBounds(L.latLngBounds(coords),{padding:[65,65],maxZoom:9});
+   return {distance:route?.distance||0,source:route?.source||"OSM"};
   },
   importState:snapshot=>{
    if(!snapshot||!snapshot.city||!cities[snapshot.city])throw new Error("Nieprawidłowy zapis zawodnika.");
