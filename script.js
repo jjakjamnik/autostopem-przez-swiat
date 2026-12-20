@@ -30,10 +30,12 @@ Promise.all([
  const longDistanceRailHubs=new Set(["goleniow","szczecin","poznan","warszawa","gdansk","wroclaw","krakow","katowice","lublin","bialystok","olsztyn","lodz","torun","bydgoszcz","rzeszow","zielona-gora","gorzow-wielkopolski","opole","kielce"]);
  Object.values(cities).forEach(city=>{if(longDistanceRailHubs.has(city.id)&&!city.features.includes("rail_station"))city.features.push("rail_station")});
  let loadedRegions=new Set(activeRegions.map(region=>region.id));
-const LEGACY_SAVE_KEY="autostopemPrzezSwiat_save_v1";
+const RACE_MODE=new URLSearchParams(location.search).get("race")==="1";
+const RACE_STORAGE_SUFFIX=RACE_MODE?"_race_runtime":"";
+const LEGACY_SAVE_KEY="autostopemPrzezSwiat_save_v1"+RACE_STORAGE_SUFFIX;
 const APP_PLATFORM=location.pathname.split("/").includes("mobile")?"mobile":"pc";
-const SLOTS_KEY="autostopemPrzezSwiat_slots_v1_"+APP_PLATFORM;
-const BAG_STORAGE_KEY="autostopem_bag_v1_"+APP_PLATFORM;
+const SLOTS_KEY="autostopemPrzezSwiat_slots_v1_"+APP_PLATFORM+RACE_STORAGE_SUFFIX;
+const BAG_STORAGE_KEY="autostopem_bag_v1_"+APP_PLATFORM+RACE_STORAGE_SUFFIX;
 let activeSaveSlot=0,slotModalAction="continue";
 function readSaveSlots(){let slots=null;try{const parsed=JSON.parse(localStorage.getItem(SLOTS_KEY)||"null");if(Array.isArray(parsed))slots=parsed}catch{}if(!slots){slots=[null,null,null];try{const legacy=JSON.parse(localStorage.getItem(LEGACY_SAVE_KEY)||"null");if(legacy&&legacy.city)slots[0]={data:legacy,mode:"normal",updatedAt:legacy.savedAt||new Date().toISOString()}}catch{}try{localStorage.setItem(SLOTS_KEY,JSON.stringify(slots))}catch(error){console.warn("Nie udało się przygotować slotów",error)}}return Array.from({length:3},(_,i)=>slots[i]||null)}
 let saveSlots=readSaveSlots();
@@ -49,7 +51,7 @@ const WORK_ACTIVITIES=[
 const facilitySymbols={grocery_store:["🛒","Sklep spożywczy"],supermarket:["🏬","Market"],electronics_store:["📱","Sklep elektroniczny"],pharmacy:["💊","Apteka"],bar:["🍺","Bar"],restaurant:["🍽️","Restauracja"],hotel:["🏨","Hotel"],motel:["🛏️","Motel"],hostel:["🛌","Hostel"],airport:["✈","Lotnisko"],ferry_terminal:["⛴","Terminal promowy pasażerski"],rail_station:["🚆","Dworzec kolejowy"],bus_station:["🚌","Dworzec autobusowy"],bus_stop:["🚏","Przystanek autobusowy"],hospital:["✚","Szpital"],clinic:["⚕","Przychodnia"],university:["🎓","Uniwersytet"],national_park:["🌲","Park narodowy"]};
 const SHOP_ITEM_ACCESS=Object.fromEntries(["grocery_store","supermarket","electronics_store","restaurant","bar","pharmacy"].map(type=>[type,ITEM_CATALOG.filter(item=>(item.shopTypes||[]).includes(type)).map(item=>item.id)]));
 const SHOP_NAMES={starter:"Sklep startowy",grocery_store:"Sklep spożywczy",supermarket:"Market",electronics_store:"Sklep elektroniczny",restaurant:"Restauracja",bar:"Bar",pharmacy:"Apteka"};
-const PROFILE_KEY="autostopem_profile_v1";
+const PROFILE_KEY="autostopem_profile_v1"+RACE_STORAGE_SUFFIX;
 const avatarPalettes={
  skin:[["Jasna","#f3d2b1"],["Brzoskwiniowa","#e8b18a"],["Złocista","#d99a62"],["Oliwkowa","#b98255"],["Karmelowa","#a96f48"],["Brązowa","#865638"],["Ciemnobrązowa","#613d2d"],["Porcelanowa","#f5dfcf"],["Różowa","#e9b5a8"],["Piaskowa","#c9946b"],["Miodowa","#c98745"],["Głęboka","#75452f"]],
  hair:[["Czarny","#211b18"],["Grafitowy","#454343"],["Ciemny brąz","#46352b"],["Kasztanowy","#70452e"],["Rudy","#b65e32"],["Miedziany","#d17b43"],["Blond","#d9b45f"],["Jasny blond","#ead18b"],["Popielaty","#aaa69a"],["Biały","#e8e4d7"],["Granatowy","#344b70"],["Różowy","#bd718e"]],
@@ -471,13 +473,14 @@ async function generateDriverOffer(){
  addLog("Zatrzymał się kierowca","Kierowca jedzie do "+chosen.city.name+". Możesz wysiąść w dowolnej miejscowości na trasie.");
  renderHitchhikePanel();saveGame(true);
 }
+let racePendingOfferPromise=null;
 function advanceHitchhikeWait(gameHours){
  const h=state.hitchhike;if(!h||state.trip||gameHours<=0)return;
  // Po zatrzymaniu łapania stopa zegar nie może samoczynnie szukać kolejnych kierowców.
  if(!h.active&&!h.searching&&!h.offer)return;
  if(h.offer){h.offerTimeLeftHours=Math.max(0,(Number(h.offerTimeLeftHours)||0)-gameHours);if(h.offerTimeLeftHours<=0){const departed=h.offer.destinationId;state.hitchhike={active:true,searching:false,waitedHours:0,totalWaitedHours:h.totalWaitedHours||0,nextAt:hitchhikeWaitTime(),offer:null,offerTimeLeftHours:0};state.hitchhikeWaitingHours=state.hitchhike.totalWaitedHours;addLog("Kierowca odjechał","Nie zdążyłeś podjąć decyzji. Kierowca ruszył dalej bez Ciebie. Zaczynasz szukać kolejnej okazji.");toast("Kierowca odjechał — nie zdążyłeś zdecydować.");renderHitchhikePanel();saveGame(true);return;}renderHitchhikePanel();return;}
  h.waitedHours+=gameHours;h.totalWaitedHours=(Number(h.totalWaitedHours)||0)+gameHours;state.hitchhikeWaitingHours=h.totalWaitedHours;
- if(h.waitedHours>=h.nextAt&&!h.searching){h.active=false;h.searching=true;renderHitchhikePanel();generateDriverOffer().catch(error=>{console.warn("Nie udało się wygenerować kierowcy:",error);if(state.hitchhike!==h||!state.hitchhike?.searching)return;state.hitchhike={...state.hitchhike,searching:false,active:true,waitedHours:0,nextAt:hitchhikeWaitTime()};renderHitchhikePanel();saveGame(true)});}
+ if(h.waitedHours>=h.nextAt&&!h.searching){h.active=false;h.searching=true;renderHitchhikePanel();const offerTask=generateDriverOffer();if(RACE_MODE)racePendingOfferPromise=offerTask;offerTask.catch(error=>{console.warn("Nie udało się wygenerować kierowcy:",error);if(state.hitchhike!==h||!state.hitchhike?.searching)return;state.hitchhike={...state.hitchhike,searching:false,active:true,waitedHours:0,nextAt:hitchhikeWaitTime()};renderHitchhikePanel();saveGame(true)});}
  else renderHitchhikePanel();
 }
 function rejectDriverOffer(){
@@ -1059,6 +1062,7 @@ function updateNeedsForGameTime(gameHours){
 let autosaveTicks=0;
 let lastTickAt=Date.now();
 function advanceGameClock(now=Date.now()){
+ if(RACE_MODE){lastTickAt=now;return;}
  if($("game-shell").classList.contains("hidden")){lastTickAt=now;return;}
  const elapsed=Math.max(0,now-lastTickAt);
  if(!elapsed)return;
@@ -1086,6 +1090,59 @@ document.addEventListener("visibilitychange",()=>{
 window.addEventListener("pagehide",()=>saveGame(true));
 window.addEventListener("beforeunload",()=>saveGame(true));
 populateTransportOptions();updatePhoneAccess();hud();preview();renderBag();renderJournal();renderWorkActivities();renderBusTimetable();updateSaveMenu();clearInterval(loadingPulse);finishLoadingScreen();if(state.trip){$("trip-progress").classList.remove("hidden");$("trip-title").textContent="Podróż do: "+cities[state.trip.id].name;updateTrip();}
+
+if(RACE_MODE){
+ const raceClone=value=>JSON.parse(JSON.stringify(value));
+ const raceSnapshot=()=>{saveGame(true);return raceClone(saveSlots[0]?.data||null)};
+ const raceStatus=()=>({
+  city:state.city,date:state.date.toISOString(),cash:state.cash,needs:{...state.needs},
+  trip:state.trip?{id:state.trip.id,from:state.trip.from,mode:state.trip.mode,hours:Number(state.trip.hours)||0,distance:Number(state.trip.distance)||0}:null,
+  activity:state.activity?{id:state.activity.id,remainingHours:Number(state.activity.remainingHours)||0,totalHours:Number(state.activity.totalHours)||0}:null,
+  hitchhike:state.hitchhike?{active:!!state.hitchhike.active,searching:!!state.hitchhike.searching,offer:!!state.hitchhike.offer,offerTimeLeftHours:Number(state.hitchhike.offerTimeLeftHours)||0}:null,
+  sleep:state.sleep?{remainingHours:Math.max(0,state.sleep.durationHours-state.sleep.elapsedHours)}:null,
+  pendingBusTicket:!!state.pendingBusTicket,gameOver:!!state.gameOver,
+  travelCount:Array.isArray(state.travelHistory)?state.travelHistory.length:0,
+  goalCity:state.goalCity||null
+ });
+ window.__raceBridge={
+  version:1,
+  getCities:()=>Object.values(cities).map(city=>({id:city.id,name:city.name,lat:city.lat,lon:city.lon,type:city.type||""})),
+  getStatus:raceStatus,
+  exportState:raceSnapshot,
+  start:(cityId,dateIso)=>{
+   saveSlots=[null,null,null];activeSaveSlot=0;localStorage.removeItem(SLOTS_KEY);
+   const date=dateIso?new Date(dateIso):new Date("2026-07-01T08:00:00");
+   startNewGame(cityId,date);
+   lastTickAt=Date.now();
+   return raceSnapshot();
+  },
+  importState:snapshot=>{
+   if(!snapshot||!snapshot.city||!cities[snapshot.city])throw new Error("Nieprawidłowy zapis zawodnika.");
+   saveSlots=[{data:raceClone(snapshot),mode:"race",updatedAt:snapshot.savedAt||new Date().toISOString()},null,null];
+   activeSaveSlot=0;localStorage.setItem(SLOTS_KEY,JSON.stringify(saveSlots));
+   if(!loadGame(0))throw new Error("Nie udało się wczytać stanu zawodnika.");
+   openGame();lastTickAt=Date.now();return raceStatus();
+  },
+  advanceHours:async hours=>{
+   const gameHours=Math.max(0,Math.min(24,Number(hours)||0));
+   if(!gameHours)return raceSnapshot();
+   state.date=new Date(state.date.getTime()+gameHours*3600000);
+   updateNeedsForGameTime(gameHours);
+   if(!state.sleep){
+    advanceHitchhikeWait(gameHours);
+    if(racePendingOfferPromise){try{await racePendingOfferPromise}catch(error){console.warn("Race hitchhike offer:",error)}racePendingOfferPromise=null}
+    advanceWorkActivity(gameHours);
+    advanceBusDeparture();
+   }
+   if(state.pendingBusTicket)renderBusTimetable();
+   if(state.trip)state.trip.start-=gameHours*180000;
+   hud();updateTrip();lastTickAt=Date.now();autosaveTicks=0;
+   return raceSnapshot();
+  }
+ };
+ if(window.parent!==window)window.parent.postMessage({type:"autostop-race-ready",version:1},location.origin);
+}
+
 }).catch(error=>{
  clearInterval(loadingPulse);finishLoadingScreen(error);
  console.error("Nie udało się uruchomić danych świata:",error);

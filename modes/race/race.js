@@ -1,39 +1,122 @@
-(()=> {
-"use strict";
-const $=id=>document.getElementById(id), KEY="autostopem_race_offline_v1";
-const avatars=["🧢","🎒","🧭","🥾","🧤","🧣","🕶️","🧳"], colors=["#438ec5","#5caa68","#a477c7","#d3a13f"];
-let players=[{name:"Gracz 1",avatar:avatars[0],color:colors[0]},{name:"Gracz 2",avatar:avatars[1],color:colors[1]}], race=null, cities=[], routes=[];
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const cityName=id=>(cities.find(c=>c.id===id)||{}).name||id;
-const cityId=name=>{const n=String(name).trim().toLocaleLowerCase("pl");const c=cities.find(x=>x.name.toLocaleLowerCase("pl")===n||x.id===n);return c&&c.id};
-const dist=(a,b)=>{const r=routes.find(x=>(x.from===a&&x.to===b)||(x.from===b&&x.to===a));return r&&r.distanceKm};
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(race))}catch(e){$("data-status").textContent="Nie udało się zapisać gry w pamięci przeglądarki."}};
-function log(message){race.log.unshift({round:race.round,time:race.hours,text:message});race.log=race.log.slice(0,30)}
-function renderPlayers(){$("player-count").textContent=players.length+" / 4 graczy";$("players").innerHTML=players.map((p,i)=>'<article class="player-card"><div class="avatar" style="border-color:'+p.color+'">'+p.avatar+'</div><div class="player-fields"><label>NAZWA GRACZA<input maxlength="24" data-player-name="'+i+'" value="'+esc(p.name)+'"></label><label>AWATAR<select data-player-avatar="'+i+'">'+avatars.map(e=>'<option '+(p.avatar===e?'selected':'')+'>'+e+'</option>').join("")+'</select></label><label>KOLOR<select data-player-color="'+i+'">'+colors.map(c=>'<option value="'+c+'" '+(p.color===c?'selected':'')+'>'+({[colors[0]]:"Niebieski",[colors[1]]:"Zielony",[colors[2]]:"Fioletowy",[colors[3]]:"Żółty"}[c])+'</option>').join("")+'</select></label></div></article>').join("")}
-function sync(){document.querySelectorAll("[data-player-name]").forEach(el=>players[+el.dataset.playerName].name=el.value.trim());document.querySelectorAll("[data-player-avatar]").forEach(el=>players[+el.dataset.playerAvatar].avatar=el.value);document.querySelectorAll("[data-player-color]").forEach(el=>players[+el.dataset.playerColor].color=el.value)}
-$("players").addEventListener("change",()=>{sync();renderPlayers()});$("players").addEventListener("input",e=>{if(e.target.matches("[data-player-name]"))players[+e.target.dataset.playerName].name=e.target.value});
-$("add-player").onclick=()=>{if(players.length<4){players.push({name:"Gracz "+(players.length+1),avatar:avatars[players.length],color:colors[players.length]});renderPlayers()}};
-async function loadData(){try{const [c,r]=await Promise.all([fetch("../../data/countries/pl/cities.json"),fetch("../../data/countries/pl/routes.json")]);if(!c.ok||!r.ok)throw Error("HTTP "+c.status+" / "+r.status);cities=await c.json();routes=(await r.json()).routes||[];$("city-options").innerHTML=cities.map(c=>'<option value="'+esc(c.name)+'">').join("");$("data-status").textContent="Wczytano "+cities.length+" miejscowości i "+routes.length+" demonstracyjnych odcinków tras."}catch(e){$("data-status").textContent="Nie udało się wczytać mapy Polski. Uruchom grę przez GitHub Pages."}}
-function adjacent(id){const out=[];routes.forEach(r=>{if(r.from===id)out.push({id:r.to,km:r.distanceKm});else if(r.to===id)out.push({id:r.from,km:r.distanceKm})});return out}
-function start(){sync();const start=cityId($("race-start").value),finish=cityId($("race-finish").value);if(!start||!finish){alert("Wybierz miejscowości z polskiej listy.");return}if(start===finish){alert("Start i meta muszą być różne.");return}if(players.some(p=>!p.name.trim())){alert("Każdy gracz musi mieć nazwę.");return}race={start,finish,players:players.map(p=>({...p,city:start,cash:100,needs:{health:100,energy:100,hunger:100,thirst:100,hygiene:100,morale:100},trip:null,finished:false,decision:null})),turn:0,round:1,hours:0,log:[]};log("Rozpoczęto wyścig: "+cityName(start)+" → "+cityName(finish)+".");save();showLobby()}
-function showLobby(){$("setup").classList.add("hidden");$("lobby").classList.remove("hidden");renderLobby()}
-function renderLobby(){if(!race)return;$("race-title").textContent=cityName(race.start)+" → "+cityName(race.finish);$("race-clock-value").textContent="Dzień "+(1+Math.floor(race.hours/24))+" · "+String(8+race.hours%24).padStart(2,"0")+":00";const active=race.players[race.turn];const over=race.players.some(p=>p.finished);$("race-status").textContent=over?"KONIEC WYŚCIGU":"RUNDA "+race.round;
-$("raceboard").innerHTML=race.players.map((p,i)=>'<article class="race-player '+(i===race.turn&&!over?'active':'')+'"><div class="race-player-head"><span class="avatar" style="border-color:'+p.color+'">'+p.avatar+'</span><div><b>'+esc(p.name)+'</b><small>'+esc(cityName(p.city))+(p.finished?' · META':p.trip?' · W DRODZE':' · POSTÓJ')+'</small></div><strong>'+p.cash+' zł</strong></div>'+(p.trip?'<div class="progress-label"><span>'+esc(cityName(p.trip.from))+' → '+esc(cityName(p.trip.to))+'</span><span>'+Math.min(p.trip.done,p.trip.total)+' / '+p.trip.total+' km</span></div><div class="progress"><i style="width:'+Math.min(100,p.trip.done/p.trip.total*100)+'%"></i></div>':'')+'<div class="needs"><span>⚡ '+Math.round(p.needs.energy)+'%</span><span>🍞 '+Math.round(p.needs.hunger)+'%</span><span>💧 '+Math.round(p.needs.thirst)+'%</span></div></article>').join("");
-$("active-player-name").textContent=active.name;$("active-player-location").textContent=active.finished?"Dotarłeś do mety!":active.trip?"Jesteś w podróży. W tej rundzie możesz kontynuować jazdę lub odpocząć po dotarciu.":"Aktualna miejscowość: "+cityName(active.city);
-const opts=adjacent(active.city);$("destination").innerHTML=opts.length?opts.map(o=>'<option value="'+o.id+'">'+esc(cityName(o.id))+' · '+o.km+' km</option>').join(""):'<option value="">Brak połączeń z tej miejscowości</option>';
-$("destination").disabled=!!active.trip||active.finished||!opts.length;$("travel-mode").disabled=$("destination").disabled;$("start-trip").disabled=$("destination").disabled;$("rest").disabled=active.finished;
-$("action-summary").textContent=opts.length?"Dostępny jest tylko bezpośredni odcinek do sąsiedniej miejscowości.":"Brak dalszych odcinków w demonstracyjnej sieci tras.";
-$("active-player-meta").innerHTML='<span>❤️ '+Math.round(active.needs.health)+'% zdrowia</span><span>⚡ '+Math.round(active.needs.energy)+'% energii</span><span>🍞 '+Math.round(active.needs.hunger)+'% głodu</span><span>💧 '+Math.round(active.needs.thirst)+'% nawodnienia</span>';
-$("round-info").textContent="Runda "+race.round+" · decyzja "+(race.turn+1)+" z "+race.players.length;
-$("end-turn").disabled=over||!!active.decision;$("end-turn").textContent=active.decision?"DECYZJA ZATWIERDZONA":"ZATWIERDŹ DECYZJĘ →";
-$("turn-panel").classList.toggle("finished-panel",over);if(over){const winner=race.players.find(p=>p.finished);$("active-player-name").textContent=winner?winner.name+" wygrywa!":"Wyścig zakończony";$("active-player-location").textContent="Meta: "+cityName(race.finish);$("destination").disabled=$("travel-mode").disabled=$("start-trip").disabled=$("rest").disabled=true;$("end-turn").disabled=true}
-$("race-log").innerHTML=race.log.map(x=>'<li><small>Runda '+x.round+'</small>'+esc(x.text)+'</li>').join("")||"<li>Brak zdarzeń.</li>";}
-function beginTrip(){const p=race.players[race.turn],to=$("destination").value,km=dist(p.city,to);if(!km)return;const mode=$("travel-mode").value, speed=mode==="walk"?4:45,total=Math.max(1,Math.ceil(km/speed));p.trip={from:p.city,to,km,total,done:0,mode};p.decision="travel";log(p.name+" rusza z "+cityName(p.city)+" do "+cityName(to)+" ("+km+" km, "+(mode==="walk"?"pieszo":"autostopem")+").");save();renderLobby()}
-function rest(){const p=race.players[race.turn];p.decision="rest";log(p.name+" odpoczywa przez godzinę.");save();renderLobby()}
-function advanceRound(){race.players.forEach(p=>{p.needs.hunger=Math.max(0,p.needs.hunger-2.5);p.needs.thirst=Math.max(0,p.needs.thirst-3);if(p.trip){const speed=p.trip.mode==="walk"?4:45;p.trip.done=Math.min(p.trip.km,p.trip.done+speed);p.needs.energy=Math.max(0,p.needs.energy-(p.trip.mode==="walk"?4:2.5));if(p.trip.done>=p.trip.km){p.city=p.trip.to;log(p.name+" dotarł do "+cityName(p.city)+".");p.trip=null;if(p.city===race.finish){p.finished=true;log("🏁 "+p.name+" dociera do mety i wygrywa wyścig!");}}}else if(p.decision==="rest"){p.needs.energy=Math.min(100,p.needs.energy+8)}else{p.needs.energy=Math.max(0,p.needs.energy-2)}p.needs.health=Math.max(0,(p.needs.energy+p.needs.hunger+p.needs.thirst+p.needs.hygiene+p.needs.morale)/5);p.decision=null});race.hours++;race.round++;race.turn=0;save()}
-function endTurn(){const p=race.players[race.turn];if(p.decision)return;if(race.turn<race.players.length-1){race.turn++;}else{advanceRound()}save();renderLobby()}
-$("start-race").onclick=start;$("start-trip").onclick=beginTrip;$("rest").onclick=rest;$("end-turn").onclick=endTurn;$("save-race").onclick=()=>{save();alert("Wyścig zapisany w tej przeglądarce.")};$("back-setup").onclick=()=>{$("lobby").classList.add("hidden");$("setup").classList.remove("hidden")};$("new-race").onclick=()=>{if(confirm("Rozpocząć nowy wyścig? Obecny zapis zostanie zastąpiony.")){race=null;try{localStorage.removeItem(KEY)}catch{}$("lobby").classList.add("hidden");$("setup").classList.remove("hidden")}};
-$("destination").onchange=()=>{const p=race&&race.players[race.turn];if(!p)return;const km=dist(p.city,$("destination").value),mode=$("travel-mode").value;if(km)$("action-summary").textContent=km+" km · około "+Math.ceil(km/(mode==="walk"?4:45))+" godzin gry."};$("travel-mode").onchange=()=>$("destination").dispatchEvent(new Event("change"));
-async function init(){await loadData();renderPlayers();try{const saved=JSON.parse(localStorage.getItem(KEY)||"null");if(saved&&saved.players&&saved.start){const b=document.createElement("button");b.className="secondary resume";b.textContent="WZNÓW OSTATNI WYŚCIG";b.onclick=()=>{const startId=cities.some(c=>c.id===saved.start)?saved.start:cityId(saved.start),finishId=cities.some(c=>c.id===saved.finish)?saved.finish:cityId(saved.finish);if(!startId||!finishId){alert("Ten zapis pochodzi ze starszej wersji i nie można go odtworzyć z aktualną mapą.");return}race=saved;race.start=startId;race.finish=finishId;race.players.forEach(p=>{p.city=cities.some(c=>c.id===p.city)?p.city:(cityId(p.city)||startId);p.decision=null;p.needs=p.needs||{health:100,energy:100,hunger:100,thirst:100,hygiene:100,morale:100};p.trip=null});race.log=race.log||[];showLobby()};$("setup").append(b)}}catch{}}
-init();
+(()=>{"use strict";
+const $=id=>document.getElementById(id),KEY="autostop_race_shared_engine_v1";
+const avatars=["🧢","🎒","🧭","🥾"],colors=["#438ec5","#5caa68","#a477c7","#d3a13f"];
+let cityList=[],race=null,ready=false,working=false;
+let setupPlayers=[{name:"Gracz 1",avatar:avatars[0]},{name:"Gracz 2",avatar:avatars[1]}];
+const frame=$("game-frame");
+function bridge(){return frame.contentWindow&&frame.contentWindow.__raceBridge}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function addLog(t){if(!race)return;race.log.unshift(t);race.log=race.log.slice(0,18);renderLog();saveRace()}
+function saveRace(){if(!race)return;try{localStorage.setItem(KEY,JSON.stringify(race))}catch(e){$("turn-hint").textContent="Nie udało się zapisać wyścigu w tej przeglądarce."}}
+function cityName(id){return cityList.find(c=>c.id===id)?.name||id||"—"}
+function statusOf(p){return p.snapshot?{city:p.snapshot.city,date:p.snapshot.date,cash:p.snapshot.cash,needs:p.snapshot.needs||{},trip:p.snapshot.trip,activity:p.snapshot.activity,hitchhike:p.snapshot.hitchhike,sleep:p.snapshot.sleep,pendingBusTicket:p.snapshot.pendingBusTicket,gameOver:p.snapshot.gameOver,travelHistory:p.snapshot.travelHistory||[]}:{}}
+function activeIndex(){return race?race.turn:-1}
+function activePlayer(){return race?.players[race.turn]||null}
+function formatHours(h){const n=Math.max(0,Number(h)||0);return Math.floor(n)+" godz. "+Math.round((n%1)*60)+" min"}
+function formatClock(date){return new Date(date).toLocaleString("pl-PL",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"})}
+function renderSetupPlayers(){
+ $("players-setup").innerHTML=setupPlayers.map((p,i)=>'<div class="player-card"><span class="player-avatar">'+p.avatar+'</span><div class="player-fields"><label>GRACZ '+(i+1)+'<input maxlength="24" data-player="'+i+'" value="'+esc(p.name)+'"></label></div></div>').join("");
+ $("add-player").disabled=setupPlayers.length>=4;
+}
+$("players-setup").addEventListener("input",e=>{if(e.target.matches("[data-player]"))setupPlayers[+e.target.dataset.player].name=e.target.value});
+$("add-player").addEventListener("click",()=>{if(setupPlayers.length<4){setupPlayers.push({name:"Gracz "+(setupPlayers.length+1),avatar:avatars[setupPlayers.length]});renderSetupPlayers()}});
+function fillCities(){
+ const dl=$("race-cities");dl.innerHTML=cityList.map(c=>'<option value="'+esc(c.name)+'"></option>').join("");
+ $("connection-status").textContent=cityList.length+" MIEJSCOWOŚCI · SILNIK GOTOWY";
+ $("start-race").disabled=false;
+}
+function findCity(name){const n=String(name||"").trim().toLocaleLowerCase("pl");return cityList.find(c=>c.name.toLocaleLowerCase("pl")===n||c.id===n)}
+function getPlayerName(i){return String(setupPlayers[i].name||"").trim()||"Gracz "+(i+1)}
+function startRace(){
+ if(!ready||working)return;
+ const from=findCity($("race-start").value),to=findCity($("race-finish").value);
+ if(!from||!to){alert("Wybierz start i metę z podpowiedzi listy miejscowości.");return}
+ if(from.id===to.id){alert("Start i meta muszą być różne.");return}
+ working=true;$("start-race").disabled=true;
+ try{
+  const snapshot=bridge().start(from.id,"2026-07-01T08:00:00");
+  if(!snapshot)throw new Error("Nie udało się rozpocząć kampanii zawodnika.");
+  race={version:2,start:from.id,finish:to.id,worldHours:0,worldDate:snapshot.date,turn:0,players:setupPlayers.map((p,i)=>({name:getPlayerName(i),avatar:p.avatar,color:colors[i],snapshot:JSON.parse(JSON.stringify(snapshot)),finished:false,finishAtHours:null,eliminated:false})),log:[]};
+  addLog("Start wyścigu: "+from.name+" → "+to.name+".");
+  $("setup").classList.add("hidden");$("race-game").classList.remove("hidden");
+  activateTurn();
+ }catch(e){alert(e.message||"Nie udało się uruchomić wyścigu.");}
+ finally{working=false;$("start-race").disabled=false}
+}
+function saveCurrentSnapshot(){const p=activePlayer();if(p&&bridge())p.snapshot=bridge().exportState()}
+async function activateTurn(){
+ if(!race)return;
+ let guard=0;
+ while(guard++<race.players.length&&race.players[race.turn]?.finished)race.turn=(race.turn+1)%race.players.length;
+ if(race.players.every(p=>p.finished||p.eliminated)){finishRace();return}
+ const p=activePlayer();
+ try{bridge().importState(p.snapshot)}catch(e){$("turn-hint").textContent="Nie udało się przywrócić stanu gracza: "+e.message;return}
+ renderRace();
+}
+function renderRace(){
+ if(!race)return;
+ $("race-route-title").textContent=cityName(race.start)+" → "+cityName(race.finish);
+ $("world-clock").textContent=formatClock(race.worldDate);
+ $("world-elapsed").textContent=formatHours(race.worldHours)+" od startu";
+ const p=activePlayer(),s=statusOf(p);
+ $("turn-player").textContent=p?.name||"—";
+ $("turn-location").textContent=cityName(s.city);
+ $("raceboard").innerHTML=race.players.map((pl,i)=>{const st=statusOf(pl);const tag=pl.finished?"META · "+formatHours(pl.finishAtHours):pl.eliminated?"WYELIMINOWANY":i===race.turn?"AKTYWNY":"W GRZE";return '<article class="race-player '+(i===race.turn?"active ":"")+(pl.finished?"done":"")+'"><strong>'+tag+'</strong><b>'+esc(pl.avatar+" "+pl.name)+'</b><small>'+esc(cityName(st.city))+' · '+Math.round(st.cash||0)+' zł · energia '+Math.round(st.needs?.energy??100)+'% · głód '+Math.round(st.needs?.hunger??100)+'%</small></article>'}).join("");
+ $("commit-turn").disabled=false;$("wait-hour").disabled=false;$("save-race").disabled=false;
+ $("turn-hint").textContent="Wykonaj jedną decyzję w grze po lewej. Podróż, praca i oczekiwanie będą postępować podczas kolejnych zatwierdzonych godzin.";
+ renderLog();saveRace();
+}
+function renderLog(){$("race-log").innerHTML=(race?.log||[]).map(x=>"<li>"+esc(x)+"</li>").join("")}
+function busyState(s){return !!(s.trip||s.activity||s.sleep||s.hitchhike?.active||s.hitchhike?.searching||s.hitchhike?.offer||s.pendingBusTicket)}
+async function advanceWorld(hours){
+ if(hours<=0)return;
+ for(let i=0;i<race.players.length;i++){
+  const p=race.players[i];if(p.finished||p.eliminated)continue;
+  await bridge().importState(p.snapshot);
+  p.snapshot=await bridge().advanceHours(hours);
+  if(p.snapshot.city===race.finish){p.finished=true;p.finishAtHours=race.worldHours+hours;addLog(p.name+" dotarł do mety po "+formatHours(p.finishAtHours)+".")}
+  if(p.snapshot.gameOver&&!p.finished){p.eliminated=true;addLog(p.name+" nie może kontynuować wyprawy.")}
+ }
+ race.worldHours+=hours;
+ race.worldDate=race.players.find(p=>p.snapshot)?.snapshot.date||race.worldDate;
+}
+async function commitTurn(forceHour){
+ if(!race||working)return;
+ working=true;$("commit-turn").disabled=true;$("wait-hour").disabled=true;
+ try{
+  saveCurrentSnapshot();
+  const p=activePlayer(),s=bridge().getStatus();
+  const hours=forceHour?1:(busyState(s)?1:0);
+  if(hours)await advanceWorld(hours);
+  else addLog(p.name+" zakończył decyzję bez upływu czasu.");
+  if(!p.finished&&!p.eliminated){const fresh=statusOf(p);if(fresh.city===race.finish){p.finished=true;p.finishAtHours=race.worldHours;addLog(p.name+" dotarł do mety!")}}
+  if(race.players.every(x=>x.finished||x.eliminated)){finishRace();return}
+  race.turn=(race.turn+1)%race.players.length;
+  addLog("Teraz decyzję podejmuje "+activePlayer().name+".");
+  await activateTurn();
+ }catch(e){$("turn-hint").textContent="Błąd podczas aktualizacji czasu: "+(e.message||e);saveCurrentSnapshot()}
+ finally{working=false;if(race){$("commit-turn").disabled=false;$("wait-hour").disabled=false}}
+}
+function finishRace(){
+ const winners=race.players.filter(p=>p.finished).sort((a,b)=>a.finishAtHours-b.finishAtHours);
+ $("commit-turn").disabled=true;$("wait-hour").disabled=true;
+ $("race-result").classList.remove("hidden");
+ $("race-result").innerHTML=winners.length?"🏆 ZWYCIĘZCA: "+esc(winners[0].name)+" · "+formatHours(winners[0].finishAtHours):"KONIEC WYŚCIGU · NIKT NIE DOTARŁ DO METY";
+ addLog("Wyścig zakończony.");saveRace();
+}
+$("start-race").addEventListener("click",startRace);
+$("commit-turn").addEventListener("click",()=>commitTurn(false));
+$("wait-hour").addEventListener("click",()=>commitTurn(true));
+$("save-race").addEventListener("click",()=>{saveCurrentSnapshot();saveRace();$("turn-hint").textContent="Wyścig zapisany. Możesz wrócić do niego po odświeżeniu strony."});
+$("back-to-setup").addEventListener("click",()=>{if(!confirm("Zakończyć bieżący wyścig i wrócić do ustawień?"))return;race=null;localStorage.removeItem(KEY);$("race-game").classList.add("hidden");$("setup").classList.remove("hidden");$("race-result").classList.add("hidden")});
+$("resume-race").addEventListener("click",async()=>{
+ if(!ready)return;try{race=JSON.parse(localStorage.getItem(KEY)||"null");if(!race||race.version!==2)throw new Error("Brak zgodnego zapisu wyścigu.");$("setup").classList.add("hidden");$("race-game").classList.remove("hidden");await activateTurn()}catch(e){alert(e.message||"Nie udało się wznowić wyścigu.")}
+});
+window.addEventListener("message",e=>{
+ if(e.origin!==location.origin||e.source!==frame.contentWindow||e.data?.type!=="autostop-race-ready")return;
+ ready=true;cityList=bridge().getCities();fillCities();
+ try{const saved=JSON.parse(localStorage.getItem(KEY)||"null");if(saved?.version===2)$("resume-race").classList.remove("hidden")}catch{}
+});
+frame.src="../../index.html?race=1";
+renderSetupPlayers();
 })();
