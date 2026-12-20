@@ -5,28 +5,39 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#17271e">
 <title>Tryb wyścig — Autostopem przez świat</title>
-<link rel="stylesheet" href="race.css?v=race-skeleton-1">
+<link rel="stylesheet" href="race.css?v=race-playable-1">
 </head>
 <body>
 <header class="race-top"><a href="../../index.html" class="back-link">← MENU GŁÓWNE</a><div class="brand"><span>🏁</span><div><b>AUTOSTOPEM</b><small>TRYB WYŚCIG · OFFLINE</small></div></div><span class="top-note">LOKALNIE · 2–4 GRACZY</span></header>
 <main class="race-wrap">
-<section class="hero"><span class="eyebrow">NOWY SPOSÓB NA WSPÓLNĄ PODRÓŻ</span><h1>WYŚCIG<br><em>OFFLINE</em></h1><p>Jedno urządzenie, maksymalnie czterech podróżników i jedna meta. Każdy ma własną postać, ekwipunek i przebieg wyprawy.</p></section>
+<section class="hero"><span class="eyebrow">WSPÓLNA PODRÓŻ · RYWALIZACJA LOKALNA</span><h1>WYŚCIG<br><em>OFFLINE</em></h1><p>Wybierzcie trasę, przygotujcie podróżników i ścigajcie się do mety. Każdy planuje po kolei, a świat rusza dopiero po decyzjach wszystkich graczy.</p></section>
 <section id="setup" class="race-panel">
-<div class="panel-head"><div><span class="step">01 / PRZYGOTOWANIE</span><h2>Ustaw wyścig</h2></div><span class="pill">SZKIELET TRYBU</span></div>
-<div class="route-fields"><label>MIEJSCE STARTU<input id="race-start" value="Szczecin" maxlength="60" placeholder="np. Szczecin"></label><label>META<input id="race-finish" value="Zabrze" maxlength="60" placeholder="np. Zabrze"></label></div>
+<div class="panel-head"><div><span class="step">01 / PRZYGOTOWANIE</span><h2>Ustaw wyścig</h2></div><span class="pill">WERSJA GRYWALNA 0.1</span></div>
+<div class="route-fields"><label>MIEJSCE STARTU<input id="race-start" value="Szczecin" list="city-options" maxlength="60" placeholder="np. Szczecin"></label><label>META<input id="race-finish" value="Poznań" list="city-options" maxlength="60" placeholder="np. Poznań"></label><datalist id="city-options"></datalist></div>
+<p class="note" id="data-status">Wczytywanie polskiej mapy i odcinków tras…</p>
 <div class="players-head"><div><span class="step">02 / UCZESTNICY</span><h2>Twoja ekipa</h2></div><span id="player-count">2 / 4 graczy</span></div>
 <div id="players" class="players"></div>
-<div class="setup-actions"><button id="add-player" class="secondary">＋ DODAJ GRACZA</button><button id="start-race" class="primary">UTWÓRZ WYŚCIG <span>→</span></button></div>
-<p class="note">Na tym etapie konfiguracja i osobne profile wyścigu są odseparowane od zwykłej kampanii. Podłączenie właściwej mapy, transportu i ekwipunku będzie kolejnym etapem.</p>
+<div class="setup-actions"><button id="add-player" class="secondary">＋ DODAJ GRACZA</button><button id="start-race" class="primary">ROZPOCZNIJ WYŚCIG <span>→</span></button></div>
+<p class="note">W tej wersji trasa korzysta z dostępnych odcinków demonstracyjnych w danych Polski. Każdy odcinek trzeba pokonać osobno — jeśli między miastami nie ma połączenia, nie można tam teleportować.</p>
 </section>
 <section id="lobby" class="race-panel hidden">
-<div class="panel-head"><div><span class="step">03 / LOBBY WYŚCIGU</span><h2 id="race-title">Szczecin → Zabrze</h2></div><span class="pill">GRA LOKALNA</span></div>
-<div id="lobby-players" class="lobby-players"></div>
-<div class="race-clock"><span>WSPÓLNY ZEGAR WYŚCIGU</span><b id="race-clock-value">Dzień 1 · 08:00</b><small>Jedna runda = 1 godzina świata gry</small></div>
-<div id="turn-panel" class="turn-panel"><span class="step">AKTUALNY GRACZ</span><h3 id="active-player-name">Gracz 1</h3><p>To jego kolej na decyzję. W pełnej wersji tutaj pojawi się planowanie podróży, mapa, transport i czynności podczas postoju.</p><div class="turn-meta" id="active-player-meta"></div><button id="end-turn" class="primary">ZAKOŃCZ DECYZJĘ <span>→</span></button></div>
-<div class="round-info" id="round-info">Runda 1 · decyzja 1 z 2</div>
-<button id="back-setup" class="secondary">WRÓĆ DO USTAWIEŃ</button>
+<div class="panel-head"><div><span class="step">03 / WYŚCIG</span><h2 id="race-title">Szczecin → Poznań</h2></div><span class="pill" id="race-status">W TOKU</span></div>
+<div class="race-clock"><span>WSPÓLNY ZEGAR WYŚCIGU</span><b id="race-clock-value">Dzień 1 · 08:00</b><small id="round-info">Runda 1 · decyzja 1 z 2</small></div>
+<div id="raceboard" class="raceboard"></div>
+<div id="turn-panel" class="turn-panel">
+<div class="step">TWOJA DECYZJA</div><h3 id="active-player-name">Gracz 1</h3><p id="active-player-location"></p>
+<div class="action-grid">
+<label>CEL PODRÓŻY<select id="destination"></select></label>
+<label>SPOSÓB PODRÓŻY<select id="travel-mode"><option value="hitchhike">Autostop · ok. 45 km/h</option><option value="walk">Pieszo · ok. 4 km/h</option></select></label>
+</div>
+<div class="action-summary" id="action-summary">Wybierz sąsiednią miejscowość, aby zobaczyć odległość i czas podróży.</div>
+<div class="action-buttons"><button id="start-trip" class="primary">RUSZAJ W DROGĘ</button><button id="rest" class="secondary">ODPOCZNIJ GODZINĘ</button></div>
+<div class="turn-meta" id="active-player-meta"></div>
+<button id="end-turn" class="primary full">ZATWIERDŹ DECYZJĘ <span>→</span></button>
+</div>
+<div class="log-panel"><div class="panel-head"><h2>Dziennik wyścigu</h2><span class="step">OSTATNIE ZDARZENIA</span></div><ol id="race-log"></ol></div>
+<div class="setup-actions bottom-actions"><button id="save-race" class="secondary">ZAPISZ WYŚCIG</button><button id="back-setup" class="secondary">USTAWIENIA</button><button id="new-race" class="secondary">NOWY WYŚCIG</button></div>
 </section>
 </main>
-<script src="race.js?v=race-skeleton-1"></script>
+<script src="race.js?v=race-playable-1"></script>
 </body></html>
