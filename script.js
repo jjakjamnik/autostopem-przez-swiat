@@ -250,7 +250,7 @@ function shopBenefitGroup(item){
 function hud(){
  recalculateHealth();
  updateWeatherDisplay();
- const c=cities[state.city],travel=state.trip;$("hud-date").textContent=fmtDate(state.date);$("hud-location").textContent=travel?"W PODRÓŻY":(c?.name||"Nie wybrano");const facilityList=$("hud-facilities");if(facilityList){if(travel){facilityList.innerHTML="<span class=\"facility-empty\">W drodze: "+escapeHtml(cities[travel.from]?.name||"—")+" → "+escapeHtml(cities[travel.id]?.name||"—")+". Sklepy i lokalne obiekty będą dostępne po dotarciu.</span>"}else{const items=(c?.features||[]).filter(key=>facilitySymbols[key]);facilityList.innerHTML=renderCityFacilities(items);}}
+ const c=cities[state.city],travel=state.trip;$("hud-date").textContent=fmtDate(state.date);$("hud-location").textContent=travel?"W PODRÓŻY":(c?.name||"Nie wybrano");const clockLocation=$("hud-clock-location");if(clockLocation)clockLocation.textContent=travel?"ODCINEK: "+(cities[travel.from]?.name||"—")+" → "+(cities[travel.id]?.name||"—"):"MIEJSCOWOŚĆ: "+(c?.name||"Nie wybrano");const facilityList=$("hud-facilities");if(facilityList){if(travel){facilityList.innerHTML="<span class=\"facility-empty\">W drodze: "+escapeHtml(cities[travel.from]?.name||"—")+" → "+escapeHtml(cities[travel.id]?.name||"—")+". Sklepy i lokalne obiekty będą dostępne po dotarciu.</span>"}else{const items=(c?.features||[]).filter(key=>facilitySymbols[key]);facilityList.innerHTML=renderCityFacilities(items);}}
  $("hud-level").textContent=state.level;$("hud-xp").textContent=Number(state.xp||0).toFixed(1);$("hud-xp-next").textContent=state.xpNext;$("hud-xp-bar").style.width=Math.min(100,state.xp/state.xpNext*100)+"%";
  $("hud-money").textContent=state.cash.toFixed(2).replace(".",",")+" zł";
  for(const k of Object.keys(state.needs)){const value=$("hud-"+k);if(value){value.textContent=Math.round(state.needs[k])+"%";value.nextElementSibling.querySelector("em").style.width=state.needs[k]+"%"}}
@@ -324,16 +324,21 @@ function startNewGame(cityId,startDate,goalCityId){
  // Pokaż ekran gry przed aktualizacją mapy. Błąd mapy nie może zostawić gracza w menu.
  openGame();
  const safe=(label,fn)=>{try{fn()}catch(error){console.error("[Start gry] "+label,error)}};
- safe("czyszczenie map",()=>Object.keys(maps).forEach(id=>{
-  const map=maps[id];if(!map)return;
-  if(routeLayers[id]){map.removeLayer(routeLayers[id]);routeLayers[id]=null}
-  for(const layer of (completedRouteLayers[id]||[]))map.removeLayer(layer);
-  completedRouteLayers[id]=[];
-  Object.values(discoveryLayers[id]||{}).forEach(layer=>map.removeLayer(layer));
-  discoveryLayers[id]={};
-  map.setView([cities[cityId].lat,cities[cityId].lon],9);
-  placePlayerMarker(id,[cities[cityId].lat,cities[cityId].lon]);
- }));
+ safe("czyszczenie map",()=>{
+  activeRoute=null;routePending=false;activeHitchhikeOfferKey=null;
+  clearActiveTrail();clearActiveTripRoute();
+  Object.keys(hitchhikeOfferLayers).forEach(key=>{const layer=hitchhikeOfferLayers[key];Object.values(maps).forEach(map=>{if(map?.hasLayer(layer))map.removeLayer(layer)});delete hitchhikeOfferLayers[key]});
+  Object.keys(maps).forEach(id=>{
+   const map=maps[id];if(!map)return;
+   if(routeLayers[id]){map.removeLayer(routeLayers[id]);routeLayers[id]=null}
+   for(const layer of (completedRouteLayers[id]||[]))if(map.hasLayer(layer))map.removeLayer(layer);
+   completedRouteLayers[id]=[];
+   Object.values(discoveryLayers[id]||{}).forEach(layer=>{if(map.hasLayer(layer))map.removeLayer(layer)});
+   discoveryLayers[id]={};
+   map.setView([cities[cityId].lat,cities[cityId].lon],9);
+   placePlayerMarker(id,[cities[cityId].lat,cities[cityId].lon]);
+  });
+ });
  safe("dziennik",()=>{$("journey-log").innerHTML="";$("journal-entries").innerHTML="";addLog("Początek wyprawy","Rozpoczynasz podróż w "+cities[cityId].name+". Twoim celem jest "+cities[goalCityId].name+". Przed Tobą nieznana droga.")});
  safe("planowanie podróży",()=>{$("trip-progress").classList.add("hidden");$("travel-destination").value="";populateTransportOptions();revealAround(cityId);refreshMapMarkers();hud();preview()});
  saveGame(true);

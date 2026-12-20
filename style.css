@@ -585,3 +585,7 @@ body.race-mode .modal-backdrop{display:none!important}
 .start-location-grid .city-select-field{grid-column:1/-1}
 .start-city-field select option:disabled{color:#8e927e}
 @media(max-width:620px){.start-location-grid .city-select-field{grid-column:auto}}
+
+/* Lokalizacja bezpośrednio pod zegarem gry */
+.clock-status-cell .hud-clock-location{display:block;margin-top:5px;color:#c5b88f;font-size:9px;line-height:1.35;letter-spacing:.35px;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:760px){.clock-status-cell .hud-clock-location{font-size:8px;margin-top:4px}}
