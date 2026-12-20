@@ -113,7 +113,7 @@ function finishRace(){
 }
 $("start-race").addEventListener("click",startRace);
 $("commit-turn").addEventListener("click",()=>commitTurn(false));
-$("wait-hour").addEventListener("click",async()=>{if(!race||working)return;const s=bridge().getStatus();if(!s.hitchhike?.active)return;working=true;$("wait-hour").disabled=true;$("commit-turn").disabled=true;try{const hours=Math.max(0,(Number(s.hitchhike.nextAt)||0)-(Number(s.hitchhike.waitedHours)||0));if(hours<=0)throw new Error("Brak czasu oczekiwania do rozliczenia.");activePlayer().personalHours=(Number(activePlayer().personalHours)||0)+hours;await advanceWorld(hours);await activateTurn();const after=bridge().getStatus();if(after.hitchhike?.offer)addLog("Zatrzymał się kierowca dla "+activePlayer().name+". Wybierz przystanek i zatwierdź przejazd.");else addLog(activePlayer().name+" czekał "+formatHours(hours)+". Nadal ma swoją kolej.");renderRace();}catch(e){$("turn-hint").textContent=e.message||String(e)}finally{working=false;if(race)renderRace()}});
+$("wait-hour").addEventListener("click",async()=>{if(!race||working)return;const s=bridge().getStatus();if(!s.hitchhike?.active)return;working=true;$("wait-hour").disabled=true;$("commit-turn").disabled=true;try{saveCurrentSnapshot();const hours=Math.max(0,(Number(s.hitchhike.nextAt)||0)-(Number(s.hitchhike.waitedHours)||0));if(hours<=0)throw new Error("Brak czasu oczekiwania do rozliczenia.");activePlayer().personalHours=(Number(activePlayer().personalHours)||0)+hours;await advanceWorld(hours);await activateTurn();const after=bridge().getStatus();if(after.hitchhike?.offer)addLog("Zatrzymał się kierowca dla "+activePlayer().name+". Wybierz przystanek i zatwierdź przejazd.");else addLog(activePlayer().name+" czekał "+formatHours(hours)+". Nadal ma swoją kolej.");renderRace();}catch(e){$("turn-hint").textContent=e.message||String(e)}finally{working=false;if(race)renderRace()}});
 $("save-race").addEventListener("click",()=>{saveCurrentSnapshot();saveRace();$("turn-hint").textContent="Wyścig zapisany. Możesz wrócić do niego po odświeżeniu strony."});
 $("back-to-setup").addEventListener("click",()=>{if(!confirm("Zakończyć bieżący wyścig i wrócić do ustawień?"))return;race=null;localStorage.removeItem(KEY);$("race-game").classList.add("hidden");$("setup").classList.remove("hidden");$("race-result").classList.add("hidden")});
 $("resume-race").addEventListener("click",async()=>{
@@ -121,7 +121,8 @@ $("resume-race").addEventListener("click",async()=>{
 });
 window.addEventListener("message",e=>{
  if(e.origin!==location.origin||e.source!==frame.contentWindow)return;
- if(e.data?.type==="autostop-race-selection"||e.data?.type==="autostop-race-state"){renderRace();return}
+ if(e.data?.type==="autostop-race-state"){saveCurrentSnapshot();renderRace();return}
+ if(e.data?.type==="autostop-race-selection"){renderRace();return}
  if(e.data?.type!=="autostop-race-ready")return;
  ready=true;cityList=bridge().getCities();fillCities();
  try{const saved=JSON.parse(localStorage.getItem(KEY)||"null");if(saved?.version===3||saved?.version===4)$("resume-race").classList.remove("hidden")}catch{}
