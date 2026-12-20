@@ -64,7 +64,7 @@ function renderRace(){
  $("turn-location").textContent=cityName(s.city);
  $("raceboard").innerHTML=race.players.map((pl,i)=>{const st=statusOf(pl);const tag=pl.finished?"META · "+formatHours(pl.finishAtHours):pl.eliminated?"WYELIMINOWANY":i===race.turn?"AKTYWNY":"W GRZE";return '<article class="race-player '+(i===race.turn?"active ":"")+(pl.finished?"done":"")+'"><strong>'+tag+'</strong><b>'+esc(pl.avatar+" "+pl.name)+'</b><small>'+esc(cityName(st.city))+' · '+Math.round(st.cash||0)+' zł · energia '+Math.round(st.needs?.energy??100)+'% · głód '+Math.round(st.needs?.hunger??100)+'%</small></article>'}).join("");
  $("commit-turn").disabled=false;$("wait-hour").disabled=false;$("save-race").disabled=false;
- $("turn-hint").textContent="Wykonaj jedną decyzję w grze po lewej. Podróż, praca i oczekiwanie będą postępować podczas kolejnych zatwierdzonych godzin.";
+ const hitch=s.hitchhike||{};if(hitch.active){$("turn-hint").textContent="Łapiesz autostop. Kliknij CZEKAJ NA KIEROWCĘ — kolejka pozostaje Twoja aż do wyboru przystanku i zatwierdzenia przejazdu.";$("wait-hour").textContent="CZEKAJ NA KIEROWCĘ";}else if(hitch.offer){$("turn-hint").textContent=s.selectedStopId?"Wybrano: "+cityName(s.selectedStopId)+". Kliknij PODEJMIJ DECYZJĘ, aby dopiero teraz rozpocząć przejazd.":"Kierowca czeka. Wybierz miejscowość na jego trasie, a potem kliknij PODEJMIJ DECYZJĘ.";$("commit-turn").textContent="PODEJMIJ DECYZJĘ →";$("wait-hour").textContent="CZEKAJ NA KIEROWCĘ";}else{$("turn-hint").textContent="Wykonaj jedną decyzję w grze po lewej, a następnie ją zatwierdź.";$("commit-turn").textContent="ZATWIERDŹ DECYZJĘ →";$("wait-hour").textContent="ODCZEKAJ GODZINĘ";}
  renderLog();saveRace();
 }
 function renderLog(){$("race-log").innerHTML=(race?.log||[]).map(x=>"<li>"+esc(x)+"</li>").join("")}
@@ -87,9 +87,9 @@ async function commitTurn(forceHour){
  try{
   saveCurrentSnapshot();
   const p=activePlayer(),s=bridge().getStatus();
-  const hours=forceHour?1:(busyState(s)?1:0);
-  if(hours)await advanceWorld(hours);
-  else addLog(p.name+" zakończył decyzję bez upływu czasu.");
+  if(s.hitchhike?.offer){if(!s.selectedStopId)throw new Error("Wybierz przystanek kierowcy przed zatwierdzeniem decyzji.");const accepted=bridge().commitHitchhikeStop();p.snapshot=accepted.snapshot;if(accepted.hours>0)await advanceWorld(accepted.hours);addLog(p.name+" wsiada do kierowcy. Przejazd został rozliczony.");}
+  else if(s.hitchhike?.active){throw new Error("Najpierw poczekaj na kierowcę. Twoja kolejka nie przechodzi dalej.");}
+  else{const hours=forceHour?1:(busyState(s)?1:0);if(hours)await advanceWorld(hours);else addLog(p.name+" zakończył decyzję bez upływu czasu.");}
   if(!p.finished&&!p.eliminated){const fresh=statusOf(p);if(fresh.city===race.finish){p.finished=true;p.finishAtHours=race.worldHours;addLog(p.name+" dotarł do mety!")}}
   if(race.players.every(x=>x.finished||x.eliminated)){finishRace();return}
   race.turn=(race.turn+1)%race.players.length;
@@ -107,7 +107,7 @@ function finishRace(){
 }
 $("start-race").addEventListener("click",startRace);
 $("commit-turn").addEventListener("click",()=>commitTurn(false));
-$("wait-hour").addEventListener("click",()=>commitTurn(true));
+$("wait-hour").addEventListener("click",async()=>{if(!race||working)return;const s=bridge().getStatus();if(!s.hitchhike?.active){commitTurn(true);return}working=true;$("wait-hour").disabled=true;$("commit-turn").disabled=true;try{const hours=Math.max(0,(Number(s.hitchhike.nextAt)||0)-(Number(s.hitchhike.waitedHours)||0));if(hours>0)await advanceWorld(hours);await activateTurn();if(bridge().getStatus().hitchhike?.offer)addLog("Zatrzymał się kierowca dla "+activePlayer().name+". Wybierz przystanek i zatwierdź przejazd.");else addLog(activePlayer().name+" czekał "+formatHours(hours)+", ale oferta jeszcze się nie pojawiła.");}catch(e){$("turn-hint").textContent=e.message||String(e)}finally{working=false;if(race){$("wait-hour").disabled=false;$("commit-turn").disabled=false}}});
 $("save-race").addEventListener("click",()=>{saveCurrentSnapshot();saveRace();$("turn-hint").textContent="Wyścig zapisany. Możesz wrócić do niego po odświeżeniu strony."});
 $("back-to-setup").addEventListener("click",()=>{if(!confirm("Zakończyć bieżący wyścig i wrócić do ustawień?"))return;race=null;localStorage.removeItem(KEY);$("race-game").classList.add("hidden");$("setup").classList.remove("hidden");$("race-result").classList.add("hidden")});
 $("resume-race").addEventListener("click",async()=>{

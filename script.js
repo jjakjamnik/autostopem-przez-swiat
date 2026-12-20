@@ -508,7 +508,8 @@ document.addEventListener("pointerover",event=>{const stop=event.target.closest(
 document.addEventListener("pointerout",event=>{const stop=event.target.closest("[data-hitchhike-stop]");if(stop&&!stop.contains(event.relatedTarget))setRouteCityHighlight(stop.dataset.hitchhikeStop,false)});
 document.addEventListener("focusin",event=>{const stop=event.target.closest("[data-hitchhike-stop]");if(stop)setRouteCityHighlight(stop.dataset.hitchhikeStop,true)});
 document.addEventListener("focusout",event=>{const stop=event.target.closest("[data-hitchhike-stop]");if(stop)setRouteCityHighlight(stop.dataset.hitchhikeStop,false)});
-document.addEventListener("click",event=>{const stop=event.target.closest("[data-hitchhike-stop]");if(stop){acceptDriverOffer(stop.dataset.hitchhikeStop);return}if(event.target.closest("[data-hitchhike-reject]"))rejectDriverOffer()});
+let raceSelectedHitchhikeStop=null;
+document.addEventListener("click",event=>{const stop=event.target.closest("[data-hitchhike-stop]");if(stop){if(RACE_MODE){raceSelectedHitchhikeStop=stop.dataset.hitchhikeStop;renderHitchhikePanel();return}acceptDriverOffer(stop.dataset.hitchhikeStop);return}if(event.target.closest("[data-hitchhike-reject]")){raceSelectedHitchhikeStop=null;rejectDriverOffer()}});
 renderHitchhikePanel();
 
 function discoveryRadius(){return 25}
@@ -1096,7 +1097,7 @@ if(RACE_MODE){
  const raceSnapshot=()=>{saveGame(true);return raceClone(saveSlots[0]?.data||null)};
  const raceStatus=()=>({
   city:state.city,date:state.date.toISOString(),cash:state.cash,needs:{...state.needs},
-  trip:state.trip?{id:state.trip.id,from:state.trip.from,mode:state.trip.mode,hours:Number(state.trip.hours)||0,distance:Number(state.trip.distance)||0}:null,
+  trip:state.trip?{id:state.trip.id,from:state.trip.from,mode:state.trip.mode,hours:Number(state.trip.hours)||0,distance:Number(state.trip.distance)||0}:null,selectedStopId:raceSelectedHitchhikeStop||null,
   activity:state.activity?{id:state.activity.id,remainingHours:Number(state.activity.remainingHours)||0,totalHours:Number(state.activity.totalHours)||0}:null,
   hitchhike:state.hitchhike?{active:!!state.hitchhike.active,searching:!!state.hitchhike.searching,offer:!!state.hitchhike.offer,offerTimeLeftHours:Number(state.hitchhike.offerTimeLeftHours)||0}:null,
   sleep:state.sleep?{remainingHours:Math.max(0,state.sleep.durationHours-state.sleep.elapsedHours)}:null,
@@ -1109,6 +1110,9 @@ if(RACE_MODE){
   getCities:()=>Object.values(cities).map(city=>({id:city.id,name:city.name,lat:city.lat,lon:city.lon,type:city.type||""})),
   getStatus:raceStatus,
   exportState:raceSnapshot,
+  startHitchhike:()=>{if(!state.hitchhike?.active&&!state.hitchhike?.offer)startHitchhikeWaiting();return raceSnapshot()},
+  selectHitchhikeStop:id=>{const offer=state.hitchhike?.offer;if(!offer||!offer.routeStops.some(stop=>stop.id===id&&stop.id!==offer.from))throw new Error("Wybierz przystanek z trasy kierowcy.");raceSelectedHitchhikeStop=id;renderHitchhikePanel();return raceSnapshot()},
+  commitHitchhikeStop:()=>{if(!raceSelectedHitchhikeStop)throw new Error("Najpierw wybierz miejsce, w którym wysiądziesz.");const id=raceSelectedHitchhikeStop;acceptDriverOffer(id);raceSelectedHitchhikeStop=null;return {hours:Number(state.trip?.hours)||0,snapshot:raceSnapshot()}},
   start:(cityId,dateIso,finishCityId)=>{
    saveSlots=[null,null,null];activeSaveSlot=0;localStorage.removeItem(SLOTS_KEY);
    const date=dateIso?new Date(dateIso):new Date("2026-07-01T08:00:00");
@@ -1139,7 +1143,7 @@ if(RACE_MODE){
   importState:snapshot=>{
    if(!snapshot||!snapshot.city||!cities[snapshot.city])throw new Error("Nieprawidłowy zapis zawodnika.");
    saveSlots=[{data:raceClone(snapshot),mode:"race",updatedAt:snapshot.savedAt||new Date().toISOString()},null,null];
-   activeSaveSlot=0;localStorage.setItem(SLOTS_KEY,JSON.stringify(saveSlots));
+   activeSaveSlot=0;localStorage.setItem(SLOTS_KEY,JSON.stringify(saveSlots));raceSelectedHitchhikeStop=null;
    if(!loadGame(0))throw new Error("Nie udało się wczytać stanu zawodnika.");
    openGame();lastTickAt=Date.now();return raceStatus();
   },
