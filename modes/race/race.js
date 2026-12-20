@@ -59,7 +59,7 @@ function renderRace(){
  $("race-route-title").textContent=cityName(race.start)+" → "+cityName(race.finish);
  $("world-clock").textContent=formatClock(race.worldDate);
  $("world-elapsed").textContent=formatHours(race.worldHours)+" od startu";
- const p=activePlayer(),s=bridge().getStatus();
+ const p=activePlayer();bridge().setRacePlayers(race.players.map(pl=>({city:pl.snapshot?.city,avatar:pl.avatar,name:pl.name,color:pl.color,active:pl===p})));const s=bridge().getStatus();
  $("turn-player").textContent=p?.name||"—";
  $("turn-location").textContent=cityName(s.city);
  $("raceboard").innerHTML=race.players.map((pl,i)=>{const st=statusOf(pl);const tag=pl.finished?"META · "+formatHours(pl.finishAtHours):pl.eliminated?"WYELIMINOWANY":i===race.turn?"AKTYWNY":"W GRZE";return '<article class="race-player '+(i===race.turn?"active ":"")+(pl.finished?"done":"")+'"><strong>'+tag+'</strong><b>'+esc(pl.avatar+" "+pl.name)+'</b><small>'+esc(cityName(st.city))+" · "+formatHours(pl.personalHours||0)+" własnego czasu"+'</small></article>'}).join("");

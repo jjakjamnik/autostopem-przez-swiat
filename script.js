@@ -1123,24 +1123,31 @@ if(RACE_MODE){
    lastTickAt=Date.now();hud();refreshMapMarkers();
    return raceSnapshot();
   },
+  setRacePlayers:players=>{
+   window.__racePlayerLayers=window.__racePlayerLayers||{};
+   Object.entries(maps).forEach(([mapId,map])=>{
+    if(!map||!window.L)return;
+    const old=window.__racePlayerLayers[mapId]||[];old.forEach(layer=>map.removeLayer(layer));
+    window.__racePlayerLayers[mapId]=(players||[]).filter(p=>p.city&&cities[p.city]).map((p,i)=>{
+     const city=cities[p.city],name=String(p.name||"Gracz "+(i+1)).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+     const avatar=String(p.avatar||"🎒"),color=/^#[0-9a-f]{6}$/i.test(p.color||"")?p.color:"#438ec5";
+     const active=p.active?" race-player-active":"";
+     const html='<span class="race-map-avatar'+active+'" style="--player-color:'+color+'"><b>'+avatar+'</b><small>'+name+'</small></span>';
+     return L.marker([city.lat,city.lon],{icon:L.divIcon({className:"race-map-avatar-wrap",html,iconSize:[94,34],iconAnchor:[i*34+28,17]}),interactive:false,zIndexOffset:6000+i}).addTo(map);
+    });
+   });
+  },
   configureRaceRoute:async(startCityId,finishCityId)=>{
    if(!cities[startCityId]||!cities[finishCityId])throw new Error("Nieprawidłowy start lub meta.");
    Object.keys(maps).forEach(mapId=>{
     const map=maps[mapId];if(!map)return;
-    if(window.__raceRouteLayers?.[mapId])map.removeLayer(window.__raceRouteLayers[mapId]);
-    if(window.__raceEndpointLayers?.[mapId])window.__raceEndpointLayers[mapId].forEach(layer=>map.removeLayer(layer));
+    if(window.__raceRouteLayers?.[mapId]){map.removeLayer(window.__raceRouteLayers[mapId]);delete window.__raceRouteLayers[mapId]}
+    if(window.__raceEndpointLayers?.[mapId]){window.__raceEndpointLayers[mapId].forEach(layer=>map.removeLayer(layer));delete window.__raceEndpointLayers[mapId]}
    });
-   const route=await fetchRoadRoute(startCityId,finishCityId);
    const a=cities[startCityId],b=cities[finishCityId];
-   const coords=route?.geometry?.length>1?route.geometry:[[a.lat,a.lon],[b.lat,b.lon]];
-   window.__raceRouteLayers=window.__raceRouteLayers||{};window.__raceEndpointLayers=window.__raceEndpointLayers||{};
-   Object.keys(maps).forEach(mapId=>{
-    const map=maps[mapId];if(!map||!window.L)return;
-    window.__raceRouteLayers[mapId]=L.polyline(coords,{color:"#e6b85c",weight:6,opacity:.95,lineCap:"round",lineJoin:"round",dashArray:"12 7",interactive:false}).addTo(map);
-    window.__raceEndpointLayers[mapId]=[[a,"START","start"],[b,"META","finish"]].map(([city,label,kind])=>L.marker([city.lat,city.lon],{icon:L.divIcon({className:"race-endpoint-wrap",html:'<span class="race-endpoint race-endpoint-'+kind+'"><b>'+label+'</b><small>'+city.name.replace(/[&<>"]/g,"")+'</small></span>',iconSize:[120,42],iconAnchor:[60,21]}),interactive:false,zIndexOffset:3000}).addTo(map));
-   });
-   const map=maps["world-map"]||Object.values(maps)[0];if(map)map.fitBounds(L.latLngBounds(coords),{padding:[65,65],maxZoom:9});
-   return {distance:route?.distance||0,source:route?.source||"OSM"};
+   const bounds=L.latLngBounds([[a.lat,a.lon],[b.lat,b.lon]]);
+   const map=maps["world-map"]||Object.values(maps)[0];if(map)map.fitBounds(bounds,{padding:[65,65],maxZoom:9});
+   return {distance:0,source:"city-points"};
   },
   importState:snapshot=>{
    if(!snapshot||!snapshot.city||!cities[snapshot.city])throw new Error("Nieprawidłowy zapis zawodnika.");
