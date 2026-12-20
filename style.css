@@ -580,3 +580,8 @@ body.race-mode .hitchhike-offer-card{background:#1b3022;color:#eee4cf}
 body.race-mode .hitchhike-stop-button{background:#223a29;color:#eee4cf;border-color:#a98d5c}
 body.race-mode .modal-backdrop{display:none!important}
 @media(max-width:650px){body.race-mode .world-dashboard .hitchhike-panel{top:auto;bottom:10px;right:10px;left:10px;width:auto;max-height:48vh;padding:12px}body.race-mode .world-dashboard .map-card .real-map{height:100vh}}
+
+/* Kreator SOLO: wybór startu i mety */
+.start-location-grid .city-select-field{grid-column:1/-1}
+.start-city-field select option:disabled{color:#8e927e}
+@media(max-width:620px){.start-location-grid .city-select-field{grid-column:auto}}

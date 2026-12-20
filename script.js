@@ -92,9 +92,24 @@ function fillStartCities(regionId){
  const start=$("start-city-select");
  const options=Object.values(cities).filter(city=>city.regionId===regionId).sort((a,b)=>a.name.localeCompare(b.name,"pl"));
  start.innerHTML="";
- if(!options.length){start.disabled=true;start.innerHTML='<option value="">Baza miast tego regionu jest w przygotowaniu</option>';return}
+ if(!options.length){start.disabled=true;start.innerHTML='<option value="">Baza miast tego regionu jest w przygotowaniu</option>';syncStartGoalChoices();return}
  start.disabled=false;start.innerHTML='<option value="" selected disabled>— wybierz miejscowość —</option>';
  options.forEach(city=>{const option=document.createElement("option");option.value=city.id;option.textContent=city.name+((city.type==="village_center"||city.type==="small_village")?" · wieś":" · miasto");start.appendChild(option)});
+ syncStartGoalChoices();
+}
+function populateGoalCities(){
+ const goal=$("goal-city-select");if(!goal)return;
+ const options=Object.values(cities).sort((a,b)=>a.name.localeCompare(b.name,"pl")||(a.regionName||"").localeCompare(b.regionName||"","pl"));
+ goal.innerHTML='<option value="" selected disabled>— wybierz miejscowość docelową —</option>';
+ options.forEach(city=>{const option=document.createElement("option");option.value=city.id;const kind=(city.type==="village_center"||city.type==="small_village")?"wieś":"miasto";option.textContent=city.name+" · "+(city.regionName||city.regionId||"Polska")+" · "+kind;goal.appendChild(option)});
+ syncStartGoalChoices();
+}
+function syncStartGoalChoices(){
+ const start=$("start-city-select"),goal=$("goal-city-select");if(!start||!goal)return;
+ const startId=start.value,goalId=goal.value;
+ [...goal.options].forEach(option=>{if(option.value)option.disabled=option.value===startId});
+ if(goalId&&goalId===startId)goal.value="";
+ [...start.options].forEach(option=>{if(option.value)option.disabled=option.value===goal.value});
 }
 async function loadStartRegion(){
  const country=worldIndex.countries.find(item=>item.id===$("start-country-select").value);
@@ -136,7 +151,10 @@ function populateCountryAndRegionSelectors(){
  regionSelect.addEventListener("change",loadStartRegion);
  updateRegions();
 }
+populateGoalCities();
 populateCountryAndRegionSelectors();
+$("start-city-select").addEventListener("change",syncStartGoalChoices);
+$("goal-city-select").addEventListener("change",syncStartGoalChoices);
 populateDestinationSelector();
 const speeds={walk:4.5,hitchhike:48,bus:58,train:105,plane:650,ferry:32,ship:24};
 const fares={walk:0,hitchhike:0,bus:.42,train:.72,plane:1.15,ferry:.7,ship:.5};
@@ -294,10 +312,11 @@ function setScreen(n,allowStation=false){
 document.querySelectorAll("[data-screen]").forEach(b=>b.addEventListener("click",()=>setScreen(b.dataset.screen)));
 function openGame(){$("main-menu").classList.add("hidden");$("game-shell").classList.remove("hidden");setScreen("world");setTimeout(()=>Object.values(maps).forEach(m=>m.invalidateSize()),100);hud();if(state.trip)updateTrip();fetchWeather()}
 function openMenu(){$("game-shell").classList.add("hidden");$("main-menu").classList.remove("hidden")}
-function startNewGame(cityId,startDate){
+function startNewGame(cityId,startDate,goalCityId){
  if(!cities[cityId]){toast("Najpierw wybierz miasto startowe.");return;}
+ if(!cities[goalCityId]||goalCityId===cityId){toast("Wybierz metę inną niż miejscowość startowa.");return;}
  if(saveSlots[activeSaveSlot]?.data){toast("Ten slot jest już zajęty. Wybierz wolny slot albo usuń zapis.");return;}
- state.city=cityId;state.goalCity=null;state.hasPhone=false;updatePhoneAccess();activeShopType="starter";state.date=startDate instanceof Date&&!Number.isNaN(startDate.getTime())?new Date(startDate):new Date(2026,6,1,8,0,0);state.cash=100;
+ state.city=cityId;state.goalCity=goalCityId;state.hasPhone=false;updatePhoneAccess();activeShopType="starter";state.date=startDate instanceof Date&&!Number.isNaN(startDate.getTime())?new Date(startDate):new Date(2026,6,1,8,0,0);state.cash=100;
  state.needs={health:100,energy:100,hunger:100,thirst:100,hygiene:100,morale:100};
  state.hitchhikeWaitingHours=0;state.hitchhike={active:false,searching:false,waitedHours:0,totalWaitedHours:0,nextAt:0,offer:null};state.gameOver=false;state.xp=0;state.level=1;state.xpNext=150;
  state.trip=null;state.pendingBusTicket=null;state.activity=null;state.sleep=null;state.travelSteps=[];state.travelHistory=[];state.bag=createEmptyBag();persistBag();renderBag();renderHitchhikePanel();renderWorkActivities();
@@ -315,15 +334,15 @@ function startNewGame(cityId,startDate){
   map.setView([cities[cityId].lat,cities[cityId].lon],9);
   placePlayerMarker(id,[cities[cityId].lat,cities[cityId].lon]);
  }));
- safe("dziennik",()=>{$("journey-log").innerHTML="";$("journal-entries").innerHTML="";addLog("Początek wyprawy","Rozpoczynasz podróż w "+cities[cityId].name+". Przed Tobą nieznana droga.")});
+ safe("dziennik",()=>{$("journey-log").innerHTML="";$("journal-entries").innerHTML="";addLog("Początek wyprawy","Rozpoczynasz podróż w "+cities[cityId].name+". Twoim celem jest "+cities[goalCityId].name+". Przed Tobą nieznana droga.")});
  safe("planowanie podróży",()=>{$("trip-progress").classList.add("hidden");$("travel-destination").value="";populateTransportOptions();revealAround(cityId);refreshMapMarkers();hud();preview()});
  saveGame(true);
  if(!RACE_MODE){showModal("start-shop-modal");renderShop();safe("pogoda",()=>fetchWeather());}
- toast("Nowa wyprawa rozpoczyna się w "+cities[cityId].name+".");
+ toast("Nowa wyprawa: "+cities[cityId].name+" → "+cities[goalCityId].name+".");
 }
 function updateStartDateSummary(){const dateValue=$("start-date-input")?.value,timeValue=$("start-time-input")?.value,summary=$("start-date-summary");if(!summary)return;if(!dateValue||!timeValue){summary.textContent="DATA STARTU: wybierz dzień i godzinę";return;}const [year,month,day]=dateValue.split("-").map(Number);summary.textContent="DATA STARTU: "+new Date(year,month-1,day).toLocaleDateString("pl-PL",{day:"2-digit",month:"2-digit",year:"numeric"})+" · "+timeValue;}
 $("start-date-input").addEventListener("change",updateStartDateSummary);$("start-time-input").addEventListener("change",updateStartDateSummary);updateStartDateSummary();
-$("new-game").addEventListener("click",()=>openSlotModal("new"));$("confirm-new-game").addEventListener("click",async()=>{const button=$("confirm-new-game");const cityId=$("start-city-select").value;const dateValue=$("start-date-input").value,timeValue=$("start-time-input").value;if(!cityId){toast("Wybierz miejscowość startową.");return;}if(!dateValue||!timeValue){toast("Wybierz dzień i godzinę rozpoczęcia wyprawy.");return;}const [year,month,day]=dateValue.split("-").map(Number),[hour,minute]=timeValue.split(":").map(Number);const startDate=new Date(year,month-1,day,hour,minute);if(Number.isNaN(startDate.getTime())){toast("Podana data lub godzina jest nieprawidłowa.");return;}button.disabled=true;try{await loadStartRegion();if(!cities[cityId])throw new Error("Nie udało się odnaleźć wybranej miejscowości ("+cityId+"). Wybierz ją ponownie.");$("start-city-modal").classList.add("hidden");startNewGame(cityId,startDate)}catch(error){console.error("[Start gry] Nie udało się uruchomić nowej gry:",error);$("start-city-modal").classList.remove("hidden");toast(error.message||"Nie udało się rozpocząć nowej gry. Spróbuj ponownie.")}finally{button.disabled=false}});$("back-to-menu").addEventListener("click",()=>showModal("exit-modal"));$("leave-game").addEventListener("click",()=>{document.querySelectorAll(".modal-backdrop").forEach(x=>x.classList.add("hidden"));openMenu()});
+$("new-game").addEventListener("click",()=>openSlotModal("new"));$("confirm-new-game").addEventListener("click",async()=>{const button=$("confirm-new-game");const cityId=$("start-city-select").value,goalCityId=$("goal-city-select").value;const dateValue=$("start-date-input").value,timeValue=$("start-time-input").value;if(!cityId){toast("Wybierz miejscowość startową.");return;}if(!goalCityId){toast("Wybierz miejscowość docelową.");return;}if(goalCityId===cityId){toast("Start i meta muszą być różnymi miejscowościami.");return;}if(!dateValue||!timeValue){toast("Wybierz dzień i godzinę rozpoczęcia wyprawy.");return;}const [year,month,day]=dateValue.split("-").map(Number),[hour,minute]=timeValue.split(":").map(Number);const startDate=new Date(year,month-1,day,hour,minute);if(Number.isNaN(startDate.getTime())){toast("Podana data lub godzina jest nieprawidłowa.");return;}button.disabled=true;try{await loadStartRegion();populateGoalCities();$("start-city-select").value=cityId;$("goal-city-select").value=goalCityId;syncStartGoalChoices();if(!cities[cityId]||!cities[goalCityId])throw new Error("Nie udało się odnaleźć wybranej miejscowości. Wybierz ją ponownie.");$("start-city-modal").classList.add("hidden");startNewGame(cityId,startDate,goalCityId)}catch(error){console.error("[Start gry] Nie udało się uruchomić nowej gry:",error);$("start-city-modal").classList.remove("hidden");toast(error.message||"Nie udało się rozpocząć nowej gry. Spróbuj ponownie.")}finally{button.disabled=false}});$("back-to-menu").addEventListener("click",()=>showModal("exit-modal"));$("leave-game").addEventListener("click",()=>{document.querySelectorAll(".modal-backdrop").forEach(x=>x.classList.add("hidden"));openMenu()});
 $("continue-game").addEventListener("click",()=>openSlotModal("continue"));
 function escapeSlotText(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]))}
 function slotDate(value){const date=new Date(value||0);return Number.isNaN(date.getTime())?"Brak daty":date.toLocaleString("pl-PL",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"})}

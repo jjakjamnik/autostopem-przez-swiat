@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=race-endpoints-20261220">
+  <link rel="stylesheet" href="style.css?v=solo-start-finish-20261220">
 <link rel="stylesheet" href="bag.css?v=city-sleep-fix-20261206">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 </head>
@@ -49,7 +49,7 @@
           <button class="menu-button" data-open-modal="about-modal"><span class="button-icon">✦</span><span><b>O PROJEKCIE</b><small>Informacje i założenia</small></span><strong>→</strong></button>
           <button class="menu-button exit-button" data-open-modal="exit-modal"><span class="button-icon">↩</span><span><b>WYJŚCIE</b><small>Zamknij lub wróć później</small></span><strong>→</strong></button>
         </div>
-        <div class="menu-bottom"><span>WERSJA KONCEPCYJNA 0.2</span><span>POLSKA · START: GOLENIÓW</span><span>© 2026</span></div>
+        <div class="menu-bottom"><span>WERSJA KONCEPCYJNA 0.2</span><span>POLSKA · WYBIERZ START I METĘ</span><span>© 2026</span></div>
       </div>
       <div class="menu-art">
         <div class="art-grain"></div><div class="moon"></div>
@@ -132,10 +132,11 @@
   </section>
 
   <div class="modal-backdrop hidden" id="save-slots-modal" role="dialog" aria-modal="true" aria-labelledby="save-slots-title"><div class="modal-window save-slots-window"><div class="modal-header"><div><span class="section-index">ZAPISY PODRÓŻNIKA</span><h2 id="save-slots-title">Wybierz zapis</h2></div><button class="modal-close" data-close-modal>×</button></div><p id="save-slots-description">Każdy slot przechowuje osobną wyprawę.</p><div id="save-slot-list" class="save-slot-list"></div><div class="modal-footer"><span>3 NIEZALEŻNE SLOTY · ZAPIS LOKALNY</span><button class="secondary-small" data-close-modal>WRÓĆ</button></div></div></div>
-  <div class="modal-backdrop hidden" id="start-city-modal" role="dialog" aria-modal="true" aria-labelledby="start-city-title"><div class="modal-window compact-window start-city-window"><div class="modal-header"><div><span class="section-index">NOWA WYPRAWA</span><h2 id="start-city-title">Wybierz miejscowość startową</h2></div><button class="modal-close" data-close-modal>×</button></div><p>To tutaj rozpoczniesz swoją historię. Wybór miasta określi Twoją pierwszą lokalizację, dostępne połączenia i najbliższą okolicę.</p><div class="start-location-grid">
+  <div class="modal-backdrop hidden" id="start-city-modal" role="dialog" aria-modal="true" aria-labelledby="start-city-title"><div class="modal-window compact-window start-city-window"><div class="modal-header"><div><span class="section-index">NOWA WYPRAWA</span><h2 id="start-city-title">Wybierz start i metę</h2></div><button class="modal-close" data-close-modal>×</button></div><p>Wskaż, skąd wyruszasz i dokąd chcesz dotrzeć. Meta będzie oznaczona na mapie jako cel Twojej wyprawy.</p><div class="start-location-grid">
 <label class="start-city-field">PAŃSTWO<select id="start-country-select" required><option value="pl">Polska</option></select></label>
 <label class="start-city-field">WOJEWÓDZTWO / REGION<select id="start-region-select" required><option value="zachodniopomorskie">Woj. zachodniopomorskie</option></select></label>
 <label class="start-city-field city-select-field">MIEJSCOWOŚĆ STARTOWA<select id="start-city-select" required><option value="" selected disabled>Wczytywanie miast…</option></select></label>
+<label class="start-city-field city-select-field">MIEJSCOWOŚĆ DOCELOWA · META<select id="goal-city-select" required><option value="" selected disabled>Wczytywanie miejscowości…</option></select></label>
 <label class="start-city-field">DZIEŃ ROZPOCZĘCIA<input id="start-date-input" type="date" value="2026-07-01" required></label>
 <label class="start-city-field">GODZINA ROZPOCZĘCIA<input id="start-time-input" type="time" value="08:00" required></label>
 </div><div class="modal-footer"><span id="start-date-summary">DATA STARTU: 01.07.2026 · 08:00</span><button class="primary-small" id="confirm-new-game">ROZPOCZNIJ WYPRAWĘ ↗</button></div></div></div>
@@ -172,10 +173,10 @@
   <article class="faq-item"><h3>Czy mogę korzystać ze sklepów w trakcie podróży?</h3><p>Nie. Sklepy i usługi są dostępne po dotarciu do miejscowości, a nie podczas przejazdu.</p></article>
   <article class="faq-item"><h3>Po co mi telefon?</h3><p>Telefon jest dodatkowym wyposażeniem. Na początku wyprawy go nie masz. Po zakupie daje dostęp do wybranych informacji i funkcji, m.in. rozkładów.</p></article>
   <article class="faq-item"><h3>Gdzie zapisuje się postęp?</h3><p>Zapis gry jest przechowywany lokalnie w przeglądarce na tym urządzeniu. Użyj przycisku „Zapisz grę”; gra zapisuje się też automatycznie co jakiś czas.</p></article>
-  <article class="faq-item"><h3>Gdzie zaczyna się wyprawa?</h3><p>Domyślny początek to Goleniów w Polsce, 1 lipca 2026 roku. Przy rozpoczęciu nowej gry możesz wybrać inną miejscowość startową z dostępnej bazy.</p></article>
+  <article class="faq-item"><h3>Gdzie zaczyna się wyprawa?</h3><p>Domyślny początek to Goleniów w Polsce, 1 lipca 2026 roku. Przy rozpoczęciu nowej gry wybierasz miejscowość startową i metę z dostępnej bazy.</p></article>
   </div><div class="modal-footer"><span>MIŁEJ DROGI I DOBREGO ODPOCZYNKU</span><button class="primary-small" data-close-modal>ZAMKNIJ</button></div></div></div>
   <div class="toast" id="toast" role="status"></div>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script src="script.js?v=race-turn-confirm-20261220"></script>
+  <script src="script.js?v=solo-start-finish-20261220"></script>
 </body>
 </html>
