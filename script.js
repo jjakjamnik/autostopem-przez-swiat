@@ -1114,6 +1114,7 @@ if(RACE_MODE){
   startHitchhike:()=>{if(!state.hitchhike?.active&&!state.hitchhike?.offer)startHitchhikeWaiting();return raceSnapshot()},
   selectHitchhikeStop:id=>{const offer=state.hitchhike?.offer;if(!offer||!offer.routeStops.some(stop=>stop.id===id&&stop.id!==offer.from))throw new Error("Wybierz przystanek z trasy kierowcy.");raceSelectedHitchhikeStop=id;renderHitchhikePanel();return raceSnapshot()},
   commitHitchhikeStop:()=>{if(!raceSelectedHitchhikeStop)throw new Error("Najpierw wybierz miejsce, w którym wysiądziesz.");const id=raceSelectedHitchhikeStop;acceptDriverOffer(id);raceSelectedHitchhikeStop=null;return {hours:Number(state.trip?.hours)||0,snapshot:raceSnapshot()}},
+  finishRaceTurn:()=>{state.hitchhike={active:false,searching:false,waitedHours:0,totalWaitedHours:state.hitchhike?.totalWaitedHours||0,nextAt:0,offer:null,offerTimeLeftHours:0};state.hitchhikeWaitingHours=0;raceSelectedHitchhikeStop=null;renderHitchhikePanel();saveGame(true);return raceSnapshot()},
   start:(cityId,dateIso,finishCityId)=>{
    saveSlots=[null,null,null];activeSaveSlot=0;localStorage.removeItem(SLOTS_KEY);
    const date=dateIso?new Date(dateIso):new Date("2026-07-01T08:00:00");

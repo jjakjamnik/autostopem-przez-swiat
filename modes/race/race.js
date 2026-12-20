@@ -63,11 +63,11 @@ function renderRace(){
  $("turn-player").textContent=p?.name||"—";
  $("turn-location").textContent=cityName(s.city);
  $("raceboard").innerHTML=race.players.map((pl,i)=>{const st=statusOf(pl);const tag=pl.finished?"META · "+formatHours(pl.finishAtHours):pl.eliminated?"WYELIMINOWANY":i===race.turn?"AKTYWNY":"W GRZE";return '<article class="race-player '+(i===race.turn?"active ":"")+(pl.finished?"done":"")+'"><strong>'+tag+'</strong><b>'+esc(pl.avatar+" "+pl.name)+'</b><small>'+esc(cityName(st.city))+" · "+formatHours(pl.personalHours||0)+" własnego czasu"+'</small></article>'}).join("");
- $("save-race").disabled=false;
+ $("save-race").disabled=false;$("end-turn").disabled=!!s.trip;
  const hitch=s.hitchhike||{};
  $("commit-turn").disabled=!(hitch.offer&&s.selectedStopId);
  $("wait-hour").disabled=!hitch.active;
- if(hitch.active){$("turn-hint").textContent="Łapiesz autostop. Każde kliknięcie odczekuje maksymalnie 5 minut czasu gry i nie kończy kolejki.";$("wait-hour").textContent="ODCZEKAJ 5 MINUT";$("commit-turn").textContent="PODEJMIJ DECYZJĘ →";}
+ if(hitch.active){$("turn-hint").textContent="Łapiesz autostop. Czas oczekiwania płynie automatycznie. Możesz w każdej chwili skończyć turę.";$("wait-hour").textContent="OCZEKIWANIE TRWA";$("commit-turn").textContent="PODEJMIJ DECYZJĘ →";}
  else if(hitch.searching){$("turn-hint").textContent="Szukamy kierowcy i wyznaczamy jego prawdziwą trasę…";$("wait-hour").textContent="SZUKAMY KIEROWCY";}
  else if(hitch.offer){$("turn-hint").textContent=s.selectedStopId?"Wybrano: "+cityName(s.selectedStopId)+". Dopiero zatwierdzenie rozpocznie przejazd.":"Kierowca czeka. Wybierz miejscowość na jego trasie.";$("commit-turn").textContent="PODEJMIJ DECYZJĘ →";$("wait-hour").textContent="CZEKAJ NA KIEROWCĘ";}
  else{$("turn-hint").textContent="Kliknij ŁAP AUTOSTOP na mapie, aby rozpocząć szukanie kierowcy.";$("wait-hour").textContent="CZEKAJ NA KIEROWCĘ";$("commit-turn").textContent="PODEJMIJ DECYZJĘ →";}
@@ -113,7 +113,9 @@ function finishRace(){
 }
 $("start-race").addEventListener("click",startRace);
 $("commit-turn").addEventListener("click",()=>commitTurn(false));
-$("wait-hour").addEventListener("click",async()=>{if(!race||working)return;const s=bridge().getStatus();if(!s.hitchhike?.active)return;working=true;$("wait-hour").disabled=true;$("commit-turn").disabled=true;try{saveCurrentSnapshot();const remaining=Math.max(0,(Number(s.hitchhike.nextAt)||0)-(Number(s.hitchhike.waitedHours)||0));if(remaining<=0)throw new Error("Brak czasu oczekiwania do rozliczenia.");const hours=Math.min(5/60,remaining);activePlayer().personalHours=(Number(activePlayer().personalHours)||0)+hours;await advanceWorld(hours);await activateTurn();const after=bridge().getStatus();if(after.hitchhike?.offer)addLog("Zatrzymał się kierowca dla "+activePlayer().name+". Wybierz przystanek i zatwierdź przejazd.");else addLog(activePlayer().name+" odczekał "+formatHours(hours)+". Nadal ma swoją kolej.");renderRace();}catch(e){$("turn-hint").textContent=e.message||String(e)}finally{working=false;if(race)renderRace()}});
+$("wait-hour").hidden=true;$("wait-hour").disabled=true;
+$("end-turn").addEventListener("click",async()=>{if(!race||working)return;const s=bridge().getStatus();if(s.trip){$("turn-hint").textContent="Najpierw zakończ rozpoczęty przejazd.";return}working=true;$("end-turn").disabled=true;try{saveCurrentSnapshot();bridge().finishRaceTurn();saveCurrentSnapshot();const leavingName=activePlayer().name;race.turn=(race.turn+1)%race.players.length;addLog(leavingName+" kończy turę. Teraz decyzję podejmuje "+activePlayer().name+".");await activateTurn()}catch(e){$("turn-hint").textContent=e.message||String(e)}finally{working=false;renderRace()}});
+let lastAutoTick=Date.now();setInterval(async()=>{if(!race||working||document.hidden)return;const status=bridge()?.getStatus();if(!status?.hitchhike?.active)return;const now=Date.now(),elapsed=Math.max(0,Math.min(5,now-lastAutoTick));lastAutoTick=now;if(!elapsed)return;const hours=elapsed*20/3600000;working=true;try{saveCurrentSnapshot();activePlayer().personalHours=(Number(activePlayer().personalHours)||0)+hours;await advanceWorld(hours);await activateTurn();renderRace()}catch(e){$("turn-hint").textContent="Nie udało się rozliczyć oczekiwania: "+(e.message||e)}finally{working=false}},1000);
 $("save-race").addEventListener("click",()=>{saveCurrentSnapshot();saveRace();$("turn-hint").textContent="Wyścig zapisany. Możesz wrócić do niego po odświeżeniu strony."});
 $("back-to-setup").addEventListener("click",()=>{if(!confirm("Zakończyć bieżący wyścig i wrócić do ustawień?"))return;race=null;localStorage.removeItem(KEY);$("race-game").classList.add("hidden");$("setup").classList.remove("hidden");$("race-result").classList.add("hidden")});
 $("resume-race").addEventListener("click",async()=>{
