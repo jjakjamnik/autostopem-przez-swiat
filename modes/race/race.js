@@ -115,7 +115,7 @@ $("start-race").addEventListener("click",startRace);
 $("commit-turn").addEventListener("click",()=>commitTurn(false));
 $("wait-hour").hidden=true;$("wait-hour").disabled=true;
 $("end-turn").addEventListener("click",async()=>{if(!race||working)return;const s=bridge().getStatus();if(s.trip){$("turn-hint").textContent="Najpierw zakończ rozpoczęty przejazd.";return}working=true;$("end-turn").disabled=true;try{saveCurrentSnapshot();bridge().finishRaceTurn();saveCurrentSnapshot();const leavingName=activePlayer().name;race.turn=(race.turn+1)%race.players.length;addLog(leavingName+" kończy turę. Teraz decyzję podejmuje "+activePlayer().name+".");await activateTurn()}catch(e){$("turn-hint").textContent=e.message||String(e)}finally{working=false;renderRace()}});
-let lastAutoTick=Date.now();setInterval(async()=>{if(!race||working||document.hidden)return;const status=bridge()?.getStatus();if(!status?.hitchhike?.active)return;const now=Date.now(),elapsed=Math.max(0,Math.min(5,now-lastAutoTick));lastAutoTick=now;if(!elapsed)return;const hours=elapsed*20/3600000;working=true;try{saveCurrentSnapshot();activePlayer().personalHours=(Number(activePlayer().personalHours)||0)+hours;await advanceWorld(hours);await activateTurn();renderRace()}catch(e){$("turn-hint").textContent="Nie udało się rozliczyć oczekiwania: "+(e.message||e)}finally{working=false}},1000);
+let lastAutoTick=Date.now();setInterval(async()=>{const now=Date.now(),elapsed=Math.max(0,Math.min(1500,now-lastAutoTick));lastAutoTick=now;if(!race||working||document.hidden||!elapsed)return;const status=bridge()?.getStatus();if(!status?.hitchhike?.active)return;const hours=(elapsed/1000)*20/3600;working=true;try{saveCurrentSnapshot();activePlayer().personalHours=(Number(activePlayer().personalHours)||0)+hours;await advanceWorld(hours);await activateTurn();renderRace()}catch(e){$("turn-hint").textContent="Nie udało się rozliczyć oczekiwania: "+(e.message||e)}finally{working=false}},1000);
 $("save-race").addEventListener("click",()=>{saveCurrentSnapshot();saveRace();$("turn-hint").textContent="Wyścig zapisany. Możesz wrócić do niego po odświeżeniu strony."});
 $("back-to-setup").addEventListener("click",()=>{if(!confirm("Zakończyć bieżący wyścig i wrócić do ustawień?"))return;race=null;localStorage.removeItem(KEY);$("race-game").classList.add("hidden");$("setup").classList.remove("hidden");$("race-result").classList.add("hidden")});
 $("resume-race").addEventListener("click",async()=>{
@@ -123,7 +123,7 @@ $("resume-race").addEventListener("click",async()=>{
 });
 window.addEventListener("message",e=>{
  if(e.origin!==location.origin||e.source!==frame.contentWindow)return;
- if(e.data?.type==="autostop-race-state"){const previous=activePlayer()?.snapshot?.hitchhike||{};const current=bridge().getStatus().hitchhike||{};const cancelled=(!!previous.active||!!previous.searching||!!previous.offer)&&!current.active&&!current.searching&&!current.offer;saveCurrentSnapshot();if(cancelled&&!working){working=true;const leavingName=activePlayer().name;race.turn=(race.turn+1)%race.players.length;addLog(leavingName+" rezygnuje z autostopu. Teraz decyzję podejmuje "+activePlayer().name+".");activateTurn().finally(()=>{working=false;renderRace()});return}renderRace();return}
+ if(e.data?.type==="autostop-race-state"){saveCurrentSnapshot();renderRace();return}
  if(e.data?.type==="autostop-race-selection"){renderRace();return}
  if(e.data?.type!=="autostop-race-ready")return;
  ready=true;cityList=bridge().getCities();fillCities();
