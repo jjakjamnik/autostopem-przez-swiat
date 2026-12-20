@@ -41,7 +41,7 @@ let activeSaveSlot=0,slotModalAction="continue";
 function readSaveSlots(){let slots=null;try{const parsed=JSON.parse(localStorage.getItem(SLOTS_KEY)||"null");if(Array.isArray(parsed))slots=parsed}catch{}if(!slots){slots=[null,null,null];try{const legacy=JSON.parse(localStorage.getItem(LEGACY_SAVE_KEY)||"null");if(legacy&&legacy.city)slots[0]={data:legacy,mode:"normal",updatedAt:legacy.savedAt||new Date().toISOString()}}catch{}try{localStorage.setItem(SLOTS_KEY,JSON.stringify(slots))}catch(error){console.warn("Nie udało się przygotować slotów",error)}}return Array.from({length:3},(_,i)=>slots[i]||null)}
 let saveSlots=readSaveSlots();
 const ITEM_CATALOG=itemCatalog;let shopCategory="all",activeShopType="starter";
-const state={city:null,goalCity:null,hasPhone:false,date:new Date("2026-07-01T08:00:00"),cash:100,bag:{version:1,slots:Array(10).fill(null),worn:{}},journal:[],needs:{health:100,energy:100,hunger:100,thirst:100,hygiene:100,morale:100},xp:0,level:1,xpNext:150,trip:null,pendingBusTicket:null,travelSteps:[],travelHistory:[],discovered:new Set(),visited:new Set(),hitchhikeWaitingHours:0,hitchhike:{active:false,searching:false,waitedHours:0,nextAt:0,offer:null},activity:null,sleep:null,gameOver:false};
+const state={city:null,goalCity:null,hasPhone:false,date:new Date("2026-07-01T08:00:00"),cash:100,bag:{version:1,slots:Array(10).fill(null),worn:{}},journal:[],needs:{health:100,energy:100,hunger:100,thirst:100,hygiene:100,morale:100},xp:0,level:1,xpNext:80,trip:null,pendingBusTicket:null,travelSteps:[],travelHistory:[],discovered:new Set(),visited:new Set(),hitchhikeWaitingHours:0,hitchhike:{active:false,searching:false,waitedHours:0,nextAt:0,offer:null},activity:null,sleep:null,gameOver:false};
 const WORK_ACTIVITIES=[
  {id:"bottles",icon:"♻️",name:"Zbieranie i oddawanie butelek",description:"Obejdź okolicę i zanieś zebrane butelki do punktu skupu.",hours:.5,min:2,max:8,energy:1.2},
  {id:"flyers",icon:"📄",name:"Rozdawanie ulotek",description:"Pomóż lokalnemu punktowi dotrzeć do mieszkańców.",hours:2,min:18,max:30,energy:2.1},
@@ -77,7 +77,7 @@ function initProfileEditor(){
 }
 
 function saveGame(silent=false){try{persistBag();const payload={city:state.city,date:state.date.toISOString(),cash:state.cash,needs:state.needs,xp:state.xp,level:state.level,xpNext:state.xpNext,discovered:[...state.discovered],visited:[...state.visited],trip:state.trip?{...state.trip,elapsed:Date.now()-state.trip.start,start:undefined}:null,hasPhone:state.hasPhone,pendingBusTicket:state.pendingBusTicket,activity:state.activity,travelSteps:state.travelSteps,travelHistory:state.travelHistory,bag:state.bag,journal:state.journal,hitchhikeWaitingHours:state.hitchhikeWaitingHours,hitchhike:state.hitchhike,sleep:state.sleep?{...state.sleep}:null,gameOver:state.gameOver,goalCity:state.goalCity||null,savedAt:new Date().toISOString()};saveSlots[activeSaveSlot]={data:payload,mode:saveSlots[activeSaveSlot]?.mode||"normal",updatedAt:payload.savedAt};localStorage.setItem(SLOTS_KEY,JSON.stringify(saveSlots));updateSaveMenu();if(!silent)toast("Gra została zapisana w slocie "+(activeSaveSlot+1)+".");return true}catch(e){console.warn("Nie udało się zapisać gry",e);if(!silent)toast("Nie udało się zapisać gry w tej przeglądarce.");return false}}
-function loadGame(slotIndex=activeSaveSlot){try{const slot=saveSlots[slotIndex],p=slot&&slot.data;if(!p||!cities[p.city])return false;activeSaveSlot=slotIndex;state.city=p.city;state.goalCity=p.goalCity&&cities[p.goalCity]?p.goalCity:null;state.date=new Date(p.date);state.cash=Number(p.cash)||0;state.needs={...state.needs,...p.needs};Object.keys(state.needs).forEach(key=>{state.needs[key]=Math.max(0,Math.min(100,Number(state.needs[key])||0))});recalculateHealth();state.hitchhikeWaitingHours=Number(p.hitchhikeWaitingHours)||0;state.hitchhike=p.hitchhike?{active:!!p.hitchhike.active,searching:false,waitedHours:Number(p.hitchhike.waitedHours)||0,nextAt:Number(p.hitchhike.nextAt)||0,offer:p.hitchhike.offer||null,totalWaitedHours:Number(p.hitchhike.totalWaitedHours)||Number(p.hitchhike.waitedHours)||0,offerTimeLeftHours:Number.isFinite(Number(p.hitchhike.offerTimeLeftHours))?Number(p.hitchhike.offerTimeLeftHours):(p.hitchhike.offer?1/6:0)}:{active:false,searching:false,waitedHours:0,nextAt:0,offer:null};state.gameOver=!!p.gameOver;state.xp=Math.round((Number(p.xp)||0)*10)/10;state.level=Number(p.level)||1;state.xpNext=Math.max(150+(state.level-1)*100,Number(p.xpNext)||0);state.discovered=new Set(p.discovered||[p.city]);state.visited=new Set(p.visited||[p.city]);state.trip=p.trip?{...p.trip,start:Date.now()-(Number(p.trip.elapsed)||0)}:null;state.pendingBusTicket=p.pendingBusTicket||null;state.activity=p.activity&&Number(p.activity.remainingHours)>0?p.activity:null;state.sleep=p.sleep&&Number(p.sleep.durationHours)>0?{durationHours:Number(p.sleep.durationHours),elapsedHours:Math.max(0,Number(p.sleep.elapsedHours)||0),targetEnergyGain:Number(p.sleep.targetEnergyGain)||0}:null;if(state.trip||state.activity||state.hitchhike?.active||state.hitchhike?.offer)state.sleep=null;state.hasPhone=!!p.hasPhone||!!(state.pendingBusTicket&&!state.pendingBusTicket.mode);state.travelSteps=Array.isArray(p.travelSteps)?p.travelSteps:[];state.travelHistory=Array.isArray(p.travelHistory)?p.travelHistory:[];state.bag=normalizeBag(p.bag||legacyBagImport(p.inventory,p.equipment));persistBag();state.journal=Array.isArray(p.journal)?p.journal.filter(x=>/^Kupiono bilet/i.test(String(x.title))):[];renderBag();renderJournal();renderWorkActivities();refreshMapMarkers();return true}catch(e){console.warn("Zapis jest uszkodzony",e);return false}}
+function loadGame(slotIndex=activeSaveSlot){try{const slot=saveSlots[slotIndex],p=slot&&slot.data;if(!p||!cities[p.city])return false;activeSaveSlot=slotIndex;state.city=p.city;state.goalCity=p.goalCity&&cities[p.goalCity]?p.goalCity:null;state.date=new Date(p.date);state.cash=Number(p.cash)||0;state.needs={...state.needs,...p.needs};Object.keys(state.needs).forEach(key=>{state.needs[key]=Math.max(0,Math.min(100,Number(state.needs[key])||0))});recalculateHealth();state.hitchhikeWaitingHours=Number(p.hitchhikeWaitingHours)||0;state.hitchhike=p.hitchhike?{active:!!p.hitchhike.active,searching:false,waitedHours:Number(p.hitchhike.waitedHours)||0,nextAt:Number(p.hitchhike.nextAt)||0,offer:p.hitchhike.offer||null,totalWaitedHours:Number(p.hitchhike.totalWaitedHours)||Number(p.hitchhike.waitedHours)||0,offerTimeLeftHours:Number.isFinite(Number(p.hitchhike.offerTimeLeftHours))?Number(p.hitchhike.offerTimeLeftHours):(p.hitchhike.offer?1/6:0)}:{active:false,searching:false,waitedHours:0,nextAt:0,offer:null};state.gameOver=!!p.gameOver;state.xp=Math.round((Number(p.xp)||0)*10)/10;state.level=Number(p.level)||1;state.xpNext=xpRequiredForNextLevel(state.level);while(state.xp>=state.xpNext){state.xp=Math.round((state.xp-state.xpNext)*10)/10;state.level++;state.xpNext=xpRequiredForNextLevel(state.level)}state.discovered=new Set(p.discovered||[p.city]);state.visited=new Set(p.visited||[p.city]);state.trip=p.trip?{...p.trip,start:Date.now()-(Number(p.trip.elapsed)||0)}:null;state.pendingBusTicket=p.pendingBusTicket||null;state.activity=p.activity&&Number(p.activity.remainingHours)>0?p.activity:null;state.sleep=p.sleep&&Number(p.sleep.durationHours)>0?{durationHours:Number(p.sleep.durationHours),elapsedHours:Math.max(0,Number(p.sleep.elapsedHours)||0),targetEnergyGain:Number(p.sleep.targetEnergyGain)||0}:null;if(state.trip||state.activity||state.hitchhike?.active||state.hitchhike?.offer)state.sleep=null;state.hasPhone=!!p.hasPhone||!!(state.pendingBusTicket&&!state.pendingBusTicket.mode);state.travelSteps=Array.isArray(p.travelSteps)?p.travelSteps:[];state.travelHistory=Array.isArray(p.travelHistory)?p.travelHistory:[];state.bag=normalizeBag(p.bag||legacyBagImport(p.inventory,p.equipment));persistBag();state.journal=Array.isArray(p.journal)?p.journal.filter(x=>/^Kupiono bilet/i.test(String(x.title))):[];renderBag();renderJournal();renderWorkActivities();refreshMapMarkers();return true}catch(e){console.warn("Zapis jest uszkodzony",e);return false}}
 function updateSaveMenu(){const occupied=saveSlots.filter(slot=>slot&&slot.data).length;$("continue-game").disabled=occupied===0;$("continue-caption").textContent=occupied?occupied+" / 3 zapisane wyprawy":"Brak zapisanego postępu";}
 loadGame(0);
 function populateDestinationSelector(){
@@ -318,7 +318,7 @@ function startNewGame(cityId,startDate,goalCityId){
  if(saveSlots[activeSaveSlot]?.data){toast("Ten slot jest już zajęty. Wybierz wolny slot albo usuń zapis.");return;}
  state.city=cityId;state.goalCity=goalCityId;state.hasPhone=false;updatePhoneAccess();activeShopType="starter";state.date=startDate instanceof Date&&!Number.isNaN(startDate.getTime())?new Date(startDate):new Date(2026,6,1,8,0,0);state.cash=100;
  state.needs={health:100,energy:100,hunger:100,thirst:100,hygiene:100,morale:100};
- state.hitchhikeWaitingHours=0;state.hitchhike={active:false,searching:false,waitedHours:0,totalWaitedHours:0,nextAt:0,offer:null};state.gameOver=false;state.xp=0;state.level=1;state.xpNext=150;
+ state.hitchhikeWaitingHours=0;state.hitchhike={active:false,searching:false,waitedHours:0,totalWaitedHours:0,nextAt:0,offer:null};state.gameOver=false;state.xp=0;state.level=1;state.xpNext=80;
  state.trip=null;state.pendingBusTicket=null;state.activity=null;state.sleep=null;state.travelSteps=[];state.travelHistory=[];state.bag=createEmptyBag();persistBag();renderBag();renderHitchhikePanel();renderWorkActivities();
  state.journal=[];state.discovered=new Set([cityId]);state.visited=new Set([cityId]);
  // Pokaż ekran gry przed aktualizacją mapy. Błąd mapy nie może zostawić gracza w menu.
@@ -439,11 +439,25 @@ function populateTransportOptions(){
 }
 
 function hitchhikeMaxDistance(){return RACE_MODE?120:Math.max(100,Number(state.level||1)*100)}
+function hitchhikeConditionScore(){
+ const n=state.needs;
+ return Math.max(0,Math.min(100,
+  (Number(n.health)||0)*.12+(Number(n.energy)||0)*.16+
+  (Number(n.hunger)||0)*.18+(Number(n.thirst)||0)*.22+
+  (Number(n.hygiene)||0)*.22+(Number(n.morale)||0)*.10
+ ));
+}
+function hitchhikeWaitPenaltyMultiplier(){
+ const n=state.needs,below=(key,threshold,weight)=>Math.max(0,threshold-(Number(n[key])||0))/threshold*weight;
+ return 1+below("hunger",70,.35)+below("thirst",70,.45)+
+  below("hygiene",70,.65)+below("energy",60,.25)+
+  below("morale",50,.20)+below("health",50,.25);
+}
 function hitchhikeWaitTime(){
  const city=cities[state.city],type=city?.type||"small_town";
  const traffic={metropolis:.55,regional_city:.72,medium_town:1,small_town:1.3,village_center:1.55,small_village:1.8}[type]||1;
- const hygienePenalty=1+Math.max(0,60-(state.needs.hygiene||0))*.012;
- return (.12+Math.random()*.55)*traffic*hygienePenalty;
+ const conditionPenalty=RACE_MODE?1:hitchhikeWaitPenaltyMultiplier();
+ return (.12+Math.random()*.55)*traffic*conditionPenalty;
 }
 function renderHitchhikePanel(){
  const button=$("hitchhike-wait-button"),status=$("hitchhike-status"),offerEl=$("hitchhike-offer");
@@ -492,7 +506,17 @@ async function generateDriverOffer(){
   addLog("Brak okazji","Tym razem nikt nie zatrzymał się na Twojej trasie. Czekasz dalej.");toast("Nikt się nie zatrzymał. Próbujesz dalej.");
   renderHitchhikePanel();saveGame(true);return;
  }
- const chosen=options[Math.floor(Math.random()*options.length)],routeStops=buildRouteStops(from,chosen.city.id,chosen.route.geometry,chosen.route.distance);
+ let chosen;
+ if(RACE_MODE||options.length===1)chosen=options[Math.floor(Math.random()*options.length)];
+ else{
+  // Dobra kondycja zwiększa szansę na dłuższy przejazd; zaniedbane potrzeby częściej kończą się krótszą podwózką.
+  const quality=hitchhikeConditionScore()/100,exponent=2.2-quality*1.5;
+  const weights=options.map(option=>Math.pow(Math.max(.05,option.route.distance/maxDistance),exponent));
+  let roll=Math.random()*weights.reduce((sum,value)=>sum+value,0),index=0;
+  while(index<weights.length-1&&roll>weights[index]){roll-=weights[index];index++}
+  chosen=options[index];
+ }
+ const routeStops=buildRouteStops(from,chosen.city.id,chosen.route.geometry,chosen.route.distance);
  state.hitchhike={active:false,searching:false,waitedHours:0,totalWaitedHours:state.hitchhike.totalWaitedHours||0,nextAt:0,offer:{from,destinationId:chosen.city.id,distance:chosen.route.distance,geometry:chosen.route.geometry,routeStops,routeSource:"OSM"},offerTimeLeftHours:1/6};
  addLog("Zatrzymał się kierowca","Kierowca jedzie do "+chosen.city.name+". Możesz wysiąść w dowolnej miejscowości na trasie.");
  renderHitchhikePanel();saveGame(true);
@@ -536,7 +560,7 @@ let raceSelectedHitchhikeStop=null;
 document.addEventListener("click",event=>{const stop=event.target.closest("[data-hitchhike-stop]");if(stop){if(RACE_MODE){raceSelectedHitchhikeStop=stop.dataset.hitchhikeStop;renderHitchhikePanel();if(window.parent!==window)window.parent.postMessage({type:"autostop-race-selection",stopId:raceSelectedHitchhikeStop},location.origin);return}acceptDriverOffer(stop.dataset.hitchhikeStop);return}if(event.target.closest("[data-hitchhike-reject]")){raceSelectedHitchhikeStop=null;rejectDriverOffer();if(RACE_MODE&&window.parent!==window)window.parent.postMessage({type:"autostop-race-state"},location.origin)}});
 renderHitchhikePanel();
 
-function discoveryRadius(){return 25}
+function discoveryRadius(){const radii=[10,15,21,28,36,45,55,66,78,91,105,120,136,153,171,190,210,231,253,276];return radii[Math.max(0,Math.min(radii.length-1,(Number(state.level)||1)-1))]||10}
 function featureIcons(city){return (city.features||[]).filter(key=>facilitySymbols[key]).map(key=>'<span class="city-feature-icon" title="'+facilitySymbols[key][1]+'">'+facilitySymbols[key][0]+'</span>').join("")}
 function featureLabels(city){const labels=(city.features||[]).filter(key=>facilitySymbols[key]).map(key=>facilitySymbols[key][0]);return labels.length?" · "+labels.join(" "):""}
 function featureTooltip(city){const labels=(city.features||[]).filter(key=>facilitySymbols[key]).map(key=>facilitySymbols[key][1]);return labels.length?" · "+labels.join(", "):""}
@@ -589,9 +613,10 @@ function refreshMapMarkers(){
  });
  applyMapPinVisibility();
 }
+function xpRequiredForNextLevel(level){return 80+(Math.max(1,Number(level)||1)-1)*60}
 function addExperience(amount,reason){
  state.xp=Math.round((state.xp+Math.max(0,Number(amount)||0))*10)/10;let leveled=false;
- while(state.xp>=state.xpNext){state.xp=Math.round((state.xp-state.xpNext)*10)/10;state.level++;state.xpNext+=100;leveled=true}
+ while(state.xp>=state.xpNext){state.xp=Math.round((state.xp-state.xpNext)*10)/10;state.level++;state.xpNext=xpRequiredForNextLevel(state.level);leveled=true}
  hud();if(leveled){addLog("Nowy poziom doświadczenia","Awans na poziom "+state.level+". Promień odkrywania wzrósł do "+discoveryRadius()+" km.");revealAround(state.city);toast("Awans! Poziom "+state.level+" — odkrywasz dalszą okolicę.")}else if(reason)toast("+"+Math.round(amount)+" XP · "+reason);
 }
 function discoveryDistance(a,b){
@@ -606,7 +631,7 @@ function revealAtPoint(point){
  });
  Object.values(maps).forEach(map=>{
   const id=map._mapId,old=discoveryLayers[id].__avatar;
-  if(old)old.setLatLng(point);else discoveryLayers[id].__avatar=L.circle(point,{radius:radius*1000,color:"#78916a",weight:1,dashArray:"4 6",fillColor:"#91a477",fillOpacity:.12,opacity:.65,interactive:false}).addTo(map);
+  if(old){old.setLatLng(point);old.setRadius(radius*1000)}else discoveryLayers[id].__avatar=L.circle(point,{radius:radius*1000,color:"#78916a",weight:1,dashArray:"4 6",fillColor:"#91a477",fillOpacity:.12,opacity:.65,interactive:false}).addTo(map);
  });
  if(changed){populateDestinationSelector();refreshMapMarkers()}
 }
