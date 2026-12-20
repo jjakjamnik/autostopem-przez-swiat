@@ -47,7 +47,7 @@ function saveCurrentSnapshot(){const p=activePlayer();if(p&&bridge())p.snapshot=
 async function activateTurn(){
  if(!race)return;
  let guard=0;
- while(guard++<race.players.length&&race.players[race.turn]?.finished)race.turn=(race.turn+1)%race.players.length;
+ while(guard++<race.players.length&&(race.players[race.turn]?.finished||race.players[race.turn]?.eliminated))race.turn=(race.turn+1)%race.players.length;
  if(race.players.every(p=>p.finished||p.eliminated)){finishRace();return}
  const p=activePlayer();
  try{bridge().importState(p.snapshot)}catch(e){$("turn-hint").textContent="Nie udało się przywrócić stanu gracza: "+e.message;return}
@@ -67,7 +67,7 @@ function renderRace(){
  renderLog();saveRace();
 }
 function renderLog(){$("race-log").innerHTML=(race?.log||[]).map(x=>"<li>"+esc(x)+"</li>").join("")}
-function busyState(s){return !!(s.trip||s.activity||s.sleep||s.hitchhike?.active||s.hitchhike?.searching||s.hitchhike?.offer||s.pendingBusTicket)}
+function busyState(s){return !!(s.trip||s.activity||s.sleep||s.hitchhike?.active||s.hitchhike?.searching||s.pendingBusTicket)}
 async function advanceWorld(hours){
  if(hours<=0)return;
  for(let i=0;i<race.players.length;i++){
