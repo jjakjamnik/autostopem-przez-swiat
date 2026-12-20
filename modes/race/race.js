@@ -14,12 +14,15 @@ function activeIndex(){return race?race.turn:-1}
 function activePlayer(){return race?.players[race.turn]||null}
 function formatHours(h){const n=Math.max(0,Number(h)||0);return Math.floor(n)+" godz. "+Math.round((n%1)*60)+" min"}
 function formatClock(date){return new Date(date).toLocaleString("pl-PL",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"})}
-function personSvg(i){const hair=["#3b2923","#6b4026","#242424","#8a5a32"][i%4];return '<svg viewBox="0 0 36 48" aria-hidden="true"><path d="M8 17a10 10 0 0 1 20 0v5H8z" fill="'+hair+'"/><circle cx="18" cy="13" r="8" fill="#e6b98f"/><path d="M9 12c0-11 18-13 19 1-4-3-7-5-11-5-3 0-5 2-8 4" fill="'+hair+'"/><path d="M8 26q10-8 20 0l3 13H5z" fill="var(--player-color)"/><path d="M12 37h5v10h-6zM20 37h5l2 10h-6z" fill="#30343a"/><path d="M7 29 2 38l4 2 6-9M29 29l5 9-4 2-6-9" fill="#e6b98f"/></svg>'}
+const palettes={shirt:[["Bordowa","#a83242"],["Czerwona","#df453d"],["Pomarańczowa","#e78332"],["Żółta","#e4c34d"],["Zielona","#4d9957"],["Turkusowa","#36a9a0"],["Niebieska","#3979bd"],["Granatowa","#303e78"],["Fioletowa","#8754aa"],["Różowa","#d66b9c"]],pants:[["Czarna","#252a30"],["Grafitowa","#4b5058"],["Szara","#858b91"],["Biała","#e5e3d9"],["Beżowa","#b99b70"],["Brązowa","#765039"],["Oliwkowa","#687341"],["Granatowa","#293b67"],["Niebieska","#397bb4"],["Bordowa","#813a48"]],cap:[["Czarna","#252a30"],["Biała","#e8e5da"],["Czerwona","#d8443d"],["Pomarańczowa","#e78332"],["Żółta","#e4c34d"],["Zielona","#4d9957"],["Turkusowa","#36a9a0"],["Niebieska","#3979bd"],["Fioletowa","#8754aa"],["Różowa","#d66b9c"]]};
+const defaults={shirt:"#438ec5",pants:"#30343a",cap:"#d8443d"};
+function personSvg(person){const p=typeof person==="object"&&person?person:{};const i=typeof person==="number"?person:Number(p.avatarIndex||0),hair=["#3b2923","#6b4026","#242424","#8a5a32"][i%4],shirt=p.shirt||defaults.shirt,pants=p.pants||defaults.pants,cap=p.cap||defaults.cap;return '<svg viewBox="0 0 36 48" aria-hidden="true"><path d="M8 17a10 10 0 0 1 20 0v5H8z" fill="'+hair+'"/><circle cx="18" cy="13" r="8" fill="#e6b98f"/><path d="M9 12c0-11 18-13 19 1-4-3-7-5-11-5-3 0-5 2-8 4" fill="'+hair+'"/><path d="M7 8q11-9 22 0l-2 4H9z" fill="'+cap+'"/><path d="M6 11h25v3H6z" fill="'+cap+'"/><path d="M8 26q10-8 20 0l3 13H5z" fill="'+shirt+'"/><path d="M12 37h5v10h-6zM20 37h5l2 10h-6z" fill="'+pants+'"/><path d="M7 29 2 38l4 2 6-9M29 29l5 9-4 2-6-9" fill="#e6b98f"/></svg>'}
 function renderSetupPlayers(){
- $("players-setup").innerHTML=setupPlayers.map((p,i)=>'<div class="player-card"><span class="race-setup-avatar" style="--player-color:'+colors[i]+'">'+personSvg(i)+'</span><div class="player-fields"><label>GRACZ '+(i+1)+'<input maxlength="24" data-player="'+i+'" value="'+esc(p.name)+'"></label></div></div>').join("");
+ $("players-setup").innerHTML=setupPlayers.map((p,i)=>'<div class="player-card"><span class="race-setup-avatar">'+personSvg({...p,avatarIndex:i})+'</span><div class="player-fields"><label>GRACZ '+(i+1)+'<input maxlength="24" data-player="'+i+'" value="'+esc(p.name)+'"></label><div class="avatar-choices">'+["shirt","pants","cap"].map(item=>'<label>'+({shirt:"KOSZULKA",pants:"SPODNIE",cap:"CZAPKA"}[item])+'<select data-player-item="'+i+'" data-item="'+item+'">'+palettes[item].map(([label,color])=>'<option value="'+color+'"'+((p[item]||defaults[item])===color?' selected':'')+'>'+label+'</option>').join("")+'</select></label>').join("")+'</div></div></div>').join("");
  $("add-player").disabled=setupPlayers.length>=4;
 }
 $("players-setup").addEventListener("input",e=>{if(e.target.matches("[data-player]"))setupPlayers[+e.target.dataset.player].name=e.target.value});
+$("players-setup").addEventListener("change",e=>{if(e.target.matches("[data-player-item]")){const p=setupPlayers[+e.target.dataset.playerItem];p[e.target.dataset.item]=e.target.value;renderSetupPlayers()}});
 $("add-player").addEventListener("click",()=>{if(setupPlayers.length<4){setupPlayers.push({name:"Gracz "+(setupPlayers.length+1),avatar:avatars[setupPlayers.length]});renderSetupPlayers()}});
 function fillCities(){
  const dl=$("race-cities");dl.innerHTML=cityList.map(c=>'<option value="'+esc(c.name)+'"></option>').join("");
@@ -38,7 +41,7 @@ async function startRace(){
   const snapshot=bridge().start(from.id,"2026-07-01T08:00:00",to.id);
   if(!snapshot)throw new Error("Nie udało się rozpocząć kampanii zawodnika.");
   const routeInfo=await bridge().configureRaceRoute(from.id,to.id);
-  race={version:5,start:from.id,finish:to.id,routeDistance:routeInfo.distance||0,turn:0,players:setupPlayers.map((p,i)=>({name:getPlayerName(i),avatar:p.avatar,avatarIndex:i,color:colors[i],snapshot:JSON.parse(JSON.stringify(snapshot)),personalHours:0,finished:false,finishAtHours:null,eliminated:false})),log:[]};
+  race={version:5,start:from.id,finish:to.id,routeDistance:routeInfo.distance||0,turn:0,players:setupPlayers.map((p,i)=>({name:getPlayerName(i),avatar:p.avatar,avatarIndex:i,color:colors[i],shirt:p.shirt||defaults.shirt,pants:p.pants||defaults.pants,cap:p.cap||defaults.cap,snapshot:JSON.parse(JSON.stringify(snapshot)),personalHours:0,finished:false,finishAtHours:null,eliminated:false})),log:[]};
   addLog("Start wyścigu: "+from.name+" → "+to.name+".");
   $("setup").classList.add("hidden");$("race-game").classList.remove("hidden");
   activateTurn();
@@ -59,10 +62,10 @@ function renderRace(){
  if(!race)return;
  $("race-route-title").textContent=cityName(race.start)+" → "+cityName(race.finish);
  
- const p=activePlayer();bridge().setRacePlayers(race.players.map(pl=>({city:pl.snapshot?.city,avatar:pl.avatar,name:pl.name,color:pl.color,active:pl===p})));const s=bridge().getStatus();
+ const p=activePlayer();bridge().setRacePlayers(race.players.map(pl=>({city:pl.snapshot?.city,avatar:pl.avatar,name:pl.name,color:pl.color,avatarIndex:pl.avatarIndex??0,shirt:pl.shirt,pants:pl.pants,cap:pl.cap,active:pl===p})));const s=bridge().getStatus();
  $("turn-player").textContent=p?.name||"—";
  $("turn-location").textContent=cityName(s.city);
- $("raceboard").innerHTML=race.players.map((pl,i)=>{const st=statusOf(pl);const tag=pl.finished?"META · "+formatHours(pl.finishAtHours):pl.eliminated?"WYELIMINOWANY":i===race.turn?"AKTYWNY":"W GRZE";return '<article class="race-player '+(i===race.turn?"active ":"")+(pl.finished?"done":"")+'"><strong>'+tag+'</strong><b><span class="race-board-avatar" style="--player-color:'+pl.color+'">'+personSvg(pl.avatarIndex??i)+'</span>'+esc(pl.name)+'</b><small>'+esc(cityName(st.city))+" · "+formatHours(pl.personalHours||0)+" własnego czasu"+'</small></article>'}).join("");
+ $("raceboard").innerHTML=race.players.map((pl,i)=>{const st=statusOf(pl);const tag=pl.finished?"META · "+formatHours(pl.finishAtHours):pl.eliminated?"WYELIMINOWANY":i===race.turn?"AKTYWNY":"W GRZE";return '<article class="race-player '+(i===race.turn?"active ":"")+(pl.finished?"done":"")+'"><strong>'+tag+'</strong><b><span class="race-board-avatar" ">'+personSvg(pl)+'</span>'+esc(pl.name)+'</b><small>'+esc(cityName(st.city))+" · "+formatHours(pl.personalHours||0)+" własnego czasu"+'</small></article>'}).join("");
  $("save-race").disabled=false;$("end-turn").disabled=!!s.trip;
  const hitch=s.hitchhike||{};
  $("commit-turn").disabled=!(hitch.offer&&s.selectedStopId);

@@ -5,8 +5,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#17271e">
 <title>Tryb wyścig — Autostopem przez świat</title>
-<link rel="stylesheet" href="race.css?v=race-independent-time-avatars-20261220">
-<style> .race-setup-avatar{display:inline-flex;width:38px;height:48px;align-items:center;justify-content:center}.race-setup-avatar svg{width:36px;height:48px}
+<link rel="stylesheet" href="race.css?v=race-avatar-customization-20261220">
+<style>
+.race-setup-avatar{display:flex;width:30px;height:40px;flex:0 0 30px;align-items:center;justify-content:center}
+.race-setup-avatar svg{width:26px;height:35px}
+.avatar-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:7px}
+.avatar-choices label{display:grid;gap:3px;color:#b9ad91;font-size:8px;letter-spacing:.5px}
+.avatar-choices select{width:100%;min-width:0;height:29px;padding:3px 4px;background:#102017;border:1px solid #9c90634d;border-radius:5px;color:#eee2c9;font:10px system-ui}
+.race-board-avatar{display:inline-flex;vertical-align:middle;width:19px;height:25px;margin-right:5px;align-items:center}
+.race-board-avatar svg{width:18px;height:24px}
+@media(max-width:700px){.players-setup{grid-template-columns:1fr}.player-card{padding:9px}.avatar-choices select{font-size:9px}}
 </style>
 </head>
 <body>
