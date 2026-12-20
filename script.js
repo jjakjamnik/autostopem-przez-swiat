@@ -1127,13 +1127,15 @@ if(RACE_MODE){
    window.__racePlayerLayers=window.__racePlayerLayers||{};
    Object.entries(maps).forEach(([mapId,map])=>{
     if(!map||!window.L)return;
+    const campaignMarker=playerLayers[mapId];if(campaignMarker&&map.hasLayer(campaignMarker))map.removeLayer(campaignMarker);
     const old=window.__racePlayerLayers[mapId]||[];old.forEach(layer=>map.removeLayer(layer));
     window.__racePlayerLayers[mapId]=(players||[]).filter(p=>p.city&&cities[p.city]).map((p,i)=>{
      const city=cities[p.city],name=String(p.name||"Gracz "+(i+1)).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-     const avatar=String(p.avatar||"🎒"),color=/^#[0-9a-f]{6}$/i.test(p.color||"")?p.color:"#438ec5";
-     const active=p.active?" race-player-active":"";
-     const html='<span class="race-map-avatar'+active+'" style="--player-color:'+color+'"><b>'+avatar+'</b><small>'+name+'</small></span>';
-     return L.marker([city.lat,city.lon],{icon:L.divIcon({className:"race-map-avatar-wrap",html,iconSize:[94,34],iconAnchor:[i*34+28,17]}),interactive:false,zIndexOffset:6000+i}).addTo(map);
+     const color=/^#[0-9a-f]{6}$/i.test(p.color||"")?p.color:"#438ec5",hair=["#3b2923","#6b4026","#242424","#8a5a32"][Number(p.avatarIndex??i)%4];
+     const border=p.active?"#f4d27a":"#17271e";
+     const person='<svg viewBox="0 0 36 48" width="30" height="40"><path d="M8 17a10 10 0 0 1 20 0v5H8z" fill="'+hair+'"/><circle cx="18" cy="13" r="8" fill="#e6b98f"/><path d="M9 12c0-11 18-13 19 1-4-3-7-5-11-5-3 0-5 2-8 4" fill="'+hair+'"/><path d="M8 26q10-8 20 0l3 13H5z" fill="'+color+'"/><path d="M12 37h5v10h-6zM20 37h5l2 10h-6z" fill="#30343a"/><path d="M7 29 2 38l4 2 6-9M29 29l5 9-4 2-6-9" fill="#e6b98f"/></svg>';
+     const html='<div style="display:flex;align-items:center;gap:3px;padding:2px 5px;border:2px solid '+border+';border-radius:20px;background:#17271ef2;color:white;box-shadow:0 2px 8px #0009;white-space:nowrap"><span style="display:flex;width:27px;height:37px">'+person+'</span><small style="font:700 9px system-ui;color:white">'+name+'</small></div>';
+     return L.marker([city.lat,city.lon],{icon:L.divIcon({className:"race-map-avatar-wrap",html,iconSize:[100,42],iconAnchor:[i*34+28,21]}),interactive:false,zIndexOffset:6000+i}).addTo(map);
     });
    });
   },

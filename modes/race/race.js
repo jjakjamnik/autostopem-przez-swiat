@@ -1,6 +1,6 @@
 (()=>{"use strict";
 const $=id=>document.getElementById(id),KEY="autostop_race_shared_engine_v1";
-const avatars=["🧢","🎒","🧭","🥾"],colors=["#438ec5","#5caa68","#a477c7","#d3a13f"];
+const avatars=["person-0","person-1","person-2","person-3"],colors=["#438ec5","#5caa68","#a477c7","#d3a13f"];
 let cityList=[],race=null,ready=false,working=false;
 let setupPlayers=[{name:"Gracz 1",avatar:avatars[0]},{name:"Gracz 2",avatar:avatars[1]}];
 const frame=$("game-frame");
@@ -14,8 +14,9 @@ function activeIndex(){return race?race.turn:-1}
 function activePlayer(){return race?.players[race.turn]||null}
 function formatHours(h){const n=Math.max(0,Number(h)||0);return Math.floor(n)+" godz. "+Math.round((n%1)*60)+" min"}
 function formatClock(date){return new Date(date).toLocaleString("pl-PL",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"})}
+function personSvg(i){const hair=["#3b2923","#6b4026","#242424","#8a5a32"][i%4];return '<svg viewBox="0 0 36 48" aria-hidden="true"><path d="M8 17a10 10 0 0 1 20 0v5H8z" fill="'+hair+'"/><circle cx="18" cy="13" r="8" fill="#e6b98f"/><path d="M9 12c0-11 18-13 19 1-4-3-7-5-11-5-3 0-5 2-8 4" fill="'+hair+'"/><path d="M8 26q10-8 20 0l3 13H5z" fill="var(--player-color)"/><path d="M12 37h5v10h-6zM20 37h5l2 10h-6z" fill="#30343a"/><path d="M7 29 2 38l4 2 6-9M29 29l5 9-4 2-6-9" fill="#e6b98f"/></svg>'}
 function renderSetupPlayers(){
- $("players-setup").innerHTML=setupPlayers.map((p,i)=>'<div class="player-card"><span class="player-avatar">'+p.avatar+'</span><div class="player-fields"><label>GRACZ '+(i+1)+'<input maxlength="24" data-player="'+i+'" value="'+esc(p.name)+'"></label></div></div>').join("");
+ $("players-setup").innerHTML=setupPlayers.map((p,i)=>'<div class="player-card"><span class="race-setup-avatar" style="--player-color:'+colors[i]+'">'+personSvg(i)+'</span><div class="player-fields"><label>GRACZ '+(i+1)+'<input maxlength="24" data-player="'+i+'" value="'+esc(p.name)+'"></label></div></div>').join("");
  $("add-player").disabled=setupPlayers.length>=4;
 }
 $("players-setup").addEventListener("input",e=>{if(e.target.matches("[data-player]"))setupPlayers[+e.target.dataset.player].name=e.target.value});
@@ -37,7 +38,7 @@ async function startRace(){
   const snapshot=bridge().start(from.id,"2026-07-01T08:00:00",to.id);
   if(!snapshot)throw new Error("Nie udało się rozpocząć kampanii zawodnika.");
   const routeInfo=await bridge().configureRaceRoute(from.id,to.id);
-  race={version:4,start:from.id,finish:to.id,routeDistance:routeInfo.distance||0,worldHours:0,worldDate:snapshot.date,turn:0,players:setupPlayers.map((p,i)=>({name:getPlayerName(i),avatar:p.avatar,color:colors[i],snapshot:JSON.parse(JSON.stringify(snapshot)),personalHours:0,finished:false,finishAtHours:null,eliminated:false})),log:[]};
+  race={version:5,start:from.id,finish:to.id,routeDistance:routeInfo.distance||0,turn:0,players:setupPlayers.map((p,i)=>({name:getPlayerName(i),avatar:p.avatar,avatarIndex:i,color:colors[i],snapshot:JSON.parse(JSON.stringify(snapshot)),personalHours:0,finished:false,finishAtHours:null,eliminated:false})),log:[]};
   addLog("Start wyścigu: "+from.name+" → "+to.name+".");
   $("setup").classList.add("hidden");$("race-game").classList.remove("hidden");
   activateTurn();
@@ -57,8 +58,7 @@ async function activateTurn(){
 function renderRace(){
  if(!race)return;
  $("race-route-title").textContent=cityName(race.start)+" → "+cityName(race.finish);
- $("world-clock").textContent=formatClock(race.worldDate);
- $("world-elapsed").textContent=formatHours(race.worldHours)+" od startu";
+ 
  const p=activePlayer();bridge().setRacePlayers(race.players.map(pl=>({city:pl.snapshot?.city,avatar:pl.avatar,name:pl.name,color:pl.color,active:pl===p})));const s=bridge().getStatus();
  $("turn-player").textContent=p?.name||"—";
  $("turn-location").textContent=cityName(s.city);
@@ -75,17 +75,12 @@ function renderRace(){
 }
 function renderLog(){$("race-log").innerHTML=(race?.log||[]).map(x=>"<li>"+esc(x)+"</li>").join("")}
 function busyState(s){return !!(s.trip||s.activity||s.sleep||s.hitchhike?.active||s.hitchhike?.searching||s.pendingBusTicket)}
-async function advanceWorld(hours){
+async function advanceActivePlayer(hours){
  if(hours<=0)return;
- for(let i=0;i<race.players.length;i++){
-  const p=race.players[i];if(p.finished||p.eliminated)continue;
-  await bridge().importState(p.snapshot);
-  p.snapshot=await bridge().advanceHours(hours);
-  if(p.snapshot.city===race.finish){p.finished=true;p.finishAtHours=Number(p.personalHours)||0;addLog(p.name+" dotarł do mety po "+formatHours(p.finishAtHours)+" własnego czasu.")}
-  if(p.snapshot.gameOver&&!p.finished){p.eliminated=true;addLog(p.name+" nie może kontynuować wyprawy.")}
- }
- race.worldHours+=hours;
- race.worldDate=race.players.find(p=>p.snapshot)?.snapshot.date||race.worldDate;
+ const p=activePlayer();if(!p||p.finished||p.eliminated)return;
+ p.snapshot=await bridge().advanceHours(hours);
+ if(p.snapshot.city===race.finish){p.finished=true;p.finishAtHours=Number(p.personalHours)||0;addLog(p.name+" dotarł do mety po "+formatHours(p.finishAtHours)+" własnego czasu.")}
+ if(p.snapshot.gameOver&&!p.finished){p.eliminated=true;addLog(p.name+" nie może kontynuować wyprawy.")}
 }
 async function commitTurn(forceHour){
  if(!race||working)return;
@@ -93,7 +88,7 @@ async function commitTurn(forceHour){
  try{
   saveCurrentSnapshot();
   const p=activePlayer(),s=bridge().getStatus();
-  if(s.hitchhike?.offer){if(!s.selectedStopId)throw new Error("Wybierz przystanek kierowcy przed zatwierdzeniem decyzji.");const accepted=bridge().commitHitchhikeStop();p.snapshot=accepted.snapshot;if(accepted.hours>0){p.personalHours=(Number(p.personalHours)||0)+accepted.hours;await advanceWorld(accepted.hours)}addLog(p.name+" wsiada do kierowcy. Przejazd został rozliczony.");}
+  if(s.hitchhike?.offer){if(!s.selectedStopId)throw new Error("Wybierz przystanek kierowcy przed zatwierdzeniem decyzji.");const accepted=bridge().commitHitchhikeStop();p.snapshot=accepted.snapshot;if(accepted.hours>0){p.personalHours=(Number(p.personalHours)||0)+accepted.hours;await advanceActivePlayer(accepted.hours)}addLog(p.name+" wsiada do kierowcy. Przejazd został rozliczony.");}
   else if(s.hitchhike?.active){throw new Error("Najpierw poczekaj na kierowcę. Twoja kolejka nie przechodzi dalej.");}
   else{throw new Error("Najpierw kliknij ŁAP AUTOSTOP na mapie i rozpocznij oczekiwanie.");}
   if(!p.finished&&!p.eliminated){const fresh=statusOf(p);if(fresh.city===race.finish){p.finished=true;p.finishAtHours=Number(p.personalHours)||0;addLog(p.name+" dotarł do mety!")}}
@@ -115,11 +110,11 @@ $("start-race").addEventListener("click",startRace);
 $("commit-turn").addEventListener("click",()=>commitTurn(false));
 $("wait-hour").hidden=true;$("wait-hour").disabled=true;
 $("end-turn").addEventListener("click",async()=>{if(!race||working)return;const s=bridge().getStatus();if(s.trip){$("turn-hint").textContent="Najpierw zakończ rozpoczęty przejazd.";return}working=true;$("end-turn").disabled=true;try{saveCurrentSnapshot();bridge().finishRaceTurn();saveCurrentSnapshot();const leavingName=activePlayer().name;race.turn=(race.turn+1)%race.players.length;addLog(leavingName+" kończy turę. Teraz decyzję podejmuje "+activePlayer().name+".");await activateTurn()}catch(e){$("turn-hint").textContent=e.message||String(e)}finally{working=false;renderRace()}});
-let lastAutoTick=Date.now();setInterval(async()=>{const now=Date.now(),elapsed=Math.max(0,Math.min(1500,now-lastAutoTick));lastAutoTick=now;if(!race||working||document.hidden||!elapsed)return;const status=bridge()?.getStatus();if(!status?.hitchhike?.active)return;const hours=(elapsed/1000)*80/3600;working=true;try{saveCurrentSnapshot();activePlayer().personalHours=(Number(activePlayer().personalHours)||0)+hours;await advanceWorld(hours);await activateTurn();renderRace()}catch(e){$("turn-hint").textContent="Nie udało się rozliczyć oczekiwania: "+(e.message||e)}finally{working=false}},1000);
+let lastAutoTick=Date.now();setInterval(async()=>{const now=Date.now(),elapsed=Math.max(0,Math.min(1500,now-lastAutoTick));lastAutoTick=now;if(!race||working||document.hidden||!elapsed)return;const status=bridge()?.getStatus();if(!status?.hitchhike?.active)return;const hours=(elapsed/1000)*80/3600;working=true;try{saveCurrentSnapshot();activePlayer().personalHours=(Number(activePlayer().personalHours)||0)+hours;p.snapshot=await bridge().advanceHours(hours);if(p.snapshot.city===race.finish){p.finished=true;p.finishAtHours=Number(p.personalHours)||0;addLog(p.name+" dotarł do mety!")}renderRace()}catch(e){$("turn-hint").textContent="Nie udało się rozliczyć oczekiwania: "+(e.message||e)}finally{working=false}},1000);
 $("save-race").addEventListener("click",()=>{saveCurrentSnapshot();saveRace();$("turn-hint").textContent="Wyścig zapisany. Możesz wrócić do niego po odświeżeniu strony."});
 $("back-to-setup").addEventListener("click",()=>{if(!confirm("Zakończyć bieżący wyścig i wrócić do ustawień?"))return;race=null;localStorage.removeItem(KEY);$("race-game").classList.add("hidden");$("setup").classList.remove("hidden");$("race-result").classList.add("hidden")});
 $("resume-race").addEventListener("click",async()=>{
- if(!ready)return;try{race=JSON.parse(localStorage.getItem(KEY)||"null");if(!race||![3,4].includes(race.version))throw new Error("Brak zgodnego zapisu wyścigu.");if(race.version===3){race.players.forEach(p=>p.personalHours=0);race.version=4;saveRace()}race.players.forEach(p=>p.personalHours=Number(p.personalHours)||0);$("setup").classList.add("hidden");$("race-game").classList.remove("hidden");await activateTurn()}catch(e){alert(e.message||"Nie udało się wznowić wyścigu.")}
+ if(!ready)return;try{race=JSON.parse(localStorage.getItem(KEY)||"null");if(!race||![3,4,5].includes(race.version))throw new Error("Brak zgodnego zapisu wyścigu.");if(race.version===3){race.players.forEach(p=>p.personalHours=0);race.version=4;saveRace()}race.players.forEach(p=>p.personalHours=Number(p.personalHours)||0);$("setup").classList.add("hidden");$("race-game").classList.remove("hidden");await activateTurn()}catch(e){alert(e.message||"Nie udało się wznowić wyścigu.")}
 });
 window.addEventListener("message",e=>{
  if(e.origin!==location.origin||e.source!==frame.contentWindow)return;
@@ -127,7 +122,7 @@ window.addEventListener("message",e=>{
  if(e.data?.type==="autostop-race-selection"){renderRace();return}
  if(e.data?.type!=="autostop-race-ready")return;
  ready=true;cityList=bridge().getCities();fillCities();
- try{const saved=JSON.parse(localStorage.getItem(KEY)||"null");if(saved?.version===3||saved?.version===4)$("resume-race").classList.remove("hidden")}catch{}
+ try{const saved=JSON.parse(localStorage.getItem(KEY)||"null");if(saved?.version===3||saved?.version===4||saved?.version===5)$("resume-race").classList.remove("hidden")}catch{}
 });
 frame.src="../../index.html?race=1";
 renderSetupPlayers();
