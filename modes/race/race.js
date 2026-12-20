@@ -121,7 +121,7 @@ $("resume-race").addEventListener("click",async()=>{
 });
 window.addEventListener("message",e=>{
  if(e.origin!==location.origin||e.source!==frame.contentWindow)return;
- if(e.data?.type==="autostop-race-state"){const previous=activePlayer()?.snapshot?.hitchhike||{};const current=bridge().getStatus().hitchhike||{};const cancelled=(!!previous.active||!!previous.searching||!!previous.offer)&&!current.active&&!current.searching&&!current.offer;saveCurrentSnapshot();if(cancelled&&!working){working=true;race.turn=(race.turn+1)%race.players.length;addLog(activePlayer().name+" rezygnuje z autostopu. Teraz decyzję podejmuje "+activePlayer().name+".");activateTurn().finally(()=>{working=false;renderRace()});return}renderRace();return}
+ if(e.data?.type==="autostop-race-state"){const previous=activePlayer()?.snapshot?.hitchhike||{};const current=bridge().getStatus().hitchhike||{};const cancelled=(!!previous.active||!!previous.searching||!!previous.offer)&&!current.active&&!current.searching&&!current.offer;saveCurrentSnapshot();if(cancelled&&!working){working=true;const leavingName=activePlayer().name;race.turn=(race.turn+1)%race.players.length;addLog(leavingName+" rezygnuje z autostopu. Teraz decyzję podejmuje "+activePlayer().name+".");activateTurn().finally(()=>{working=false;renderRace()});return}renderRace();return}
  if(e.data?.type==="autostop-race-selection"){renderRace();return}
  if(e.data?.type!=="autostop-race-ready")return;
  ready=true;cityList=bridge().getCities();fillCities();
