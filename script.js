@@ -154,7 +154,7 @@ function populateCountryAndRegionSelectors(){
 populateGoalCities();
 populateCountryAndRegionSelectors();
 $("start-city-select").addEventListener("change",syncStartGoalChoices);
-$("goal-city-select").addEventListener("change",syncStartGoalChoices);
+$("goal-city-select")?.addEventListener("change",syncStartGoalChoices);
 populateDestinationSelector();
 const speeds={walk:4.5,hitchhike:48,bus:58,train:105,plane:650,ferry:32,ship:24};
 const fares={walk:0,hitchhike:0,bus:.42,train:.72,plane:1.15,ferry:.7,ship:.5};
