@@ -127,6 +127,6 @@ window.addEventListener("message",e=>{
  ready=true;cityList=bridge().getCities();fillCities();
  try{const saved=JSON.parse(localStorage.getItem(KEY)||"null");if(saved?.version===3||saved?.version===4||saved?.version===5)$("resume-race").classList.remove("hidden")}catch{}
 });
-frame.src="../../index.html?race=1";
+frame.src="/autostopem-przez-swiat/index.html?race=1";
 renderSetupPlayers();
 })();

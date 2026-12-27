@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <base href="../">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#17251d">
+  <meta name="application-name" content="Autostopem">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="mobile/manifest.webmanifest">
+  <link rel="icon" href="mobile/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="mobile/icon.svg">
+  <meta name="theme-color" content="#17251d">
+  <meta name="description" content="Autostopem przez świat — komputerowy symulator podróży i przetrwania.">
+  <title>Autostopem przez świat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=unknown-pins-half-opacity-20261207">
+<link rel="stylesheet" href="bag.css?v=bag-v1-clean-20261206">
+  <link rel="stylesheet" href="mobile/mobile.css?v=mobile-vertical-sleep-20261206">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body class="mobile-app">
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <section id="loading-screen" class="loading-screen" aria-label="Wczytywanie gry">
+    <div class="loading-stars"></div><div class="loading-orbit orbit-one"></div><div class="loading-orbit orbit-two"></div>
+    <div class="loading-scene">
+      <div class="loading-moon"></div><div class="loading-ridge ridge-back"></div><div class="loading-ridge ridge-front"></div>
+      <div class="loading-pines"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="loading-road"></div><div class="loading-road-line"></div>
+      <div class="loading-sign"><span>NAJLEPSZE HISTORIE</span><b>ZACZYNAJĄ SIĘ<br>OD DROGI</b><small>↗ DALEJ PRZED SIEBIE</small></div>
+      <div class="loading-backpack">🎒</div>
+    </div>
+    <div class="loading-content">
+      <div class="loading-brand"><span class="loading-emblem">✳</span><div><b>AUTOSTOPEM</b><small>PRZEZ ŚWIAT</small></div></div>
+      <p class="loading-quote">„Nie musisz wiedzieć, dokąd prowadzi każda droga.”</p>
+      <div class="loading-progress"><div class="loading-progress-label"><span id="loading-status">PRZYGOTOWUJEMY ŚWIAT</span><b id="loading-percent">0%</b></div><i><em id="loading-progress-fill"></em></i></div>
+      <div class="loading-foot"><span>MAPY · LUDZIE · HISTORIE</span><span>WERSJA 0.3</span></div>
+    </div>
+  
+
+</section>
+  <section id="main-menu" class="main-menu">
+    <div class="menu-top"><div class="brand"><span class="brand-symbol">✳</span><span><b>AUTOSTOPEM</b><small>PRZEZ ŚWIAT</small></span></div><div class="menu-edition">EDYCJA PODRÓŻNIKA <i></i> PROJEKT 01</div></div>
+    <div class="menu-layout">
+      <div class="menu-copy">
+        <div class="overline"><span></span> ŚWIAT CZEKA ZA ZAKRĘTEM</div>
+        <h1>Nie liczy się<br>tylko <em>cel.</em></h1>
+        <p class="menu-lead">Każda droga prowadzi przez czyjeś historie. Spakuj plecak, poznaj ludzi i ruszaj przed siebie. Nie wszystko pójdzie zgodnie z planem.</p>
+        <div class="menu-actions">
+          <button class="menu-button primary" id="new-game"><span class="button-icon">↗</span><span><b>NOWA PODRÓŻ</b><small>Rozpocznij swoją historię</small></span><strong>→</strong></button>
+          <button class="menu-button" id="continue-game" disabled><span class="button-icon">◷</span><span><b>KONTYNUUJ</b><small id="continue-caption">Brak zapisanego postępu</small></span><strong>→</strong></button>
+<a class="menu-button race-menu-button" href="../modes/race/"><span class="button-icon">🏁</span><span><b>TRYB WYŚCIG</b><small>Rywalizuj lokalnie z 2–4 graczami</small></span><strong>→</strong></a>
+          <button class="menu-button install-app-button" id="install-app" type="button" hidden><span class="button-icon">⬇</span><span><b>ZAINSTALUJ APLIKACJĘ</b><small>Dodaj grę do ekranu głównego</small></span><strong>↗</strong></button>
+          <button class="menu-button" data-open-modal="settings-modal"><span class="button-icon">⚙</span><span><b>USTAWIENIA</b><small>Dostosuj rozgrywkę</small></span><strong>→</strong></button>
+          <button class="menu-button" data-open-modal="about-modal"><span class="button-icon">✦</span><span><b>O PROJEKCIE</b><small>Informacje i założenia</small></span><strong>→</strong></button>
+          <button class="menu-button exit-button" data-open-modal="exit-modal"><span class="button-icon">↩</span><span><b>WYJŚCIE</b><small>Zamknij lub wróć później</small></span><strong>→</strong></button>
+        </div>
+        <div class="menu-bottom"><span>WERSJA KONCEPCYJNA 0.2</span><span>POLSKA · START: GOLENIÓW</span><span>© 2026</span></div>
+      </div>
+      <div class="menu-art">
+        <div class="art-grain"></div><div class="moon"></div>
+        <div class="mountain mountain-far"></div><div class="mountain mountain-mid"></div><div class="forest-line"></div>
+        <div class="road-shape"></div><div class="road-center"></div>
+        <div class="art-card"><span>PIERWSZY PRZYSTANEK</span><b>Goleniów</b><small>1 LIPCA 2026 · 08:00</small></div>
+        <div class="art-stamp">W DROGĘ<br><b>✳</b></div>
+        <div class="art-quote">„Nie każda droga<br>musi być najkrótsza.”</div>
+        <div class="art-coordinate">53°33′N · 14°49′E</div>
+      </div>
+    </div>
+    <div class="menu-footer"><span>OPRACOWYWANA Z MYŚLĄ O PC</span><span>CIEMNY LAS · STARE MAPY · DŁUGA DROGA</span></div>
+  </section>
+
+  <section id="game-shell" class="game-shell hidden">
+    <header class="game-topbar">
+      <div class="game-brand"><span class="brand-symbol">✳</span><span><b>AUTOSTOPEM</b><small>PRZEZ ŚWIAT</small></span></div>
+      <div class="top-actions"><button class="quick-link utility-link map-link" data-screen="world" title="Przejdź do mapy świata">🌍 MAPA</button><button class="quick-link utility-link phone-link" data-screen="phone">▯ TELEFON</button><button class="save-button" id="save-game">ZAPISZ GRĘ</button><button class="square-button" title="Ustawienia" data-open-modal="settings-modal">⚙</button><button class="square-button" title="Menu główne" id="back-to-menu">⌂</button></div>
+    </header>
+<section class="player-statusbar" aria-label="Stałe statystyki podróżnika">
+      <div class="status-cell"><small>DATA I CZAS</small><b id="hud-date">01.07.2026 · 08:00</b></div><div class="status-cell weather-hud"><small>POGODA · TERAZ</small><b id="hud-weather">Sprawdzam…</b><span id="hud-temperature">— °C</span></div>
+      
+      <div class="status-cell money-cell"><small>GOTÓWKA</small><b id="hud-money">500,00 zł</b></div>
+      <div class="status-cell need-hud need-health"><small>❤️ ZDROWIE</small><b id="hud-health">100%</b><i><em style="width:100%"></em></i></div>
+      <div class="status-cell need-hud need-energy"><small>⚡ ENERGIA</small><b id="hud-energy">100%</b><i><em style="width:100%"></em></i></div>
+      <div class="status-cell need-hud need-hunger"><small>🍎 GŁÓD</small><b id="hud-hunger">100%</b><i><em style="width:100%"></em></i></div>
+      <div class="status-cell need-hud need-thirst"><small>💧 NAWODNIENIE</small><b id="hud-thirst">100%</b><i><em style="width:100%"></em></i></div>
+      <div class="status-cell need-hud need-hygiene"><small>🧼 HIGIENA</small><b id="hud-hygiene">100%</b><i><em style="width:100%"></em></i></div>
+      <div class="status-cell need-hud need-morale"><small>🙂 MORALE</small><b id="hud-morale">100%</b><i><em style="width:100%"></em></i></div>
+      
+      <div class="status-cell xp-hud"><small>POZIOM <b id="hud-level">1</b></small><b><span id="hud-xp">0</span> / <span id="hud-xp-next">100</span> XP</b><i><em id="hud-xp-bar" style="width:0%"></em></i></div>
+    </section>
+<div class="game-body">
+      <aside class="side-nav">
+        <div class="nav-caption">WYPRAWA</div>
+        <button class="nav-item active" data-screen="world"><span>⌖</span> Świat i podróż</button>
+        
+        
+                <button class="nav-item" data-screen="inventory"><span>🎒</span> Plecak</button><button class="nav-item" data-screen="sleep"><span>🛏️</span> Sen</button><button class="nav-item" data-screen="journal"><span>▤</span> Dziennik</button>
+        <button class="nav-item" data-screen="statistics"><span>◷</span> Statystyki</button>
+        <div class="nav-separator"></div><div class="nav-caption">SYSTEM</div>
+        <button class="nav-item" data-open-modal="settings-modal"><span>⚙</span> Ustawienia</button>
+        <div class="side-bottom"><div class="weather-icon">✳</div><div><b>W DROGĘ</b><small>KAŻDY DZIEŃ TO NOWA TRASA</small></div></div>
+      </aside>
+
+      <main class="game-main">
+        
+
+        <section class="content-screen active" id="screen-world">
+          <div class="screen-heading"><div><div class="eyebrow" id="screen-kicker">ROZDZIAŁ 01 · POLSKA</div><h1 id="screen-title">Twoja okolica</h1><p id="screen-subtitle">Pierwszy dzień wyprawy. Wszystko dopiero się zaczyna.</p></div><div class="day-counter"><small>DZIEŃ WYPRAWY</small><b>01</b></div></div>
+          <div class="world-dashboard"><div class="world-layout">
+            <div class="map-card panel-card">
+              <div class="card-heading"><div><span class="section-index">01 / TEREN</span><h2>Mapa okolicy</h2></div><span class="tag">MAPA TERENOWA · OPENSTREETMAP</span></div>
+              <div class="map-toolbar"><span id="map-region-label">POLSKA · ZACHODNIOPOMORSKIE</span><label class="route-toggle" title="Pokaż wszystkie zakończone podróże"><input id="full-route-toggle" type="checkbox"><span>CAŁA TRASA</span></label><div><button id="map-zoom-out" title="Oddal mapę">−</button><button id="map-zoom-in" title="Przybliż mapę">+</button><button id="map-home" title="Pokaż aktualną lokalizację">⌖</button></div></div><div id="world-map" class="real-map" aria-label="Interaktywna mapa Polski"></div><div class="map-legend"><span><i class="legend-you"></i> Twoja lokalizacja</span><span><i class="legend-road"></i> Drogi</span><span><i class="legend-city"></i> Miejscowości</span><span><i class="legend-visited"></i> Odbyte trasy</span></div>
+            </div>
+            <div class="right-stack"><div class="panel-card hitchhike-panel"><div class="hitchhike-panel-heading"><div><span class="section-index">AUTOSTOP · GŁÓWNY ŚRODEK PODRÓŻY</span><h2>Znajdź kierowcę</h2></div><span class="tag">LOSOWE TRASY</span></div><p>Kierowca sam wybiera kierunek. Możesz wysiąść w dowolnej miejscowości, przez którą przejeżdża — nawet jeśli jeszcze jej nie odkryłeś.</p><div id="hitchhike-status" class="hitchhike-status">Nie czekasz teraz na kierowcę.</div><button id="hitchhike-wait-button" class="primary-small">ŁAP AUTOSTOP</button><div id="hitchhike-offer" class="hitchhike-offer"></div></div></div>
+          </div>
+          <div class="world-support-grid"><div class="panel-card location-card"><span class="section-index">02 / TERAZ</span><h2 id="hud-location">Goleniów</h2><p>Jesteś na początku swojej drogi. Masz plecak, trochę gotówki i cały dzień przed sobą.</p><div class="location-meta"><span>⌖ Zachodniopomorskie</span></div><div class="location-facilities"><div id="hud-facilities" class="city-facility-list"><span class="facility-empty">Wczytywanie informacji o okolicy…</span></div></div></div><div class="panel-card activity-card"><div class="card-heading"><div><span class="section-index">03 / MOŻLIWOŚCI</span><h2>Praca dorywcza</h2></div><span class="tag muted-tag">POSTÓJ</span></div><p class="work-intro">Zarabiaj na dalszą drogę. Wybierz zajęcie dostępne podczas postoju w miejscowości.</p><div id="work-activities" class="work-activities"></div></div>
+          </div>
+          </div></div>
+          <div class="combined-journey-block">
+          <div class="journey-planner">
+            <div class="panel-card planner-card"><div class="other-transport-panel" hidden><span class="section-index">POZOSTAŁE ŚRODKI TRANSPORTU</span><h2>Wybierz własny cel</h2>
+              <div class="planner-fields"><label>CEL PODRÓŻY<select id="travel-destination"><option value="">Wczytywanie miast…</option></select></label><label>ŚRODEK TRANSPORTU<select id="travel-mode" disabled><option value="">Najpierw wybierz cel podróży</option></select></label></div>
+              <div id="route-preview" class="route-preview">Wybierz cel, aby zobaczyć orientacyjny dystans, czas i koszt.</div>
+              <button id="start-travel" class="primary-small" disabled>ROZPOCZNIJ PODRÓŻ</button></div>
+              <div id="trip-progress" class="trip-progress hidden"><b id="trip-title">Podróż w toku</b><span id="trip-remaining"></span><i><em id="trip-progress-fill"></em></i><button id="cancel-travel" class="secondary-small">ZAKOŃCZ PODRÓŻ</button></div>
+            </div>
+            <div id="journey-log" class="journey-log" hidden></div>
+          </div>
+        </div></section>
+
+        
+        
+        <section class="content-screen" id="screen-phone"><div class="phone-layout"><div class="phone-device"><div class="phone-notch"></div><div class="phone-screen"><div class="phone-status"><span>08:00</span><span>▮▮▮ 76%</span></div><div class="phone-brand">WĘDROWIEC OS</div><h2>Twój telefon</h2><div class="battery-large"><span>▰▰▰▰▰▰▰<i>▱▱▱</i></span><b>76%</b></div><div class="phone-app-grid"><button data-phone-app="map">🗺️<small>Mapa</small></button><button class="selected" data-phone-app="timetable">🚌<small>Rozkłady</small></button><button data-phone-app="weather">☁️<small>Pogoda</small></button><button data-phone-app="contacts">☎️<small>Kontakty</small></button><button data-phone-app="shop">🏪<small>Sklep</small></button><button data-phone-app="music">🎧<small>Muzyka</small></button></div><div class="phone-hint">Telefon działa tylko wtedy, gdy ma energię.</div></div></div><div class="panel-card phone-info"><span class="section-index">WĘDROWIEC OS · APLIKACJA</span><h2 id="phone-app-title">Rozkład jazdy</h2><p id="phone-app-description">Sprawdź odjazdy autobusów z aktualnej miejscowości. Kup bilet i poczekaj na właściwą godzinę.</p><div class="timetable-filters"><label>RODZAJ TRANSPORTU<select id="timetable-mode"><option value="bus" selected>Autobus</option><option value="train">Pociąg dalekobieżny</option></select></label><label>STACJA / MIASTO<input id="timetable-search" placeholder="Szukaj kierunku…"></label></div><div class="timetable-board"><b>🚌 ODJAZDY Z AKTUALNEJ MIEJSCOWOŚCI</b><p class="timetable-note">Rozkład symulowany. Autobusy kursują częściej, a pociągi obsługują rzadsze połączenia dalekobieżne.</p><div id="bus-timetable-list" class="bus-timetable-list"><div class="timetable-empty"><b>Wczytywanie rozkładu…</b></div></div></div></div></div></section>
+        <section class="content-screen" id="screen-inventory"><div id="bag-root" class="bag-v1"><header class="bag-header"><div><span class="section-index">EKWIPUNEK PODRÓŻNIKA</span><h2>Plecak</h2><p>Przedmioty zabrane w drogę. Sprzęt możesz zakładać bez wyjmowania go ze slotu.</p></div><span class="bag-mark">🎒</span></header><div class="bag-capacity"><span>ZAJĘTE SLOTY</span><b id="bag-count">0 / 10</b></div><div id="bag-slots" class="bag-grid"></div><p class="bag-note">Przedmioty tego samego rodzaju łączą się w jeden stos. Wyposażenie pozostaje w plecaku.</p></div></section><section class="content-screen" id="screen-sleep"><div class="sleep-screen-heading"><span class="section-index">ODPOCZYNEK PODRÓŻNIKA</span><h2>Sen i regeneracja</h2><p>Znajdź spokojny postój, wybierz długość snu i odzyskaj siły przed dalszą drogą.</p></div><section id="sleep-panel" class="sleep-panel hidden"><div class="sleep-bed-illustration" aria-hidden="true"><span>🛏️</span><div><b>MIEJSCE DO SPANIA</b><small>Odpocznij przed dalszą drogą</small></div><span class="sleep-status-dot">●</span></div><div id="sleep-ready"><h3>Łóżko podróżnika</h3><p>Podczas spokojnego postoju możesz odpocząć i odzyskać energię.</p><p id="sleep-unavailable" class="sleep-unavailable hidden"></p><label for="sleep-duration">DŁUGOŚĆ SNU</label><select id="sleep-duration"><option value="2">2 godziny · +25 energii</option><option value="4">4 godziny · +50 energii</option><option value="8">8 godzin · +75 energii</option><option value="12">12 godzin · +100 energii</option></select><button id="sleep-start" class="primary-small">IDŹ SPAĆ</button></div><div id="sleep-active" class="hidden"><h3>Śpisz…</h3><p>Świat na chwilę zwolnił. Możesz obudzić się wcześniej.</p><div class="sleep-progress-copy"><span>POZOSTAŁO</span><b id="sleep-time-left">—</b></div><i class="sleep-progress"><em id="sleep-progress-fill"></em></i><small id="sleep-progress-label">0%</small><button id="sleep-wake" class="primary-small">OBUDŹ SIĘ</button></div></section></section><section class="content-screen" id="screen-journal"><div class="panel-card wide-placeholder"><span class="section-index">KRONIKA WYPRAWY</span><h2>Dziennik podróżnika</h2><p>Chronologiczna historia podróży: godziny, postoje, mijane miasta, spotkania, zdobyte przedmioty i ważne wydarzenia.</p><div class="timeline-entry"><time>01.07 · 08:00</time><i></i><div><b>Początek wyprawy – Goleniów</b><p>Nowa podróż właśnie się zaczyna.</p></div></div></div></section>
+        <section class="content-screen" id="screen-statistics"><div class="panel-card wide-placeholder"><span class="section-index">DROGA, KTÓRĄ PRZEBYŁEŚ</span><h2>Statystyki</h2><p>Oddzielne statystyki bieżącej wyprawy oraz całej historii podróżnika.</p><div class="travel-summary-grid"><div><span id="statistics-route-distance">0,0 km</span><b>Łączny dystans</b></div><div><span id="statistics-total-time">0h 00m</span><b>Łączny czas podróży</b></div><div><span id="statistics-step-count">0</span><b>Zakończone podróże</b></div><div><span id="statistics-visited-count">1</span><b>Odwiedzone miejscowości</b></div></div><div class="travel-mode-grid"><div><span>🚗</span><b>Autostopem</b><strong id="statistics-mode-hitchhike">0,0 km</strong></div><div><span>🚌</span><b>Autobusem</b><strong id="statistics-mode-bus">0,0 km</strong></div><div><span>🚶</span><b>Pieszo</b><strong id="statistics-mode-walk">0,0 km</strong></div><div><span>🚆</span><b>Pociągiem</b><strong id="statistics-mode-train">0,0 km</strong></div><div><span>✈️</span><b>Samolotem</b><strong id="statistics-mode-plane">0,0 km</strong></div><div><span>🚢</span><b>Statkiem / promem</b><strong id="statistics-mode-ship">0,0 km</strong></div></div><div class="route-history-panel"><div class="route-history-heading"><h3>Przebyta trasa</h3><span>KOLEJNOŚĆ ODCINKÓW</span></div><div id="statistics-route-list" class="route-history-list"><div class="route-history-empty">Twoje odcinki pojawią się tutaj po dotarciu do pierwszego celu.</div></div></div></div></section>
+      </main>
+    </div>
+  </section>
+
+  <div class="modal-backdrop hidden" id="save-slots-modal" role="dialog" aria-modal="true" aria-labelledby="save-slots-title"><div class="modal-window save-slots-window"><div class="modal-header"><div><span class="section-index">ZAPISY PODRÓŻNIKA</span><h2 id="save-slots-title">Wybierz zapis</h2></div><button class="modal-close" data-close-modal>×</button></div><p id="save-slots-description">Każdy slot przechowuje osobną wyprawę.</p><div id="save-slot-list" class="save-slot-list"></div><div class="modal-footer"><span>3 NIEZALEŻNE SLOTY · ZAPIS LOKALNY</span><button class="secondary-small" data-close-modal>WRÓĆ</button></div></div></div>
+  <div class="modal-backdrop hidden" id="start-city-modal" role="dialog" aria-modal="true" aria-labelledby="start-city-title"><div class="modal-window compact-window start-city-window"><div class="modal-header"><div><span class="section-index">NOWA WYPRAWA</span><h2 id="start-city-title">Wybierz miejscowość startową</h2></div><button class="modal-close" data-close-modal>×</button></div><p>To tutaj rozpoczniesz swoją historię. Wybór miasta określi Twoją pierwszą lokalizację, dostępne połączenia i najbliższą okolicę.</p><div class="start-location-grid">
+<label class="start-city-field">PAŃSTWO<select id="start-country-select" required><option value="pl">Polska</option></select></label>
+<label class="start-city-field">WOJEWÓDZTWO / REGION<select id="start-region-select" required><option value="zachodniopomorskie">Woj. zachodniopomorskie</option></select></label>
+<label class="start-city-field city-select-field">MIEJSCOWOŚĆ STARTOWA<select id="start-city-select" required><option value="" selected disabled>Wczytywanie miast…</option></select></label>
+<label class="start-city-field">DZIEŃ ROZPOCZĘCIA<input id="start-date-input" type="date" value="2026-07-01" required></label>
+<label class="start-city-field">GODZINA ROZPOCZĘCIA<input id="start-time-input" type="time" value="08:00" required></label>
+</div><div class="modal-footer"><span id="start-date-summary">DATA STARTU: 01.07.2026 · 08:00</span><button class="primary-small" id="confirm-new-game">ROZPOCZNIJ WYPRAWĘ ↗</button></div></div></div>
+  <div class="modal-backdrop hidden" id="start-shop-modal" role="dialog" aria-modal="true"><div class="modal-window shop-window"><div class="modal-header"><div><span class="section-index" id="shop-kind-label">SKLEP STARTOWY</span><h2 id="shop-title">Przygotuj się do drogi</h2></div><button class="modal-close" data-close-modal>×</button></div><p id="shop-description">Masz 500 zł. Wybierz wyposażenie, jedzenie i napoje na początek wyprawy.</p><div class="shop-wallet">TWÓJ BUDŻET <b id="shop-cash">500,00 zł</b></div><div class="shop-categories"><button class="active" data-shop-category="all">Wszystko</button><button data-shop-category="food">🥪 Jedzenie</button><button data-shop-category="drinks">🥤 Napoje</button><button data-shop-category="sleep">⛺ Spanie</button><button data-shop-category="electronics">🔌 Elektronika</button><button data-shop-category="hygiene">🧼 Higiena</button></div><div id="shop-items" class="shop-items"></div><div class="shop-footer"><span id="shop-slots">Plecak: 0 / 10</span><button class="primary-small" id="finish-start-shopping">ZAKOŃCZ ZAKUPY I RUSZAJ ↗</button></div></div></div>
+  <div class="modal-backdrop hidden" id="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="modal-window settings-window"><div class="modal-header"><div><span class="section-index">KONFIGURACJA GRY</span><h2 id="settings-title">Ustawienia</h2></div><button class="modal-close" data-close-modal>×</button></div><div class="settings-layout"><nav class="settings-tabs"><button class="setting-tab active" data-setting-tab="audio">♫ Dźwięk</button><button class="setting-tab" data-setting-tab="display">▧ Obraz</button><button class="setting-tab" data-setting-tab="gameplay">⚙ Rozgrywka</button><button class="setting-tab" data-setting-tab="controls">⌨ Sterowanie</button><button class="setting-tab" data-setting-tab="profile">♙ Profil i awatar</button></nav><div class="settings-content">
+      <div class="setting-page active" id="setting-audio"><h3>Dźwięk</h3><label class="setting-row"><span><b>Muzyka</b><small>Muzyka tła podczas podróży</small></span><input type="checkbox" checked></label><label class="setting-row"><span><b>Efekty dźwiękowe</b><small>Interfejs, zdarzenia i otoczenie</small></span><input type="checkbox" checked></label><label class="range-row"><span>Głośność muzyki</span><input type="range" min="0" max="100" value="65"></label><label class="range-row"><span>Głośność efektów</span><input type="range" min="0" max="100" value="80"></label></div>
+      <div class="setting-page" id="setting-display"><h3>Obraz i interfejs</h3><label class="setting-row"><span><b>Tryb pełnoekranowy</b><small>Przełączenie widoku przeglądarki</small></span><button class="small-action" id="fullscreen-button">WŁĄCZ</button></label><label class="setting-row"><span><b>Animacje interfejsu</b><small>Delikatne przejścia i podświetlenia</small></span><input type="checkbox" checked></label><label class="setting-row"><span><b>Kontrast mapy</b><small>Większa czytelność oznaczeń</small></span><input type="checkbox"></label></div>
+      <div class="setting-page" id="setting-gameplay"><h3>Rozgrywka</h3><div class="info-setting"><b>Skala czasu</b><span>1 minuta rzeczywista = 20 minut w grze</span></div><div class="info-setting"><b>Upływ czasu</b><span>Tylko podczas działania gry. Bez przyspieszania.</span></div><div class="info-setting"><b>Poziom realizmu</b><span>Docelowo: podróż, koszty, potrzeby i konsekwencje.</span></div><div class="info-setting"><b>Zapisywanie</b><span>System zapisu zostanie dodany do fundamentów gry.</span></div></div>
+      <div class="setting-page" id="setting-controls"><h3>Sterowanie</h3><div class="key-row"><span>Nawigacja po interfejsie</span><kbd>Mysz</kbd></div><div class="key-row"><span>Potwierdź / wybierz</span><kbd>Enter</kbd></div><div class="key-row"><span>Wróć / zamknij okno</span><kbd>Esc</kbd></div><div class="key-row"><span>Skróty klawiszowe</span><kbd>DO USTALENIA</kbd></div></div>
+      <div class="setting-page" id="setting-profile"><h3>Profil podróżnika</h3>
+        <label class="profile-name-field">IMIĘ / NICKNAME<input id="profile-name" type="text" maxlength="24" placeholder="Wpisz swoje imię lub nick"></label>
+        <div class="avatar-editor-layout">
+          <div class="avatar-preview-card"><span class="section-index">PODGLĄD AWATARA</span><div id="avatar-preview" class="avatar-preview"><span class="player-avatar"><i class="avatar-head"></i><i class="avatar-hair"></i><i class="avatar-body"></i><i class="avatar-legs"></i></span></div><b id="avatar-preview-name">Podróżnik</b><small>Tak będziesz widoczny na mapie</small></div>
+          <div class="avatar-color-controls">
+            <label>KOLOR SKÓRY<select id="avatar-skin"></select></label>
+            <label>KOLOR WŁOSÓW<select id="avatar-hair"></select></label>
+            <label>KOLOR KOSZULKI<select id="avatar-shirt"></select></label>
+            <label>KOLOR SPODNI<select id="avatar-pants"></select></label>
+          </div>
+        </div>
+        <p class="profile-note">Zmiany zapisują się automatycznie na tym urządzeniu. Później profil będzie powiązany z kontem, aby znajomi widzieli ten sam wygląd.</p>
+      </div>
+    </div></div><div class="modal-footer"><span>USTAWIENIA SĄ NA RAZIE SZKIELETEM INTERFEJSU</span><button class="primary-small" data-close-modal>ZAMKNIJ</button></div></div>
+  </div>
+  <div class="modal-backdrop hidden" id="about-modal" role="dialog" aria-modal="true"><div class="modal-window compact-window"><div class="modal-header"><div><span class="section-index">O GRZE</span><h2>Autostopem przez świat</h2></div><button class="modal-close" data-close-modal>×</button></div><p>Komputerowy symulator podróżowania, w którym liczy się droga, ludzie, miejsca i codzienne decyzje.</p><div class="info-setting"><b>Wizja</b><span>Leśny klimat, mapa i dziennik podróży, realistyczny transport oraz przetrwanie.</span></div><div class="info-setting"><b>Punkt startowy</b><span>Goleniów · Polska · 1 lipca 2026</span></div><div class="info-setting"><b>Projekt</b><span>Autorski projekt fanowski / niezależny.</span></div><div class="modal-footer"><span>KAŻDA DROGA MA SWOJĄ HISTORIĘ</span><button class="primary-small" data-close-modal>WRÓĆ</button></div></div></div>
+  <div class="modal-backdrop hidden" id="exit-modal" role="dialog" aria-modal="true"><div class="modal-window compact-window"><div class="modal-header"><div><span class="section-index">ZAKOŃCZ</span><h2>Kończymy na dziś?</h2></div><button class="modal-close" data-close-modal>×</button></div><p>Gra działa w przeglądarce. Możesz zamknąć kartę — czas w świecie gry nie będzie wtedy płynął.</p><div class="modal-footer"><button class="secondary-small" data-close-modal>ZOSTAŃ</button><button class="primary-small" id="leave-game">WRÓĆ DO MENU</button></div></div></div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="script.js?v=mobile-startup-fix-20261227"></script>
+<script>
+let deferredInstallPrompt=null;
+const installAppButton=document.getElementById("install-app");
+window.addEventListener("beforeinstallprompt",event=>{
+  event.preventDefault();
+  deferredInstallPrompt=event;
+  if(installAppButton)installAppButton.hidden=false;
+});
+if(installAppButton)installAppButton.addEventListener("click",async()=>{
+  if(!deferredInstallPrompt)return;
+  deferredInstallPrompt.prompt();
+  await deferredInstallPrompt.userChoice;
+  deferredInstallPrompt=null;
+  installAppButton.hidden=true;
+});
+window.addEventListener("appinstalled",()=>{
+  deferredInstallPrompt=null;
+  if(installAppButton)installAppButton.hidden=true;
+});
+if("serviceWorker" in navigator){
+  window.addEventListener("load",()=>{
+    navigator.serviceWorker.register("mobile/sw.js?v=pwa-install-20261206-1").catch(error=>console.warn("Nie udało się uruchomić trybu aplikacji:",error));
+  });
+}
+</script>
+</body>
+</html>
